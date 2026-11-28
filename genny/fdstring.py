@@ -1329,23 +1329,31 @@ def slack_string(freq, dur, sr=DEFAULT_SR, vel=1.0, glide=0.7, position=0.8, dec
     return _finish(_disp_out(s, y), sr, dur, vel, 0.95, 0.07, _lp(freq, bright))
 
 
+SITAR_BRIDGE = (0.04, 0.4)   # contact line of the curved bridge (fraction of the length), its depth there (x the string's downswing at full velocity) at buzz 0
+
+
 def sitar_fd(freq, dur, sr=DEFAULT_SR, vel=1.0, buzz=0.45, B=1e-4):
-    """Sitar: a dispersive string whose first points rest on the flat bridge, a one-sided obstacle that the string
-    strikes and leaves every period (so the vibrating length changes and a pluck at a node no longer silences that
-    partial). The stiff string of this module, the bridge a row of rigid one-sided stops over the first 1 % of the
-    string, curved as depth (x / l)^2 (jawari), depth = 2e-3 (1 - buzz) string lengths; buzz 0 = no bridge; plucked
-    at one fifth. Bridge length, curvature, contact stiffness and the 5 mm pluck are chosen. Measured at D3, buzz .45: 30 % of the
-    energy above 8 f0 late in the note (free string 43 %); a 4 % bridge at 2e-4 pinned the string and left .5 %, and a
-    coarser grid (oversample 1) has no point inside 1 %. Higher buzz presses harder and takes this share down again."""
+    """Sitar: a dispersive string plucked (triangle) at one fifth over the curved flat bridge, which it strikes and leaves every
+    period while it swings wide (so the vibrating length changes, energy is thrown to the upper partials and a pluck at a
+    node no longer silences that partial). The bridge is an energy-conserving one-sided obstacle under the string at
+    SITAR_BRIDGE[0] of its length, below it by the bridge's curvature there: SITAR_BRIDGE[1] (1 - buzz) of the string's
+    downswing at full velocity (buzz 1 = grazing, 0 = no bridge). A loud pluck clears that gap longer, so the buzz, and with
+    it the formant, falls as the note decays. Output: string velocity at two points. Measured at D3, buzz .45, vel .9: 11 % of the
+    energy above 8 f0 late in the note (free string 1 %), centroid 0.8 kHz falling to 0.3 kHz by 1 s. A row of lossy
+    stops over the first 1 % (the older bridge) took energy out at each contact and left less above 8 f0 than the free string."""
     s = StiffString(_flat(freq, B, 3.0), sr, B=_key_B(B, freq), t60=_t60(freq, 8.0, 1.5), oversample=max(4, int(np.ceil(30.0 * freq / sr))))
     b = float(np.clip(buzz, 0.0, 1.0))
+    amp = 0.005 * (0.4 + 0.6 * float(np.clip(vel, 0.0, 1.0)))
     if b > 0.0:
-        depth = 2e-3 * (1.0 - b)
-        for x in np.arange(s.h, 0.01, s.h):
-            s.rattle(x, w=3e4, eps=2.0, mass_ratio=0.0, alpha=1.5, offset=1.0 - depth * (x / 0.01) ** 2)
-    s.pluck(0.2, 0.002, 0.005 * (0.4 + 0.6 * float(np.clip(vel, 0.0, 1.0))))
+        s.hammer(SITAR_BRIDGE[0], mass=1e9, w=3e4, alpha=1.5, v=0.0, conservative=True)   # a fixed obstacle: a resting, immovable "hammer"
+        xb = int(s.ham[1]) / s.N
+        s.ham[5] = s.ham[6] = -SITAR_BRIDGE[1] * (1.0 - b) * 0.005 * xb / 0.8
+    x = np.linspace(0.0, 1.0, s.N + 1)
+    c = amp * np.minimum(x / 0.2, (1.0 - x) / 0.8)
+    s.U += c
+    s.U1 += c
     y = s.run(int((dur + 1.2) * s.sr_i), (0.73, 0.31))
-    return _finish(_disp_out(s, y), sr, dur, vel, 0.57, 0.25, 5000.0)   # as loud as the waveguide sitar
+    return _finish(_vel_out(s, y), sr, dur, vel, 0.57, 0.25, 5000.0)   # as loud as the waveguide sitar
 
 
 @instrument("string_bridge_plate","Plucked string driving a plate through a bridge mass on (nonlinear) springs "

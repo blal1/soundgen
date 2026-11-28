@@ -45,29 +45,34 @@ MODULE_FAMILY = {
     "designed": "ui", "dsp": "synth", "energy_arms": "energy", "engines": "machine", "fauna": "voice",
     "fdstring": "foley", "foley": "foley", "friction": "foley", "geo": "ambiance", "geo_u": "ambiance",
     "heavy_vehicles": "machine", "household": "foley", "human": "voice", "klang": "foley", "machines": "machine",
-    "marine": "machine", "matter": "foley", "melee": "impact", "nature": "ambiance", "ordnance": "explosion",
+    "marine": "machine", "matter": "foley", "melee": "impact", "more_foley": "foley", "more_nature": "ambiance", "everyday": "foley",
+    "nature": "ambiance", "ordnance": "explosion",
     "pinball": "foley", "plates": "impact", "rail": "machine", "retro": "synth", "road": "machine",
     "scenes": "ambiance", "sfx": "synth", "sports": "foley", "synth_s": "synth", "synths": "synth",
     "tubes": "synth", "vehicle": "machine", "viscous": "foley",
+    "wildlife": "voice", "daily_life": "foley", "electro": "synth", "vocal_styles": "voice", "world_percussion2": "foley",
+    "odd_percussion": "foley", "world_voices": "voice", "industry_misc": "machine", "wild_misc": "foley", "mix_tools": "synth",
 }
 
 NAME_FAMILY = {
     "ambiance": "cricket cicada night_insects dawn_chorus crowd_murmur dark_drone noise_bed rain_water waterfall surf rapids "
                 "boil babble mains_hum neon steam air_leak gurgle fire flame underwater_ambience geyser klang_rain tide wind rain "
-                "stream snow hvac ventilation hail avalanche rumble fountain storm foliage tornado tsunami",
+                "stream snow hvac ventilation hail avalanche rumble fountain storm foliage tornado tsunami night_chorus biome weather water_place space_bed vlf_radio",
     "impact": "hit punch thud clang knock explosion_layers sword clash stab slash whip shield_bash body_hit rockfall rockfall_hertz "
               "tree_fall branch_break glacier_calving collapse firework firecracker shatter explosion_layers siege_impact "
-              "bullet_impact casing_ricochet thunder lightning",
+              "bullet_impact casing_ricochet thunder lightning glass_break wood_crack",
+    "voice": "caw quack owl dog cat_voice wild_mammal bird_species lpc_speech lizard alligator",
     "weapon": "gunshot cap_gun",
-    "explosion": "explosion sonic_boom",
+    "explosion": "explosion sonic_boom broadside meteorite_impact",
     "ui": "beep blip click pop coin powerup powerdown error success proximity crossing_beeper radar countdown typewriter "
           "ui_tick ui_chime auditory_icon hit_marker radio_chatter cyber_ui phone_click phone_tone phone_bell dtmf pulse_dial buzzer "
           "siren_wail car_horn bike_bell alarm_bell smoke_alarm alarm_clock appliance_beep alert_tone ui_slide ui_gesture "
-          "backup_beeper klaxon air_horn",
+          "backup_beeper klaxon air_horn phone_ring doorbell phone_chime touch_tap",
     "synth": "red_alert force_field teleport warp charge_up scanner shield_up energy_blade transporter scifi_fm noizer hummer "
-             "laser zap jump magic whoosh swoosh riser sweep_up sweep_down glitch static tone noise fm_machine",
+             "laser zap jump magic whoosh swoosh riser sweep_up sweep_down glitch static tone noise fm_machine "
+             "charge forcefield ufo computer",
     "foley": "reload casing footstep door gears drawer ball_roll roll",
-    "machine": "engine fan propeller jet_engine helicopter",
+    "machine": "engine fan propeller jet_engine helicopter airplane",
 }
 
 

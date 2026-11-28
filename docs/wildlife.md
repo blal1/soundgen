@@ -1,0 +1,25 @@
+# Exotic birds, mammals, marine life, insects, farm (`genny/wildlife.py`)
+
+### exotic_bird
+Named birds outside the European set. Most species are a syllable grammar driving the FM syrinx of `birdsong` (the same engine as `bird_species`): each preset sets the syllable contours, the beak band-passes and how rough the source is. `species=` picks the bird; `repeats`, `tempo` and `pitch` scale the song. Special cases: `parrot` squawks then says `text` through the speech engine at a high pitch and through a narrow band (a crude imitation); `hummingbird` adds the wing hum at the 50 Hz hovering wingbeat under its chips; `penguin` uses two syrinx sources (two harmonic series); `pheasant` ends with a wing whirr; `stork` is bill clattering (wooden claps, 12 a second) rather than a voice; `vulture` hisses and grunts (no syrinx muscles); `lyrebird` strings together pieces of other catalog sounds (crow, wren, camera shutter, kookaburra, chainsaw, car alarm, robin). Swift, swallow, buzzard and falcon are in `bird_species` (`swift`, `barn_swallow`, `common_buzzard`, `peregrine`).
+
+### night_chorus
+Night choruses of frogs and birds. `kind=coqui`: the two-note "co-kee" (1.15 kHz then a 1.9-2.3 kHz rise); `tree_frog`: calls of fast pulses on a 2.3 kHz carrier, 3.5 calls a second; `toad`: a long trill whose pulse rate is 2 x the temperature in degC (`temp`); `nightjar`: churring that switches between 28 and 40 pulses a second; `tropical`: coquis, tree frogs, peepers and croakers together. `frogs` sets the number of singers, `dur` the length.
+
+### mammal_species
+More mammals on the glottal-pulse mammal call (`mammal`): each species is an F0 contour, a source roughness and a vocal-tract length, some with a series structure. `giraffe` is the night hum at about 92 Hz (the measured hums have no infrasound, so nothing sub-audible is invented); `koala` bellows at about 27 Hz through a 22 cm tract (formant spacing 350 / (2 x 0.22) Hz); `elk` bugles with a 1-1.8 kHz whistle over a 150 Hz roar (two sources); `leopard` saws (strokes 0.45 s apart); `hippo` wheezes then honks, with a low-passed share for the part heard through water. `calls` sets the number of calls or strokes where the species has a series.
+
+### marine
+Sea life. `sperm_whale`: click trains, each click several pulses spaced by the inter-pulse interval that the spermaceti organ sets; `length` (m) gives the interval from the length regression (about 2-7 ms over 8-15 m), `rate` the clicks per second (1.17 male by default, 1.95 female). `snapping_shrimp`: reef crackle, Poisson snaps peaking at 2-5 kHz (`rate` snaps per second). `fish_grunt` / `fish_drum`: the drumming muscle on the swim bladder, whose contraction rate (`muscle`, Hz) is the pitch. `sea_urchin`: teeth grazing on rock, each scrape ringing the test at 50 / `diameter` Hz. `seal` (underwater knocks at 1.1 kHz, then a roar), `sea_lion` (barks), `walrus` (knocks 1.2 s apart then a bell tone), `orca` (a pulsed call whose pulse rate is heard as a pitch, then a whistle), `fish_school` (`count` fish, swishes as the school turns).
+
+### insect_species
+Insects. `wasp`, `hornet`, `bumblebee`, `beetle`: the wingbeat buzz of `bee` / `fly` at the species' wingbeat (160, 110, 180, 70 Hz) and body band; `proximity` as in `bee`. `locust`: flight at 19 Hz wingbeats with a crackle on each downstroke (`count` locusts). `dragonfly`: two wing pairs at about 30 Hz, a dry whirr with wing clicks. `termites`: soldiers drumming in bursts (25 knocks a second) over wood crunching. `ant_colony`: a rustle of feet and stridulation chirps. `cicada` with `species=` green_grocer (4.3 kHz carrier, 6 kHz resonance), okanagana (550 Hz timbal pulses), periodical (1.3 kHz phrases), dog_day (4.5 kHz swell), mediterranean (pulsed echemes). `hive`: colony hum of fanning bees with a queen's piping.
+
+### animal_bell
+Bells on grazing animals (`kind=` sheep, goat, cow): sheet-metal bell modes, the clapper striking twice per walking stride for the walkers (stride rate from the animal's mass, as in `footsteps`) and in sparse bursts for the grazers. `animals` bells, `walk` the share walking. Used by the `sheep_flock` and `cowshed` scenes.
+
+### animal_motion
+Animal movement. `wingbeat`: flaps at 4.8 M^-1/3 Hz for a bird of M kg (`mass`, 0.4 = pigeon by default), the band lower for larger wings. `paws_wood`: a dog trotting on a wooden floor, soft pads and claw ticks, footfall rate from its mass. `claws`: scrabbling on a hard floor. `swim`: an animal paddling at its stride rate (water swish and bubbles). `dive`: a body of that mass entering the water (`splash` scaled to the body).
+
+### scenes (barnyard, cowshed, sheep_flock, beehive)
+`scene kind=barnyard` (hens, chicks, geese, ducks, turkey, rooster, pigs, goat, a dog over a meadow), `cowshed` (cows, chewing, cow bells, breathing, flies in a small room), `sheep_flock` (sheep and lambs with bells, goats, the flock moving, on the alpine bed), `beehive` (hive hum, bees passing, a tit). Defined in `genny/presets/farm_scene.toml`.

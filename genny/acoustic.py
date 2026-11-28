@@ -1100,14 +1100,6 @@ def dist_guitar(freq, dur, sr=DEFAULT_SR, vel=1.0, drive=6.0, tone=3000, loop=0)
     return apply(y, adsr(dur, 0.003, 0.0, 1.0, rel, sr)) * 0.5 * (0.6 + 0.4 * vel)
 
 
-@instrument("banjo", "Banjo: twangy string over a drum head, quick decay (bluegrass, country, folk).",
-            family="plucked", span=("C3", "C6"))
-def banjo(freq, dur, sr=DEFAULT_SR, vel=1.0):
-    y = _string(freq, dur, sr, vel, t60=1.0, bright=4200, damp=0.12, pick=0.08, grit=0.3, release=0.06, tail=0.6)
-    y = y + 0.6 * F.bandpass(y, 600, sr, 2.0)
-    return F.lowpass(F.highpass(y, 150, sr), 4500, sr, 0.7) * 0.8
-
-
 @instrument("mandolin", "Mandolin: paired steel strings; set `tremolo` to re-pick held notes (Italian, bluegrass, folk).",
             family="plucked", span=("G3", "E6"), tremolo=(0.0, "picks per second on held notes (12 = classic tremolo, 0 = off)"))
 def mandolin(freq, dur, sr=DEFAULT_SR, vel=1.0, tremolo=0.0):
@@ -2015,13 +2007,6 @@ def steel_guitar(freq, dur, sr=DEFAULT_SR, vel=1.0):
     return _body(y, sr, [(850,180,2.5),(2100,420,1.2)], lowpass=min(4300,.36*sr)) * 1.06
 
 
-@instrument("banjo", "Physical bright plucked-string model with compact resonant body.", family="plucked", span=("C3", "C7"))
-def banjo(freq, dur, sr=DEFAULT_SR, vel=1.0):
-    from .physics import PluckedString
-    y = PluckedString("guitar", brightness=.92, position=.12).note(freq, min(dur+.05, 2.2), velocity=vel, sr=sr, seed=76)
-    y = F.peak(y, min(1200.,.35*sr), sr, 1.6, 4.0)
-    return F.highpass(y, 120, sr) * .95
-
 # v0.7 physical timpani + specialized plucked-string migration -----------------
 # (m, n, Hz, T60 s); the written note is mode 11.
 _PREMIER_2500 = ((0, 1, 139.0, 0.4), (1, 1, 147.0, 2.8), (0, 2, 221.0, 0.5), (2, 1, 245.0, 4.2), (3, 1, 288.0, 8.4),
@@ -2397,7 +2382,7 @@ def tension_glide_cents(amp_m, position, length_m, alpha=GLIDE_EA_T):
 
 def _pluck_string(freq, dur, sr, vel, *, material="steel", kind="pick", hardness=0.6, position=0.2, t60=3.0,
                   tail=1.2, release=0.1, wound=None, length=None, detune=0.0, mute=0.0, glide=0.0, measured=True,
-                  worn=False, glide_mm=0.0, tau0=None, f_half=None, glide_couple=0.0):
+                  worn=False, glide_mm=0.0, tau0=None, f_half=None, glide_couple=0.0, radius=None):
     """One plucked note. `t60` is the mid-register ring time (higher strings ring shorter, as they
     do); `tail` seconds are rendered past note-off and `release` is the damper's time constant.
     `wound` = winding material for wound bass strings; `detune` (cents) adds the second string of a
@@ -2415,7 +2400,7 @@ def _pluck_string(freq, dur, sr, vel, *, material="steel", kind="pick", hardness
             props = WoundStringPhysicalProperties.from_frequency(f, length_m=length, winding_material=wound)
             props.t60_s = t60
         else:
-            props = StringPhysicalProperties.from_frequency(f, length_m=length, material=material, t60_s=t60)
+            props = StringPhysicalProperties.from_frequency(f, length_m=length, radius_m=radius, material=material, t60_s=t60)
         s = DispersiveString(props, sr=sr)
         table = material + "_worn" if worn and material + "_worn" in _WOODHOUSE else material
         if (measured and not wound and table in _WOODHOUSE) or not measured:
@@ -2511,7 +2496,7 @@ def steel_guitar(freq, dur, sr=DEFAULT_SR, vel=1.0, glide=0.0, body=0, body_size
             pickup_pos2=(0.0, "second pickup (same units as pickup_pos), mixed with the first; 0 = one pickup"),
             mix=("in", "in | out: the two pickups in phase (Strat positions 2 and 4) or out of phase (thin, nasal)"),
             stiff=(0, "1 = the pickup comb of a stiff string (notches move with the string's inharmonicity)"),
-            amp=("none", "none | bassman: the amp's passive tone stack (treble, middle, bass)"),
+            amp=("none", "none | bassman | marshall | ac30 | mesa: the amp's passive tone stack (treble, middle, bass)"),
             treble=(0.5, "tone stack treble 0..1"), middle=(0.5, "tone stack middle 0..1"), bass=(0.5, "tone stack bass 0..1"),
             horizontal=(0, "1 = the pickup also reads the horizontal plane (rectified: second harmonic), with `pickup` single|humbucker|rail"))
 def electric_guitar(freq, dur, sr=DEFAULT_SR, vel=1.0, tone=2800, pickup="linear", glide=0.0, pickup_pos=0.0, circuit=0,
@@ -2588,10 +2573,91 @@ def magnetic_pickup(y, sr, kind="single", gap_mm=3.0, swing_mm=2.0, horizontal=0
     return u * (np.sqrt(np.mean(y ** 2)) / (np.sqrt(np.mean(u ** 2)) + 1e-12))
 
 
-@instrument("banjo", "Banjo: twangy string over a drum head, quick decay (bluegrass, country, folk).", family="plucked", span=("C3", "C7"), glide=(0.0, "cents a hard pluck starts sharp and glides down as it rings (tension modulation; 0 off, 10-40 audible)"))
-def banjo(freq, dur, sr=DEFAULT_SR, vel=1.0, glide=0.0):
-    y = _pluck_string(freq, dur, sr, vel, glide=glide, material="steel", kind="pick", hardness=0.9, position=0.08, t60=1.0, tail=0.6, release=0.06)
-    y = y + 0.6 * F.bandpass(y, 600, sr, 2.0)          # the head
+BANJO_HEAD = (0.268, 0.30, 5330.0)        # head diameter m, areal density kg/m2, tension N/m
+BANJO_HEAD_ZEROS = (2.405, 3.832, 5.136)   # Bessel zeros of the (0,1), (1,1), (2,1) membrane modes
+BANJO_BODY_Q = 100.0                       # Q of the head modes
+BANJO_BODY_GAIN = 0.3
+BANJO_FORMANT = (500.0, 800.0)             # Hz: band of the bridge-on-head formant
+BANJO_FORMANT_GAIN = 0.6
+BANJO_HEAD_SHARE = 0.73                    # share of the stiffness under the bridge that is the head's
+BANJO_DRONE_CENTS = 50.0                   # a note this close to the 5th string's pitch is played on it
+BANJO_WOUND = 1.05                         # a solid steel wire of the listed gauge this much over the listed tension: wound
+
+
+@functools.lru_cache(maxsize=None)
+def _banjo_tunings():
+    from . import presets
+
+    def five(lo, hi, unit):
+        return presets.F(tuple, of=presets.F(float, lo=lo, hi=hi), unit=unit, max_len=5)
+    return presets.schema("banjo_tuning", {"freq": five(20.0, 2000.0, "Hz"), "diameter_mm": five(0.05, 3.0, "mm"),
+                                           "length_m": five(0.1, 2.0, "m"), "tension_kg": five(0.1, 50.0, "kg")})
+
+
+def banjo_tuning(name="open_g"):
+    """Strings 1-5 of a banjo tuning (the 5th is the short drone string): freq, diameter_mm, length_m, tension_kg."""
+    return _banjo_tunings()[name]
+
+
+def banjo_string(freq, tuning="open_g"):
+    """(string 1..5, speaking length m, wire radius m) of a note: the 5th string when the note is its open pitch, else the
+    highest of strings 1-4 tuned at or below the note, stopped at L f_open / f (the lowest string, slackened, below it).
+    A string whose listed tension is under a solid steel wire's of its gauge is wound: it plays as the solid wire of
+    its mass, radius sqrt(T / (rho pi (2 L f)^2))."""
+    t = banjo_tuning(tuning)
+    fo, dmm, L, kg = t["freq"], t["diameter_mm"], t["length_m"], t["tension_kg"]
+    f = max(float(freq), 1.0)
+    if abs(1200.0 * math.log2(f / fo[4])) < BANJO_DRONE_CENTS:
+        i = 4
+    else:
+        low = [j for j in range(4) if fo[j] <= f * 2.0 ** (0.3 / 12.0)]
+        i = max(low, key=lambda j: fo[j]) if low else min(range(4), key=lambda j: fo[j])
+    r = dmm[i] * 5e-4
+    solid = STEEL_RHO * math.pi * r * r * (2.0 * L[i] * fo[i]) ** 2
+    T = kg[i] * 9.80665
+    if solid > BANJO_WOUND * T:
+        r = math.sqrt(T / (STEEL_RHO * math.pi * (2.0 * L[i] * fo[i]) ** 2))
+    return i + 1, L[i] * fo[i] / f, r
+
+
+def banjo_head_modes(head_tension=1.0):
+    """(0,1), (1,1), (2,1) frequencies Hz of the head as an ideal membrane, f = j c / (pi d), c = sqrt(T / sigma); the
+    tension x `head_tension`, so the modes move as its square root."""
+    d, s, T = BANJO_HEAD
+    c = math.sqrt(T * float(head_tension) / s)
+    return tuple(j * c / (math.pi * d) for j in BANJO_HEAD_ZEROS)
+
+
+def banjo_formant(head_tension=1.0):
+    """(centre Hz, Q) of the bridge-on-head formant: the geometric centre of BANJO_FORMANT and the band's Q; the head's
+    share of the bridge stiffness scales with its tension, so the centre moves as sqrt(share h + 1 - share)."""
+    lo, hi = BANJO_FORMANT
+    fc = math.sqrt(lo * hi)
+    return fc * math.sqrt(BANJO_HEAD_SHARE * float(head_tension) + 1.0 - BANJO_HEAD_SHARE), fc / (hi - lo)
+
+
+@instrument("banjo", "Five-string banjo: steel strings over a drum head (bluegrass, country, folk). Open G tuning gDGBD (the short 5th "
+            "string is the high g drone), measured gauges and lengths; the bridge on the head gives a formant at 500-800 Hz and the "
+            "head's own modes ring briefly at each pluck. `head_tension` tightens or slackens the head.", family="plucked",
+            span=("D3", "C7"), glide=(0.0, "cents a hard pluck starts sharp and glides down as it rings (tension modulation; 0 off, 10-40 audible)"),
+            tuning=("open_g", "open_g = gDGBD: each note on the string that plays it, the drone g on the 5th string | generic = the "
+                              "plain model: a generic steel wire per note and one 600 Hz head band, no head modes"),
+            head_tension=(1.0, "x the head tension (0.3-2): the head modes move as its square root; 0.55 lowers them by 0.74, a "
+                               "head slackened from 91 to 85 on a tension gauge"))
+def banjo(freq, dur, sr=DEFAULT_SR, vel=1.0, glide=0.0, tuning="open_g", head_tension=1.0):
+    h = float(np.clip(head_tension, 0.3, 2.0))
+    generic = tuning == "generic"
+    length = radius = None
+    if not generic:
+        _, length, radius = banjo_string(freq, tuning)
+    y = _pluck_string(freq, dur, sr, vel, glide=glide, material="steel", kind="pick", hardness=0.9, position=0.08, t60=1.0, tail=0.6,
+                      release=0.06, length=length, radius=radius)
+    if generic:
+        y = y + BANJO_FORMANT_GAIN * F.bandpass(y, 600.0, sr, 2.0)
+    else:
+        fc, q = banjo_formant(h)
+        head = sum(F.bandpass(y, f, sr, BANJO_BODY_Q) for f in banjo_head_modes(h) if f < 0.45 * sr)
+        y = y + BANJO_FORMANT_GAIN * F.bandpass(y, fc, sr, q) + BANJO_BODY_GAIN * head
     return F.lowpass(F.highpass(y, 150, sr), min(4500.0, 0.42 * sr), sr, 0.7) * 0.8
 
 

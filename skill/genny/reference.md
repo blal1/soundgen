@@ -144,7 +144,7 @@ A top-level JSON array of specs also works. `genny render batch.json` renders al
 
 **SFX**: `beep`, `blip`, `click`, `pop`, `coin`, `powerup`, `powerdown`, `laser`, `zap`, `hit`, `punch`, `explosion`, `jump`, `whoosh`, `swoosh`, `alarm`, `siren`, `error`, `success`, `proximity`, `radar`, `riser`, `sweep_up`, `sweep_down`, `bubble`, `glitch`, `static`, `wind`, `thunder`, `footstep`, `door`, `engine`, `car_engine`, `magic`, `heartbeat`, `tone`, `noise`, `vinyl` (record crackle), `typewriter`, `countdown`; pinball/mechanical: `solenoid`, `flipper`, `pop_bumper`, `slingshot`, `knocker`, `steel_ball`, `ball_roll`, `spinner`, `spring`, `chirp` (see "Pinball / mechanical foley").
 
-**Speech**: `speech` layer / `genny say` — formant voice for letters, numbers and short game words; voices `male`, `female`, `child`, `whisper`, plus character voices `robot`, `android`, `synth`, `bad_robot`, `evil_robot`, `monster`, `giant`, `alien`, `ghost`; English + Spanish (`lang=es`). See "Speech" below.
+**Speech**: `speech` layer / `genny say` — formant voice for letters, numbers and short game words; voices `male`, `female`, `child`, `whisper`, plus character voices `robot`, `android`, `synth`, `bad_robot`, `evil_robot`, `monster`, `giant`, `alien`, `ghost`; English, Spanish (`lang=es`) and French (`lang=fr`). See "Speech" below.
 
 **Effects** (`"fx"` chains; also `--fx name:k=v,k=v`):
 - Space: `reverb` (mix,size,damp,predelay,width), `delay` (time,feedback,mix,pingpong), `chorus`, `flanger`, `phaser`, `width`, `pan`, `autopan`
@@ -312,7 +312,7 @@ Set `"bpm"` on a spec (or on a batch, a group or one layer) and every musical ti
 
 ## Speech (spoken letters, numbers, short words)
 
-A built-in Klatt-style formant synthesizer (no models, no downloads) for short spoken cues: letter names, numbers, and short game words/phrases ("fuel low", "level up", "game over"). English by default; Spanish with `lang=es`.
+A built-in Klatt-style formant synthesizer (no models, no downloads) for short spoken cues: letter names, numbers, and short game words/phrases ("fuel low", "level up", "game over"). English by default; Spanish with `lang=es`, French with `lang=fr`.
 
 ```
 genny say "G" -o say/g.wav
@@ -343,7 +343,7 @@ Params (`genny list speech`):
 | `vibrato` | 0 | depth in semitones |
 | `intonation` | `auto` | `statement` (falling), `question` (rising), `exclaim`, `flat`; `auto` follows a final `?`/`!` |
 | `emphasis` | 1.0 | pitch-accent strength |
-| `lang` | `en` | `en` or `es` |
+| `lang` | `en` | `en`, `es` or `fr` |
 | `gap` | 0 | extra seconds between words (countdowns, spelling) |
 | `seed` | 0 | tiny jitter/noise variation between takes |
 

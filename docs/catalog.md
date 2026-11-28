@@ -5,17 +5,17 @@ Use these names in JSON specs (`"inst"`, `"kind"`, fx `"type"`, layer `"type"`) 
 
 | section | count |
 |---|---|
-| Instruments | 241 |
-| Drums | 64 |
-| Sound effects | 580 |
-| Effects | 192 |
-| Extra layer types | 15 |
+| Instruments | 391 |
+| Drums | 196 |
+| Sound effects | 658 |
+| Effects | 203 |
+| Extra layer types | 22 |
 
-## Instruments (241)
+## Instruments (391)
 
 Usage: `{"type": "seq", "inst": "<name>", "steps": "C4:1 E4:1", "params": {...}}`
 
-Index by module: **acoustic**: `harp`, `guitar`, `strings`, `flute`, `wurli`, `clav`, `rhodes`, `harpsichord`, `clavichord`, `celesta`, `toy_piano`, `church_organ`, `unison_strings`, `harmonium`, `accordion`, `xylophone`, `glockenspiel`, `handpan`, `tubular_bell`, `gamelan`, `singing_bowl`, `timpani`, `steel_guitar`, `electric_guitar`, `muted_guitar`, `dist_guitar`, `banjo`, `mandolin`, `koto`, `sitar`, `pizzicato`, `upright_bass`, `finger_bass`, `slap_bass`, `violin`, `cello`, `clarinet`, `oboe`, `sax`, `trumpet`, `french_horn`, `trombone`, `tuba`, `harmonica`, `pan_flute`, `whistle`, `ocarina`, `didgeridoo`, `double_bass`, `kantele`, `string_scrape`, `guitar_chord`, `tanpura`, `tromba_marina`, `bowed_psaltery`, `zanza`, `baschet`, `resonator_guitar`, `whirl_string`; **chiptune**: `nes_pulse`, `nes_triangle`, `nes_noise`, `gb_pulse`, `gb_wave`, `gb_noise`, `ym2612`; **chiptune2**: `sn_tone`, `sn_noise`, `ym2151`, `sid`, `pokey`, `tia`, `stk_fm`, `chowning`, `stk_fmvoice`, `jaw_harp`, `glitch_saw`; **chiptune_p2**: `wonderswan`, `ppg_wave`, `optigan`, `chamberlin`; **chiptune_q**: `scc`, `namco_wsg`, `huc6280`; **chiptune_r**: `vrc6`, `n163`, `fds`, `paula`, `opl2`, `opl3`, `opll`, `snes`, `saa1099`; **choir**: `voice`, `vocal_choir`, `hum`, `throat_singing`, `falsetto`, `boys_choir`, `chant`; **compose**: `ks_string`; **creatures**: `whistling`; **family_v**: `harmonica_reed`, `accordion_reed`, `melodica_reed`, `sho_reed`, `khaen_reed`, `guitar_modal`, `violin_modal`; **fdstring**: `fd_string`, `fd_piano`, `prepared_piano`, `slack_string`, `string_bridge_plate`, `fd_bar`, `rhodes_fd`, `bowed_string_fd`, `interceptor_string`; **foley**: `church_bell`, `handbell`, `china_bell`, `glass_harmonica`, `bowed_bowl`, `hurdy_gurdy`, `wind_chime`; **friction**: `cristal`, `rubbed_glass`, `bowed_bar`, `daxophone`, `bowed_sheet`, `rod_bank`, `musical_saw`, `whistling_blades`, `nail_violin`, `marloye_harp`, `tuning_fork`, `coil_spring`; **instruments**: `piano`, `felt_piano`, `epiano`, `organ`, `pluck`, `bass`, `sub`, `wobble`, `lead`, `pad`, `brass`, `choir`, `pwm`, `bell`, `glass`, `slide_clarinet`, `marimba`, `kalimba`, `vibraphone`, `music_box`, `steel_drum`, `pea_whistle`, `chip`, `chiptri`, `board`, `sine`, `square`, `saw`, `synth`, `piano_wg`, `steelpan`; **instruments_extra**: `ukulele`, `zither`, `shamisen`, `bagpipes`, `shofar`, `traditional_horn`, `mellotron`, `slide_whistle`, `calliope`, `waterphone`, `berimbau`, `talking_drum`, `flexatone`, `risset_arpeggio`, `gendyn`, `trautonium`, `ondes_martenot`; **klang**: `viola`, `bassoon`, `cor_anglais`, `bass_clarinet`, `a_clarinet`, `eb_clarinet`, `contrabassoon`, `heckelphone`, `bass_trombone`, `natural_horn`, `clarino`, `piccolo`, `recorder`, `hand_chime`; **retro**: `sfxr_voice`, `zzfx_voice`, `psg`, `psg3`, `soft_sync`; **reverbs**: `feedback_guitar`; **synth_s**: `dx7`; **synths**: `soft_lead`, `square_lead`, `synth_pluck`, `theremin`, `warm_pad`, `glass_pad`, `string_machine`, `acid`, `reese`, `fm_bass`, `bass808`, `packet_pad`, `fat_pulse`, `padsynth`, `scanned`; **tubes**: `reed_tube`, `reed_cone`, `vowel_tube`, `piston_pipe`, `pvc_pipe`, `bottle`, `mesh_vowel`, `box_bar`; **world_t**: `guzheng`, `oud`, `qanun`, `santur`, `erhu`, `morin_khuur`, `shakuhachi`, `ney`, `bansuri`, `duduk`, `bonang`, `balafon`
+Index by module: **acoustic**: `harp`, `guitar`, `strings`, `flute`, `wurli`, `clav`, `rhodes`, `harpsichord`, `clavichord`, `celesta`, `toy_piano`, `church_organ`, `unison_strings`, `harmonium`, `accordion`, `xylophone`, `glockenspiel`, `handpan`, `tubular_bell`, `gamelan`, `singing_bowl`, `timpani`, `steel_guitar`, `electric_guitar`, `muted_guitar`, `dist_guitar`, `mandolin`, `koto`, `sitar`, `pizzicato`, `upright_bass`, `finger_bass`, `slap_bass`, `violin`, `cello`, `clarinet`, `oboe`, `sax`, `trumpet`, `french_horn`, `trombone`, `tuba`, `harmonica`, `pan_flute`, `whistle`, `ocarina`, `didgeridoo`, `double_bass`, `banjo`, `kantele`, `string_scrape`, `guitar_chord`, `tanpura`, `tromba_marina`, `bowed_psaltery`, `zanza`, `baschet`, `resonator_guitar`, `whirl_string`; **chiptune**: `nes_pulse`, `nes_triangle`, `nes_noise`, `gb_pulse`, `gb_wave`, `gb_noise`, `ym2612`; **chiptune2**: `sn_tone`, `sn_noise`, `ym2151`, `sid`, `pokey`, `tia`, `stk_fm`, `chowning`, `stk_fmvoice`, `jaw_harp`, `glitch_saw`; **chiptune_p2**: `wonderswan`, `ppg_wave`, `optigan`, `chamberlin`; **chiptune_q**: `scc`, `namco_wsg`, `huc6280`; **chiptune_r**: `vrc6`, `n163`, `fds`, `paula`, `opl2`, `opl3`, `opll`, `snes`, `saa1099`; **choir**: `voice`, `vocal_choir`, `hum`, `throat_singing`, `falsetto`, `boys_choir`, `chant`; **compose**: `ks_string`; **creatures**: `whistling`; **early_folk**: `crumhorn`, `shawm`, `sackbut`, `cornett`, `serpent`, `ophicleide`, `dungchen`, `dungkar`, `electric_bass`, `upright_slap`, `musical_bow`, `monochord`, `mouth_harp`, `pianet`, `electric_grand`, `rhodes_bass`; **electro**: `vintage_synth`, `combo_organ`, `omnichord`, `stylophone`, `casio_vl1`, `growl_bass`, `neuro_bass`; **family_v**: `harmonica_reed`, `accordion_reed`, `melodica_reed`, `sho_reed`, `khaen_reed`, `guitar_modal`, `violin_modal`; **fdstring**: `fd_string`, `fd_piano`, `prepared_piano`, `slack_string`, `string_bridge_plate`, `fd_bar`, `rhodes_fd`, `bowed_string_fd`, `interceptor_string`; **foley**: `church_bell`, `handbell`, `china_bell`, `glass_harmonica`, `bowed_bowl`, `hurdy_gurdy`, `wind_chime`; **friction**: `cristal`, `rubbed_glass`, `bowed_bar`, `daxophone`, `bowed_sheet`, `rod_bank`, `musical_saw`, `whistling_blades`, `nail_violin`, `marloye_harp`, `tuning_fork`, `coil_spring`; **instruments**: `piano`, `felt_piano`, `epiano`, `organ`, `pluck`, `bass`, `sub`, `wobble`, `lead`, `pad`, `brass`, `choir`, `pwm`, `bell`, `glass`, `slide_clarinet`, `marimba`, `kalimba`, `vibraphone`, `music_box`, `steel_drum`, `pea_whistle`, `chip`, `chiptri`, `board`, `sine`, `square`, `saw`, `synth`, `piano_wg`, `steelpan`; **instruments_extra**: `ukulele`, `zither`, `shamisen`, `bagpipes`, `shofar`, `traditional_horn`, `mellotron`, `slide_whistle`, `calliope`, `waterphone`, `berimbau`, `talking_drum`, `flexatone`, `risset_arpeggio`, `gendyn`, `trautonium`, `ondes_martenot`; **klang**: `viola`, `bassoon`, `cor_anglais`, `bass_clarinet`, `a_clarinet`, `eb_clarinet`, `contrabassoon`, `heckelphone`, `bass_trombone`, `natural_horn`, `clarino`, `piccolo`, `recorder`, `hand_chime`; **more_instruments**: `bouzouki`, `lute`, `lap_steel`, `hammered_dulcimer`, `flugelhorn`, `melodica`, `kazoo`, `steel_tongue`, `fm_epiano`, `moog_bass`, `hoover`, `sync_lead`, `talkbox`, `house_organ`; **odd_percussion**: `tabla_tarang`; **retro**: `sfxr_voice`, `zzfx_voice`, `psg`, `psg3`, `soft_sync`; **reverbs**: `feedback_guitar`; **synth_s**: `dx7`; **synths**: `soft_lead`, `square_lead`, `synth_pluck`, `theremin`, `warm_pad`, `glass_pad`, `string_machine`, `acid`, `reese`, `fm_bass`, `bass808`, `packet_pad`, `fat_pulse`, `padsynth`, `scanned`; **tubes**: `reed_tube`, `reed_cone`, `vowel_tube`, `piston_pipe`, `pvc_pipe`, `bottle`, `mesh_vowel`, `box_bar`; **vocal_styles**: `opera_singer`; **world_percussion2**: `kulintang`, `mbira`, `marimbula`, `tank_drum`, `mineral_bar`, `gambang`, `jegog`, `angklung`, `tuned_cowbell`; **world_strings**: `pipa`, `ruan`, `liuqin`, `yueqin`, `balalaika`, `domra`, `charango`, `cuatro`, `tres`, `cavaquinho`, `timple`, `kora`, `ngoni`, `valiha`, `veena`, `sarod`, `saz`, `setar`, `tar`, `dutar`, `dombra`, `komuz`, `guitar_12`, `archtop`, `flamenco_guitar`, `manouche_guitar`, `sarangi`, `esraj`, `rasgueado`, `sanshin`, `gayageum`, `dan_tranh`, `psaltery`, `baroque_guitar`; **world_strings2**: `yangqin`, `cimbalom`, `rebab`, `kamancheh`, `gusle`, `kemenche`, `gadulka`, `viola_da_gamba`, `violone`, `viola_d_amore`, `biwa`, `geomungo`, `dan_bau`, `theorbo`, `archlute`, `autoharp`, `appalachian_dulcimer`, `epinette_vosges`, `celtic_harp`, `paraguayan_harp`, `pedal_harp`, `upright_piano`, `honky_tonk`, `fortepiano`, `virginal`, `spinet`, `nyckelharpa`, `hardingfele`, `crwth`; **world_t**: `guzheng`, `oud`, `qanun`, `santur`, `erhu`, `morin_khuur`, `shakuhachi`, `ney`, `bansuri`, `duduk`, `bonang`, `balafon`; **world_voices**: `voice_quality`; **world_winds**: `zurna`, `shehnai`, `suona`, `nadaswaram`, `gaita`, `soprano_sax`, `alto_sax`, `tenor_sax`, `baritone_sax`, `cornet`, `baritone_horn`, `euphonium`, `sousaphone`, `basset_horn`, `dizi`, `xiao`, `fife`, `tin_whistle`, `alto_flute`, `bass_flute`, `traverso`, `bandoneon`, `concertina`, `melodeon`, `bayan`, `uilleann_pipes`; **world_winds2**: `signal_horn`, `zampogna`, `gaida`, `biniou`, `sheng`, `hulusi`, `chromatic_harmonica`, `bass_melodica`, `siku`, `quena`, `nose_flute`, `multi_ocarina`
 
 ### `a_clarinet` — wind, range Db3-A5
 
@@ -46,12 +46,13 @@ Accordion: two or three reeds tuned slightly apart (musette shimmer) under bello
 
 ### `accordion_reed` — winds, range C3-C6
 
-Accordion reeds: free reed physical model, two reeds tuned a few cents apart (musette).  *(module `family_v`)*
+Accordion reeds: free reed physical model, a three-reed musette (one reed in tune, one beating a few Hz flat, one a few Hz sharp; the beat grows with pitch).  *(module `family_v`)*
 
 | param | default | meaning |
 |---|---|---|
 | `second` | `0.0` | semitones of a second reed sounding with the first (0 = none, 7 = fifth, -12 = drone below) |
-| `musette` | `9.0` | cents the second reed is tuned above the first (0 = one reed) |
+| `musette` | `4.1` | Hz the sharp reed beats against the in-tune reed at A4; the beat grows with pitch (0 = no sharp reed). Real accordions: 0.5 (dry) .. 7 (very wet) |
+| `musette_low` | `3.7` | Hz the flat third reed beats at A4, same growth with pitch (0 = no flat reed) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -70,6 +71,103 @@ Acid bass line (303): saw or square through a squelchy resonant filter; high `ve
 | `decay` | `0.2` | s filter decay |
 | `res` | `0.7` | 0..1 resonance (phase_sync: 0..4, above 1 saturates) |
 | `model` | `'svf'` | svf / diode: the TB-303 diode ladder / phase_sync: no filter, a sine at the cutoff restarted and faded on every cycle rides on a 9-harmonic saw (Farnell's fake 303) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `alto_flute` — wind, range G3-G6
+
+Alto flute (in G): a fourth under the concert flute, dark, velvety and breathy.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.35` | air noise 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `alto_sax` — wind, range Db3-Ab5
+
+Alto saxophone (Eb): the jazz and pop lead, tone-hole cutoff about 1 kHz.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.1` | air noise 0..1 |
+| `growl` | `0.0` | 0..1 rasp |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `angklung` — mallet, range C4-C6
+
+Angklung (Sundanese): two bamboo tubes tuned about an octave apart, rattling in a frame shaken at `rate` knocks per second for as long as the note is held.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `rate` | `8.0` | knocks per second while shaken |
+| `seed` | `0` | variation |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `appalachian_dulcimer` — plucked, range D4-D6
+
+Appalachian dulcimer: hourglass fretted zither on the lap, a melody pair noted on diatonic frets and two open drones (tonic and fifth, DAD) strummed with every note.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.2` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `drone` | `0.4` | 0..1 level of the open drone strings strummed with every note |
+| `tonic` | `146.83` | Hz of the drones (tonic and fifth) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `archlute` — plucked, range F1-G5
+
+Archlute: small-bodied lute in G, six double stopped courses and eight single diapasons on an extended neck.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.18` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `archtop` — plucked, range E2-E5
+
+Archtop jazz guitar: carved top and floating bridge, bright pick attack and short sustain (swing, bebop comping).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.2` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `autoharp` — plucked, range F2-F4
+
+Autoharp: chromatic zither strummed across while a chord bar's felts mute every string outside the chord: the open chord tones ring, the muted strings give a dull tick; `freq` is the root and lowest string of the strum.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `chord` | `'maj'` | maj / min / 7: the bar pressed |
+| `width` | `1.5` | octaves strummed up from the root |
+| `strum` | `0.012` | s between successive strings of the strum |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -105,13 +203,43 @@ Balafon: wooden bars on a frame, each over a tuned gourd whose hole is covered w
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
-### `banjo` — plucked, range C3-C7
+### `balalaika` — plucked, range E4-E6
 
-Banjo: twangy string over a drum head, quick decay (bluegrass, country, folk).  *(module `acoustic`)*
+Balalaika prima: triangular Russian lute, strings E E A (two nylon, one steel), 435 mm scale, bright and dry; `tremolo` is the fast plectrum tremolo.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 14 = the usual roll) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `bandoneon` — winds, range C3-C6
+
+Bandoneon: bisonoric tango reed box; each voice sounds two reeds an octave apart and the reed set changes with the bellows direction (tango).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bellows` | `'push'` | push / pull: a bisonoric box sounds a different reed set on each bellows direction |
+| `octave` | `0.45` | 0..1 level of the reed an octave above |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `banjo` — plucked, range D3-C7
+
+Five-string banjo: steel strings over a drum head (bluegrass, country, folk). Open G tuning gDGBD (the short 5th string is the high g drone), measured gauges and lengths; the bridge on the head gives a formant at 500-800 Hz and the head's own modes ring briefly at each pluck. `head_tension` tightens or slackens the head.  *(module `acoustic`)*
 
 | param | default | meaning |
 |---|---|---|
 | `glide` | `0.0` | cents a hard pluck starts sharp and glides down as it rings (tension modulation; 0 off, 10-40 audible) |
+| `tuning` | `'open_g'` | open_g = gDGBD: each note on the string that plays it, the drone g on the 5th string / generic = the plain model: a generic steel wire per note and one 600 Hz head band, no head modes |
+| `head_tension` | `1.0` | x the head tension (0.3-2): the head modes move as its square root; 0.55 lowers them by 0.74, a head slackened from 91 to 85 on a tension gauge |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -133,6 +261,45 @@ Bansuri: transverse bamboo flute, a clean jet over six holes, with meend slides.
 | `vib` | `0.0` | vibrato depth in cents (peak) |
 | `vib_hz` | `5.5` | vibrato rate, Hz |
 | `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `baritone_horn` — brass, range E2-Bb4
+
+Baritone horn: narrower-bore cousin of the euphonium, tenor of the brass band, warm but lighter.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `baritone_sax` — wind, range Db2-Ab4
+
+Baritone saxophone (Eb, 2.1 m sounding length): dark and growly, tone-hole cutoff about 500 Hz.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.1` | air noise 0..1 |
+| `growl` | `0.0` | 0..1 rasp |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `baroque_guitar` — plucked, range G3-E5
+
+Baroque guitar: five double gut courses tuned re-entrant (A D G B E with the fourth and fifth courses high), light and bright with no bass, made for strummed chords.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -196,9 +363,46 @@ Bass clarinet: hollow, dark odd-harmonic reed an octave below the clarinet.  *(m
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `bass_flute` — wind, range C3-C6
+
+Bass flute (in C): an octave under the concert flute, deep, airy and soft.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.45` | air noise 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `bass_melodica` — winds, range E2-E4
+
+Bass melodica: keyboard-blown free reeds, long soft blades in a large plenum, reedy and buzzy an octave and more under the alto melodica.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `bass_trombone` — brass, range Bb1-Bb4
 
 Bass trombone: a wider-bore trombone, darker and heavier in the low register.  *(module `klang`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `basset_horn` — wind, range F2-F5
+
+Basset horn: the alto clarinet in F, a cylinder bore with a bent neck and bell: dark, hollow and woody (Mozart, clarinet choirs).  *(module `world_winds`)*
 
 | param | default | meaning |
 |---|---|---|
@@ -217,6 +421,20 @@ Bassoon: dry, woody double reed; comic in the bass, plaintive in the tenor.  *(m
 | `meyer` | `0` | 1 = measured attack time per register and dynamic, vibrato amplitude modulation per band and high band that grows with the dynamic |
 | `precursor` | `0.0` | 0..1: the short level peak at the start of the attack |
 | `lattice` | `0` | 1 = the tone-hole lattice cutoff (500 Hz soft, 1.5 x hard) sets the spectral corners |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `bayan` — winds, range C2-C6
+
+Bayan: Russian chromatic button accordion, dry tuning with a deep bass reed an octave under (Russian folk, concert accordion).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `musette` | `0.0` | cents between the reeds (0 = dry) |
+| `bass` | `0.35` | 0..1 level of the 16-foot reed an octave below |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -246,6 +464,44 @@ Berimbau: steel string on a bow struck with a stick, heard through an open gourd
 | `gourd` | `0.8` | 0 closed against the body .. 1 open |
 | `wah` | `0.0` | Hz the gourd is moved at (0 = held; swings between closed and `gourd`) |
 | `press` | `0.0` | semitones the stone raises the string (Annexos l.14215) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `biniou` — wind, range A5-C7
+
+Biniou kozh: small Breton bagpipe, a very high conical double-reed chanter over one drone two octaves under the tonic; `bombarde` adds the bombarde playing the tune an octave below (the Breton pair).  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `drone` | `0.8` | 0..1 level of the drone |
+| `tonic` | `932.33` | Hz of the tonic (Bb5) |
+| `bombarde` | `0.0` | 0..1 level of a bombarde an octave under the chanter |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `biwa` — plucked, range E2-E5
+
+Biwa: Japanese short-necked lute, four silk strings over tall frets, the frets and nut cut for sawari so every note buzzes as it rings (`sawari`); the large bachi plectrum slaps the face (`bachi`).  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.1` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `sawari` | `0.4` | 0..1 buzz of the string on the frets and nut |
+| `bachi` | `0.3` | 0..1 slap of the plectrum on the face |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -293,6 +549,19 @@ Blown bottle / jug (STK BlowBotl): Helmholtz resonator with flow-modulated breat
 | `vibrato` | `0.0` | 0..1 breath vibrato depth (5.925 Hz, STK gain 0.4 at 1) |
 | `bright` | `1.0` | 0.25..4 output lowpass scale |
 | `seed` | `0` | noise seed |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `bouzouki` — plucked, range D3-D6
+
+Bouzouki: steel courses with an octave string, bright and jangly; `tremolo` re-picks held notes (Greek, Irish folk).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tremolo` | `0.0` | picks per second on held notes (0 = off) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
@@ -448,6 +717,32 @@ Calliope: steam whistles, each a short stopped pipe blown by steam at 40 psi, so
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `casio_vl1` — synth, range C3-C6
+
+Casio VL-1 (VL-Tone) pocket keyboard: pulse-wave tone presets piano, fantasy, violin, flute, guitar through its small speaker (`vl1_rhythm` plays its rhythm box).  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `preset` | `'piano'` | piano / fantasy / violin / flute / guitar |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `cavaquinho` — plucked, range D4-D6
+
+Cavaquinho: small four-string Portuguese and Brazilian guitar tuned D G B D, bright and short (samba, choro).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `celesta` — mallet, range C4-C8
 
 Celesta: felt hammers on steel plates over wooden resonators; a soft, round bell (lullabies, fairy music).  *(module `acoustic`)*
@@ -475,6 +770,23 @@ Shared-core wound bowed cello with a pitch-stable body radiation anchor.  *(modu
 | `body_am` | `0` | 1 = each partial's level follows the body resonances at its instantaneous frequency: the vibrato turns into amplitude modulation, as on a real instrument |
 | `torsion` | `0.0` | elastoplastic only: Y'/Y, the string's torsional admittance relative to its transverse one (0 = off) |
 | `wolf` | `0.0` | elastoplastic only: body resonance just under the note, as a share of the string's mobility (0.01 = a real wolf, the Helmholtz motion stutters) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `celtic_harp` — plucked, range C2-C6
+
+Celtic harp: lever harp on the knee, nylon strings at light tension plucked with the finger pads (`kind` lever), or the old wire-strung clàrsach plucked with the nails and ringing long (`kind` wire); `levers` sets the seven letters for a glissando (`gliss`).  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.3` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `kind` | `'lever'` | lever / wire |
+| `levers` | `'C D E F G A B'` | the seven letters as set by the levers |
+| `gliss` | `0` | strings swept from the note (+ up, - down); 0 = the single note |
+| `rate` | `16.0` | strings per second in the glissando |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -510,6 +822,20 @@ Gregorian chant: unison men (tenors, baritones, basses), straight tone, soft ons
 | `vibrato` | `-1.0` | vibrato extent, +- cents peak (-1 = the style's own: classical solo 60, choir 30; 0 = straight tone) |
 | `breath` | `-1.0` | breathiness 0..1; -1 = style |
 | `seed` | `0` | take |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `charango` — plucked, range G4-E6
+
+Charango: Andean small lute, five double courses re-entrant (G C E A E), 370 mm scale, bright and jangling.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 10 = the usual roll) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -583,6 +909,20 @@ Chowning's 1973 FM tones: the carrier and modulator ratio sets the harmonics, th
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `chromatic_harmonica` — winds, range C4-C7
+
+Chromatic harmonica: valved single reeds; the slide button shifts the air to the reed a semitone up. `slide_at` presses it during the note (the slide trill of jazz and soul harmonica).  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `slide_at` | `-1.0` | seconds into the note when the slide is pressed (-1 = never) |
+| `slide_ms` | `12.0` | travel of the slide: both reeds sound while it moves |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `church_bell` — mallet, range C3-C5
 
 Cast bell from a finite-element model (50 modes with split doublets): church, English, French, German, Russian or standard profile. The written note is the hum, the lowest and longest partial; the strike note is heard about an octave above.  *(module `foley`)*
@@ -613,6 +953,21 @@ Pipe organ: principal ranks at several octaves that speak slowly with a little c
 | `chiff` | `'classic'` | classic / grey: onset noise around 2-4 x f0, 30 ms, 20 dB under the steady tone |
 | `mouth` | `-1.0` | 0..1: mouth height of the flue pipes sets harmonics 1-4 (0 low mouth: rich second harmonic .. 1 high); -1 = off |
 | `voicing` | `'default'` | default / light: the flue mouth sets the spectrum of every rank (mouth 0.5 when `mouth` is not given) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `cimbalom` — plucked, range A2-A6
+
+Cimbalom: Hungarian concert hammered dulcimer, steel courses of four over wound bass courses of three, cotton-wrapped hammers; `pedal` lifts the damper bar (1: the strings ring on and the octave and fifth strings answer; 0: the felt cuts each note at its end).  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.12` | strike point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | alternating-hammer strokes per second on held notes (0 = single stroke; 12-16 = the usual roll) |
+| `pedal` | `1` | 1 = damper pedal down (strings ring on), 0 = dampers on the strings (the note stops at its end) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -705,6 +1060,35 @@ Baschet coil spring, struck or scraped: a dispersive train of chirped echoes aro
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `combo_organ` — keys, range C2-C6
+
+Combo and theatre organs: Farfisa (bright reed tabs, light vibrato), Vox Continental (rounded divider squares on 16' 8' 4'), Wurlitzer theatre organ (unified tibia ranks with a deep tremulant).  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'farfisa'` | farfisa / vox / theatre |
+| `stops` | `''` | footages in feet, e.g. '16,8,4,2.667,2' (empty = the kind's) |
+| `vibrato` | `1.0` | 0..2 depth of the vibrato (farfisa, vox) or of the tremulant (theatre) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `concertina` — winds, range G3-G6
+
+Concertina: small hexagonal reed box, brighter than an accordion (small chambers); anglo is bisonoric, english sounds the same both ways (English and Irish folk, sea shanties).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'anglo'` | anglo / english |
+| `bellows` | `'push'` | push / pull: a bisonoric box sounds a different reed set on each bellows direction |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `contrabassoon` — wind, range Bb0-F3
 
 Contrabassoon: the bassoon an octave down, a buzzing, reedy floor under the orchestra.  *(module `klang`)*
@@ -729,6 +1113,31 @@ Cor anglais (English horn): a darker, rounder oboe a fifth lower (pastoral, mour
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `cornet` — brass, range E3-Bb5
+
+Cornet: the brass band's soprano, a trumpet with a more conical bore: mellower, rounder, quick (brass bands, jazz, Salvation Army).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `cornett` — brass, range A3-A5
+
+Cornett (cornetto): a small cup mouthpiece on a curved wooden cone with six finger holes; lip-buzzed like brass but filtered by the tone-hole lattice like a woodwind, so voice-like and soft-edged.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `vibrato` | `0.5` | 0..2 breath vibrato |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `cristal` — bowed, range C2-C6
 
 Cristal Baschet: wet finger on a glass rod driving a clamped steel shaft by stick-slip; near-sine, attackless, sustained.  *(module `friction`)*
@@ -742,6 +1151,100 @@ Cristal Baschet: wet finger on a glass rod driving a clamped steel shaft by stic
 | `wetness` | `1.0` | 0 too slippery .. 1 well-wetted finger (the paper's friction law) |
 | `bend` | `0.0` | semitones (-2..2) the note glides to over its duration while the rod keeps singing (a hand pressing the N-shaped weight, a pedal moving the node) |
 | `modes` | `1` | 1: the playing mode only / 4: also the resonator's modes 1, 4 and 8 (low thumps, a close mode beating) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `crumhorn` — wind, range F2-D5
+
+Crumhorn: a double reed shut in a wind cap over a narrow cylindrical bore curved like a J; the lips never touch the reed, so it buzzes with the same odd-harmonic timbre at every dynamic and cannot overblow (range a ninth per size; the span covers the bass to the soprano).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.02` | 0..0.3 air noise in the cap |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `crwth` — bowed, range C4-A5
+
+Crwth: Welsh bowed lyre, six gut strings in octave pairs over a flat bridge, so the bow sounds the stopped pair (`octave`) and the other open pair together (`drone`); the left thumb plucks the two G strings off the fingerboard (`thumb`).  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `drone` | `0.5` | 0..1 level of the open pair bowed with the note |
+| `octave` | `0.5` | 0..1 level of the upper string of the stopped pair |
+| `thumb` | `0.0` | 0..1 thumb pluck of the off-board G pair at the start |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `cuatro` — plucked, range F#3-B5
+
+Cuatro venezolano: four nylon strings tuned re-entrant (B F# D A), warm and strummed.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `dan_bau` — plucked, range C4-C6
+
+Đàn bầu: Vietnamese monochord, one steel string played only in harmonics (the palm touches a node while the pick plucks beside it) and bent by a flexible lever through a gourd: each note is the nearest harmonic of the open string with the lever closing the gap; `bend` and `vib` are the lever moving during the note.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `open` | `130.81` | Hz of the open string the harmonics are taken from |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `dan_tranh` — plucked, range C3-D6
+
+Đàn tranh: Vietnamese sixteen-string zither, steel strings on movable bridges plucked with metal finger picks, pressed behind the bridge for bends and vibrato.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.1` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
@@ -790,6 +1293,47 @@ Overdriven electric guitar for riffs and leads; sustains while held (for crunchy
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `dizi` — wind, range D4-D7
+
+Dizi: Chinese side-blown bamboo flute with a dimo membrane over an extra hole: a bright, buzzy rattle laid on the note (Chinese folk, opera, film).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.15` | air noise 0..1 |
+| `dimo` | `0.6` | 0..1 membrane on the extra hole: buzz and bright rattle (0 = membrane off) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `dombra` — plucked, range D3-D5
+
+Dombra: Kazakh two-string lute tuned in fourths, pear-shaped body, dry and quickly decaying.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `domra` — plucked, range E4-E6
+
+Domra: round-bodied Russian lute, three steel strings in fourths, plectrum tremolo (`tremolo` re-picks per second).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 14 = the usual roll) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `double_bass` — bowed, range E1-G3
 
 Double bass, bowed: the deep end of the section, slow to speak.  *(module `acoustic`)*
@@ -806,9 +1350,9 @@ Double bass, bowed: the deep end of the section, slow to speak.  *(module `acous
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
-### `duduk` — wind, range A3-A5
+### `duduk` — wind, range E3-A4
 
-Duduk: Armenian apricot-wood double reed, a wide reed on a nearly cylindrical bore: warm, nasal, with slow slides.  *(module `world_t`)*
+Duduk: Armenian apricot-wood double reed, a wide soft reed (resonance 480 Hz, Q 3.3) on a nearly cylindrical bore: dark, almost only the fundamental when soft, with slow slides. The note always sounds below the reed resonance, so there is no upper register: in tune at every dynamic up to A4. A dam (drone) is a second duduk layer holding the tonic.  *(module `world_t`)*
 
 | param | default | meaning |
 |---|---|---|
@@ -822,6 +1366,47 @@ Duduk: Armenian apricot-wood double reed, a wide reed on a nearly cylindrical bo
 | `vib` | `0.0` | vibrato depth in cents (peak) |
 | `vib_hz` | `5.5` | vibrato rate, Hz |
 | `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `dungchen` — brass, range A1-A3
+
+Dungchen: Tibetan telescopic long horn (about 3 m), a very low, raw lip-reed drone with few notes; `snap` 1 plays the horn's nearest natural tone (1 = the pedal), `growl` the lip roughness that adds the subharmonic.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `snap` | `0` | 1 = sound the nearest natural tone of the horn |
+| `length` | `3.0` | m of the extended horn (natural tones at n c / 2L) |
+| `growl` | `0.3` | 0..1 period-doubled lip roughness |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `dungkar` — brass, range A3-A4
+
+Dungkar: Tibetan conch trumpet with a metal mouthpiece; monks blow them in pairs a few cents apart, so the long held tone beats (`pair` cents, 0 = one conch).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pair` | `6.0` | cents between the two conchs of the pair (0 = one conch) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `dutar` — plucked, range A3-A5
+
+Dutar: Central Asian two-string long lute tuned in fourths, soft nylon, strummed and picked.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -856,6 +1441,39 @@ E-flat (sopranino) clarinet: small, bright and piercing, a fourth above the B-fl
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `electric_bass` — bass, range B0-C4
+
+Electric bass guitar, 4, 5 (low B) or 6 strings (low B, high C), fretted or fretless: a fretless note is stopped by the fingertip (shorter ring), glides continuously when slid and blooms with the nasal 'mwah' of the string grazing the fingerboard; a fretted slide steps fret by fret.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'fretted'` | fretted / fretless |
+| `strings` | `4` | 4 / 5 / 6 |
+| `tone` | `1700` | pickup tone Hz |
+| `mwah` | `0.5` | 0..1 fingerboard bloom (fretless only) |
+| `slide` | `0.0` | semitones the note slides up from (0 = none) |
+| `slide_time` | `0.08` | s the slide takes |
+| `vib` | `0.0` | cents of finger vibrato (5 Hz) |
+| `pickup_pos` | `0.0` | pickup comb: its place from the bridge as a part of the open string; 0 = off |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `electric_grand` — keys, range A0-C8
+
+Electric grand (Yamaha CP-70 style): real hammered strings in a short frame read by piezo pickups under the bridge, so bright and close, with a quick ring, a thin bass and a forward mid bite; `chorus` adds the usual detuned double.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `1.3` | felt hardness: 0.5 mellow .. 2 bright |
+| `chorus` | `0.0` | 0..1 chorus depth |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `electric_guitar` — plucked, range E2-E6
 
 Clean electric guitar: round single-coil tone with long sustain (add `distortion` or `chorus` on the layer for rock or jangle).  *(module `acoustic`)*
@@ -870,7 +1488,7 @@ Clean electric guitar: round single-coil tone with long sustain (add `distortion
 | `pickup_pos2` | `0.0` | second pickup (same units as pickup_pos), mixed with the first; 0 = one pickup |
 | `mix` | `'in'` | in / out: the two pickups in phase (Strat positions 2 and 4) or out of phase (thin, nasal) |
 | `stiff` | `0` | 1 = the pickup comb of a stiff string (notches move with the string's inharmonicity) |
-| `amp` | `'none'` | none / bassman: the amp's passive tone stack (treble, middle, bass) |
+| `amp` | `'none'` | none / bassman / marshall / ac30 / mesa: the amp's passive tone stack (treble, middle, bass) |
 | `treble` | `0.5` | tone stack treble 0..1 |
 | `middle` | `0.5` | tone stack middle 0..1 |
 | `bass` | `0.5` | tone stack bass 0..1 |
@@ -889,6 +1507,21 @@ Electric piano (Rhodes-style FM tine): round and warm, barks a little when hit h
 |---|---|---|
 | `tremolo` | `0.2` | 0..1 wobble |
 | `decay` | `1.8` | seconds |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `epinette_vosges` — plucked, range C4-C6
+
+Épinette des Vosges: small Lorraine box zither, a melody pair stopped with a wooden noter on diatonic frets and open drones on the tonic and fifth, strummed with a plectrum.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.2` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `drone` | `0.4` | 0..1 level of the open drone strings strummed with every note |
+| `tonic` | `130.81` | Hz of the drones (tonic and fifth) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -920,6 +1553,45 @@ Erhu family: two steel strings with the horsehair bow between them, no fingerboa
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `esraj` — bowed, range G3-G5
+
+Esraj / dilruba: Indian bowed fretted lute, steel strings with a skin-covered resonator, sympathetic strings under the frets (`taraf`, tonic `sa`); slides and a singing tone.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.25` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `skin_tension` | `1.0` | skin tension, relative: the skin modes follow its square root |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `sa` | `130.81` | Hz, tonic the sympathetic strings are tuned on |
+| `sympathetic` | `0.25` | 0..1 level of the sympathetic ring (0 = off) |
+| `taraf` | `12` | number of sympathetic strings (scale degrees up from the tonic over two octaves) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `euphonium` — brass, range E2-Bb4
+
+Euphonium: wide conical bore, velvety and dark (brass band, concert band, military band solos).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `falsetto` — voice, range A3-E5
 
 Male falsetto / head voice: breathy, flute-like, almost no upper partials.  *(module `choir`)*
@@ -931,7 +1603,7 @@ Male falsetto / head voice: breathy, flute-like, almost no upper partials.  *(mo
 | `singers` | `1` | number of singers |
 | `vibrato` | `-1.0` | vibrato extent, +- cents peak (-1 = the style's own: classical solo 60, choir 30; 0 = straight tone) |
 | `breath` | `-1.0` | breathiness 0..1; -1 = style |
-| `style` | `'classical'` | classical/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s) |
+| `style` | `'classical'` | classical/opera (vibrato +-75 cents at 6 Hz, strong singer's formant)/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s)/elderly (5 Hz tremor, breathy, rough)/hoarse (rough, breathy) |
 | `seed` | `0` | take |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
@@ -1084,6 +1756,19 @@ Soft felted upright (lo-fi / ambient / cinematic): muted hammers, slow attack, a
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `fife` — wind, range D5-C7
+
+Fife: small high cylindrical flute, shrill and steady (marching, drum corps, revolutionary-war tunes).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.12` | air noise 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `finger_bass` — bass, range E1-G3
 
 Electric bass guitar, fingerstyle: round, even, sustaining (rock, pop, soul, reggae).  *(module `acoustic`)*
@@ -1093,6 +1778,20 @@ Electric bass guitar, fingerstyle: round, even, sustaining (rock, pop, soul, reg
 | `tone` | `1700` | pickup tone Hz |
 | `glide` | `0.0` | cents a hard pluck starts sharp and glides down as it rings (tension modulation; 0 off, 10-40 audible) |
 | `pickup_pos` | `0.0` | pickup comb: its place from the bridge as a part of the open string; 0 = off |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `flamenco_guitar` — plucked, range E2-E5
+
+Flamenco guitar: low-action nylon strings, bright and short, with the `golpe` knock of a finger on the top.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `golpe` | `0.25` | 0..1 knock of the finger on the top at the start of the note |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1110,6 +1809,18 @@ Flexatone: shaken frame, two wooden balls on springs strike a curved steel blade
 | `curve` | `'hold'` | hold / rise / fall / wave: the thumb's gesture over the note |
 | `vibrato` | `10.0` | cents of pitch swing at the shake, synchronous with the strikes |
 | `seed` | `0` | timing of the shake |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `flugelhorn` — brass, range E3-Bb5
+
+Flugelhorn: conical cousin of the trumpet, dark, round and velvety (jazz ballads, mellow fanfares, sunsets).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1154,6 +1865,34 @@ FM bass (DX-style): tight, rubbery, punchy attack (house, city pop, funk, 80s an
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `fm_epiano` — keys, range C2-C6
+
+FM electric piano (DX7 'E.Piano 1'): glassy tine ding over a soft round body, lightly chorused (80s ballads, city pop, R&B).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tine` | `0.5` | 0..1 level of the glassy attack |
+| `decay` | `1.6` | seconds |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `fortepiano` — keys, range F1-F6
+
+Fortepiano: the Viennese piano of about 1800-1813, F1-F6, strung with plain wire from 0.90 mm brass in the bass to 0.36 mm iron in the treble (thin wire: a nearly harmonic treble), leather-covered hammers: bright attack, quick decay, a clear knock of the action; `moderator` slides a cloth strip under the hammers.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `moderator` | `0` | 1 = cloth between hammers and strings: soft and veiled |
+| `a1` | `440.0` | pitch of a1 in Hz (every note moves by a1 / 440): 435 = the pitch of a restored Viennese piano of 1813 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `french_horn` — brass, range C2-F5
 
 French horn with dark body radiation (model=physical: lip-reed waveguide).  *(module `acoustic`)*
@@ -1170,6 +1909,76 @@ French horn with dark body radiation (model=physical: lip-reed waveguide).  *(mo
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `gadulka` — bowed, range E4-E6
+
+Gadulka: Bulgarian pear-shaped fiddle, three bowed strings stopped from the side by the nails over up to ten sympathetic strings tuned on the scale of `sa` (`taraf` of them) that ring on after the bow.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `sa` | `220.0` | Hz, tonic the sympathetic strings are tuned on |
+| `taraf` | `8` | number of sympathetic strings (scale degrees up from the tonic) |
+| `sympathetic` | `0.25` | 0..1 level of the sympathetic ring (0 = off) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `gaida` — wind, range C4-E5
+
+Gaida: Balkan bagpipe on a whole goat skin, a cylindrical single-reed chanter over one drone two octaves under the tonic; the large bag swells slowly under the arm.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `drone` | `1.0` | 0..1 level of the drone |
+| `tonic` | `293.66` | Hz of the tonic the drone sits on |
+| `bag` | `0.3` | 0..1 depth of the slow pressure swell of the arm on the bag |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `gaita` — wind, range C4-D5
+
+Gaita galega: Galician bagpipe, a bright conical chanter over a bass drone (Celtic Spain).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pirouette` | `1.0` | 0..1 reed carried on a lip disc (no lip damping: brighter, steadier); 0 = reed between the lips |
+| `breath` | `0.05` | reed hiss 0..1 |
+| `drone` | `1.0` | 0..1 level of the drones (ronco two octaves and ronquillo one octave under the tonic) |
+| `tonic` | `261.63` | Hz of the tonic the drones sit on |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `gambang` — mallet, range C4-C6
+
+Gambang (Javanese gamelan xylophone): teak bars over a wooden trough, struck with padded disc mallets, usually in octaves (`octave` = level of the second mallet an octave up).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `octave` | `0.7` | 0..1 level of the octave doubling |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `gamelan` — mallet, range C4-C7
 
 Gamelan metallophone (saron/gender): bronze bars tuned in beating pairs, so every note shimmers.  *(module `acoustic`)*
@@ -1178,6 +1987,27 @@ Gamelan metallophone (saron/gender): bronze bars tuned in beating pairs, so ever
 |---|---|---|
 | `ombak` | `3.0` | beat rate Hz between the paired bars |
 | `bar` | `'saron'` | saron / jegogan: Balinese jegogan bar, partials 1 : 2.7 : 5.2 : 8.4 : 12.2 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `gayageum` — plucked, range G2-G5
+
+Gayageum: Korean twelve-string silk zither on movable bridges, plucked with the fingers; the left hand presses behind the bridge for vibrato and bends (nonghyeon: `vib`, `bend`).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1262,6 +2092,28 @@ Xenakis' dynamic stochastic synthesis: a waveform of breakpoints whose amplitude
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `geomungo` — plucked, range A#1-A#4
+
+Geomungo: Korean six-string fretted zither, thick silk strings struck and flicked with a bamboo stick (suldae) that also hits the leather pad on the board (`stick`); deep, woody and percussive.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.1` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `stick` | `0.5` | 0..1 knock of the bamboo stick on the leather pad |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `glass` — mallet, range C4-C7
 
 Glassy crystal tone (UI, sparkle): a singing wine glass, pure rather than sharp.  *(module `instruments`)*
@@ -1333,6 +2185,22 @@ Glockenspiel: steel bar modes 1 : 2.71 : 5.15 : 8.43 : 12.21.  *(module `acousti
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `growl_bass` — bass, range C1-C3
+
+Dubstep growl bass: feedback FM whose index and a vowel formant ('o' to 'a') move together at the wub `rate`, then driven.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `rate` | `3.0` | Hz wub rate |
+| `index` | `3.0` | peak FM index (radians) |
+| `fb` | `0.6` | operator self-feedback |
+| `drive` | `2.0` | 1 clean .. 4 crushed |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `guitar` — plucked, range E2-E5
 
 Nylon-string classical guitar: warm, woody body.  *(module `acoustic`)*
@@ -1349,6 +2217,20 @@ Nylon-string classical guitar: warm, woody body.  *(module `acoustic`)*
 | `cloth` | `0.0` | 0..1 cloth on the rattling stop: softer clicks |
 | `glide_mm` | `0.0` | pluck amplitude in mm at full velocity; sets the tension glide from the string (EA/T0 766): 2 mm about 7 cents, 4 mm about 28 (replaces `glide`) |
 | `glide_couple` | `0.0` | 0..1: how much the glide refills partials the pluck point cancels (0 = each partial glides alone) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `guitar_12` — plucked, range E2-E5
+
+Twelve-string guitar: octave strings on the four low courses and unison pairs above, shimmering and wide (folk-rock, jangle).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `octave` | `0.7` | level of the octave strings of the low courses (0 = single strings) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1385,6 +2267,30 @@ Plucked string (Karplus-Strong) through the measured guitar body modes (T(1,1)1,
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `gusle` — bowed, range D4-B4
+
+Gusle: Balkan one-string fiddle, a single string of horsehair over a skin-topped maple bowl, stopped from the side without a fingerboard; rough, nasal, quickly fading highs.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `skin_tension` | `1.0` | skin tension, relative: the skin modes follow its square root |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `guzheng` — plucked, range D2-D6
 
 Guzheng: 21 steel-core strings over movable bridges on a long paulownia board; the left hand presses behind the bridge, raising the tension (slides, rou xian vibrato), the right hand plucks with plectra.  *(module `world_t`)*
@@ -1404,6 +2310,18 @@ Guzheng: 21 steel-core strings over movable bridges on a long paulownia board; t
 | `vib` | `0.0` | vibrato depth in cents (peak) |
 | `vib_hz` | `5.5` | vibrato rate, Hz |
 | `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `hammered_dulcimer` — plucked, range D3-D6
+
+Hammered dulcimer: triple courses struck with light hammers, undamped and shimmering (folk, Appalachian, Christmas, Persian santur).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1450,6 +2368,31 @@ Handpan / hang drum: a hand-struck steel dome ringing its octave and fifth (ambi
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `hardingfele` — bowed, range A3-A6
+
+Hardingfele: Hardanger fiddle, four bowed strings tuned A D A E over five sympathetic understrings (B D E F# A); played with the neighbouring open string as a drone (`drone`).  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `drone` | `0.4` | 0..1 level of the neighbouring open string bowed with the note |
+| `sympathetic` | `0.3` | 0..1 level of the sympathetic ring (0 = off) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `harmonica` — wind, range C4-C7
 
 Harmonica (blues harp): reedy, bends into notes, hand-cupped wah (blues, country, western).  *(module `acoustic`)*
@@ -1464,7 +2407,7 @@ Harmonica (blues harp): reedy, bends into notes, hand-cupped wah (blues, country
 
 ### `harmonica_reed` — winds, range C3-C6
 
-Harmonica reed: a blade of three cantilever modes opening a slot, plenum pressure feedback (blown-open free reed).  *(module `family_v`)*
+Harmonica reed: a blade of three cantilever modes opening a slot, plenum pressure feedback; sounds a little below its blade and goes flat as it is blown harder.  *(module `family_v`)*
 
 | param | default | meaning |
 |---|---|---|
@@ -1534,6 +2477,46 @@ Heckelphone: a baritone oboe an octave below the oboe, thick and reedy.  *(modul
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `honky_tonk` — keys, range A0-C7
+
+Honky-tonk (bar-room) piano: an upright (its measured soundboard) whose unisons have drifted apart, so every treble note beats (`detune`), with hard worn hammers and a rattly action. A piano just out of tune has its unisons 2-4 cents apart (the drift measured while tuning); the bar-room sound is wider than that, an effect.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `detune` | `12.0` | cents the outer strings of each trichord stand from the middle one: 2-4 = just out of tune, above = the honky-tonk effect |
+| `bright` | `1.8` | felt hardness: worn hammers are hard |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `hoover` — synth, range C2-C5
+
+Rave hoover (Alpha Juno 'What the'): detuned PWM saws with a pitch dip on every note (rave, hardcore, gabber, techno stabs).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dip` | `3.0` | semitones the pitch dips at the onset |
+| `cutoff` | `2600` | Hz |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `house_organ` — keys, range C3-C6
+
+90s house organ (Korg M1 'Organ 2'): percussive drawbar stab with a key click (house, garage, eurodance stabs).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `perc` | `0.6` | 0..1 percussive decay of the upper drawbars |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `huc6280` — retro, range C1-C7
 
 NEC HuC6280 (PC Engine) channel: a 32-sample, 5-bit wave, 12-bit frequency, 5-bit log volume; noise on channels 5-6; optional LFO (channel 2's wave modulating the period).  *(module `chiptune_q`)*
@@ -1559,6 +2542,20 @@ NEC HuC6280 (PC Engine) channel: a 32-sample, 5-bit wave, 12-bit frequency, 5-bi
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `hulusi` — winds, range G4-A5
+
+Hulusi: Yunnan gourd pipe, a free reed in a gourd wind chest under a bamboo melody pipe, with a drone pipe beside it; soft, round, clarinet-like.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `drone` | `0.3` | 0..1 level of the drone pipe |
+| `drone_hz` | `392.0` | Hz of the drone pipe |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `hum` — voice, range C2-C5
 
 Closed-mouth humming (mm): nasal murmur, soft and dark; solo or a section.  *(module `choir`)*
@@ -1570,7 +2567,7 @@ Closed-mouth humming (mm): nasal murmur, soft and dark; solo or a section.  *(mo
 | `consonant` | `'m'` | m (lips closed)/n (tongue, a little brighter) |
 | `vibrato` | `-1.0` | vibrato extent, +- cents peak (-1 = the style's own: classical solo 60, choir 30; 0 = straight tone) |
 | `breath` | `-1.0` | breathiness 0..1; -1 = style |
-| `style` | `'classical'` | classical/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s) |
+| `style` | `'classical'` | classical/opera (vibrato +-75 cents at 6 Hz, strong singer's formant)/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s)/elderly (5 Hz tremor, breathy, rough)/hoarse (rough, breathy) |
 | `seed` | `0` | take |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
@@ -1628,12 +2625,49 @@ Jaw harp (kubyz, khomus): a buzzing reed under three mouth formants that the pla
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `jegog` — mallet, range C2-C5
+
+Jegog (Balinese bamboo gamelan): huge bamboo tubes, closed at a node, struck with rubber-tipped mallets; the air column sings the note with only odd harmonics (3, 5) over a short knock of the wall.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `mallet` | `1.0` | 0..1 strike speed (shorter rubber contact) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `kalimba` — mallet, range C3-C7
 
 Thumb piano: soft metal tine over a wooden box.  *(module `instruments`)*
 
 | param | default | meaning |
 |---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `kamancheh` — bowed, range A3-A6
+
+Kamancheh: Persian spike fiddle, four steel strings over a fish-skin face on a round bowl, turned against the bow; bright and singing.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `skin_tension` | `1.0` | skin tension, relative: the skin modes follow its square root |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1653,6 +2687,41 @@ Kantele (Finnish zither): steel strings knotted to a tuning bar; the knot's tens
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `kazoo` — wind, range C4-C6
+
+Kazoo: hummed voice buzzing a paper membrane, nasal and silly (comedy, cartoons, party games).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `kemenche` — bowed, range B3-B6
+
+Kemençe: Black Sea and Turkish pear-shaped fiddle, three strings stopped from the side by the nails, a carved wooden body (plate modes high for its size); bright and agile.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `khaen_reed` — winds, range C3-C6
 
 Khaen: free reed + long pipe, brighter and rougher than the shō; `second` -12 gives the drone pipe.  *(module `family_v`)*
@@ -1660,6 +2729,33 @@ Khaen: free reed + long pipe, brighter and rougher than the shō; `second` -12 g
 | param | default | meaning |
 |---|---|---|
 | `second` | `0.0` | semitones of a second reed sounding with the first (0 = none, 7 = fifth, -12 = drone below) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `komuz` — plucked, range E3-E5
+
+Komuz: Kyrgyz three-string fretless lute, gut strings strummed with the nails, hollow and woody.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `kora` — plucked, range D2-F5
+
+Kora: West African 21-string harp-lute, nylon strings off a notched bridge, a calabash and cowhide body with a low breathing cavity mode, buzzy leather rings (`buzz`).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.2` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `buzz` | `0.2` | 0..1 buzzing-bridge layer |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1700,6 +2796,34 @@ Extended Karplus-Strong string (Jaffe-Smith): decay stretching and shortening, p
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `kulintang` — mallet, range G3-C6
+
+Kulintang (Mindanao / Sulawesi): a row of eight small bossed kettle gongs laid on a frame, struck on the boss with light wooden sticks; a clear tone over faint inharmonic modes.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `decay` | `1.0` | ring-time scale |
+| `hardness` | `0.5` | 0 padded .. 1 bare wooden stick |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `lap_steel` — plucked, range E2-E6
+
+Lap steel / pedal steel: electric string sounded with a steel bar that glides into every note (country, Hawaiian, western).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `slide` | `2.0` | semitones it glides up into each note (negative = from above) |
+| `vibrato` | `0.12` | semitones of bar vibrato |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `lead` — synth, range C3-C6
 
 Supersaw lead: full and smooth by default; raise `cutoff` for bite.  *(module `instruments`)*
@@ -1714,6 +2838,32 @@ Supersaw lead: full and smooth by default; raise `cutoff` for bite.  *(module `i
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `liuqin` — plucked, range G3-G6
+
+Liuqin: small Chinese willow-leaf lute, four steel strings, light and sweet, high body resonances.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 12 = the usual roll) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `lute` — plucked, range G2-G5
+
+Renaissance lute: soft gut courses plucked with the fingertips, round and intimate (medieval, tavern, fantasy towns).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `mandolin` — plucked, range G3-E7
 
 Mandolin: paired steel strings; set `tremolo` to re-pick held notes (Italian, bluegrass, folk).  *(module `acoustic`)*
@@ -1722,6 +2872,19 @@ Mandolin: paired steel strings; set `tremolo` to re-pick held notes (Italian, bl
 |---|---|---|
 | `tremolo` | `0.0` | picks per second on held notes (12 = classic tremolo, 0 = off) |
 | `glide` | `0.0` | cents a hard pluck starts sharp and glides down as it rings (tension modulation; 0 off, 10-40 audible) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `manouche_guitar` — plucked, range E2-E5
+
+Gypsy-jazz guitar (Selmer style): big D-hole, steel strings, bright and nasal with a hard attack.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.22` | pluck point, 0.03..0.5 of the sounding length from the bridge |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1743,6 +2906,19 @@ Wooden mallet on a rosewood bar with resonator: round, woody, short.  *(module `
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `marimbula` — plucked, range C2-C4
+
+Marimbula (Caribbean bass lamellophone): wide steel tongues plucked over a plywood box the player sits on; the box's air resonance (sound hole) carries the low notes, the tongue's inharmonic modes click.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `box` | `1.0` | 0..2 level of the box resonance |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `marloye_harp` — bowed, range C4-C7
 
 Marloye harp: wooden or metal rods standing in a soundbox, rubbed lengthwise with rosined fingers; the rods sing their longitudinal modes (odd harmonics 1 : 3 : 5 : 7).  *(module `friction`)*
@@ -1758,6 +2934,21 @@ Marloye harp: wooden or metal rods standing in a soundbox, rubbed lengthwise wit
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `mbira` — mallet, range E2-F5
+
+Mbira (Zimbabwe): tapered steel keys whose first overtone sits 6-9 times above the note (inharmonic), the buzz of bottle caps on the soundboard and an optional deze gourd resonator; `kind` dzavadzimu, nyunga (smaller, brighter) or array (a modern chromatic array mbira: straight tines, no buzz, longer ring).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'dzavadzimu'` | dzavadzimu/nyunga/array |
+| `buzz` | `-1.0` | 0..1 bottle-cap buzz (-1 = the kind's own) |
+| `gourd` | `-1.0` | 0..1 deze resonator (-1 = the kind's own) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `mellotron` — keys, range G2-F5
 
 Mellotron: a few bowed players read from tape, with flutter and a head that runs out of tape.  *(module `instruments_extra`)*
@@ -1768,6 +2959,33 @@ Mellotron: a few bowed players read from tape, with flutter and a head that runs
 | `wow` | `0.1` | slow drift, percent |
 | `tape_s` | `8.0` | seconds of tape behind each key; the note stops there |
 | `seed` | `0` | flutter and hiss |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `melodeon` — winds, range G3-G6
+
+Melodeon: diatonic button accordion in wet musette tuning, three reeds a few cents apart (Cajun, English, Irish, Quebecois dance).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `musette` | `14.0` | cents between the reeds (wet tuning; 0 = dry) |
+| `bellows` | `'push'` | push / pull: a bisonoric box sounds a different reed set on each bellows direction |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `melodica` — wind, range F3-C6
+
+Melodica: keyboard-blown free reed, reedy and a little wheezy (dub, indie, schoolroom, quirky themes).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.15` | air noise 0..1 |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1801,6 +3019,50 @@ Sung vowel through a 2-D waveguide mesh of the vocal tract (as wide as the measu
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `mineral_bar` — mallet, range C4-C7
+
+Struck stone and glass bars: `kind` lithophone (stone slabs, hard mallet), glass_marimba (glass bars tuned like a marimba over tube resonators, soft mallets) or cristallophone (small crystal-glass bars, hard mallet); the ring time of each mode follows the material's damping.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'lithophone'` | lithophone/glass_marimba/cristallophone |
+| `decay` | `1.0` | ring-time scale |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `monochord` — plucked, range C2-C5
+
+Monochord: one long string over a box with a movable bridge; the plucked segment sounds the note and the segment on the far side of the bridge rings in sympathy where their partials meet (`bridge` sets the ratio: 0.5 the unison, 2/3 the octave below... the interval demonstrator).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bridge` | `0.6666666666666666` | 0.1..0.9 share of the string on the plucked side |
+| `sympathetic` | `0.5` | 0..1 level of the far segment's ring |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `moog_bass` — bass, range C1-C4
+
+Moog-style bass: saws through a 24 dB ladder filter with a snappy contour and a little drive (funk, synth-pop, prog, 80s).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `cutoff` | `500` | Hz at rest |
+| `env` | `1400` | Hz the contour opens by |
+| `res` | `0.4` | 0..1 resonance |
+| `decay` | `0.18` | s contour decay |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `morin_khuur` — bowed, range F2-F5
 
 Morin khuur: Mongolian horse-head fiddle, two horsehair strings bowed from the side, trapezoidal skin-faced body.  *(module `world_t`)*
@@ -1825,12 +3087,57 @@ Morin khuur: Mongolian horse-head fiddle, two horsehair strings bowed from the s
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `mouth_harp` — plucked, range C2-C4
+
+Jaw harp by kind: a lamella swings through its frame's slot and lets out a pulse of air on each cycle (narrower and duller as the swing decays); the mouth cavity picks out the overtones (`harmonics`). morsing (South Indian steel, struck in rhythm), khomus (Yakut steel, long ring), kubing (Philippine bamboo, short soft plucks).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'morsing'` | morsing / khomus / kubing |
+| `rate` | `-1.0` | plucks per second (-1 = the kind's: morsing 6, khomus one pluck, kubing 8) |
+| `harmonics` | `'4 6 8 6'` | harmonic numbers the mouth selects through the note |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `multi_ocarina` — wind, range A4-A6
+
+Double or triple ocarina: one Helmholtz vessel per chamber, each a register (an octave each from A4); `harmony` sounds a second note on the next chamber at the same time.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `chambers` | `2` | 2 / 3 |
+| `harmony` | `0.0` | semitones of a second note played on another chamber (0 = one note; -3 / -4 = third below) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `music_box` — mallet, range C5-C8
 
 Tiny music-box comb tine: sweet and delicate, made to be played high.  *(module `instruments`)*
 
 | param | default | meaning |
 |---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `musical_bow` — plucked, range E2-C4
+
+Musical bow: one string on a bent stave. `kind` mouth: the stave rests on the open mouth, whose cavity picks one harmonic at a time (`harmonics`, the melody; the string is struck with a stick); braced: a brace divides the string into two segments a few semitones apart (`brace`), struck in turn, heard through a gourd (`gourd` opening).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'mouth'` | mouth / braced |
+| `harmonics` | `'3 4 5 6 5 4'` | mouth: harmonic numbers the mouth selects through the note |
+| `brace` | `2.0` | braced: semitones the short segment sounds above the long one |
+| `gourd` | `0.8` | braced: 0 closed against the chest .. 1 open |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -1886,6 +3193,20 @@ Namco 163 channel: 4-bit wave RAM of 4..256 steps, 18-bit frequency, 15 * channe
 | `vib_delay` | `0.15` | seconds before the vibrato starts |
 | `mode` | `'retro_stylized'` | retro_stylized = in tune and rounded / hardware_accurate = the chip's timer pitch, raw |
 | `bright` | `0.5` | retro_stylized: 0 = dull .. 0.5 = default .. 1 = unfiltered |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `nadaswaram` — wind, range F3-F5
+
+Nadaswaram: very long South Indian conical oboe, loud and deep for its class (temple music, weddings).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pirouette` | `1.0` | 0..1 reed carried on a lip disc (no lip damping: brighter, steadier); 0 = reed between the lips |
+| `breath` | `0.05` | reed hiss 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
@@ -2003,6 +3324,21 @@ NES 2A03 triangle channel: a 32-step, 4-bit staircase triangle with no volume co
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `neuro_bass` — bass, range C1-C3
+
+Neuro bass: a reese (detuned saws) through a swept comb and a moving formant band, the slow metallic churn of neurofunk.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `rate` | `0.5` | Hz of the comb and formant movement |
+| `comb` | `0.6` | 0..1 comb depth |
+| `detune` | `0.15` | semitones of the reese |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `ney` — wind, range D4-D6
 
 Ney: end-blown reed flute held at the side, a rim-blown jet with a soft, airy edge; pitch is bent by the lips.  *(module `world_t`)*
@@ -2018,6 +3354,58 @@ Ney: end-blown reed flute held at the side, a rim-blown jet with a soft, airy ed
 | `vib` | `0.0` | vibrato depth in cents (peak) |
 | `vib_hz` | `5.5` | vibrato rate, Hz |
 | `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `ngoni` — plucked, range A2-E5
+
+Ngoni: West African hunter's lute, few gut strings over a small skin-covered body, short and percussive with a rattle.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `buzz` | `0.15` | 0..1 buzzing-bridge layer |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `nose_flute` — wind, range G4-G6
+
+Nose flute (Pacific bamboo, blown from one nostril): the nose drives a slow, weak jet, so a soft, airy, nearly pure tone with much breath.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.7` | air noise 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `nyckelharpa` — bowed, range C3-C6
+
+Nyckelharpa: Swedish keyed fiddle, three melody strings and a drone stopped by wooden tangents on keys (they ring like frets), with twelve sympathetic strings tuned chromatically that halo every note; `drone` bows the open G with it.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `drone` | `0.0` | 0..1 level of the open drone string bowed with the note |
+| `sympathetic` | `0.3` | 0..1 level of the sympathetic ring (0 = off) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -2052,6 +3440,22 @@ Ocarina: round clay flute, almost a sine with a soft chiff (adventure themes, lu
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `omnichord` — plucked, range C3-C6
+
+Omnichord: the strum plate (a harp of divider squares across the chord the buttons hold); `strum` sweeps the plate up from the note through the chord.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `chord` | `'maj'` | maj / min / 7: the chord button held |
+| `strum` | `0` | plate notes swept upward from this one (0 = one note, 12 = a full sweep) |
+| `spacing` | `0.035` | s between plate notes of a strum |
+| `sustain` | `0.6` | s decay time constant of each note |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `ondes_martenot` — synth, range C1-C8
 
 Ondes Martenot: the beat of two radio-frequency oscillators, a near-sine wave with its timbre switch, the ribbon's vibrato, and one of three diffusers.  *(module `instruments_extra`)*
@@ -2062,6 +3466,36 @@ Ondes Martenot: the beat of two radio-frequency oscillators, a near-sine wave wi
 | `diffuser` | `'principal'` | principal (the plain speaker) / palme (a lyre-shaped set of strings ringing in sympathy) / metallique (a gong behind the cone) |
 | `vib` | `0.25` | ribbon vibrato depth in semitones |
 | `vib_hz` | `5.5` | Hz |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `opera_singer` — voice, range E2-F6
+
+Opera soloist (coloratura / lyric soprano, mezzo, tenor, baritone, bass): operatic vibrato, F1 tuned to high notes, singer's formant; sings a syllable in it, fr, de, la, en, es.  *(module `vocal_styles`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'auto'` | auto (by pitch)/bass/baritone/tenor/mezzo/lyric_soprano/coloratura |
+| `vowel` | `'ah'` | vowel or syllable (a, o, la, ciel, Lie, ...), read in `lang`; /T AA/ = raw phonemes |
+| `lang` | `'it'` | it/fr/de/la/en/es |
+| `vibrato` | `-1.0` | vibrato extent +- cents (-1 = the voice's own, 65..85) |
+| `vib_rate` | `-1.0` | vibrato rate Hz (-1 = the voice's own, 5.5..6.3) |
+| `seed` | `0` | which singer / take |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `ophicleide` — brass, range B1-C5
+
+Ophicleide: keyed bugle, a conical brass tube with large keyed side holes; the natural harmonics of the closed tube speak from the bell (round, brassy), the keyed notes from an open hole (duller, rougher).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -2262,6 +3696,22 @@ Pan flute: a stopped pipe blown across its end. Odd harmonics, a breath that sit
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `paraguayan_harp` — plucked, range C2-C6
+
+Paraguayan harp: light diatonic folk harp, nylon strings plucked with the fingernails, bright and dry with strong basses; glissandos (`gliss`) run on the major scale of `key`.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.25` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `key` | `'C'` | tonic of the diatonic tuning |
+| `gliss` | `0` | strings swept from the note (+ up, - down); 0 = the single note |
+| `rate` | `16.0` | strings per second in the glissando |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `paula` — retro, range C1-C6
 
 Commodore Amiga Paula voice: 8-bit sample data read by DMA at clock / period (PAL 3.546895 MHz, NTSC 3.579545 MHz), volume 0..64, A500 / A1200 filter and LED filter.  *(module `chiptune_r`)*
@@ -2293,6 +3743,36 @@ Referee / police whistle: a cork pea spins in the chamber; each pass at the fipp
 | param | default | meaning |
 |---|---|---|
 | `spin` | `25.0` | pea turns per second (trill rate, 0 = no pea) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `pedal_harp` — plucked, range C1-C7
+
+Pedal harp: the concert harp with its seven pedals, each setting one letter flat, natural or sharp in every octave; a glissando (`gliss`) sweeps the strings so the pedal setting is the scale or chord heard (enharmonic settings such as 'C D# Eb F# Gb A B' give a diminished-seventh sweep).  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.38` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `pedals` | `'C D E F G A B'` | the seven letters as set by the pedals |
+| `gliss` | `0` | strings swept from the note (+ up, - down); 0 = the single note |
+| `rate` | `16.0` | strings per second in the glissando |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `pianet` — keys, range F2-F6
+
+Hohner Pianet: steel reeds lifted by a sticky pad on each key and let go (so the dynamic barely changes the swing), the pad damping the reed again at key-up; `pickup` N reads the reed electrostatically (lopsided, even harmonics), T electromagnetically (rounder).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pickup` | `'N'` | N (electrostatic) / T (electromagnetic) |
+| `decay` | `1.0` | x the reed's ring |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -2337,6 +3817,28 @@ Piccolo: the flute an octave up, jet-driven like it (marches, sparkle on top of 
 |---|---|---|
 | `breath` | `0.15` | turbulence on the jet: 0 = none .. 0.4 |
 | `vibrato` | `0.0` | 0 = steady .. 1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `pipa` — plucked, range A2-D6
+
+Pipa: Chinese pear-shaped lute, steel-nylon strings snapped with the nails, bright with its body maximum near 700 Hz; `tremolo` is the lunzhi roll of rapid re-picks.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.13` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 14 = the usual roll) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -2444,6 +3946,19 @@ Hammered stiff string with an object on it: loose rattle (buzz), rubber wedge (t
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `psaltery` — plucked, range C3-C6
+
+Psaltery: medieval box zither, double courses of steel strings plucked with quills, undamped and bright.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.2` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `psg` — retro, range C2-C6
 
 AY-3-8910 sound chip voice: square from a 12-bit clock divider, 16-step log DAC, LFSR noise, hardware envelope shapes.  *(module `retro`)*
@@ -2522,6 +4037,60 @@ Qanun: trapezoidal zither, three nylon strings per note plucked with plectra on 
 |---|---|---|
 | `position` | `0.08` | pluck point, 0..0.5 of the sounding length from the bridge |
 | `mandal` | `0.0` | cents the lever raises the note (shortens the string): 25 = a quarter tone |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `quena` — wind, range G4-B6
+
+Quena: Andean notched end-blown cane flute, open pipe, bright and breathy with a wide expressive vibrato.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.3` | air noise 0..1 |
+| `vibrato` | `1.0` | 0 = steady .. 2 = wide |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `rasgueado` — plucked, range E2-E5
+
+Flamenco rasgueado: a fan of `fan` strokes of the fingers across the strings of a chord shape on the root, bright nylon, each stroke a fast strum (crescendo).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `chord` | `'none'` | none / maj / min / power: the shape on the root |
+| `fan` | `4` | number of finger strokes |
+| `rate` | `14.0` | strokes per second |
+| `strum` | `0.006` | s between the strings of one stroke |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `rebab` — bowed, range G3-G5
+
+Rebab: Arab spike fiddle, two gut strings over a goatskin belly on a small frame, bowed upright on the knee; nasal and reedy, every note can slide.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `skin_tension` | `1.0` | skin tension, relative: the skin modes follow its square root |
 | `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
 | `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
 | `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
@@ -2658,6 +4227,20 @@ Rhodes tine piano: a struck cantilever tine read by a magnetic pickup whose fiel
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `rhodes_bass` — bass, range E1-B3
+
+Rhodes piano bass: the 32 bass tines of a Rhodes (E1-B3) with the pickups set off-axis for a round fundamental, soft hammer tips striking at 0.37 of the tine (fewer tine overtones than the 73-key), through a bass amp and closed cabinet (`drive` its tubes).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `drive` | `0.3` | 0..1 amp drive |
+| `decay` | `1.0` | x the measured tine sustain |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `rhodes_fd` — keys, range E1-E5
 
 Electric-piano tine as a finite-difference bar: clamped-free, the clamp elastic (a tonebar that gives under it and carries a mass), struck near the base, read near the tip.  *(module `fdstring`)*
@@ -2715,6 +4298,20 @@ Baschet percussion: struck clamped rod whose vibration crosses a shared collecto
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `ruan` — plucked, range G2-C5
+
+Ruan: Chinese moon lute with a round shallow body, double nylon-steel courses, mellow and woody.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.2` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 10 = the usual roll) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `rubbed_glass` — bowed, range C4-C7
 
 Wine glass / glass harmonica rubbed with a wet finger (elasto-plastic bristle friction).  *(module `friction`)*
@@ -2748,6 +4345,39 @@ Philips SAA1099 (Sam Coupe, Creative Music System) voice: a square wave from an 
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `sackbut` — brass, range E2-C5
+
+Sackbut: Renaissance trombone, narrow bore and a small, little-flared bell; the tone opens less with the dynamic than a modern trombone's (less brassy at forte), blending with voices and cornetts.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `sanshin` — plucked, range C3-C6
+
+Sanshin: Okinawan three-string lute, a python-skin face, strings tuned C F C plucked with a horn plectrum on the index finger; round and twangy, no buzz.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.14` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `santur` — plucked, range D3-D6
 
 Santur: trapezoidal hammered dulcimer, courses of four steel strings struck by two light wooden mallets.  *(module `world_t`)*
@@ -2756,6 +4386,57 @@ Santur: trapezoidal hammered dulcimer, courses of four steel strings struck by t
 |---|---|---|
 | `position` | `0.2` | strike point, 0..0.5 of the sounding length from the bridge |
 | `contact` | `0.0008` | mallet contact time at vel 0.5, s: shorter = brighter |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `sarangi` — bowed, range G3-G5
+
+Sarangi: Indian bowed lute played with the nails on gut strings, a skin belly and a crowd of sympathetic strings that ring on after the bow (`taraf`, tonic `sa`); every note can slide.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.25` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `skin_tension` | `1.0` | skin tension, relative: the skin modes follow its square root |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `sa` | `130.81` | Hz, tonic the sympathetic strings are tuned on |
+| `sympathetic` | `0.25` | 0..1 level of the sympathetic ring (0 = off) |
+| `taraf` | `15` | number of sympathetic strings (scale degrees up from the tonic over two octaves) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `sarod` — plucked, range C3-G5
+
+Sarod: fretless steel-fingerboard lute plucked with a coconut-shell plectrum, notes slide (`bend`, `scoop`), `taraf` sympathetic strings tuned on the tonic `sa` ring after the note.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.1` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `sa` | `130.81` | Hz, tonic the sympathetic strings are tuned on |
+| `sympathetic` | `0.25` | 0..1 level of the sympathetic ring (0 = off) |
+| `taraf` | `11` | number of sympathetic strings (scale degrees up from the tonic over two octaves) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -2785,6 +4466,28 @@ Saxophone (alto/tenor): breathy, husky, scoops into notes (jazz, soul, noir, 80s
 | `model` | `'formant'` | formant / stk: Scavone's conical-bore waveguide (STK Saxofony) |
 | `position` | `0.2` | stk: where the reed sits on the bore, 0..0.5 |
 | `lattice` | `''` | formant: soprano / tenor, the tone-hole lattice cutoff sets the spectral corner ('' = the alto voice) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `saz` — plucked, range A3-A5
+
+Saz / bağlama: Turkish long-necked lute, three double courses plucked with a plectrum; `tuning` is the düzen (bozuk, duzen, abdal, kayseri, mustezat, misket, ummi, yeksani).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tuning` | `'bozuk'` | bozuk/duzen/abdal/kayseri/mustezat/misket/ummi/yeksani |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -2828,6 +4531,32 @@ Konami SCC (K051649) channel: a 32-byte signed wave, 4-bit volume, 12-bit freque
 | `vib_delay` | `0.15` | seconds before the vibrato starts |
 | `mode` | `'retro_stylized'` | retro_stylized = in tune and rounded / hardware_accurate = the chip's timer pitch, raw |
 | `bright` | `0.5` | retro_stylized: 0 = dull .. 0.5 = default .. 1 = unfiltered |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `serpent` — brass, range C2-G4
+
+Serpent: the bass cornett, a leather-covered snaking wooden cone with six small finger holes and a cup mouthpiece; dark and foggy, the forked or lipped notes (outside C major and Bb) duller than the open ones.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `uneven` | `1.0` | 0..1 how much the forked and lipped notes are veiled |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `setar` — plucked, range C3-C6
+
+Setar: Persian four-string lute, thin steel strings over a small walnut bowl, quiet and silvery.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
@@ -2897,6 +4626,47 @@ Shamisen: banjo-like string over a skin with a large plectrum; the low string al
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `shawm` — wind, range D3-B5
+
+Shawm: Renaissance outdoor double reed on a conical bore with a wide flared bell, the reed held against a pirouette (full harmonic series, loud and nasal); `bell` scales how much of the sound leaves through the flared bell.  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bell` | `1.0` | 0..2 share of the bell's radiation (rising to its 1.5 kHz cutoff) |
+| `breath` | `0.03` | 0..0.3 reed hiss |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `shehnai` — wind, range C4-C6
+
+Shehnai: North Indian conical double reed with a brass bell, nasal and sweet at once (weddings, ceremonial music).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pirouette` | `1.0` | 0..1 reed carried on a lip disc (no lip damping: brighter, steadier); 0 = reed between the lips |
+| `breath` | `0.05` | reed hiss 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `sheng` — winds, range G3-G5
+
+Sheng: Chinese mouth organ, brass free reeds each loaded by a bamboo pipe tuned to it, played in chords (the melody doubled at the octave, fifth or fourth above); brighter and louder than the sho.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `chord` | `'octave'` | none / octave / fifth / fourth / fifth_octave: pipes sounding with the melody |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `sho_reed` — winds, range C3-C6
 
 Shō: a brass free reed loaded by a bamboo pipe tuned to it; `second` adds an aitake pipe.  *(module `family_v`)*
@@ -2946,6 +4716,36 @@ MOS 8580 SID voice (Commodore 64): triangle, sawtooth, variable pulse or noise, 
 | `vib_delay` | `0.15` | seconds before the vibrato starts |
 | `mode` | `'retro_stylized'` | retro_stylized = in tune and rounded / hardware_accurate = the chip's timer pitch, raw |
 | `bright` | `0.5` | retro_stylized: 0 = dull .. 0.5 = default .. 1 = unfiltered |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `signal_horn` — brass, range G3-G5
+
+Valveless signal and hunting horns on the lip-reed waveguide: bugle, clairon, trompe de chasse, lur, carnyx. `snap` 1 plays the tube's nearest natural harmonic (its 5th and 7th sit 14 and 31 cents flat of equal temperament).  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'bugle'` | bugle / clairon / trompe / lur / carnyx |
+| `snap` | `0` | 1 = sound the nearest natural harmonic of the tube instead of the written note |
+| `pitch` | `0.0` | Hz of the tube's fundamental (0 = the kind's: bugle G2, clairon Bb2, trompe D1, lur 75, carnyx 93) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `siku` — wind, range D4-E6
+
+Siku / antara: Andean pan flute of stopped cane pipes (odd harmonics), blown hard with a breathy, puffed attack (the soplo); the hocket of its two rows is the siku_hocket layer.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `soplo` | `1.0` | 0..2 breath burst at the attack |
+| `breath` | `0.4` | air in the pipe 0..1 |
+| `seed` | `0` | breath noise |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
@@ -3144,6 +4944,44 @@ Oscillator soft sync: a saw that a master only restarts when it is near its own 
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `soprano_sax` — wind, range Ab3-E6
+
+Soprano saxophone (Bb, straight conical tube): bright and reedy, tone holes open the spectrum to about 1.3 kHz.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.1` | air noise 0..1 |
+| `growl` | `0.0` | 0..1 rasp |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `sousaphone` — brass, range E1-Bb3
+
+Sousaphone: wrap-around tuba with a 660 mm forward bell and an 18 mm bore: huge, round, oompah bass (marching bands, second line).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `spinet` — keys, range C2-C6
+
+Spinet (bentside épinette): small wing-shaped harpsichord, one 8-foot string per key at a slant, a small soundboard and no lid resonance: thinner and drier than the harpsichord.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `square` — raw, range C2-C6
 
 Square wave with envelope, corners rounded (for a truly raw one use `synth` with wave=square and a high cutoff).  *(module `instruments`)*
@@ -3195,6 +5033,19 @@ Steel-string acoustic guitar: bright strum and fingerpicking (folk, country, pop
 | `worn` | `0` | 1 = played-in strings: measured losses of old steel strings, duller and shorter |
 | `radiation` | `0` | 1 = body modes weighted by their radiation efficiency, body radiating as a sphere (high-pass 250 Hz) |
 | `air_q` | `0.0` | Q of the air (Helmholtz) mode: 0 = 52 as measured on the body alone; 19-22 a whole played guitar |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `steel_tongue` — mallet, range C4-C6
+
+Steel tongue drum: hand-struck tongues cut in a steel tank, soft round ring with a felt thump (meditation, calm puzzles, cozy).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `decay` | `2.5` | seconds |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3307,12 +5158,54 @@ String section: individual bowed players with their own vibrato, a few cents and
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `stylophone` — synth, range A2-E4
+
+Stylophone: a stylus on a printed resistor keyboard, one buzzy narrow-pulse oscillator through a tiny speaker, hard on/off at contact; `vibrato` is the vibrato switch.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `vibrato` | `0.0` | 0 off .. 1 the vibrato switch (6 Hz, a third of a semitone) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `sub` — bass, range C1-C3
 
 Pure sine sub bass with soft click.  *(module `instruments`)*
 
 | param | default | meaning |
 |---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `suona` — wind, range A3-A5
+
+Suona: Chinese folk oboe with a brass bell, piercing and vocal (processions, weddings, funerals, opera).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pirouette` | `1.0` | 0..1 reed carried on a lip disc (no lip damping: brighter, steadier); 0 = reed between the lips |
+| `breath` | `0.05` | reed hiss 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `sync_lead` — synth, range C3-C6
+
+Hard-sync lead: a saw slaved to the note whose inner pitch sweeps down, a vocal 'yow' (synth-pop, electro, 80s game themes).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `sync` | `2.6` | peak slave/master ratio (1 = plain saw .. 4 = screaming) |
+| `sweep` | `0.25` | s the sync sweep takes to settle |
+| `cutoff` | `3000` | Hz |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3356,6 +5249,33 @@ Synth pluck: saw + pulse through a fast-closing filter (trance and synthwave arp
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `tabla_tarang` — drum, range G3-G5
+
+Tabla tarang: a half circle of dayan tablas, each tuned to one note, played as a melody; the loaded head rings a harmonic series. `stroke` na (rim, ringing), tin (muted ring) or tun (open centre, fundamental).  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'na'` | na/tin/tun |
+| `decay` | `1.0` | ring-time scale |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `talkbox` — synth, range C3-C6
+
+Talkbox lead: a synth played through a mouth; `vowel` is a vowel or a sequence the note glides through ('ou', 'wa' = 'ua', 'aiu') (funk, G-funk, robot vocals).  *(module `more_instruments`)*
+
+| param | default | meaning |
+|---|---|---|
+| `vowel` | `'a'` | a/e/i/o/u or a sequence like 'uai' spread over the note |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `talking_drum` — percussion, range G2-G4
 
 Talking drum: hourglass drum whose two heads share their cords; the arm squeezes the cords and the pitch slides, f = f0 sqrt(1 + k squeeze).  *(module `instruments_extra`)*
@@ -3371,6 +5291,20 @@ Talking drum: hourglass drum whose two heads share their cords; the arm squeezes
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `tank_drum` — mallet, range C3-C6
+
+Steel tongue drum variants: `kind` tank (tongues cut in a gas tank, long ring), harmonic (each tongue's upper modes tuned to the octave and twelfth) or small (a little tongue drum, shorter ring); the shell's air resonance under it; `mallet` hand (soft finger) or mallet (rubber).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'tank'` | tank/harmonic/small |
+| `mallet` | `'hand'` | hand/mallet |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `tanpura` — plucked, range C2-C4
 
 Tanpura: four long strings droning Pa Sa Sa Sa (low) over a jawari bridge, plucked in turn; the thread under the strings makes them buzz and bloom (Indian classical drone).  *(module `acoustic`)*
@@ -3380,6 +5314,46 @@ Tanpura: four long strings droning Pa Sa Sa Sa (low) over a jawari bridge, pluck
 | `jawari` | `0.6` | 0..1 bridge buzz |
 | `cycle` | `2.4` | s for one round of the four strings |
 | `first` | `'pa'` | pa / ma / ni: the first string (Pa = fifth below Sa, Ma = fourth, Ni = major seventh) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `tar` — plucked, range C3-C6
+
+Tar: Persian double-bowl lute with a skin face, three double steel courses plucked with a brass plectrum, hard and resonant.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `tenor_sax` — wind, range Ab2-E5
+
+Tenor saxophone (Bb): broad, husky, tone-hole cutoff about 760 Hz.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.1` | air noise 0..1 |
+| `growl` | `0.0` | 0..1 rasp |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `theorbo` — plucked, range G1-A4
+
+Theorbo: baroque bass lute, six stopped gut courses with the two top ones an octave down (re-entrant) and eight long unstopped diapasons on an extended neck, which ring longer and purer.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.18` | pluck point, 0.03..0.5 of the sounding length from the bridge |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3454,6 +5428,33 @@ Physical kettle drum: the measured modes and decay times of a real kettledrum.  
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `timple` — plucked, range E4-E6
+
+Timple: Canarian five-string ukulele-sized lute, re-entrant nylon tuning, sweet and sparkling.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `tin_whistle` — wind, range D5-B6
+
+Tin whistle: six-hole fipple flute with Irish cuts and rolls (Irish and Scottish folk, film scores).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.1` | air noise 0..1 |
+| `ornament` | `''` | '' / cut (a flick up before the note) / roll (cut and tap) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `toy_piano` — mallet, range C4-C7
 
 Toy piano: plastic hammers on metal rods; plinky, childlike, a little out of true.  *(module `acoustic`)*
@@ -3489,6 +5490,34 @@ Mixtur-Trautonium: a sawtooth with its subharmonics f/2, f/3 ... f/n mixed in, t
 | `fade` | `0.6` | 0..1 level of each subharmonic against the one before |
 | `formant` | `1.0` | 0..1 share of the formant filters in the sound |
 | `pressure` | `0.5` | 0..1 finger pressure on the ribbon: a softer touch has a slower attack |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `traverso` — wind, range D4-D6
+
+Baroque traverso: one-key wooden flute, soft and veiled, with cross-fingered notes duller than the open ones.  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.2` | air noise 0..1 |
+| `uneven` | `1.0` | 0..1 how much the cross-fingered notes are veiled and softer |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `tres` — plucked, range C4-E6
+
+Tres cubano: three double steel courses, tuned G C E, bright and percussive (son, montuno).  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | re-picks per second on held notes (0 = off; 10 = the usual roll) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3571,6 +5600,19 @@ Orchestral chime: loaded-tube modes 0.63, 1.22, 2, 2.93, 4.01, 5.21; modes 4, 5,
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `tuned_cowbell` — mallet, range C4-C7
+
+Tuned cowbells (Almglocken): forged bells tuned chromatically, struck with a stick; the main partial is the note, the box-bell modes above it are weak.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `decay` | `1.0` | ring-time scale |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `tuning_fork` — mallet, range G3-D7
 
 Aluminium tuning fork struck by a felt hammer, radiating through a balloon or cone (Nimbus / Clavinimbus).  *(module `friction`)*
@@ -3583,6 +5625,20 @@ Aluminium tuning fork struck by a felt hammer, radiating through a balloon or co
 | `hardness` | `0.25` | 0 thick felt (pure tone) .. 1 bare hammer (clang partial at 6.27 x) |
 | `decay` | `6.0` | ring time, s (0.3-20) |
 | `spin` | `0.0` | turns/s (0-8) of the fork about its stem: the two prongs radiate as a dipole, so the level swells and fades twice a turn (the whirled fork) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `uilleann_pipes` — wind, range D4-D6
+
+Uilleann pipes chanter: narrow conical double-reed bore (4-5 mm throat, 36-41 cm), sweet and reedy; optional bass drones (Irish).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `drones` | `0.0` | 0..1 level of the three drones (tenor, baritone, bass) |
+| `chanter_d` | `293.66` | Hz of the chanter's low D, which the drones sit on |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3629,6 +5685,72 @@ Upright (double) bass, plucked: deep woody thump with a short singing tail (jazz
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `upright_piano` — keys, range A0-C8
+
+Upright piano: the grand's strings and hammers on an upright's soundboard (its measured low modes from 81 Hz, loss factor 0.02, a 9 kg plate with one mode every 19.5 Hz) in a closed case (shorter ring, thin fundamental in the low bass, darker top); `soft` is the half-blow pedal (the hammers start closer and hit slower), `pedal` the sustain.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bright` | `1.0` | felt hardness: 0.5 mellow .. 2 bright |
+| `pedal` | `0` | 1 = sustain pedal down |
+| `soft` | `0` | 1 = half-blow soft pedal (hammer speed down, no una corda) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `upright_slap` — bass, range E1-G3
+
+Slapped upright bass (rockabilly, jazz slap): the gut string is pulled away and snaps back onto the fingerboard with a click, then the right hand slaps the strings `slaps` times through the note (double, triple slap).  *(module `early_folk`)*
+
+| param | default | meaning |
+|---|---|---|
+| `slaps` | `2` | hand slaps after the note (0 = the string snap only) |
+| `click` | `1.0` | 0..2 level of the clicks |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `valiha` — plucked, range C3-C6
+
+Valiha: Malagasy tube zither, strings around a bamboo tube plucked from both sides, a hollow ringing tone.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `veena` — plucked, range C3-C6
+
+Veena: Indian plucked lute with a long, curved jawari bridge that buzzes each note, side drone strings tuned to the tonic `sa` (Hz) ringing in sympathy.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.07` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `buzz` | `0.35` | 0..1 buzzing-bridge layer |
+| `sa` | `130.81` | Hz, tonic the sympathetic strings are tuned on |
+| `sympathetic` | `0.25` | 0..1 level of the sympathetic ring (0 = off) |
+| `taraf` | `3` | number of sympathetic strings (scale degrees up from the tonic over two octaves) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `vibraphone` — mallet, range F3-F6
 
 Vibraphone: soft mallets on metal bars with motor tremolo.  *(module `instruments`)*
@@ -3644,6 +5766,26 @@ Vibraphone: soft mallets on metal bars with motor tremolo.  *(module `instrument
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `vintage_synth` — synth, range C2-C6
+
+Classic analog synthesizer by name: Minimoog, Moog modular, Prophet-5, Juno-60/106, Jupiter-8, CS-80, OB-Xa, ARP 2600, MS-20, EMS VCS3 (oscillators, filter, contour and chorus of each; presets/vintage_synth.toml).  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `model` | `'minimoog'` | minimoog / moog_modular / prophet5 / prophet5_rev3 / juno60 / juno106 / jupiter8 / cs80 / obxa / arp2600 / ms20 / vcs3 / tb303 (slide only), or your own vintage_synth preset |
+| `cutoff` | `0.0` | Hz filter cutoff at rest, 0 = the model's |
+| `res` | `-1.0` | 0..1 resonance, -1 = the model's |
+| `chorus` | `''` | none / I / II / I+II (Juno BBD chorus), empty = the model's |
+| `swell` | `-1.0` | 0..2 brightness that rises after the attack (CS-80 aftertouch), -1 = the model's |
+| `glide` | `-1.0` | s portamento time (rc: 95 % of the interval; ota: s per octave), -1 = the model's |
+| `glide_shape` | `''` | rc (constant time) / ota (constant rate, exponential end), empty = the model's |
+| `glide_from` | `0.0` | Hz the note glides from (the previous note), 0 = no glide |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `viola` — bowed, range C3-E6
 
 Viola, bowed: darker and more nasal than a violin, a fifth lower (inner voices, melancholy solos).  *(module `klang`)*
@@ -3652,6 +5794,55 @@ Viola, bowed: darker and more nasal than a violin, a fifth lower (inner voices, 
 |---|---|---|
 | `attack` | `0.08` | s |
 | `vibrato` | `1.0` | 0 = none .. 2 = wide |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `viola_d_amore` — bowed, range A2-A5
+
+Viola d'amore: baroque viola with seven bowed gut strings tuned to D major and seven wire strings under the fingerboard tuned the same, ringing in sympathy (`sympathetic`); silvery and haloed.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `sympathetic` | `0.25` | 0..1 level of the sympathetic ring (0 = off) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `viola_da_gamba` — bowed, range D2-D5
+
+Viola da gamba: fretted viol of six gut strings in fourths around a third, bowed underhand, a flat-backed wooden body; quiet, reedy, the stopped notes ring on the frets after the bow; `kind` treble | tenor | bass.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `kind` | `'bass'` | treble / tenor / bass |
+| `frets` | `1` | 1 = gut frets: a stopped note rings on after the bow like an open string; 0 = fingertip stop (damped) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3693,6 +5884,43 @@ Bowed Helmholtz sawtooth through the measured violin body modes (A0, CBR, B1-, B
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `violone` — bowed, range G1-D4
+
+Violone: the great bass viol in G, six fretted gut strings over a deep wooden body an octave under the bass viol; the fretted notes ring after the bow.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `force` | `1.0` | bow force, relative (0.2-2.5) |
+| `speed` | `0.3` | bow speed, m/s (0.05-0.6) |
+| `bow_dist` | `0.0` | bow point from the bridge in m (0 = the instrument's own) |
+| `bend` | `0.0` | cents the pitch moves over the note (+ up): a pressed, bent or slid note |
+| `bend_at` | `0.5` | 0..1 fraction of the note at which the bend starts |
+| `bend_time` | `0.25` | s the bend takes (smooth, monotone) |
+| `scoop` | `0.0` | cents under the written pitch at the start, rising into it |
+| `scoop_time` | `0.08` | s the scoop takes |
+| `vib` | `0.0` | vibrato depth in cents (peak) |
+| `vib_hz` | `5.5` | vibrato rate, Hz |
+| `vib_delay` | `0.3` | s before the vibrato is at full depth |
+| `frets` | `1` | 1 = gut frets: a stopped note rings on after the bow like an open string; 0 = fingertip stop (damped) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `virginal` — keys, range C2-C6
+
+Virginal: rectangular single-strung harpsichord with the strings across the case; the muselar plucks near the middle (hollow, flute-like, even partials weak), the spinett near the end (nasal, reedy); `kind` muselar | spinett.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'muselar'` | muselar / spinett |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `vocal_choir` — voice, range C2-C6
 
 Choir section of individual singers (own tract, pitch, vibrato, timing each): sopranos .. basses, boys, mixed.  *(module `choir`)*
@@ -3705,8 +5933,8 @@ Choir section of individual singers (own tract, pitch, vibrato, timing each): so
 | `spread` | `1.0` | how different the singers are: scales pitch scatter and timing spread (0 = tight, 2 = loose) |
 | `vibrato` | `-1.0` | vibrato extent, +- cents peak (-1 = the style's own: classical solo 60, choir 30; 0 = straight tone) |
 | `breath` | `-1.0` | breathiness 0..1; -1 = style |
-| `style` | `'classical'` | classical/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s) |
-| `lang` | `'la'` | la/en/es |
+| `style` | `'classical'` | classical/opera (vibrato +-75 cents at 6 Hz, strong singer's formant)/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s)/elderly (5 Hz tremor, breathy, rough)/hoarse (rough, breathy) |
+| `lang` | `'la'` | la/en/es/fr/de/it |
 | `bright` | `1.0` | 0.5 dark .. 2 bright |
 | `seed` | `0` | which choir / take |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
@@ -3720,7 +5948,7 @@ Solo singer: LF glottal source through a five-formant vocal tract; sings a vowel
 
 | param | default | meaning |
 |---|---|---|
-| `voice` | `'auto'` | auto (by pitch)/bass/baritone/tenor/countertenor/alto/mezzo/soprano/treble |
+| `voice` | `'auto'` | auto (by pitch)/bass/baritone/tenor/countertenor/alto/mezzo/soprano/coloratura/treble |
 | `vowel` | `'ah'` | vowel or syllable: ah eh ee oh oo, mm (hum), or a syllable such as la, ta, sanc; /T AA/ = raw phonemes |
 | `vibrato` | `-1.0` | vibrato extent, +- cents peak (-1 = the style's own: classical solo 60, choir 30; 0 = straight tone) |
 | `vib_rate` | `-1.0` | vibrato rate Hz, 4.5..7 (-1 = style) |
@@ -3728,12 +5956,29 @@ Solo singer: LF glottal source through a five-formant vocal tract; sings a vowel
 | `effort` | `1.0` | vocal effort x velocity: 0.5 soft/dark .. 1.4 pressed/bright (changes the source spectrum) |
 | `ring` | `-1.0` | singer's formant 0 (untrained) .. 1 (operatic) .. 1.5; -1 = style |
 | `mode` | `'sing'` | sing/whisper/shout/falsetto |
-| `style` | `'classical'` | classical/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s) |
-| `lang` | `'la'` | how a syllable is read: la (Latin vowels)/en/es |
+| `style` | `'classical'` | classical/opera (vibrato +-75 cents at 6 Hz, strong singer's formant)/cathedral/gregorian/gospel/pop/children/epic/throat/bulgarian/belt/cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)/roar (each note starts 11 semitones under its pitch and rises in about 0.1 s)/elderly (5 Hz tremor, breathy, rough)/hoarse (rough, breathy) |
+| `lang` | `'la'` | how a syllable is read: la (Latin vowels)/en/es/fr/de/it |
 | `bright` | `1.0` | 0.5 dark .. 2 bright (shelf above 3 kHz) |
 | `ra_bw` | `False` | true = F1 and F2 bandwidths widen with the glottal return phase Ra (breathy voices have wider formants) |
 | `mech_rd` | `False` | true = Rd held to the laryngeal mechanism: chest voice (M1) below 1.0, falsetto (M2) 1.0 to 2.3 |
 | `seed` | `0` | which singer / take |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `voice_quality` — voice, range C3-C5
+
+Sung note with a voice quality: child (treble voice), elderly (5 Hz tremor, rough, breathy), hoarse (smoker: rough, breathy, period doubling), cold (nasals sung as oral stops: ma -> ba, dull).  *(module `world_voices`)*
+
+| param | default | meaning |
+|---|---|---|
+| `quality` | `'elderly'` | child/elderly/hoarse/cold |
+| `voice` | `'auto'` | auto (by pitch)/bass/baritone/tenor/alto/mezzo/soprano (child: always treble) |
+| `vowel` | `'ah'` | vowel or syllable (ah, la, ma, ...) |
+| `lang` | `'la'` | how a syllable is read: la/en/es/fr/de/it |
+| `seed` | `0` | which singer / take |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
@@ -3939,12 +6184,39 @@ Wurlitzer-style reed electric piano: hollow and a little nasal, growls when hit 
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `xiao` — wind, range D4-D6
+
+Xiao: Chinese end-blown bamboo flute, soft, breathy and hollow (meditative, scholarly music).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `breath` | `0.5` | air noise 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `xylophone` — mallet, range C4-C8
 
 Physical struck wooden-bar model backed by modal-bar research tables.  *(module `acoustic`)*
 
 | param | default | meaning |
 |---|---|---|
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `yangqin` — plucked, range D3-D6
+
+Yangqin: Chinese hammered dulcimer, courses of three steel strings struck with rubber-tipped bamboo beaters, bright and undamped; `tremolo` is the lunyin roll.  *(module `world_strings2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.12` | strike point, 0.03..0.5 of the sounding length from the bridge |
+| `tremolo` | `0.0` | alternating-hammer strokes per second on held notes (0 = single stroke; 12-16 = the usual roll) |
 | `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
 | `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
 | `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
@@ -3982,6 +6254,35 @@ Yamaha YM2612 (Mega Drive) FM channel: four operators, eight algorithms, the chi
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `yueqin` — plucked, range G3-D5
+
+Yueqin: Chinese moon guitar, two double steel courses on a round box, short and plunky, body maximum near 500 Hz.  *(module `world_strings`)*
+
+| param | default | meaning |
+|---|---|---|
+| `position` | `0.15` | pluck point, 0.03..0.5 of the sounding length from the bridge |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
+### `zampogna` — wind, range G4-A5
+
+Zampogna: southern Italian bagpipe with two conical double-reed chanters on one stock (the right plays the tune, the longer left one holds a lower note) and a drone an octave under the tonic.  *(module `world_winds2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `left` | `0.0` | semitones above the tonic of the note the left chanter holds |
+| `left_level` | `0.35` | 0..1 level of the left chanter (0 = right chanter alone) |
+| `drone` | `0.6` | 0..1 level of the drone |
+| `tonic` | `392.0` | Hz of the tonic (both chanters' lowest note) |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `zanza` — mallet, range C3-C6
 
 Zanza (thumb piano, kit made of piano wire): steel tongues 100 to 43 mm over a cone, a buzzing rattle on each tongue (drone of the bottle caps).  *(module `acoustic`)*
@@ -4010,6 +6311,20 @@ Zither: koto's hard pick near the bridge on a course of steel strings over a box
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
+### `zurna` — wind, range D4-D6
+
+Zurna: loud Anatolian / Balkan folk oboe, a short conical bore with a flared bell, bright and steady (outdoor weddings, halay).  *(module `world_winds`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pirouette` | `1.0` | 0..1 reed carried on a lip disc (no lip damping: brighter, steadier); 0 = reed between the lips |
+| `breath` | `0.05` | reed hiss 0..1 |
+| `bright` | `0.5` | 0 dark .. 0.5 as voiced .. 1 bright (high shelf at 2.5 kHz, +-9 dB) |
+| `warmth` | `0.5` | 0 thin .. 0.5 as voiced .. 1 warm (low shelf at 300 Hz, +-9 dB) |
+| `onset_lag` | `0.0` | ms the upper partials (above 2.5 f0) lag the fundamental at the onset; 5-20 = brass- or bow-like speech |
+| `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
+| `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
+
 ### `zzfx_voice` — retro, range C2-C6
 
 A ZzFX sound played as a pitched voice: slot 2 (frequency) follows the note, randomness is off.  *(module `retro`)*
@@ -4031,11 +6346,11 @@ A ZzFX sound played as a pitched voice: slot 2 (frequency) follows the note, ran
 | `level3k` | `0.0` | 0..1 pulls the 2.5-3.5 kHz peak toward the level measured under the spectral maximum at forte (20 dB in general, 30-50 on low notes, 12 for a high oboe, 10 for a high violin); 0 = as voiced |
 | `valve` | `0.0` | 0..1 valve or piston click at the onset (a 20 ms noise burst around 2 kHz) |
 
-## Drums (64)
+## Drums (196)
 
 Usage: `{"type": "drum", "kind": "<name>", "params": {...}}  or a "pattern" layer`
 
-Index by module: **compose**: `ks_drum`; **drums**: `kick808`, `clap`, `hihat`, `openhat`, `rim`, `cowbell`, `crash`, `ride`, `shaker`, `tambourine`, `woodblock`, `taiko`, `zap_kick`, `tom`, `kick`, `snare`, `hat808`, `tom808`, `conga808`, `cymbal808`; **foley**: `cabasa`, `sekere`, `maraca`, `bamboo_chimes`, `sandpaper`, `sleigh_bells`, `agogo`, `anvil`, `brake_drum`, `wind_chimes`; **percussion**: `conga`, `bongo`, `djembe`, `tabla`, `cajon`, `timbale`, `clave`, `guiro`, `triangle`, `crotales`, `bass_drum`, `snap`, `brush`, `snare808`, `sleigh`, `gong`, `water_tube`, `polar_shell`, `perrin_bell`, `gamelan_gong`; **plates**: `fd_drum`, `plate_crash`, `shell_crash`, `plate_ride`, `plate_china`, `plate_gong`, `tam_tam`, `steel_cymbal`, `steel_gong`, `thunder_sheet`, `vk_cymbal`, `vk_gong`, `bodhran`
+Index by module: **compose**: `ks_drum`; **drum_machines**: `tr909_snare`, `tr909_tom_lo`, `tr909_tom_mid`, `tr909_tom_hi`, `tr909_rim`, `tr909_clap`, `tr909_hat`, `tr909_open_hat`, `tr909_crash`, `tr909_ride`, `linn_kick`, `linn_snare`, `linn_sidestick`, `linn_clap`, `linn_cowbell`, `linn_tambourine`, `linn_cabasa`, `linn_hat`, `linn_open_hat`, `linn_tom`, `linn_conga`, `cr78_kick`, `cr78_snare`, `cr78_rim`, `cr78_hat`, `cr78_cowbell`, `cr78_guiro`, `cr78_maracas`, `cr78_clave`, `cr78_bongo`, `cr78_conga`, `tr707_kick`, `tr707_snare`, `tr707_tom`, `tr707_rim`, `tr707_cowbell`, `tr707_clap`, `tr707_tambourine`, `tr707_hat`, `tr707_open_hat`, `tr707_crash`, `tr707_ride`, `tr727_bongo`, `tr727_conga`, `tr727_timbales`, `tr727_agogo`, `tr727_cabasa`, `tr727_maracas`, `tr727_whistle`, `tr727_star_chime`, `tr727_quijada`, `tr606_kick`, `tr606_snare`, `tr606_tom`, `tr606_hat`, `tr606_open_hat`, `tr606_cymbal`; **drums**: `kick808`, `clap`, `hihat`, `openhat`, `rim`, `cowbell`, `crash`, `ride`, `shaker`, `tambourine`, `woodblock`, `taiko`, `zap_kick`, `tom`, `kick`, `snare`, `hat808`, `tom808`, `conga808`, `cymbal808`; **foley**: `cabasa`, `sekere`, `maraca`, `bamboo_chimes`, `sandpaper`, `sleigh_bells`, `agogo`, `anvil`, `brake_drum`, `wind_chimes`; **more_drums**: `china`, `splash`, `pedal_hat`, `ride_bell`, `kick909`, `rimshot`, `stomp`, `darbuka`, `frame_drum`, `udu`, `talking_drum`, `surdo`, `cuica`, `maracas`, `castanets`, `vibraslap`, `slapstick`, `finger_cymbals`, `log_drum`, `rainstick`, `windchimes`; **odd_percussion**: `water_drum`, `friction_drum`, `roto_tom`, `body_percussion`; **percussion**: `conga`, `bongo`, `djembe`, `tabla`, `cajon`, `timbale`, `clave`, `guiro`, `triangle`, `crotales`, `bass_drum`, `snap`, `brush`, `snare808`, `sleigh`, `gong`, `water_tube`, `polar_shell`, `perrin_bell`, `gamelan_gong`; **plates**: `fd_drum`, `plate_crash`, `shell_crash`, `plate_ride`, `plate_china`, `plate_gong`, `tam_tam`, `steel_cymbal`, `steel_gong`, `thunder_sheet`, `vk_cymbal`, `vk_gong`, `bodhran`; **world_percussion**: `mridangam`, `pakhawaj`, `ghatam`, `kanjira`, `dholak`, `dhol`, `pandeiro`, `repinique`, `caixa`, `tamborim`, `atabaque`, `timbal_brasileiro`, `rack_tom`, `floor_tom`, `piccolo_snare`, `brush_snare`, `rimclick`, `jazz_kick`, `marching_snare`, `tenor_drums`, `marching_bass`, `temple_block`, `mokugyo`, `teponaztli`, `tuned_wood_block`, `washboard`, `frottoir`, `spoons`, `bones`, `cajun_triangle`; **world_percussion2**: `bata`, `tumbadora`, `bongo_del_monte`, `kendang`, `rebana`, `agung`, `wadaiko`, `janggu`, `buk`, `goblet_drum`, `bendir`, `tar_drum`, `riq`, `ocean_drum`, `spring_drum`, `cencerro`, `clash_cymbals`, `sizzle_cymbal`, `hat_foot_splash`, `tap_dance`
 
 ### `agogo`
 
@@ -4047,6 +6362,17 @@ Agogo bell (STK ModalBar preset: modes 1, 4.08, 6.669 and a fixed 3725 Hz).  *(m
 | `hardness` | `0.6` | 0 soft beater .. 1 hard |
 | `decay` | `1.0` | s |
 
+### `agung`
+
+Agung (Philippine wide-rimmed hanging gong with a deep boss): a soft beater on the boss gives a low hum whose fundamental beats slowly (`beat` Hz, two nearly equal modes); `stroke` open or muted (a hand on the rim).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `95.0` | Hz of the boss note |
+| `beat` | `1.2` | Hz of the slow beating of the fundamental |
+| `stroke` | `'open'` | open/muted |
+| `dur` | `4.0` | s rendered |
+
 ### `anvil`
 
 Anvil struck with a hammer: measured steel (sword1.sy) under a 0.15 ms contact with re-contact chatter.  *(module `foley`)*
@@ -4056,6 +6382,15 @@ Anvil struck with a hammer: measured steel (sword1.sy) under a 0.15 ms contact w
 | `tune` | `1.0` | pitch scale (2 = an octave up) |
 | `decay` | `1.0` | ring-time scale |
 | `seed` | `0` | variation |
+
+### `atabaque`
+
+Atabaque (tall conical hand drum of capoeira and candomble): open tone or `slap`.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `120` | Hz |
+| `slap` | `0.0` | 0 = open .. 1 = slap |
 
 ### `bamboo_chimes`
 
@@ -4077,6 +6412,25 @@ Orchestral bass drum (gran cassa): a dull boom near 100 Hz from many inharmonic 
 | `mallet` | `'felt'` | felt / rute |
 | `dur` | `4.0` | s rendered (lows faded out) |
 
+### `bata`
+
+Bata (Yoruba / Cuban hourglass drums, a set of three): `kind` iya (mother, largest), itotele (middle) or okonkolo (smallest); `head` enu (big head: open tone, slap or muffled) or chacha (small head: a dry high crack) or both at once; the head not struck answers faintly through the body.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'iya'` | iya/itotele/okonkolo |
+| `head` | `'enu'` | enu/chacha/both |
+| `stroke` | `'open'` | open/slap/muff (enu) |
+
+### `bendir`
+
+Bendir (North African frame drum, 35-40 cm, with gut snare strings across the inside of the head that buzz while the head moves): `stroke` dum, tek, ka, snap or roll; `snare` buzz level.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'dum'` | dum/tek/ka/snap/roll |
+| `snare` | `0.8` | 0..1 snare-string buzz |
+
 ### `bodhran`
 
 Bodhran (Irish frame drum): a slack goatskin head with no shell cavity, played with a tipper; `pos` moves the stroke from the centre (deep thud) to the rim (ringing overtones), `damp` is the left hand pressing the back of the skin (shorter, duller, a little higher).  *(module `plates`)*
@@ -4088,6 +6442,26 @@ Bodhran (Irish frame drum): a slack goatskin head with no shell cavity, played w
 | `size` | `0.46` | head diameter m |
 | `tension` | `400.0` | N/m |
 
+### `body_percussion`
+
+Body percussion: thigh slap, chest pat, flat or cupped clap, finger snap and stomp, one `stroke` or a `steps` sequence, one 16th per letter at `bpm` (c clap, k cupped clap, t thigh, h chest, s snap, p stomp, '-' rest, upper case = accent) or a named pattern (stomp_clap, hambone, body_roll).  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'thigh'` | clap/cupped/thigh/chest/snap/stomp |
+| `steps` | `''` | letters or a pattern name; empty = one stroke |
+| `bpm` | `100.0` | tempo (16th notes) |
+| `seed` | `0` | variation |
+
+### `bones`
+
+Bones: a pair of rib bones clacked in one hand, a dry woody rattle of `count` clacks (minstrel, Irish, Appalachian).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `count` | `5` | clacks |
+| `rate` | `16.0` | clacks per second |
+
 ### `bongo`
 
 Physical small circular-membrane bongo.  *(module `percussion`)*
@@ -4096,6 +6470,15 @@ Physical small circular-membrane bongo.  *(module `percussion`)*
 |---|---|---|
 | `tune` | `420` | Hz |
 | `slap` | `0.0` | 0=open .. 1=slap |
+
+### `bongo_del_monte`
+
+Bongo del monte (the older, larger country bongos of the Cuban son, tacked heads tuned low by heat): `head` macho (small) or hembra (large); `stroke` open, slap or muff.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `head` | `'macho'` | macho/hembra |
+| `stroke` | `'open'` | open/slap/muff |
 
 ### `brake_drum`
 
@@ -4116,6 +6499,25 @@ Jazz brush on a snare: `swish` 0 is a soft tap, 1 a long stirred sweep.  *(modul
 | `swish` | `0.0` | 0 = tap .. 1 = sweep |
 | `dur` | `0.18` | seconds |
 
+### `brush_snare`
+
+Jazz brush on a snare: `stroke` tap (soft hit) or swish (a circular sweep that rustles at `rate` turns per second).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'swish'` | swish/tap |
+| `dur` | `0.5` | s of the swish |
+| `rate` | `4.0` | turns per second of the swish |
+
+### `buk`
+
+Buk (Korean barrel drum of pungmul and pansori): `stroke` head (stick on the head, a round boom), rim (stick on the wooden shell: 'ttak') or both.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `95.0` | Hz of the head |
+| `stroke` | `'head'` | head/rim/both |
+
 ### `cabasa`
 
 Cabasa (PhISEM: 512 beads on a 3 kHz gourd): a short dry scratch.  *(module `foley`)*
@@ -4125,6 +6527,15 @@ Cabasa (PhISEM: 512 beads on a 3 kHz gourd): a short dry scratch.  *(module `fol
 | `size` | `1.0` | instrument size (bigger = lower) |
 | `seed` | `0` | variation |
 
+### `caixa`
+
+Caixa (samba snare drum): a tight head with bright wires, short and dry.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `260` | Hz of the head |
+| `wires` | `0.8` | 0..1 snare-wire level |
+
 ### `cajon`
 
 Cajon (box drum): `stroke` bass (boxy thump) or snare (wooden slap with wire buzz); an acoustic drum kit in one box.  *(module `percussion`)*
@@ -4132,6 +6543,41 @@ Cajon (box drum): `stroke` bass (boxy thump) or snare (wooden slap with wire buz
 | param | default | meaning |
 |---|---|---|
 | `stroke` | `'bass'` | bass/snare |
+
+### `cajun_triangle`
+
+Cajun triangle: a large triangle played with a steady 'open' ring and `damped` strokes (Cajun, zydeco, country).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'open'` | open/damped |
+| `tune` | `1500` | Hz scale (the large cajun triangle is lower than an orchestral one) |
+
+### `castanets`
+
+Castanets: two hardwood shells clacked; `roll` > 1 gives the flamenco ripple (flamenco, Spanish, baroque dance).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `roll` | `1` | clicks (1 = single, 3-5 = roll) |
+| `tune` | `2300` | Hz of the shell |
+
+### `cencerro`
+
+Cencerro (Cuban hand cowbell, bongo or mambo bell): `stroke` open (stick on the body), mouth (shaft of the stick on the open lip: louder, brighter) or muted (fingers inside); `size` sets the pitch.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `18.0` | cm length (12 bongo bell .. 25 mambo bell) |
+| `stroke` | `'open'` | open/mouth/muted |
+
+### `china`
+
+China cymbal: trashy, gong-like crash with a fast bloom and a short, rough tail (rock and metal accents, fills, punk).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `decay` | `1.1` | s |
 
 ### `clap`
 
@@ -4141,6 +6587,17 @@ Hand clap (multi-burst noise).  *(module `drums`)*
 |---|---|---|
 | `decay` | `0.3` | s |
 | `model` | `'classic'` | classic (four bursts 11 ms apart, band 1.5 kHz) / rj (five bursts at 0, 10.5, 23, 31, 36 ms with 34 ms ramps then a long tail, envelope^8, resonator 1 kHz Q 1.5, high-pass 800 Hz; `decay` unused) |
+
+### `clash_cymbals`
+
+Clashed hand cymbals, a pair struck together: `kind` turkish (orchestral crash pair), bo (Chinese, flat with a large boss), nao (Chinese, wider, smaller boss, deeper) or xiaobo (small Chinese pair); the two plates meet `flam` ms apart; `stroke` crash (left to ring) or choke (pressed to the chest after the hit).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'turkish'` | turkish/bo/nao/xiaobo |
+| `stroke` | `'crash'` | crash/choke |
+| `flam` | `4.0` | ms between the two plates |
+| `dur` | `2.0` | s rendered |
 
 ### `clave`
 
@@ -4177,6 +6634,96 @@ TR-808 conga by blocks: trigger into the low/mid/high conga bridged-T (no noise)
 |---|---|---|
 | `decay` | `0.3` | s |
 
+### `cr78_bongo`
+
+CR-78-style bongo, a decaying sine with a fall (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.15` | s |
+
+### `cr78_clave`
+
+CR-78-style clave, a short ringing sine (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.08` | s |
+
+### `cr78_conga`
+
+CR-78-style conga, a decaying sine with a fall (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.2` | s |
+
+### `cr78_cowbell`
+
+CR-78-style cowbell, two band-passed tones (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.25` | s |
+
+### `cr78_guiro`
+
+CR-78-style guiro, a scraped band-passed noise (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.25` | s |
+
+### `cr78_hat`
+
+CR-78-style hat, high-passed metallic noise (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.07` | s |
+
+### `cr78_kick`
+
+CR-78-style kick, a decaying sine with a short fall (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.3` | s |
+
+### `cr78_maracas`
+
+CR-78-style maracas, soft-attack noise (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.1` | s |
+
+### `cr78_rim`
+
+CR-78-style rim click (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.04` | s |
+
+### `cr78_snare`
+
+CR-78-style snare, a sine and band-passed noise (analog, no sampling).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.2` | s |
+
 ### `crash`
 
 Physical nonlinear cymbal plate / crash.  *(module `drums`)*
@@ -4195,6 +6742,16 @@ Crotales (antique cymbals): small bronze discs struck with a hard beater, a brig
 | `tune` | `1046.5` | Hz of the (2,0) fundamental (C6 1047 .. C7 2093) |
 | `decay` | `1.0` | ring-time scale |
 
+### `cuica`
+
+Cuica: friction drum that squeaks and whoops as the stick is rubbed (samba, carnival, comic 'laughing monkey').  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `520` | Hz |
+| `slide` | `5.0` | semitones the pitch rises mid-stroke (negative = falls) |
+| `dur` | `0.2` | s |
+
 ### `cymbal808`
 
 TR-808 cymbal: the six square oscillators of the hi-hat through a band that opens lower, ringing for a second or more.  *(module `drums`)*
@@ -4204,6 +6761,34 @@ TR-808 cymbal: the six square oscillators of the hi-hat through a band that open
 | `decay` | `1.6` | s to -60 dB |
 | `tone` | `0.5` | 0..1 weight of the 3.5 kHz band against the 7 kHz one |
 | `detune` | `0.0` | semitones on the 540 and 800 Hz oscillators |
+
+### `darbuka`
+
+Darbuka / doumbek (goblet drum): `stroke` dum (deep centre), tek (ringing rim crack) or ka (softer off-hand tek) (Middle-Eastern, belly dance, Balkan).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `330` | Hz of the rim ring |
+| `stroke` | `'dum'` | dum/tek/ka |
+
+### `dhol`
+
+Dhol (big double-headed bhangra drum): `stroke` dagga (thick stick on the bass head), tilli (thin cane on the high head, a bright crack) or both.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `85` | Hz of the bass head |
+| `stroke` | `'both'` | both/dagga/tilli |
+
+### `dholak`
+
+Dholak (two-headed barrel drum of north India): `stroke` ge (bass head, `bend` presses it up), na (treble head ring) or tin (treble head slap).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `190` | Hz of the treble head |
+| `bend` | `4.0` | semitones the bass head rises when pressed |
+| `stroke` | `'ge'` | ge/na/tin |
 
 ### `djembe`
 
@@ -4240,6 +6825,55 @@ Finite-difference drum head (2D wave equation, circular, air-loaded): strike pos
 | `snare` | `0` | 1 = snare wires under the head: energy-conserving collisions give the buzz (struck by force) |
 | `snare_gap` | `0.0` | m rest gap wires-head (negative = wires pressed in, tighter buzz) |
 
+### `finger_cymbals`
+
+Finger cymbals (zills): two tiny brass cymbals, a sweet ting; `open` 0 is the clacked, damped stroke (belly dance, Middle-Eastern, temple scenes).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `open` | `1.0` | 0 = clacked .. 1 = ringing |
+| `tune` | `2400` | Hz |
+
+### `floor_tom`
+
+Floor tom: big tom on legs, `size` (shell diameter) sets the pitch (16 in about 120 Hz), longer ring.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `16.0` | inches |
+| `decay` | `0.4` | s ring |
+
+### `frame_drum`
+
+Frame drum (bodhran / tar / riq without jingles): `stroke` bass (open boom), tap (finger near the edge) or rim (wooden frame click) (Celtic, Middle-Eastern, medieval, ritual).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `75` | Hz of the open head |
+| `stroke` | `'bass'` | bass/tap/rim |
+
+### `friction_drum`
+
+Friction drum: a rod (zambomba, Spain) or a stick (rommelpot, Low Countries) fixed to the centre of a skin over a pot, rubbed lengthwise with a wet hand. Stick-slip on the rod sets the skin's modes going: a grunting, rumbling drone on every stroke of the hand.  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'zambomba'` | zambomba/rommelpot |
+| `tune` | `0.0` | Hz of the skin (0 = the kind's own) |
+| `strokes` | `4` | hand strokes (up or down) |
+| `rate` | `2.5` | strokes a second |
+| `pressure` | `1.0` | grip, 0.3..3 |
+| `seed` | `0` | variation |
+
+### `frottoir`
+
+Frottoir (zydeco rubboard): a corrugated steel vest scraped with bottle openers, a dense, bright, metallic rasp.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `0.3` | s of the scrape |
+| `speed` | `0.6` | m/s of the scraper |
+
 ### `gamelan_gong`
 
 Small steel gamelan gong from the measured modes of one 20.7 cm gong: (0,1) dominates, (1,1) and (2,1) follow, the rim modes ring faintly; `tune` = (0,1) frequency.  *(module `percussion`)*
@@ -4248,6 +6882,24 @@ Small steel gamelan gong from the measured modes of one 20.7 cm gong: (0,1) domi
 |---|---|---|
 | `tune` | `458.0` | Hz of the (0,1) mode |
 | `dur` | `4.0` | s |
+
+### `ghatam`
+
+Ghatam (South Indian clay pot): `stroke` tha (finger on the shell, inharmonic ring) or gumki (palm on the mouth: Helmholtz bloop whose pitch dips).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `260` | Hz of the mouth (Helmholtz) resonance |
+| `stroke` | `'tha'` | tha/gumki |
+
+### `goblet_drum`
+
+Goblet drum with its full technique: `kind` doumbek (Egyptian / Turkish, metal body) or tombak (Persian zarb, carved wood); `stroke` dum (centre: the head plus the air resonance of the body behind the neck), tek, ka, snap (the tombak's pelang) or roll (the tombak's riz).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'doumbek'` | doumbek/tombak |
+| `stroke` | `'dum'` | dum/tek/ka/snap/roll |
 
 ### `gong`
 
@@ -4283,6 +6935,15 @@ TR-808 hi-hat: six detuned square oscillators through two high-passes, nothing e
 | `decay` | `0.0` | s to -60 dB; 0 = 0.08 closed, 0.5 open |
 | `detune` | `0.0` | semitones on the 540 and 800 Hz oscillators, the two set by trimmers on the real board |
 
+### `hat_foot_splash`
+
+Hi-hat foot splash: the pedal is stamped and released at once, the top cymbal claps the bottom one (chick), springs open and rings, then the foot closes it again after `open` s (0 = left open).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `open` | `0.35` | s before the pedal closes again (0 = stays open) |
+| `splash` | `0.8` | 0..1 how hard the foot stamps |
+
 ### `hihat`
 
 Physical short-decay cymbal pair model.  *(module `drums`)*
@@ -4292,6 +6953,44 @@ Physical short-decay cymbal pair model.  *(module `drums`)*
 | `decay` | `0.08` | s |
 | `tone` | `8000` | legacy brightness Hz |
 | `model` | `'physical'` | physical / farnell (three-sine FM spectrum, 50 ms closed / 200 ms open linear decay; ignores decay/tone) |
+
+### `janggu`
+
+Janggu (Korean hourglass drum): `stroke` gung (left head, round mallet: a deep tone), deok (right head, thin bamboo stick: a bright crack), deong (both at once) or roll (the stick bounces on the right head, each bounce sooner and softer by the restitution `bounce`).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'deong'` | gung/deok/deong/roll |
+| `bounce` | `0.78` | stick restitution in a roll (interval ratio between bounces) |
+
+### `jazz_kick`
+
+Jazz bass drum: small (18 in), open and resonant, a round 'boom' with a soft beater.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `75` | Hz |
+| `decay` | `0.4` | s ring |
+
+### `kanjira`
+
+Kanjira (small South Indian frame drum, lizard-skin head, one pair of jingles): `bend` presses the head and raises the pitch after the hit; `stroke` open or slap.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `420` | Hz |
+| `bend` | `0.0` | semitones the pitch rises while pressed |
+| `stroke` | `'open'` | open/slap |
+
+### `kendang`
+
+Kendang (Javanese / Balinese two-headed barrel drum, played with the hands): `kind` gending (large), ciblon (middle) or ketipung (small); `stroke` dang (open bass on the big head), dhe (bass, then the heel presses the head: the pitch rises `bend` semitones), tung (open small head), tak (slap on the small head) or ket (small head muted).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'ciblon'` | gending/ciblon/ketipung |
+| `stroke` | `'dang'` | dang/dhe/tung/tak/ket |
+| `bend` | `3.0` | semitones of the dhe press |
 
 ### `kick`
 
@@ -4317,6 +7016,16 @@ Long boomy 808 kick.  *(module `drums`)*
 | `tone` | `0.5` | circuit: tone knob 0..1 (the tone stage lowpass) |
 | `sigh` | `1` | circuit: 1 = the pitch sigh (Q43 leakage: the ring starts a few Hz sharp and settles over ~0.2 s); 0 = off |
 
+### `kick909`
+
+909 kick: punchy pitch-dropping sine with a short click, tighter than kick808 (house, techno, trance four-on-the-floor).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `52` | Hz body |
+| `decay` | `0.5` | s |
+| `click` | `0.6` | 0..1 attack click |
+
 ### `ks_drum`
 
 Karplus-Strong drum: a noise loop whose sign flips at random; snare-like at blend 0.5, a plucked string at 1, a hollow 'plucked bottle' at 0.  *(module `compose`)*
@@ -4329,6 +7038,147 @@ Karplus-Strong drum: a noise loop whose sign flips at random; snare-like at blen
 | `tone` | `6000.0` | Hz lowpass on the output |
 | `seed` | `0` | int: the random sign sequence |
 
+### `linn_cabasa`
+
+Linn-style cabasa, a short scraped noise (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.1` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_clap`
+
+Linn-style hand claps, three bursts then a tail (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_conga`
+
+Linn-style conga: `tune` sets the replay rate (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.3` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `5000.0` | Hz output low-pass |
+
+### `linn_cowbell`
+
+Linn-style cowbell, two clipped tones (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.3` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_hat`
+
+Linn-style closed hat (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.06` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_kick`
+
+Linn-style kick, with the low-pass closing on the tail (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.35` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `4000.0` | Hz output low-pass |
+
+### `linn_open_hat`
+
+Linn-style open hat (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.4` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_sidestick`
+
+Linn-style side stick (a rim click) (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.06` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_snare`
+
+Linn-style snare: body tone and bright noise (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_tambourine`
+
+Linn-style tambourine, jingles and a double hit (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `linn_tom`
+
+Linn-style tom: `tune` sets the replay rate (one sample, many pitches) (8-bit, ~28 kHz, low-passed).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.4` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `28000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `5000.0` | Hz output low-pass |
+
+### `log_drum`
+
+Log / slit drum: a hollow wooden tongue, warm and marimba-like (tribal, jungle, island, afro-house log bass).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `220` | Hz |
+| `decay` | `0.4` | s |
+
 ### `maraca`
 
 Maraca (PhISEM: 25 beans in a 3.2 kHz shell), one shake.  *(module `foley`)*
@@ -4336,6 +7186,62 @@ Maraca (PhISEM: 25 beans in a 3.2 kHz shell), one shake.  *(module `foley`)*
 | param | default | meaning |
 |---|---|---|
 | `size` | `1.0` | instrument size (bigger = lower) |
+| `seed` | `0` | variation |
+
+### `maracas`
+
+Maracas: seeds thrown against a gourd shell, a short soft rattle (salsa, cumbia, bossa, folk).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `0.07` | s of the shake |
+
+### `marching_bass`
+
+Marching bass drum (one of a pitched set): `size` (shell diameter) sets the pitch, short and tight.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `26.0` | inches (18 .. 36) |
+| `decay` | `0.22` | s ring |
+
+### `marching_snare`
+
+Marching snare: kevlar head cranked to high tension, very bright and cutting, short ring.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `520` | Hz of the head |
+| `wires` | `1.0` | 0..1 snare-wire level |
+
+### `mokugyo`
+
+Mokugyo (wooden fish, a hollow carved block of Buddhist chant and Brazilian percussion): a round, soft 'pok'.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `480` | Hz |
+| `decay` | `0.15` | s |
+
+### `mridangam`
+
+Mridangam (South Indian two-headed drum): `stroke` din (tonal loaded head, near-harmonic modes), thom (bass head, bends up), ta (dry slap on the tonal head) or dhin (both). The shell adds its own resonances near 0.5-1.4 kHz.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `220` | Hz of the tonal head (tonic) |
+| `stroke` | `'din'` | din/thom/ta/dhin |
+
+### `ocean_drum`
+
+Ocean drum: a double-headed frame drum with steel beads inside; tilting it rolls the beads across the head in waves (surf), one swell per swing.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `4.0` | s |
+| `tilt` | `0.25` | back-and-forth swings per second |
+| `beads` | `300` | steel beads |
+| `size` | `40.0` | cm head diameter |
 | `seed` | `0` | variation |
 
 ### `openhat`
@@ -4347,6 +7253,33 @@ Physical open hi-hat / cymbal pair.  *(module `drums`)*
 | `decay` | `0.4` | s |
 | `model` | `'physical'` | physical / farnell (three-sine FM spectrum, 50 ms closed / 200 ms open linear decay; ignores decay/tone) |
 
+### `pakhawaj`
+
+Pakhawaj (north Indian barrel drum): `stroke` tin (right head, harmonic ring), ge (bass head with dough, bends up) or dha (both); deeper and rounder than mridangam.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `160` | Hz of the right head |
+| `stroke` | `'dha'` | dha/tin/ge |
+
+### `pandeiro`
+
+Pandeiro (Brazilian tambourine, about 25 cm head, `pairs` jingle pairs): `stroke` open (head tone plus jingles), slap (sharp crack), thumb (low bump) or jingles (shake only).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `300` | Hz of the head |
+| `pairs` | `5` | jingle pairs |
+| `stroke` | `'open'` | open/slap/thumb/jingles |
+
+### `pedal_hat`
+
+Pedal hi-hat: the foot closing the hats (a soft 'chick' on 2 and 4 in jazz, or quarter-note time under a ride).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `decay` | `0.05` | s |
+
 ### `perrin_bell`
 
 Church bell from the measured modes of one real bell (63 modes up to 9.2 kHz, the split doublets included: slow beats on the partials); `tune` = hum note.  *(module `percussion`)*
@@ -4355,6 +7288,15 @@ Church bell from the measured modes of one real bell (63 modes up to 9.2 kHz, th
 |---|---|---|
 | `tune` | `292.72` | Hz of the hum |
 | `dur` | `8.0` | s |
+
+### `piccolo_snare`
+
+Piccolo snare: shallow, high-tuned snare with a sharp, short crack.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `420` | Hz of the head |
+| `wires` | `0.8` | 0..1 snare-wire level |
 
 ### `plate_china`
 
@@ -4434,6 +7376,44 @@ Cymbal or gong as a shallow spherical shell on a polar grid (circular free rim, 
 | `rings` | `16` | radial grid points |
 | `zone` | `''` | bell / bow / edge: strike zone of a tapered, domed cymbal (sets pos; the thin rim crashes sooner, the bell pings); empty = `pos` on a uniform shell |
 
+### `rack_tom`
+
+Rack tom: mounted tom, `size` (shell diameter) sets the pitch (12 in about 160 Hz, lower for larger).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `12.0` | inches |
+| `decay` | `0.25` | s ring |
+
+### `rainstick`
+
+Rainstick: pebbles trickling through a cactus tube, a soft falling hiss of tiny clicks (ambient, nature, transitions).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `2.0` | s |
+| `density` | `350` | grains per second at the peak |
+| `seed` | `0` | variation |
+
+### `rebana`
+
+Rebana (Malay / Indonesian frame drum of Islamic devotional music): `stroke` dung (open bass in the centre), tak (edge tone) or pak (closed slap); `size` head diameter, `jingles` pairs of small cymbals in the frame (0 = plain rebana).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `35.0` | cm head diameter (20 .. 60) |
+| `stroke` | `'dung'` | dung/tak/pak |
+| `jingles` | `0` | pairs of jingles in the frame |
+
+### `repinique`
+
+Repinique (samba lead drum, metal shell, played with a stick and a hand): `stroke` head (open tone) or rim (stick on the rim, a dry click).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `330` | Hz |
+| `stroke` | `'head'` | head/rim |
+
 ### `ride`
 
 Physical nonlinear ride cymbal with bell coupling.  *(module `drums`)*
@@ -4442,9 +7422,55 @@ Physical nonlinear ride cymbal with bell coupling.  *(module `drums`)*
 |---|---|---|
 | `decay` | `1.0` | s |
 
+### `ride_bell`
+
+Ride bell: the cup of the ride, a clear ringing 'ping' that cuts through (Latin, funk, rock choruses).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `720` | Hz of the cup |
+| `decay` | `1.4` | s |
+
 ### `rim`
 
 Rimshot / side stick.  *(module `drums`)*
+
+### `rimclick`
+
+Rim click / cross-stick: stick laid across the head and rim, a dry wooden 'tock' (ballads, bossa nova, folk).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1250` | Hz of the click |
+
+### `rimshot`
+
+Snare rimshot: stick hits head and rim together, a loud cracking snare (rock backbeats, reggae, accents).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `190` | Hz head |
+| `decay` | `0.22` | s |
+
+### `riq`
+
+Riq (Arabic tambourine, about 22 cm, with five pairs of heavy brass double jingles): dum, tek, ka, snap, roll, or shake (the jingles alone); every stroke sets the jingles off.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'dum'` | dum/tek/ka/snap/roll/shake |
+| `pairs` | `10` | jingle pairs (five double sets) |
+
+### `roto_tom`
+
+Roto-tom: a shell-less tom on a threaded frame; turning the drum stretches the head, about an octave in two turns. `turn` is the frame's position at the hit, `turn_end` where it is turned to while it rings (glide).  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `180.0` | Hz at turn 0 |
+| `turn` | `0.0` | turns of the frame at the hit (-0.5..2) |
+| `turn_end` | `None` | turns at the end of the note (glide); None = no turn |
+| `decay` | `0.4` | s |
 
 ### `sandpaper`
 
@@ -4489,6 +7515,21 @@ Crash cymbal as a shallow spherical shell: the curvature stiffens the low modes 
 | `model` | `'vk'` | vk (von Karman: crash build-up) / vk_simple (the book's explicit scheme, can blow up when hit hard) / berger (pitch glide only, cheap) / linear |
 | `quality` | `1.0` | 0.25..3 internal sample rate / grid size (cost ~ quality^2.5) |
 
+### `sizzle_cymbal`
+
+Sizzle cymbal: a heavy ride with loose rivets in holes near the edge; the rivets chatter on the plate while it swings hard enough to throw them, a buzz that stops before the ring does.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `rivets` | `6` | rivets |
+| `gap` | `0.25` | 0..1 swing (of the peak) below which the rivets stay seated |
+| `dur` | `3.0` | s rendered |
+| `seed` | `0` | variation |
+
+### `slapstick`
+
+Slapstick / whip: two wooden boards slapped shut, a sharp crack (orchestral whip, comedy hits, western lashes).  *(module `more_drums`)*
+
 ### `sleigh`
 
 Sleigh bells: a shake of many small bells (Christmas, winter levels).  *(module `percussion`)*
@@ -4531,6 +7572,38 @@ Physical snare: membrane/cavity plus acceleration-driven snare wires.  *(module 
 | `tune` | `249.6` | Hz (low bridged-T; the high one follows at its circuit ratio) |
 | `snappy` | `0.6` | noise amount |
 
+### `splash`
+
+Splash cymbal: small, quick crash that blooms and is gone in half a second (pop and funk accents, fills, stingers).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `decay` | `0.55` | s |
+
+### `spoons`
+
+Spoons: two metal spoons rattled against the knee and hand, a quick bright rattle of `count` clacks (folk, jug bands).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `count` | `5` | clacks |
+| `rate` | `14.0` | clacks per second |
+
+### `spring_drum`
+
+Spring drum / thunder drum: a long steel spring hanging from a drum head; flicked or shaken, its dispersive waves come back as chirps (the lows first, the highs later, the more so near the spring's cutoff) and the head turns them into rumbling thunder.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `excite` | `'shake'` | shake/strike |
+| `dur` | `3.0` | s of shaking |
+| `turns` | `400` | spring turns |
+| `wire` | `0.25` | wire radius mm |
+| `coil` | `4.5` | coil radius mm |
+| `head` | `140.0` | Hz of the drum head |
+| `decay` | `2.5` | spring ring time s |
+| `seed` | `0` | variation |
+
 ### `steel_cymbal`
 
 Small steel plate (DAFx-23 real-time gong model, 0.01 m^2): clear modes when tapped, uneven pitch glides harder, a crash of wideband noise at full force.  *(module `plates`)*
@@ -4557,6 +7630,24 @@ Large steel plate (DAFx-23 real-time gong model, 0.16 m^2): the gong swell, ener
 | `edges` | `'supported'` | supported / free: free rim (the real cymbal or gong; Phi clamped on the border, no dome), costs about 2x |
 | `quality` | `1.0` | 0.25..3 internal sample rate / grid size (cost ~ quality^2.5) |
 
+### `stomp`
+
+Foot stomp on a wooden stage: low boom and a board knock (folk, gospel, 'stomp-clap' anthems, body percussion).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `68` | Hz boom |
+| `decay` | `0.3` | s |
+
+### `surdo`
+
+Surdo: big bass drum of samba, `stroke` open (deep boom) or muted (hand-damped thud); low and felt more than heard.  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `58` | Hz |
+| `stroke` | `'open'` | open/muted |
+
 ### `tabla`
 
 Physical loaded-head tabla: harmonicized membrane with na/ge/ke strokes.  *(module `percussion`)*
@@ -4575,6 +7666,16 @@ Physical large membrane/cavity taiko.  *(module `drums`)*
 | `tune` | `60` | Hz |
 | `decay` | `0.9` | s |
 
+### `talking_drum`
+
+Talking drum: squeezing the strings bends the pitch while it rings, so it speaks (West African, Afrobeat, juju).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `190` | Hz at rest |
+| `bend` | `5.0` | semitones the pitch moves after the hit (negative = falls) |
+| `decay` | `0.45` | s |
+
 ### `tam_tam`
 
 Tam-tam: large thin nonlinear plate, soft off-centre mallet; the shimmer swells for a second after the hit and the lows ring on for a minute (the file fades out at `dur`).  *(module `plates`)*
@@ -4591,6 +7692,14 @@ Tam-tam: large thin nonlinear plate, soft off-centre mallet; the shimmer swells 
 | `model` | `'vk'` | vk (von Karman: crash build-up) / vk_simple (the book's explicit scheme, can blow up when hit hard) / berger (pitch glide only, cheap) / linear |
 | `quality` | `1.0` | 0.25..3 internal sample rate / grid size (cost ~ quality^2.5) |
 
+### `tamborim`
+
+Tamborim (small high samba drum, struck with a stick): a dry, bright 'tick'.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `900` | Hz |
+
 ### `tambourine`
 
 Physical PhISEM tambourine/jingle particle model.  *(module `drums`)*
@@ -4598,6 +7707,56 @@ Physical PhISEM tambourine/jingle particle model.  *(module `drums`)*
 | param | default | meaning |
 |---|---|---|
 | `decay` | `0.25` | s |
+
+### `tap_dance`
+
+Tap dance and flamenco zapateado: `steps` is a sequence, one 16th per letter at `bpm` (h heel, t toe tap, b ball, s brush, p stamp, d dig, f flap, '-' rest, upper case = accent) or a named pattern (shuffle, flap, ball_change, cramp_roll, paddle_roll, time_step, riff, golpe, zapateado); a single letter makes it a pattern-layer voice. `style` tap (metal plates under toe and heel) or flamenco (nailed sole and heel).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `steps` | `'t'` | letters or a pattern name |
+| `bpm` | `120.0` | tempo (16th notes) |
+| `style` | `'tap'` | tap/flamenco |
+| `floor` | `'wood'` | wood/hard_floor/stone |
+| `seed` | `0` | variation |
+
+### `tar_drum`
+
+Tar (Arabic / Persian frame drum, 40-50 cm, thin skin, no jingles): a deep dum in the centre, ringing tek and ka at the edge, snap or finger roll.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'dum'` | dum/tek/ka/snap/roll |
+| `size` | `45.0` | cm head diameter |
+
+### `temple_block`
+
+Temple block (Chinese hollow wooden block): `block` 1 (smallest, about 800 Hz) to 5 (largest, about 200 Hz) of the set, a hollow 'tok'.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `block` | `1.0` | 1 .. 5 |
+| `decay` | `0.12` | s |
+
+### `tenor_drums`
+
+Marching tenor drums (quads): `drum` 1 (highest) to 4 (lowest), each a minor third apart.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `230` | Hz of drum 1 |
+| `drum` | `1` | 1 high .. 4 low |
+
+### `teponaztli`
+
+Teponaztli (Aztec slit drum): two wooden tongues, so two pitches `interval` apart, over a low cavity (Helmholtz) hum; `tongue` picks which one is struck.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `300` | Hz of the lower tongue |
+| `interval` | `3.0` | semitones between the tongues |
+| `tongue` | `'both'` | low/high/both |
+| `decay` | `0.5` | s |
 
 ### `thunder_sheet`
 
@@ -4614,6 +7773,15 @@ Thunder sheet: a big thin steel sheet shaken by hand; the nonlinear plate turns 
 | `bright` | `0.6` | 0..1 output lowpass 1.5 kHz .. 12 kHz |
 | `seed` | `0` | int: shake pattern |
 | `quality` | `1.0` | 0.25..3 internal sample rate / grid size |
+
+### `timbal_brasileiro`
+
+Timbal (Brazilian, tall hand drum of Bahian percussion bands, played with the hands and a stick): deep open tone or `slap`.  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `160` | Hz |
+| `slap` | `0.0` | 0 = open .. 1 = slap |
 
 ### `timbale`
 
@@ -4647,6 +7815,418 @@ TR-808 tom by blocks: trigger into the low/mid/high tom bridged-T, plus a little
 | `noise` | `0.3` | pink-noise level |
 | `dur` | `0.8` | s |
 
+### `tr606_cymbal`
+
+606-style cymbal (analog).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.9` | s |
+
+### `tr606_hat`
+
+606-style closed hat, a few square oscillators (analog).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.05` | s |
+
+### `tr606_kick`
+
+606-style kick (analog).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.3` | s |
+
+### `tr606_open_hat`
+
+606-style open hat (analog).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.3` | s |
+
+### `tr606_snare`
+
+606-style snare (analog).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.18` | s |
+
+### `tr606_tom`
+
+606-style tom (analog).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale |
+| `decay` | `0.3` | s |
+
+### `tr707_clap`
+
+707-style hand clap (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_cowbell`
+
+707-style cowbell (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.3` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_crash`
+
+707-style crash cymbal (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `1.2` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_hat`
+
+707-style closed hat (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.05` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_kick`
+
+707-style kick (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.3` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_open_hat`
+
+707-style open hat (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.35` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_ride`
+
+707-style ride cymbal (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `1.0` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_rim`
+
+707-style rim shot (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.05` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_snare`
+
+707-style snare (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.22` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_tambourine`
+
+707-style tambourine (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr707_tom`
+
+707-style tom (`tune` is the replay-rate ratio) (8-bit, ~25 kHz sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.35` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_agogo`
+
+727-style agogo bell (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.35` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_bongo`
+
+727-style bongo (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.15` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_cabasa`
+
+727-style cabasa (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.1` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_conga`
+
+727-style conga (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.3` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_maracas`
+
+727-style maracas (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.1` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_quijada`
+
+727-style quijada (jawbone) rattle (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_star_chime`
+
+727-style star chime (a quick glissando of high bells) (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.8` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_timbales`
+
+727-style timbales (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.3` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr727_whistle`
+
+727-style samba whistle (Latin machine, 8-bit sampled).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | pitch scale (replay-rate ratio) |
+| `decay` | `0.25` | s |
+| `bits` | `8` | bits of the stored sample |
+| `rate` | `25000.0` | Hz sample rate of the DAC clock |
+| `cutoff` | `9000.0` | Hz output low-pass |
+
+### `tr909_clap`
+
+909 hand clap: noise through a ~1 kHz band-pass, four bursts about 9 ms apart, the last one the longest.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `960.0` | Hz band-pass centre |
+| `decay` | `0.25` | s of the last burst |
+| `spacing` | `0.009` | s between bursts |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_crash`
+
+909 crash: a 6-bit, 30 kHz sampled crash, low and wide.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | partial scale (the clock pot) |
+| `decay` | `1.1` | s (the VCA / address decay) |
+| `lp` | `10000.0` | Hz output low-pass, 0 = off |
+| `bits` | `6` | bits of the sample word |
+| `rate` | `30000.0` | Hz sample rate |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_hat`
+
+909 closed hat: a 6-bit, 30 kHz sampled metallic cymbal, short.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | partial scale (the clock pot) |
+| `decay` | `0.06` | s (the VCA / address decay) |
+| `lp` | `10000.0` | Hz output low-pass, 0 = off |
+| `bits` | `6` | bits of the sample word |
+| `rate` | `30000.0` | Hz sample rate |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_open_hat`
+
+909 open hat: the same 6-bit sampled hat with a long decay.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | partial scale (the clock pot) |
+| `decay` | `0.4` | s (the VCA / address decay) |
+| `lp` | `10000.0` | Hz output low-pass, 0 = off |
+| `bits` | `6` | bits of the sample word |
+| `rate` | `30000.0` | Hz sample rate |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_ride`
+
+909 ride: a 6-bit, 30 kHz sampled ride, tighter and higher than the crash.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | partial scale (the clock pot) |
+| `decay` | `1.1` | s (the VCA / address decay) |
+| `lp` | `10000.0` | Hz output low-pass, 0 = off |
+| `bits` | `6` | bits of the sample word |
+| `rate` | `30000.0` | Hz sample rate |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_rim`
+
+909 rimshot: an impulse rings three resonant band-passes, is hard clipped and high-passed: a hard, short, hollow crack.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `1.0` | scale of the three resonances (500, 1000, 1800 Hz) |
+| `decay` | `0.06` | s |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_snare`
+
+909 snare: two triangle-to-sine oscillators (the second about a fifth above the first) that fall in pitch for about 20 ms after the trigger, plus snappy noise (high-passed on a medium envelope, low-passed on a faster one).  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `185.0` | Hz of VCO-1 once the drop is over |
+| `tone` | `0.5` | 0..1 level of VCO-2 and the high-pass corner of the noise |
+| `snappy` | `0.5` | 0..1 noise level |
+| `decay` | `0.2` | s |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_tom_hi`
+
+909 tom hi tom: three triangle-to-sine oscillators with a pitch drop, an exponential decay and a short noise click.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `220.0` | Hz after the pitch drop |
+| `decay` | `0.28` | s |
+| `drop` | `1.0` | pitch drop depth (1 = starts an octave up) |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_tom_lo`
+
+909 tom lo tom: three triangle-to-sine oscillators with a pitch drop, an exponential decay and a short noise click.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `96.0` | Hz after the pitch drop |
+| `decay` | `0.38` | s |
+| `drop` | `1.0` | pitch drop depth (1 = starts an octave up) |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
+### `tr909_tom_mid`
+
+909 tom mid tom: three triangle-to-sine oscillators with a pitch drop, an exponential decay and a short noise click.  *(module `drum_machines`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `148.0` | Hz after the pitch drop |
+| `decay` | `0.32` | s |
+| `drop` | `1.0` | pitch drop depth (1 = starts an octave up) |
+| `accent` | `0.0` | 0..1 accent: up to about 3x the amplitude and a deeper pitch drop |
+
 ### `triangle`
 
 Triangle: a silvery ting whose partials ring for seconds (30 s at 400 Hz, halving per octave); `open` 0 gives the damped, short stroke; `axis` parallel = struck in its own plane: fewer, near-harmonic partials.  *(module `percussion`)*
@@ -4657,6 +8237,41 @@ Triangle: a silvery ting whose partials ring for seconds (30 s at 400 Hz, halvin
 | `tune` | `2100` | Hz of the lowest high partial (the 400 Hz partial follows) |
 | `axis` | `'perpendicular'` | perpendicular (normal stroke) / parallel (in the plane: 400, 1600, 2000 Hz) |
 | `dur` | `4.0` | s rendered when open; the low partial rings far longer and is faded out |
+
+### `tumbadora`
+
+Conga family by size: `kind` requinto, quinto (lead), conga, tumba or supertumba (head diameter sets the pitch); `stroke` open tone, slap, muff (closed, palm left on the head), bass (palm in the centre) or tap (heel / toe of the hand, soft).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'conga'` | requinto/quinto/conga/tumba/supertumba |
+| `stroke` | `'open'` | open/slap/muff/bass/tap |
+
+### `tuned_wood_block`
+
+Tuned wood block: a hardwood block whose `size` (length) sets the pitch, a dry, pitched 'tok' (shorter = higher).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `10.0` | cm length (4 .. 30) |
+| `decay` | `0.06` | s |
+
+### `udu`
+
+Udu (clay pot drum): a round 'bloop' from the side hole whose pitch dips and comes back, with a soft clay tap (African, world, ambient, water-like grooves).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `tune` | `140` | Hz |
+| `bend` | `0.6` | 0..1 depth of the pitch dip |
+
+### `vibraslap`
+
+Vibraslap: a struck wooden ball sets loose metal teeth rattling in a box, a decaying 'brrrr' (westerns, comedy, Latin).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `0.9` | s of rattle |
 
 ### `vk_cymbal`
 
@@ -4685,6 +8300,37 @@ Modal von Karman gong: a flat opera gong glides down after the hit, a small curv
 | `bright` | `0.6` | 0..1 output lowpass 1.5 kHz .. 12 kHz |
 | `modes` | `48` | transverse modes kept (more = brighter wash, slower; cost ~ modes^2) |
 | `scheme` | `'sav'` | sav (explicit, energy-stable) / conservative (energy-conserving, implicit in the Airy amplitudes) / explicit (second order, nonlinear force at step n, no inversion, not energy-conserving) / linear |
+
+### `wadaiko`
+
+Japanese taiko by type: `kind` shime (small, rope-tensioned very tight: high and short), okedo (stave barrel, rope-tuned), nagado (carved barrel, the classic taiko) or odaiko (huge: a deep, long boom); `stroke` don (bachi in the centre) or ka (bachi on the rim of the shell).  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'nagado'` | shime/okedo/nagado/odaiko |
+| `stroke` | `'don'` | don/ka |
+
+### `washboard`
+
+Washboard: a metal-ribbed scrubbing board, `stroke` scrape (a ratchet-like rasp, thimbles dragged over the ridges) or thimble (one tap on the tin).  *(module `world_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `stroke` | `'scrape'` | scrape/thimble |
+| `dur` | `0.3` | s of the scrape |
+| `speed` | `0.45` | m/s of the scraper |
+
+### `water_drum`
+
+Water drum (West Africa): a half calabash floating upside down in a basin, struck with the hand or a stick. The note is the calabash bobbing on the air trapped under it: less air (pushed down, water inside) = higher; the dry shell knock rides on top.  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `0.15` | m, rim radius of the calabash (0.08-0.3) |
+| `air` | `1.0` | 0.1..1 share of the dome still full of air |
+| `shell` | `0.3` | kg, calabash mass |
+| `stroke` | `'hand'` | hand/stick |
+| `decay` | `0.5` | s, T60 of the bobbing note |
 
 ### `water_tube`
 
@@ -4715,6 +8361,17 @@ Metal wind chimes stirred: several tuned tubes struck at random, ringing over ea
 | `pattern` | `'uniform'` | uniform: strikes at random over `spread` / gust: clustered, the wind rises and falls twice over `spread` / sweep: the hand runs up the tubes in order |
 | `seed` | `0` | variation |
 
+### `windchimes`
+
+Wind chimes: a few metal tubes tuned to a pentatonic set, struck at random by the breeze (ambient, porches, magic, calm).  *(module `more_drums`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `3.0` | s |
+| `density` | `4.0` | strikes per second |
+| `tune` | `880` | Hz of the lowest tube |
+| `seed` | `0` | variation |
+
 ### `woodblock`
 
 Physical modal wooden-bar/woodblock strike.  *(module `drums`)*
@@ -4731,11 +8388,11 @@ Electronic laser-kick hybrid.  *(module `drums`)*
 |---|---|---|
 | `decay` | `0.3` | s |
 
-## Sound effects (580)
+## Sound effects (658)
 
 Usage: `{"type": "sfx", "kind": "<name>", "params": {...}}`
 
-Index by module: **aero**: `sonic_boom`, `jet_cycle`, `jet_afterburner`, `turbofan`, `flyby_jet`, `prop_engine`, `airship`, `airframe`, `glider`, `space_rocket`, `rotorcraft`, `drone`, `cabin`; **arms**: `firearm`, `minigun`, `gun_mech`, `casing_ricochet`, `bullet_impact`, `ricochet`, `bullet_pass`; **contact**: `roll`, `scrape`, `impact`, `bounce`, `drop`, `interaction`, `smash`, `crumple`, `hail`, `avalanche`, `rumble`, `modal_engine`; **creatures**: `heartbeat`, `roar`, `growl`, `bark`, `meow`, `purr`, `moo`, `howl`, `monster`, `animal`, `cricket`, `body_fall`, `stridulation`, `cicada`, `fly`, `mosquito`, `bee`, `night_insects`, `wings`, `birdsong`, `bird_call`, `dawn_chorus`, `frog`, `rattlesnake`, `hiss`, `breath`, `grunt`, `laugh`, `scream`, `cry`, `moan`, `cough`, `sneeze`, `snore`, `gulp`, `eat`, `handclap`, `applause`, `dread_choir`, `crowd_murmur`, `whistle_human`, `footsteps`, `mammal`; **cyber**: `transformer`, `gearbox`, `bearing`, `pipe_engine`, `turbo`, `tyre_squeal`, `pass_by`, `traffic`, `induction_motor`, `machine_hum`, `cyber_ui`, `radio_chatter`; **designed**: `cartoon`, `stinger_sfx`, `braam`, `morph`, `magic_kind`, `ui_slide`, `ui_gesture`, `radio`, `rotary`, `geiger`, `modem`, `morse`, `alert_tone`, `can_roll`, `toy`, `turntable`, `crt`, `tinnitus`, `party_horn`, `cap_gun`, `mic_noise`, `mic_feedback`, `ice_ring`, `kazoo`, `rubber_duck`, `suikinkutsu`, `water_whistle`, `pendulum_feedback`, `rod_cage`, `creature`; **dsp**: `noise_bed`, `complex_osc`; **energy_arms**: `stun_gun`, `taser`, `cattle_prod`, `arc_weapon`, `energy_weapon`, `plasma`, `railgun`, `coilgun`, `gauss_rifle`, `laser_impact`, `photon_torpedo`; **engines**: `engine_layout`, `two_stroke`, `diesel_engine`, `forced_induction`, `engine_event`, `race_car`, `jalopy`; **fauna**: `bird_kind`, `chicken`, `farm_bird`, `pig`, `sheep`, `horse`, `donkey`, `farm_animal`, `wild_animal`, `primate`, `elephant`, `whale`, `rodent`, `reptile`, `slither`, `swarm`, `creature_steps`; **fdstring**: `twang`, `slinky`; **foley**: `hit`, `clang`, `clink`, `thud`, `knock`, `shake`, `chain`, `keys`, `cloth`, `creak`, `zipper`, `velcro`, `paper`, `coin_spin`, `dice`, `cork_pop`, `boing`, `ratchet`, `drawer`, `book_drop`, `gunshot`, `reload`, `casing`, `sword`, `cavity_tone`, `edge_tone`, `aeolian_harp`, `clash`, `stab`, `slash`, `bow_shot`, `whip`, `explosion_layers`, `shield_bash`, `body_hit`, `clock`, `switch`, `relay_chatter`, `button`, `keyboard_typing`, `mouse_click`, `camera_shutter`, `servo`, `printer`, `drill`, `saw`, `hammering`, `ratchet_wrench`, `piston`, `steam_engine`, `train`, `sonar`, `dtmf`, `phone_click`, `pulse_dial`, `phone_tone`, `phone_bell`, `siren_wail`, `car_horn`, `bike_bell`, `buzzer`, `shepard`, `transporter`, `robot_babble`, `red_alert`, `dark_drone`, `force_field`, `teleport`, `shield_up`, `energy_blade`, `warp`, `charge_up`, `scanner`, `hummer`, `cuica`, `scifi_fm`, `noizer`, `overblow`, `hit_marker`; **friction**: `stick_slip`, `squeak`, `brake_squeal`, `rub`; **geo**: `rockfall`, `landslide`, `debris_flow`, `singing_dune`, `mud_pot`, `geyser`, `lava`, `glacier_calving`, `sand_storm`, `earthquake`, `tree_fall`, `snowfall`, `snow_avalanche`, `pd_footstep`, `snow_squeal`, `snow_rub`, `lahar`, `strombolian`, `mud_volcano`, `lake_ice`, `branch_break`; **geo_u**: `rockfall_hertz`, `debris_flow_granular`, `avalanche_flow`, `icequake_swarm`, `iceberg_fizz`, `dune_sound`, `granular_pour`; **heavy_vehicles**: `motorcycle`, `scooter`, `truck`, `bus`, `tractor`, `mower`, `chainsaw`, `garden_machine`, `atv`, `wagon`, `tracks`, `hydraulic_pump`, `excavator`; **household**: `lock`, `door_family`, `lever`, `pulley`, `window`, `umbrella`, `office`, `rope`, `scissors`, `garden_tool`, `tool`, `coins`, `cards`, `board_game`, `furniture`, `bag`, `cart`, `leather`, `alarm_bell`, `smoke_alarm`, `alarm_clock`, `appliance_beep`, `ventilation`, `vacuum`, `hair_dryer`, `blender`, `shaver`, `appliance`, `toilet_flush`, `faucet`, `pipe_water`, `frying_pan`, `pepper_grinder`, `vacuum_hose`, `bowed_ceramic`, `filled_glass`, `flat_drop`, `roller_drop`; **human**: `burp`, `fart`, `kiss`, `spit`, `vomit`, `pee`, `yawn`, `gargle`, `hiccup`, `bodyfall`, `shout`, `baby`, `blow`, `cartoon_voice`, `finger_snap`, `skin`, `whisper_bed`, `crowd`, `beatbox`, `yodel`, `rap`; **klang**: `toy_boat`, `klang_car`, `harrier`, `bicycle`, `klang_rain`, `ui_tick`, `auditory_icon`, `ui_chime`, `damage`, `sniff`, `strain`, `weight_shift`, `handle`, `tide`, `distant_bell`; **machines**: `power_tool`, `jackhammer`, `dental_drill`, `elevator`, `escalator`, `hvac`, `conveyor`, `hard_drive`, `gym`, `ride`, `slot_machine`, `pump`, `sewing_machine`, `medical`, `industrial`, `belt_squeal`, `savart_wheel`; **marine**: `ship`, `ship_engine`, `ship_horn`, `ship_bell`, `fog_signal`, `foghorn`, `outboard`, `jet_ski`, `sailboat`, `submarine`, `lap`; **matter**: `fire`, `pour`, `drip`, `drops`, `splash`, `babble`, `bubbles`, `boil`, `sizzle`, `fizz`, `gurgle`, `drain`, `surf`, `rain_water`, `cave_drips`, `waterfall`, `underwater_ambience`, `steam`, `air_leak`, `spray`, `kettle`, `balloon`, `gust`, `flame`, `match`, `spark`, `arc`, `mains_hum`, `tesla`, `neon`, `lightning`, `ice_crack`, `ice_cubes`, `freeze`; **melee**: `gouge`, `crossbow`, `arrow`, `sling`, `slingshot_weapon`, `catapult`, `siege_impact`, `melee`, `knife`, `armor`, `grab`, `spear`; **nature**: `firework`, `firecracker`, `lava_flow`, `geothermal`, `tornado`, `volcano`, `tsunami`, `singing_sand`, `collapse`, `crack`, `rain_on`, `fire_out`, `storm`, `foliage`, `earthquake_stage`, `dirt`, `tree`, `wind_kind`, `rapids`, `fountain`; **ordnance**: `blast`, `grenade`, `molotov`, `mine`, `launcher`, `missile`, `rocket_salvo`, `rocket_flyby`, `launcher_handling`, `mortar`, `howitzer`, `tank_gun`, `shell_incoming`, `shell_crack_overhead`, `aerial_bomb`, `flamethrower`, `torpedo`, `depth_charge`, `sea_mine`, `blast_noise`; **pinball**: `solenoid`, `knocker`, `steel_ball`, `ball_roll`, `chirp`, `flipper`, `pop_bumper`, `slingshot`, `spinner`, `spring`; **plates**: `metal_plate`, `glass_pane`, `wood_panel`, `plate_bow`; **rail**: `traction_drive`, `curve_squeal`, `rail`; **retro**: `sfxr`, `zzfx`, `bytebeat`; **road**: `ev_drive`, `ev`, `avas`, `hybrid_transition`, `tyre_roll`, `interior`, `air_system`, `car_door`, `air_horn`, `klaxon`, `backup_beeper`, `car_alarm`, `vehicle_mech`, `suspension`, `car_wind`; **scenes**: `scene`, `room_tone`; **sfx**: `beep`, `blip`, `click`, `pop`, `coin`, `powerup`, `powerdown`, `laser`, `zap`, `punch`, `explosion`, `jump`, `whoosh`, `swoosh`, `alarm`, `siren`, `error`, `success`, `proximity`, `crossing_beeper`, `radar`, `riser`, `sweep_up`, `sweep_down`, `bubble`, `glitch`, `static`, `wind`, `thunder`, `footstep`, `door`, `engine`, `magic`, `tone`, `noise`, `typewriter`, `countdown`, `vinyl`, `scratch`, `rain`, `stream`, `fan`, `propeller`, `jet_engine`, `helicopter`, `shatter`, `electric_motor`, `gears`, `fm_machine`; **sports**: `ball_bounce`, `pea_whistle`, `snow`, `ice_skate`, `skateboard`, `swim`, `sport`; **synth_s**: `lpg_ping`, `buchla_259`, `serge_dusg`, `serge_random`; **synths**: `chaos`, `risset_drum`, `click_track`, `grain_cloud`; **tubes**: `pipe_blow`, `wah_pipe`; **vehicle**: `car_engine`, `engine_knock`; **viscous**: `mud`, `gore`, `bone`, `slime`, `blood`, `chem`, `burn_flesh`
+Index by module: **aero**: `sonic_boom`, `jet_cycle`, `jet_afterburner`, `turbofan`, `flyby_jet`, `prop_engine`, `airship`, `airframe`, `glider`, `space_rocket`, `rotorcraft`, `drone`, `cabin`; **arms**: `firearm`, `minigun`, `gun_mech`, `casing_ricochet`, `bullet_impact`, `ricochet`, `bullet_pass`; **contact**: `roll`, `scrape`, `impact`, `bounce`, `drop`, `interaction`, `smash`, `crumple`, `hail`, `avalanche`, `rumble`, `modal_engine`; **creatures**: `heartbeat`, `roar`, `growl`, `bark`, `meow`, `purr`, `moo`, `howl`, `monster`, `animal`, `cricket`, `body_fall`, `stridulation`, `cicada`, `fly`, `mosquito`, `bee`, `night_insects`, `wings`, `birdsong`, `bird_call`, `dawn_chorus`, `frog`, `rattlesnake`, `hiss`, `breath`, `grunt`, `laugh`, `scream`, `cry`, `moan`, `cough`, `sneeze`, `snore`, `gulp`, `eat`, `handclap`, `applause`, `dread_choir`, `crowd_murmur`, `whistle_human`, `footsteps`, `mammal`; **cyber**: `transformer`, `gearbox`, `bearing`, `pipe_engine`, `turbo`, `tyre_squeal`, `pass_by`, `traffic`, `induction_motor`, `machine_hum`, `cyber_ui`, `radio_chatter`; **daily_life**: `footwear`, `sport_hit`, `kitchen`, `city_machine`, `chime_clock`, `weather`, `water_place`, `biome`, `transport`; **designed**: `cartoon`, `stinger_sfx`, `braam`, `morph`, `magic_kind`, `ui_slide`, `ui_gesture`, `radio`, `rotary`, `geiger`, `modem`, `morse`, `alert_tone`, `can_roll`, `toy`, `turntable`, `crt`, `tinnitus`, `party_horn`, `cap_gun`, `mic_noise`, `mic_feedback`, `ice_ring`, `kazoo`, `rubber_duck`, `suikinkutsu`, `water_whistle`, `pendulum_feedback`, `rod_cage`, `creature`; **dsp**: `noise_bed`, `complex_osc`; **electro**: `vl1_rhythm`, `lpc_speech`; **energy_arms**: `stun_gun`, `taser`, `cattle_prod`, `arc_weapon`, `energy_weapon`, `plasma`, `railgun`, `coilgun`, `gauss_rifle`, `laser_impact`, `photon_torpedo`; **engines**: `engine_layout`, `two_stroke`, `diesel_engine`, `forced_induction`, `engine_event`, `race_car`, `jalopy`; **everyday**: `bird_species`, `wild_mammal`, `dog`, `cat_voice`, `stomach`, `stadium`, `phone_vibration`, `phone_chime`, `touch_tap`, `gaming`; **fauna**: `bird_kind`, `chicken`, `farm_bird`, `pig`, `sheep`, `horse`, `donkey`, `farm_animal`, `wild_animal`, `primate`, `elephant`, `whale`, `rodent`, `reptile`, `slither`, `swarm`, `creature_steps`; **fdstring**: `twang`, `slinky`; **foley**: `hit`, `clang`, `clink`, `thud`, `knock`, `shake`, `chain`, `keys`, `cloth`, `creak`, `zipper`, `velcro`, `paper`, `coin_spin`, `dice`, `cork_pop`, `boing`, `ratchet`, `drawer`, `book_drop`, `gunshot`, `reload`, `casing`, `sword`, `cavity_tone`, `edge_tone`, `aeolian_harp`, `clash`, `stab`, `slash`, `bow_shot`, `whip`, `explosion_layers`, `shield_bash`, `body_hit`, `clock`, `switch`, `relay_chatter`, `button`, `keyboard_typing`, `mouse_click`, `camera_shutter`, `servo`, `printer`, `drill`, `saw`, `hammering`, `ratchet_wrench`, `piston`, `steam_engine`, `train`, `sonar`, `dtmf`, `phone_click`, `pulse_dial`, `phone_tone`, `phone_bell`, `siren_wail`, `car_horn`, `bike_bell`, `buzzer`, `shepard`, `transporter`, `robot_babble`, `red_alert`, `dark_drone`, `force_field`, `teleport`, `shield_up`, `energy_blade`, `warp`, `charge_up`, `scanner`, `hummer`, `cuica`, `scifi_fm`, `noizer`, `overblow`, `hit_marker`; **friction**: `stick_slip`, `squeak`, `brake_squeal`, `rub`; **geo**: `rockfall`, `landslide`, `debris_flow`, `singing_dune`, `mud_pot`, `geyser`, `lava`, `glacier_calving`, `sand_storm`, `earthquake`, `tree_fall`, `snowfall`, `snow_avalanche`, `pd_footstep`, `snow_squeal`, `snow_rub`, `lahar`, `strombolian`, `mud_volcano`, `lake_ice`, `branch_break`; **geo_u**: `rockfall_hertz`, `debris_flow_granular`, `avalanche_flow`, `icequake_swarm`, `iceberg_fizz`, `dune_sound`, `granular_pour`; **heavy_vehicles**: `motorcycle`, `scooter`, `truck`, `bus`, `tractor`, `mower`, `chainsaw`, `garden_machine`, `atv`, `wagon`, `tracks`, `hydraulic_pump`, `excavator`; **household**: `lock`, `door_family`, `lever`, `pulley`, `window`, `umbrella`, `office`, `rope`, `scissors`, `garden_tool`, `tool`, `coins`, `cards`, `board_game`, `furniture`, `bag`, `cart`, `leather`, `alarm_bell`, `smoke_alarm`, `alarm_clock`, `appliance_beep`, `ventilation`, `vacuum`, `hair_dryer`, `blender`, `shaver`, `appliance`, `toilet_flush`, `faucet`, `pipe_water`, `frying_pan`, `pepper_grinder`, `vacuum_hose`, `bowed_ceramic`, `filled_glass`, `flat_drop`, `roller_drop`; **human**: `burp`, `fart`, `kiss`, `spit`, `vomit`, `pee`, `yawn`, `gargle`, `hiccup`, `bodyfall`, `shout`, `baby`, `blow`, `cartoon_voice`, `finger_snap`, `skin`, `whisper_bed`, `crowd`, `beatbox`, `yodel`, `rap`; **industry_misc**: `industry`, `medical_device`, `toy_motion`, `combustion`, `rubber_metro`; **klang**: `toy_boat`, `klang_car`, `harrier`, `bicycle`, `klang_rain`, `ui_tick`, `auditory_icon`, `ui_chime`, `damage`, `sniff`, `strain`, `weight_shift`, `handle`, `tide`, `distant_bell`; **machines**: `power_tool`, `jackhammer`, `dental_drill`, `elevator`, `escalator`, `hvac`, `conveyor`, `hard_drive`, `gym`, `ride`, `slot_machine`, `pump`, `sewing_machine`, `medical`, `industrial`, `belt_squeal`, `savart_wheel`; **marine**: `ship`, `ship_engine`, `ship_horn`, `ship_bell`, `fog_signal`, `foghorn`, `outboard`, `jet_ski`, `sailboat`, `submarine`, `lap`; **matter**: `fire`, `pour`, `drip`, `drops`, `splash`, `babble`, `bubbles`, `boil`, `sizzle`, `fizz`, `gurgle`, `drain`, `surf`, `rain_water`, `cave_drips`, `waterfall`, `underwater_ambience`, `steam`, `air_leak`, `spray`, `kettle`, `balloon`, `gust`, `flame`, `match`, `spark`, `arc`, `mains_hum`, `tesla`, `neon`, `lightning`, `ice_crack`, `ice_cubes`, `freeze`; **melee**: `gouge`, `crossbow`, `arrow`, `sling`, `slingshot_weapon`, `catapult`, `siege_impact`, `melee`, `knife`, `armor`, `grab`, `spear`; **mix_tools**: `jfxr`; **more_foley**: `glass_break`, `wood_crack`, `keyboard`, `camera`, `clock_tick`, `cash_register`, `phone_ring`, `doorbell`, `card`, `chips`, `footfall`; **more_nature**: `water_drip`, `waves`, `wind_howl`, `crickets`, `birds`, `owl`, `insect`, `caw`, `quack`, `airplane`, `charge`, `forcefield`, `ufo`, `computer`; **nature**: `firework`, `firecracker`, `lava_flow`, `geothermal`, `tornado`, `volcano`, `tsunami`, `singing_sand`, `collapse`, `crack`, `rain_on`, `fire_out`, `storm`, `foliage`, `earthquake_stage`, `dirt`, `tree`, `wind_kind`, `rapids`, `fountain`; **odd_percussion**: `bullroarer`, `humming_top`; **ordnance**: `blast`, `grenade`, `molotov`, `mine`, `launcher`, `missile`, `rocket_salvo`, `rocket_flyby`, `launcher_handling`, `mortar`, `howitzer`, `tank_gun`, `shell_incoming`, `shell_crack_overhead`, `aerial_bomb`, `flamethrower`, `torpedo`, `depth_charge`, `sea_mine`, `blast_noise`; **pinball**: `solenoid`, `knocker`, `steel_ball`, `ball_roll`, `chirp`, `flipper`, `pop_bumper`, `slingshot`, `spinner`, `spring`; **plates**: `metal_plate`, `glass_pane`, `wood_panel`, `plate_bow`; **rail**: `traction_drive`, `curve_squeal`, `rail`; **retro**: `sfxr`, `zzfx`, `bytebeat`; **road**: `ev_drive`, `ev`, `avas`, `hybrid_transition`, `tyre_roll`, `interior`, `air_system`, `car_door`, `air_horn`, `klaxon`, `backup_beeper`, `car_alarm`, `vehicle_mech`, `suspension`, `car_wind`; **scenes**: `scene`, `room_tone`; **sfx**: `beep`, `blip`, `click`, `pop`, `coin`, `powerup`, `powerdown`, `laser`, `zap`, `punch`, `explosion`, `jump`, `whoosh`, `swoosh`, `alarm`, `siren`, `error`, `success`, `proximity`, `crossing_beeper`, `radar`, `riser`, `sweep_up`, `sweep_down`, `bubble`, `glitch`, `static`, `wind`, `thunder`, `footstep`, `door`, `engine`, `magic`, `tone`, `noise`, `typewriter`, `countdown`, `vinyl`, `scratch`, `rain`, `stream`, `fan`, `propeller`, `jet_engine`, `helicopter`, `shatter`, `electric_motor`, `gears`, `fm_machine`; **sports**: `ball_bounce`, `pea_whistle`, `snow`, `ice_skate`, `skateboard`, `swim`, `sport`; **synth_s**: `lpg_ping`, `buchla_259`, `serge_dusg`, `serge_random`; **synths**: `chaos`, `risset_drum`, `click_track`, `grain_cloud`; **tubes**: `pipe_blow`, `wah_pipe`; **vehicle**: `car_engine`, `engine_knock`; **viscous**: `mud`, `gore`, `bone`, `slime`, `blood`, `chem`, `burn_flesh`; **vocal_styles**: `shouted_speech`; **wild_misc**: `lizard`, `alligator`, `meteor`, `meteorite_impact`, `vlf_radio`, `space_bed`, `blowgun`, `boomerang`, `nunchaku`, `bolas`, `harpoon`, `broadside`; **wildlife**: `exotic_bird`, `night_chorus`, `mammal_species`, `marine`, `insect_species`, `animal_bell`, `animal_motion`; **world_percussion2**: `herd_bells`, `horse_bells`; **world_voices**: `world_vocal`, `supporter_chant`
 
 ### `aeolian_harp`
 
@@ -4818,6 +8475,16 @@ Airframe noise of a gliding aircraft: trailing-edge turbulence at U^5, plus flap
 | `dur` | `3.0` | s |
 | `seed` | `0` | variation |
 
+### `airplane`
+
+Aircraft fly-over: 'prop' (piston buzz) or 'jet' (roar + whine), approaching, passing overhead with Doppler, receding.  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `6.0` | s |
+| `kind` | `'prop'` | prop/jet |
+| `seed` | `0` | variation |
+
 ### `airship`
 
 Airship: three small engines a little apart, so they beat, slow propellers, soft wind and creaking frame.  *(module `aero`)*
@@ -4881,6 +8548,18 @@ Four-phase alarm generator: happy_blips, affirmative, activate, invaders, inform
 | `rough` | `0.0` | 0..1 depth of an amplitude modulation in the roughness band: alarms read as urgent |
 | `rough_hz` | `70.0` | modulation rate, 30..150 Hz |
 
+### `alligator`
+
+Alligator bellowing: a bout of long low bellows (glottal pulses near 30 Hz through a long tract) and the water dance on its back: drops thrown up on each crest of its ~10 Hz infrasound, landing as plinks. The infrasound itself is not rendered: it is below hearing; only what it does to the water is.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bellows` | `3` | bellows in the bout, 1..7 |
+| `gap` | `3.0` | s between bellows (a real bout leaves about 10 s) |
+| `size` | `1.0` | body scale: bigger = lower |
+| `dance` | `1.0` | 0..2 water dance (0 = on land) |
+| `seed` | `0` | variation |
+
 ### `animal`
 
 Generic animal call (Farnell generator): size, pitch contour, roughness and a vowel path.  *(module `creatures`)*
@@ -4894,6 +8573,29 @@ Generic animal call (Farnell generator): size, pitch contour, roughness and a vo
 | `roughness` | `0.3` | 0 hum .. 1 snarl |
 | `vowels` | `'A-u'` | path of Farnell vowels joined by '-': i: I E ae ^ u U @ A |
 | `dur` | `0.8` | s |
+| `seed` | `0` | variation |
+
+### `animal_bell`
+
+Bells on grazing animals: sheep, goat or cow bells (sheet-metal modes), the clapper striking twice per stride on walkers (stride rate from the animal's mass) and in sparse bursts on grazers.  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'sheep'` | sheep / goat / cow |
+| `animals` | `4` | bells |
+| `walk` | `0.5` | 0..1 share of the animals walking |
+| `dur` | `8.0` | s |
+| `seed` | `0` | variation |
+
+### `animal_motion`
+
+Animal movement: wingbeat (flaps at 4.8 M^-1/3 Hz for a bird of M kg, the band lower for bigger wings), paws_wood (a dog trotting on a wooden floor: soft pads and claw ticks, footfall rate from its mass), claws (scrabbling on a hard floor), swim (an animal paddling: strokes at its stride rate, water swish and bubbles), dive (a body of that mass entering the water).  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'wingbeat'` | wingbeat / paws_wood / claws / swim / dive |
+| `mass` | `0.0` | kg, 0 = the kind's own (wingbeat 0.4 pigeon, others 25 dog) |
+| `dur` | `2.0` | s |
 | `seed` | `0` | variation |
 
 ### `applause`
@@ -5246,6 +8948,18 @@ Bicycle bell: ding-ding, the striker catching the dome on the way out and back. 
 | `bright` | `1.0` | 0.3 dull .. 3 bright |
 | `seed` | `0` | variation |
 
+### `biome`
+
+Whole biomes as scenes: savanna, amazon, mangrove, coral_reef, pack_ice, boreal_forest, rice_paddy, oasis, high_mountain; the bed of `scene` with the catalogue's voices of that place over it (also reachable as scene kind=...).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'savanna'` | savanna / amazon / mangrove / coral_reef / pack_ice / boreal_forest / rice_paddy / oasis / high_mountain |
+| `dur` | `20.0` | s |
+| `density` | `1.0` | x event rate |
+| `loop` | `0` | 1 = seamless loop |
+| `seed` | `0` | variation |
+
 ### `bird_call`
 
 Physical syrinx: pressure-driven membrane valves into a trachea waveguide (Smyth & Smith); raven-like.  *(module `creatures`)*
@@ -5273,6 +8987,29 @@ Birds by group: rapaces (eagle scream), tropicaux (parrot squawks), echassiers (
 | param | default | meaning |
 |---|---|---|
 | `kind` | `'rapaces'` | rapaces / tropicaux / echassiers / marins |
+| `seed` | `0` | variation |
+
+### `bird_species`
+
+European game birds as syllable grammars on the syrinx: song_thrush (phrases repeated 2-4 times), skylark (continuous 2-8 kHz), great_tit (tea-cher), chaffinch (descending trill and flourish), golden_oriole (fluty), swift (scream 4 to 6.4 kHz), barn_swallow (twitter), common_buzzard (falling mew), peregrine (kak series about 9 a second), wren (loud trill).  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `species` | `'song_thrush'` | song_thrush / skylark / great_tit / chaffinch / golden_oriole / swift / barn_swallow / common_buzzard / peregrine / wren |
+| `repeats` | `1` | songs / calls in a row |
+| `tempo` | `1.0` | speed scale |
+| `pitch` | `1.0` | frequency scale |
+| `two_voice` | `0.0` | 0..1 second syrinx source |
+| `seed` | `0` | variation |
+
+### `birds`
+
+Songbirds: 'song' (varied whistled phrases), 'chirp' (sparrow chips), 'trill' (rapid repeated notes), 'coo' (dove).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `4.0` | s |
+| `species` | `'song'` | song/chirp/trill/coo |
 | `seed` | `0` | variation |
 
 ### `birdsong`
@@ -5358,6 +9095,18 @@ Blowing: bougie (short puff), ballon (puffs into a neck, the cavity falling as i
 | `size` | `1.0` | 0.7..1.5 body scale |
 | `seed` | `0` | variation |
 
+### `blowgun`
+
+A blowgun: the puff into the tube (closed at the lips: modes on c/4L) while the dart accelerates out in 2L/v, the tube ringing open as it leaves, the dart's faint whisper, its landing.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `length` | `1.8` | m of tube |
+| `speed` | `60.0` | m/s of the dart |
+| `distance` | `10.0` | m to the target (0 = none) |
+| `target` | `'wood'` | wood / flesh / armour |
+| `seed` | `0` | variation |
+
 ### `board_game`
 
 Board games: pion (a piece slid and set down), carte (a card flicked on the table), jeton (plastic chips stacked).  *(module `household`)*
@@ -5423,6 +9172,18 @@ Twanged ruler / springy bar: clamped-bar modes with the pitch dropping in the at
 | `bright` | `1.0` | 0.3 dull .. 3 all overtones |
 | `seed` | `0` | variation |
 
+### `bolas`
+
+Bolas: three weights whirled overhead (the cords' tone at each turn), released and spinning away, then wrapping a target: each weight slaps it once a turn, faster and faster as the cord shortens, and the weights knock together.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `whirl_s` | `1.5` | s whirled before the release |
+| `spin` | `3.0` | turns per second in flight |
+| `speed` | `20.0` | m/s |
+| `distance` | `15.0` | m to the target |
+| `seed` | `0` | variation |
+
 ### `bone`
 
 Bone breaking, brittle pulses close together on a short stiff body: craquement (a run of small cracks), fracture (one snap and its run), os casse humide (a fracture in wet flesh).  *(module `viscous`)*
@@ -5441,6 +9202,18 @@ A book dropped flat: the cover's soft slap, the pages, and one small rebound.  *
 |---|---|---|
 | `size` | `1.0` | book size (bigger = lower, heavier) |
 | `height` | `0.5` | 0..1 drop height / force |
+| `seed` | `0` | variation |
+
+### `boomerang`
+
+A boomerang thrown and caught: the whirr of its arms (Aeolian tone of the airfoil, swelling twice a turn), flown round a circle through the thrower, so the pitch drops going out and rises coming back; the catch.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `radius` | `12.0` | m of the flight circle |
+| `speed` | `25.0` | m/s |
+| `spin` | `10.0` | turns per second |
+| `catch` | `1` | 1 = caught (a clap of the hands) |
 | `seed` | `0` | variation |
 
 ### `bounce`
@@ -5534,6 +9307,19 @@ Breath: noise through whispered-vowel formants (Cook), in / out / pant / gasp / 
 | `dur` | `0.0` | s, 0 = from kind |
 | `seed` | `0` | variation |
 
+### `broadside`
+
+A sailing warship's black-powder broadside: the guns of one side fired one after another from bow to stern (`gunshot` kind=cannon, over the water), each at its own range, heard from a distance abeam.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `guns` | `16` | guns on the side, 2..40 |
+| `interval` | `0.4` | s between guns (0.05 = all at once) |
+| `length` | `50.0` | m of the gun deck |
+| `distance` | `300.0` | m abeam |
+| `echo` | `0.1` | 0..1 echoes off the shore |
+| `seed` | `0` | variation |
+
 ### `bubble`
 
 Watery bubble/drop.  *(module `sfx`)*
@@ -5616,6 +9402,20 @@ A bullet passing near you: the supersonic crack alone (N-wave, ground reflection
 | `place` | `'none'` | render=heard: where it is heard, none / street / forest / canyon / arena / cave / hall ... (room presets) |
 | `seed` | `0` | variation |
 
+### `bullroarer`
+
+Bullroarer (rhombe): a wooden slat whirled round on a cord. It spins about its own axis as it flies and roars at twice that spin, rising with the swing speed; the cord twists up until the slat stops and turns the other way (the roar breaks off and comes back), and the orbit sweeps it to and from the listener (Doppler, loudness).  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `orbit` | `1.5` | turns a second of the swing (0.5-4) |
+| `radius` | `1.5` | m, cord plus arm (0.5-3) |
+| `width` | `0.05` | m, slat width (0.02-0.15): narrower = higher |
+| `twist` | `1.6` | s between reversals of the spin |
+| `distance` | `3.0` | m, listener from the centre of the swing, in its plane |
+| `dur` | `6.0` | s |
+| `seed` | `0` | variation |
+
 ### `burn_flesh`
 
 Flesh burning: a sizzle with slow thick bubbles of fat under it.  *(module `viscous`)*
@@ -5693,6 +9493,15 @@ Inside an airliner: the engines through the fuselage wall, and the air-condition
 | `air` | `0.4` | 0..1 air-conditioning level |
 | `dur` | `4.0` | s |
 | `seed` | `0` | variation |
+
+### `camera`
+
+Camera shutter: first and second curtain clicks with the mirror slap, optionally the film-advance motor whirr.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `advance` | `1.0` | 0 = shutter only .. 1 = motor wind after |
+| `seed` | `8` | variation |
 
 ### `camera_shutter`
 
@@ -5789,6 +9598,15 @@ Wind on a moving car: boundary-layer roar, the A-pillar vortex tone (f = 0.2 v /
 | `dur` | `3.0` | s |
 | `seed` | `0` | variation |
 
+### `card`
+
+Playing cards: `flip` one over (snap + slap), `deal` one across the table (slide + slap), `shuffle` the deck (riffle + bridge).  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `action` | `'flip'` | flip/deal/shuffle |
+| `seed` | `17` | variation |
+
 ### `cards`
 
 Playing cards: mele (overhand shuffle, cards falling at 30-50 per second), bridge (riffle, then the deck squared), donne (dealing: flick and landing), retourne (one card flipped).  *(module `household`)*
@@ -5830,6 +9648,15 @@ Cartoon voice: speech played fast, pitch and tempo together. aigu x1.5, ecureuil
 | `text` | `'hello there'` | what it says |
 | `seed` | `0` | variation |
 
+### `cash_register`
+
+Mechanical cash register: heavy key clunks, the crank ratchet, the bell ring and the drawer sliding out (ka-ching).  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bell` | `1.0` | 0..1 bell level |
+| `seed` | `13` | variation |
+
 ### `casing`
 
 Spent shell casings (or coins, small brass) bouncing on a hard floor.  *(module `foley`)*
@@ -5865,6 +9692,16 @@ The spent case of a film or a game, from its physics: modes of the shell wall ea
 | `wobble` | `True` | true = one case in five ends as a spinning disc instead of rolling |
 | `air` | `0.25` | gain of the air column |
 | `wall_scale` | `1.0` | wall thickness scale: the ring's pitch follows (5.56: 5-7 kHz) |
+| `seed` | `0` | variation |
+
+### `cat_voice`
+
+Cat sounds absent elsewhere: spit (sharp hiss burst with a pop), kitten (short high mew), fight (rough rising yowl with hisses).  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'spit'` | spit / kitten / fight |
+| `dur` | `2.5` | s (fight) |
 | `seed` | `0` | variation |
 
 ### `catapult`
@@ -5919,6 +9756,15 @@ Wind over an opening (window gap, bottle mouth, wheel well, slot): Rossiter tone
 | `dur` | `2.0` | s |
 | `seed` | `0` | variation |
 
+### `caw`
+
+Crow / raven caw: hoarse, nasal 'kaah' calls.  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `caws` | `3` | how many |
+| `seed` | `0` | variation |
+
 ### `chain`
 
 A chain moved by a body: link contacts fired at a rate that follows the momentum, then settling.  *(module `foley`)*
@@ -5959,6 +9805,15 @@ Chaotic map heard as audio (logistic, Henon, Lorenz, Latoocarfian, cusp, gingerb
 | `b` | `None` | second map parameter (None = default) |
 | `dur` | `1.0` | s |
 
+### `charge`
+
+Energy charge-up: a whine climbing in pitch with faster and faster pulsing and growing electric crackle.  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `1.5` | s |
+| `seed` | `0` | variation |
+
 ### `charge_up`
 
 Weapon / ability charging: a tone climbing with a tremolo that speeds up until it is ready.  *(module `foley`)*
@@ -5989,6 +9844,29 @@ Chickens: caquet (buk-buk-buk-bukAAK), poule (low contented croon), poussin (ris
 | `kind` | `'caquet'` | caquet / poule / poussin |
 | `seed` | `0` | variation |
 
+### `chime_clock`
+
+Chiming clocks: westminster (the five changes of the Westminster quarters on four bells, the hour struck on a fifth), cuckoo (door, a high and a low stopped pipe per call, one call an hour, a gong wire and the ticking), grandfather (seconds pendulum, Westminster on rods, the hour on a coiled gong).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'westminster'` | westminster / cuckoo / grandfather |
+| `hour` | `3` | hours struck, 0..12 |
+| `quarter` | `4` | westminster, grandfather: 1 / 2 / 3 / 4 (4 = the hour) |
+| `bells` | `'tubular_bell'` | westminster: tubular_bell (rods, a hall clock) / church_bell (a tower) |
+| `beat` | `0.0` | s between chime notes (0 = 0.6, 1.0 for church bells) |
+| `seed` | `0` | variation |
+
+### `chips`
+
+Poker chips: `stack` = chips dropped one by one onto a stack (clay clacks), `toss` = a handful thrown onto the felt.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `action` | `'stack'` | stack/toss |
+| `count` | `6` | chips |
+| `seed` | `18` | variation |
+
 ### `chirp`
 
 Solid-state sound-board sweep (80s pinball/arcade): pitch sweep with warble, stepped pitch, DAC grit.  *(module `pinball`)*
@@ -6013,6 +9891,16 @@ Cicada: noise-FM click train through timbal resonances with 12 Hz pulsing (Farne
 | `rate` | `120.0` | click rate Hz |
 | `tone` | `0.85` | resonance scale (1 = 5-8 kHz as in the patch; lower = larger insect) |
 | `dur` | `3.0` | s |
+| `seed` | `0` | variation |
+
+### `city_machine`
+
+Street and site machines: parking_meter (keypad beeps, coins, the ticket printer and cutter), vending_machine (beeps, the spiral motor, the can falling 0.75 m into the bin), turnstile (validator beep, latch, ratchet clicks over 120 degrees, end stop), concrete_mixer (truck drum at 12 rpm: the aggregate surging twice a turn over the diesel), crane (hoist: warning horn, motor ramp, the rope humming over the sheaves, the steel creaking), garbage_truck (bin lifted, shaken twice, the compactor crushing), street_sweeper (gutter brooms at 100 rpm, vacuum fan, water spray, diesel).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'parking_meter'` | parking_meter / vending_machine / turnstile / concrete_mixer / crane / garbage_truck / street_sweeper |
+| `dur` | `0.0` | s (0 = the kind's own) |
 | `seed` | `0` | variation |
 
 ### `clang`
@@ -6088,6 +9976,16 @@ Clockwork tick-tock: escapement micro-clicks in a resonant case, from a wristwat
 | `chime` | `0` | bell strokes struck at the start (0 = none) |
 | `seed` | `0` | variation |
 
+### `clock_tick`
+
+Mechanical clock: the escapement's tick-tock (brass click over a small wooden case).  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `rate` | `1.0` | ticks per second |
+| `dur` | `3.0` | s |
+| `seed` | `9` | variation |
+
 ### `cloth`
 
 Cloth: rustle of a moving garment, a tear, or a flag/cape flapping.  *(module `foley`)*
@@ -6157,6 +10055,16 @@ A structure coming down: a train of falls, breaking, the mass settling, dust run
 | `material` | `'stone'` | stone/wood/ceramic/glass/concrete |
 | `seed` | `0` | variation |
 
+### `combustion`
+
+Fire leftovers (see also `fire`, `flame`, `explosion`): embers (no flame: cooling ticks thinning as e^(-t / tau), rare pops, coal hiss), gas_explosion (a deflagration, not a detonation: no crack, a slow whump rising over R / (sigma S_u) as the burnt volume grows, then the fireball roar), wood_stove (cast-iron door opened, a log in, door shut; the draught roar on the flue's quarter-wave c(T) / 4L, the iron ticking as it warms).  *(module `industry_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'embers'` | embers / gas_explosion / wood_stove |
+| `dur` | `0.0` | s (0 = the kind's own: 10, explosion 4) |
+| `seed` | `0` | variation |
+
 ### `complex_osc`
 
 Two cross-modulated sines (West-Coast complex oscillator): each one modulates the other's frequency, phase and amplitude; folded or wrapped output.  *(module `dsp`)*
@@ -6174,6 +10082,16 @@ Two cross-modulated sines (West-Coast complex oscillator): each one modulates th
 | `ring2` | `1.0` | the reverse |
 | `out` | `'fold'` | fold (+-0.8) / wrap (+-0.9) |
 | `preset` | `'none'` | none / olarte (fm1 0.143219, fm2 0.2345, pm1 0.013, pm2 0.081, ring 0.1997) |
+
+### `computer`
+
+Old mainframe / sci-fi computer thinking: random rounded bleeps, relay ticks and fan hum (seeded).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `2.0` | s |
+| `density` | `10.0` | bleeps per second |
+| `seed` | `0` | variation |
 
 ### `conveyor`
 
@@ -6280,6 +10198,17 @@ Cricket chirps; chirp rate follows temperature (Dolbear's law).  *(module `creat
 | `rate` | `0.0` | chirps per second, 0 = from temp |
 | `bright` | `0.5` | 0..1 level of the 9 kHz 2nd harmonic (1 = Farnell) |
 | `dur` | `3.0` | s |
+| `seed` | `0` | variation |
+
+### `crickets`
+
+Night crickets: several chirping at their own rate and pitch, the far ones softer (loopable).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `4.0` | s |
+| `count` | `4` | crickets |
+| `freq` | `2900` | Hz of the nearest (real ones 2.5-5 kHz; kept low so it never stings) |
 | `seed` | `0` | variation |
 
 ### `crossbow`
@@ -6540,6 +10469,20 @@ A tower bell heard from far away: one toll carried through the air and returned 
 | `seed` | `0` | strike position and noise |
 | `diameter` | `0.0` | lip diameter in metres of a cast bronze bell: sets the nominal and overrides `size` (0 = use size) |
 
+### `dog`
+
+Dog sounds: bark by context (aggressive = low, harsh, fast; playful = mid; fearful and alone = high, tonal, slow), growl, whine, howl, panting, lapping water.  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'bark'` | bark / growl / whine / howl / pant / lap |
+| `context` | `'aggressive'` | aggressive / playful / fearful / alone (bark) |
+| `size` | `'medium'` | small / medium / large |
+| `count` | `0` | barks, 0 = the context's own |
+| `dur` | `2.0` | s (whine, howl, pant, lap) |
+| `rate` | `0.0` | pant / lap events per second, 0 = 4 / 3.5 |
+| `seed` | `0` | variation |
+
 ### `donkey`
 
 Donkey bray: hee on the breath in, haw on the breath out, one source only (no second voice in a donkey).  *(module `fauna`)*
@@ -6571,6 +10514,17 @@ Doors: donjon (bolt and chain, long creak, heavy shut), garage (motor, chain, ro
 | `weight` | `-1.0` | 0 light .. 1 heavy (-1 = the kind's own) |
 | `dur` | `4.0` | tournante: s |
 | `seed` | `0` | variation |
+
+### `doorbell`
+
+Ding-dong door chime: a soft solenoid plunger striking two tuned chime bars.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `high` | `'E5'` | first (ding) note or Hz |
+| `low` | `'C5'` | second (dong) note or Hz |
+| `gap` | `0.55` | s between them |
+| `seed` | `15` | variation |
 
 ### `drain`
 
@@ -6932,6 +10886,19 @@ Excavator: idle (big diesel at working speed, the pump over it), tracks (slow cr
 | `dur` | `4.0` | s |
 | `seed` | `0` | variation |
 
+### `exotic_bird`
+
+Named birds beyond the European set, mostly syllable grammars on the FM syrinx: parrot (squawks, then crude imitated words), cockatoo (screech), toucan (croaks ~3 a second), hummingbird (wing hum at the 50 Hz wingbeat and 6-7 kHz chips), peacock (may-AW), flamingo (honks), penguin (bray on two syrinx sources), albatross, pelican (low grunts), crane (bugle), pheasant (crow, then a wing whirr), partridge (kirr-ik), quail (wet-my-lips), turtle_dove (purr), eagle (chittering whistles), kookaburra (laugh), loon (wail), loon_tremolo, stork (bill clattering), vulture (hiss and grunts), lyrebird (medley of other catalog sounds).  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `species` | `'kookaburra'` | parrot / cockatoo / toucan / hummingbird / peacock / flamingo / penguin / albatross / pelican / crane / pheasant / partridge / quail / turtle_dove / eagle / kookaburra / loon / loon_tremolo / stork / vulture / lyrebird |
+| `repeats` | `1` | songs / calls in a row |
+| `tempo` | `1.0` | speed scale |
+| `pitch` | `1.0` | frequency scale |
+| `text` | `'hello'` | parrot: the words it imitates ('' = squawks only) |
+| `seed` | `0` | variation |
+
 ### `explosion`
 
 Physical blast: Friedlander shock sized by charge and distance, low-frequency expansion, debris and distance propagation.  *(module `sfx`)*
@@ -7253,6 +11220,18 @@ Plants handled or walked through, no wind: herbe (fine hiss), feuilles (papery r
 | `wind` | `0.0` | m/s of wind in the canopy: 0 = none (the kind alone); above, a canopy rustle whose level goes as U^3 (dipole noise, power U^6) and whose band rises with U |
 | `leaf` | `'green'` | green (supple, the rustle stays under 3-4 kHz) / dry (stiff, crackling, up to 9 kHz) leaves of the canopy |
 
+### `footfall`
+
+Footsteps on a surface: concrete (hard shoe), wood (hollow boards), grass, gravel, snow (squeaky crunch), metal (grate), water (splash), sand.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `surface` | `'concrete'` | concrete/wood/grass/gravel/snow/metal/water/sand |
+| `steps` | `1` | steps in a walk (alternating feet) |
+| `pace` | `0.55` | s between steps |
+| `weight` | `0.5` | 0 = light / barefoot-ish .. 1 = heavy boots |
+| `seed` | `27` | variation (each step also varies) |
+
 ### `footstep`
 
 Physically driven footstep; compatibility `tone` selects hard-floor resonance.  *(module `sfx`)*
@@ -7289,6 +11268,18 @@ Footstep sequence on any of the 24 grounds: every step re-synthesised from a GRF
 | `species` | `''` | '' / horse / mouse / dog: trot / gallop at `speed` m/s with the measured stride rate of that animal (a + b v), when pace is 0 |
 | `seed` | `0` | variation |
 
+### `footwear`
+
+Footwear and mobility aids: slippers (soft felt sole, scuffed), flip_flops (heel strike, then the sole slapping back as the heel rises), roller_skates (wheels rolling, two clicks per sidewalk joint, pushes), crutches (two rubber tips, the swing, one foot), wheelchair (big wheels, a caster ticking once a turn, hands on the push rims), stilts (wooden pegs, slow and heavy, straps creaking).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'slippers'` | slippers / flip_flops / roller_skates / crutches / wheelchair / stilts |
+| `steps` | `6` | steps, pushes or crutch cycles |
+| `speed` | `0.0` | m/s for roller_skates and wheelchair (0 = 3.0 and 1.0) |
+| `ground` | `'wood'` | a ground of `footsteps` (wood, concrete, stone, marble, gravel...) |
+| `seed` | `0` | variation |
+
 ### `force_field`
 
 Energy barrier hum: a beating mains-like buzz with a slow comb shimmer.  *(module `foley`)*
@@ -7312,6 +11303,15 @@ What a turbo or a blower adds to an engine: the spool, the blow-off valve, compr
 | `cylinders` | `4` | wastegate: sets the pulse rate |
 | `bov` | `'atmo'` | bov: atmo (vents out, loud) / recirc (back into the intake, quiet) |
 | `ratio` | `2.1` | roots: blower to crank |
+| `dur` | `3.0` | s |
+| `seed` | `0` | variation |
+
+### `forcefield`
+
+Force field / energy barrier hum: mains buzz, slowly beating tones, a shimmering band and stray sparks (loopable).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
 | `dur` | `3.0` | s |
 | `seed` | `0` | variation |
 
@@ -7368,6 +11368,22 @@ Furniture: chaise_qui_racle (chair legs dragged on a floor, chattering), canape 
 | param | default | meaning |
 |---|---|---|
 | `kind` | `'chaise_qui_racle'` | chaise_qui_racle / canape / armoire |
+| `seed` | `0` | variation |
+
+### `gaming`
+
+Console and PC gaming sounds: button (rubber dome press and release), trigger (travel and stop), rumble (two eccentric-mass motors, ~35 and ~90 Hz), cartridge (slide, thunk, contact click), power_on (relay and a generic rising chime), disc_spin (CD/DVD spin-up whine), tray (drive tray motor), floppy (head stepping then reading).  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'button'` | button / trigger / rumble / cartridge / power_on / disc_spin / tray / floppy |
+| `heavy` | `35.0` | rumble: big motor Hz (20-50) |
+| `light` | `90.0` | rumble: small motor Hz (60-100) |
+| `rpm` | `8000.0` | disc_spin: final speed (rpm), its fundamental is rpm / 60 |
+| `steps` | `24` | floppy: head steps |
+| `step_ms` | `3.0` | floppy: ms per step |
+| `read` | `0.6` | floppy: s of reading after the seek |
+| `dur` | `1.2` | s (rumble, disc_spin) |
 | `seed` | `0` | variation |
 
 ### `garden_machine`
@@ -7489,6 +11505,15 @@ A glacier calving: deep crack and rumble of the iceberg, the huge splash, then t
 | `pulse` | `0.0` | 0..1: level of the 15-20 kHz pulse that opens every melt bubble before it rings at 1-3 kHz |
 | `mode` | `''` |  / typical / sliding / submarine: '' the original block; else the rumble gets that detachment's spectrum (peak 35 / 50 Hz, falling 17 / 24 / 32 dB per kHz); sliding adds contacts with the cliff, submarine surfaces late with a weaker splash |
 | `plume` | `0.0` | 0..2: level of the bubble plume that rings at about 100 Hz after the block is under (Minnaert law of a cloud, rising 8.5 % as it decays; lower for a bigger block) |
+
+### `glass_break`
+
+Glass breaking: an impact crack, a burst of shards ringing, then smaller pieces landing and tinkling.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `0.5` | 0 = small glass / bottle .. 1 = big window pane |
+| `seed` | `1` | variation |
 
 ### `glass_pane`
 
@@ -7782,6 +11807,19 @@ Hard disk: spindle at rpm / 60 (120 Hz at 7200 rpm), its bearing whine, and the 
 | `dur` | `2.0` | s |
 | `seed` | `0` | variation |
 
+### `harpoon`
+
+A harpoon: gun (a band speargun: the trigger, the rubbers' twang, the shaft out) or hand (a grunt and the throw); the line hissing off until it runs out (snapping taut) or the shaft lands: in the water, in flesh or in wood.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'gun'` | gun / hand |
+| `speed` | `0.0` | m/s, 0 = the kind's (gun 30, hand 15) |
+| `line` | `12.0` | m of line |
+| `distance` | `8.0` | m to the target |
+| `target` | `'water'` | water / flesh / wood |
+| `seed` | `0` | variation |
+
 ### `harrier`
 
 Jet engine (Klang procedural port of the Harrier): turbine whine of five partials that follow the engine speed, an overdriven low-noise burn, and wind at speed and height.  *(module `klang`)*
@@ -7824,6 +11862,19 @@ Physical rotor helicopter: main rotor, tail rotor, turbine and blade-vortex slap
 | `fuselage` | `0.0` | 0..1 airframe modes 120-400 Hz driven by the rotor |
 | `box` | `0.0` | 0..1 main gearbox whine (mesh 250 Hz) |
 | `partials` | `0.0` | 0..1 turbine partials x1, x2.81, x9.41 of the shaft rate |
+| `seed` | `0` | variation |
+
+### `herd_bells`
+
+Herd bells (sonnailles): a flock or herd grazing, every animal with its own bell at its own pitch and distance; grazing heads swing the clappers at random, walking animals ring with each step.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `bells` | `12` | animals with a bell |
+| `dur` | `10.0` | s |
+| `activity` | `0.4` | head movements per second of a grazing animal |
+| `walking` | `0.2` | 0..1 share of animals walking |
+| `spread` | `60.0` | m: the herd is spread up to this distance |
 | `seed` | `0` | variation |
 
 ### `hiccup`
@@ -7886,6 +11937,20 @@ Horse calls: hennissement (two sources: cords near 399 Hz, laryngeal whistle nea
 | `valence` | `0.0` | hennissement: -1 distress (longer, starts higher) .. 1 glad |
 | `seed` | `0` | variation |
 
+### `horse_bells`
+
+Horse harness bells: a strap of crotal (sleigh) bells, each pellet thrown about at every hoof beat of a trot or gallop, with the hooves themselves at `hooves`.  *(module `world_percussion2`)*
+
+| param | default | meaning |
+|---|---|---|
+| `gait` | `'trot'` | trot/gallop |
+| `pace` | `0.0` | footfalls per minute (0 = the gait's own) |
+| `steps` | `16` | hoof beats |
+| `bells` | `12` | bells on the strap |
+| `hooves` | `0.5` | 0..1 level of the hoof beats |
+| `ground` | `'cobblestone'` | ground of the hooves (footsteps grounds) |
+| `seed` | `0` | variation |
+
 ### `howitzer`
 
 A 155 mm howitzer: muzzle blast rolling through a long barrel, the shell's crack ahead of it when it flies your way.  *(module `ordnance`)*
@@ -7918,6 +11983,18 @@ Hummer, the corrugated tube whirled overhead: spin faster and it jumps up the tu
 | `spin2` | `None` | turns a second at the end |
 | `length` | `0.8` | m |
 | `dur` | `5.0` | s |
+| `seed` | `0` | variation |
+
+### `humming_top`
+
+Humming top (toupie ronflante): a hollow tin top pumped to spin; the air rushing past its slots blows the body's cavity like a bottle, a hum that swells and fades and drifts down as the top slows, wavering with each turn, until it stops.  *(module `odd_percussion`)*
+
+| param | default | meaning |
+|---|---|---|
+| `radius` | `0.06` | m, body radius (0.03-0.12): smaller = higher |
+| `slots` | `2` | slots round the body (1-8) |
+| `spin` | `14.0` | turns a second when pumped (4-30) |
+| `dur` | `8.0` | s until it stops |
 | `seed` | `0` | variation |
 
 ### `hvac`
@@ -8110,6 +12187,40 @@ Heavy industry: presse (flywheel, one stamp per stroke), marteau-pilon (power ha
 | `dur` | `5.0` | s |
 | `seed` | `0` | variation |
 
+### `industry`
+
+Old industry (see also `industrial`, `power_tool`, `pump`): foundry (furnace burner and blower, the ladle pour: stream, sizzle and spatter lasting mass / flow), band_sawmill / circular_sawmill (tooth passing at v / pitch or rpm x teeth / 60, dropping 8 % in the log, the teeth biting, carriage), platen_press (clack per impression) / rotary_press (cylinder gear mesh, folder knife per copy, the web), loom (beat-up, picking stick, shuttle landing width / speed later), watermill / windmill (buckets or sails, wooden cogs at teeth x rpm / 60, millstones and the hopper shoe), hand_pump (iron pivot creak, valve clacks, dry strokes, then a gush per stroke).  *(module `industry_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'foundry'` | foundry / band_sawmill / circular_sawmill / platen_press / rotary_press / loom / watermill / windmill / hand_pump |
+| `rate` | `0.0` | presses: impressions or copies per hour; loom: picks / min; mills: wheel or sail rpm; pump: strokes / min (0 = own) |
+| `dur` | `8.0` | s |
+| `seed` | `0` | variation |
+
+### `insect`
+
+Buzzing insect wandering around the listener: 'bee', 'fly' or 'mosquito' (wingbeat buzz with distance and Doppler).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `3.0` | s |
+| `kind` | `'bee'` | bee/fly/mosquito |
+| `seed` | `0` | variation |
+
+### `insect_species`
+
+Insects: wasp (160 Hz wings), hornet (110 Hz, lower body band), bumblebee (180 Hz), locust (flight: 19 Hz wingbeat thrum and a crackle on each downstroke, `count` of them), dragonfly (two wing pairs at 30 Hz, a dry whirr), beetle (70 Hz drone), termites (soldiers drumming bursts at 25 knocks a second, wood crunching), ant_colony (rustle of feet and stridulation chirps), cicada (by species: timbal pulse rate through a resonance), hive (colony hum of fanning bees with queen piping).  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'bumblebee'` | wasp / hornet / bumblebee / locust / dragonfly / beetle / termites / ant_colony / cicada / hive |
+| `species` | `'green_grocer'` | cicada: green_grocer / okanagana / periodical / dog_day / mediterranean |
+| `count` | `1` | locust: insects in flight; hive / termites / ants: x density |
+| `proximity` | `0.7` | wasp / hornet / bumblebee / beetle: 0 far .. 1 at the ear |
+| `dur` | `3.0` | s |
+| `seed` | `0` | variation |
+
 ### `interaction`
 
 Rubbing, scratching or rolling, and anything between: one impact-train model (Conan) morphing on a circle, driving any body.  *(module `contact`)*
@@ -8223,6 +12334,50 @@ Jet ski: 3-cylinder 4-stroke, 175 Hz at 7000 rpm; 3-blade impeller, 350 Hz; the 
 | `dur` | `4.0` | s |
 | `seed` | `0` | variation |
 
+### `jfxr`
+
+The jfxr engine (physical units: s, Hz, %, ms) with its seeded preset generators: pickup, laser, explosion, powerup, hit, jump, blip.  *(module `mix_tools`)*
+
+| param | default | meaning |
+|---|---|---|
+| `preset` | `'pickup'` | pickup/laser/explosion/powerup/hit/jump/blip/none (aliases coin, shoot, hurt, select): jfxr's seeded generator |
+| `seed` | `0` | preset draw and mutation |
+| `mutate` | `0` | rounds of jfxr's mutation after the preset |
+| `wave` | `None` | sine/triangle/sawtooth/square/tangent/whistle/breaker/whitenoise/pinknoise/brownnoise (default: the preset's) |
+| `interpolate_noise` | `None` | noise waves: linear between noise samples |
+| `level` | `0.8` | peak level of the result |
+| `max_dur` | `3.0` | s: longest sound, cut with a fade |
+| `soften` | `1.0` | 0 = raw .. 1 = top end rounded (12 dB/oct low-pass at 4 kHz) |
+| `attack` | `None` | s to full volume; default 0 or the preset's |
+| `sustain` | `None` | s held at full volume; default 0 or the preset's |
+| `punch` | `None` | % extra volume at the start of the sustain, fading out; default 0 or the preset's |
+| `decay` | `None` | s fade to silence; default 0 or the preset's |
+| `tremolo_depth` | `None` | % volume wobble; default 0 or the preset's |
+| `tremolo_freq` | `None` | Hz of the volume wobble; default 10 or the preset's |
+| `freq` | `None` | Hz start pitch; default 500 or the preset's |
+| `freq_sweep` | `None` | Hz added linearly over each repeat cycle; default 0 or the preset's |
+| `freq_delta_sweep` | `None` | Hz added quadratically; default 0 or the preset's |
+| `repeat` | `None` | Hz the pitch cycle restarts (0 = once); default 0 or the preset's |
+| `jump1_onset` | `None` | % of the cycle where jump 1 happens; default 33 or the preset's |
+| `jump1` | `None` | % pitch jump 1; default 0 or the preset's |
+| `jump2_onset` | `None` | % of the cycle where jump 2 happens; default 66 or the preset's |
+| `jump2` | `None` | % pitch jump 2; default 0 or the preset's |
+| `harmonics` | `None` | overtones added 0..5; default 0 or the preset's |
+| `harmonics_falloff` | `None` | each overtone this fraction of the previous; default 0.5 or the preset's |
+| `vibrato_depth` | `None` | Hz pitch wobble; default 0 or the preset's |
+| `vibrato_freq` | `None` | Hz of the pitch wobble; default 10 or the preset's |
+| `duty` | `None` | square: % of the cycle high; default 50 or the preset's |
+| `duty_sweep` | `None` | square: % duty change per cycle; default 0 or the preset's |
+| `flanger` | `None` | ms of the self-delay mixed in; default 0 or the preset's |
+| `flanger_sweep` | `None` | ms delay change over the sound; default 0 or the preset's |
+| `bit_crush` | `None` | bits per sample 1..16; default 16 or the preset's |
+| `bit_crush_sweep` | `None` | bits change over the sound; default 0 or the preset's |
+| `lowpass` | `None` | Hz one-pole low-pass (22050 = off); default 22050 or the preset's |
+| `lowpass_sweep` | `None` | Hz low-pass change over the sound; default 0 or the preset's |
+| `highpass` | `None` | Hz one-pole high-pass (0 = off); default 0 or the preset's |
+| `highpass_sweep` | `None` | Hz high-pass change over the sound; default 0 or the preset's |
+| `compression` | `None` | sample magnitude power (<1 lifts the quiet parts); default 1 or the preset's |
+
 ### `jump`
 
 Platformer jump (rising sweep).  *(module `sfx`)*
@@ -8258,6 +12413,15 @@ Whistling kettle: hole tone of the two-plate whistle, a Helmholtz note at low st
 | `rumble` | `0.3` | 0..1 boiling water underneath |
 | `seed` | `0` | variation |
 
+### `keyboard`
+
+Computer key press: plastic keycap clack, bottom-out thock and the lighter key-up click.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `key` | `'normal'` | normal/space/enter |
+| `seed` | `6` | variation (each seed is a slightly different key) |
+
 ### `keyboard_typing`
 
 Typing on a computer keyboard: plastic key clicks with bottom-out and release, human timing, the odd space bar.  *(module `foley`)*
@@ -8287,6 +12451,17 @@ Kiss: suction through the lips, then the seal breaking in 1-5 ms. bise, smack, d
 |---|---|---|
 | `kind` | `'bise'` | bise / smack / double |
 | `seal` | `0.0` | seal rupture in ms, 1..5; 0 = from kind |
+| `seed` | `0` | variation |
+
+### `kitchen`
+
+Kitchen and laundry machines the `appliance` family leaves out: spin (washing machine spin-up to 1200 rpm: motor whine, drum imbalance, the cabinet rattling through its resonance), fridge_door (seal letting go, bottles, the door shut and sucked tight), espresso (vibratory pump buzzing at the mains, the cup filling, the steam wand in milk), toaster (lever down, element ticks, the pop), fryer (basket in hot oil, the sizzle dying as the food dries), pressure_cooker (weighted valve rocking and hissing).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'spin'` | spin / fridge_door / espresso / toaster / fryer / pressure_cooker |
+| `mains` | `50.0` | Hz: 50 / 60 |
+| `dur` | `0.0` | s (0 = the kind's own: 12, 4, 14, 6, 10, 8) |
 | `seed` | `0` | variation |
 
 ### `klang_car`
@@ -8524,6 +12699,20 @@ Lightning strike: close crack (electric snap), then multi-layer thunder.  *(modu
 | `model` | `0` | thunder: 0 layered patch, 1 the tortuous channel of N-waves |
 | `precursor` | `0.0` | 0..1 crackle of discharges in the 0.3 s before the strike |
 
+### `lizard`
+
+Lizards: scurry (a sprint over leaves, sand or rock, two footfalls per stride, in dashes and pauses), hiss (a small lizard's sharp exhale), tokay (the tokay gecko: a chuckling rattle, then 'to-kay' calls 1.2 s apart, fading), iguana_hiss (a long forced exhale), iguana_tail (the tail whipped through the air, the slap on its target).  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'scurry'` | scurry / hiss / tokay / iguana_hiss / iguana_tail |
+| `ground` | `'leaves'` | scurry: leaves / sand / rock |
+| `stride` | `12.0` | scurry: strides per second |
+| `calls` | `6` | tokay: to-kay calls, 2..12 |
+| `dur` | `3.0` | scurry: s |
+| `target` | `'flesh'` | iguana_tail: flesh / wood |
+| `seed` | `0` | variation |
+
 ### `lock`
 
 Locks: cadenas (shackle snapping into a padlock), loquet (thumb latch falling), clef (key in, pins, turn, bolt), verrou (slide bolt), combinaison (dial clicks, then the shackle).  *(module `household`)*
@@ -8531,6 +12720,18 @@ Locks: cadenas (shackle snapping into a padlock), loquet (thumb latch falling), 
 | param | default | meaning |
 |---|---|---|
 | `kind` | `'clef'` | cadenas / loquet / clef / verrou / combinaison |
+| `seed` | `0` | variation |
+
+### `lpc_speech`
+
+Talking toy (Speak & Spell style): the speech synthesizer re-coded as 40 frames/s of 10-pole LPC at 8 kHz with chirp pulses, coarse quantisation, 8-bit output and a small speaker.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `text` | `'spell'` | what it says |
+| `pitch` | `110.0` | Hz of the voice |
+| `rate` | `0.9` | speaking speed |
+| `lang` | `'en'` | speech language |
 | `seed` | `0` | variation |
 
 ### `lpg_ping`
@@ -8609,6 +12810,31 @@ Mammal call: glottal pulses with a ladder of nonlinear complexity (shimmer, subh
 | `formants` | `0.8` | 0 dry source .. 1 all tract |
 | `seed` | `0` | variation |
 
+### `mammal_species`
+
+Mammals on the glottal call: camel (gurgling grunt), llama (closed-mouth hum), zebra (kwa-ha bray-bark), giraffe (night hum, F0 ~92 Hz, the audible part only: no infrasound), rhinoceros (snort and grunt), hippo (wheeze then honks, wet and dry), kangaroo (clucks), koala (bellow, F0 ~27 Hz through a 22 cm tract), panda (bleat), cheetah (bird-like chirps), leopard (sawing strokes), jackal (rising wails), fox (vixen scream, 0.32-1.21 kHz), bison (rut bellow), moose (cow moan), elk (bugle: a 1-1.8 kHz whistle over a 150 Hz roar), marmot (alarm whistle), rabbit (distress scream), rabbit_thump (hind-foot thumps), hedgehog (snuffling).  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `species` | `'giraffe'` | camel / llama / zebra / giraffe / rhinoceros / hippo / kangaroo / koala / panda / cheetah / leopard / jackal / fox / bison / moose / elk / marmot / rabbit / rabbit_thump / hedgehog |
+| `calls` | `0` | calls / strokes, 0 = the species' own |
+| `seed` | `0` | variation |
+
+### `marine`
+
+Marine life: seal (underwater knocks peaking at 1.1 kHz, then a roar), sea_lion (barks), walrus (knocks 1.2 s apart, then a bell tone), orca (pulsed call ~0.8-1.2 kHz repetition, then a whistle), sperm_whale (click train: each click several pulses spaced by the inter-pulse interval that the head length sets), snapping_shrimp (reef crackle, snaps peaking at 2-5 kHz), fish_grunt (drumming muscle on the swim bladder: the muscle rate is the pitch), fish_drum (knock series), sea_urchin (teeth grazing, test resonance 50 / diameter), fish_school (swishes as the school turns).  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'sperm_whale'` | seal / sea_lion / walrus / orca / sperm_whale / snapping_shrimp / fish_grunt / fish_drum / sea_urchin / fish_school |
+| `length` | `12.0` | sperm_whale: total length m (8-16), sets the inter-pulse interval |
+| `rate` | `0.0` | events per second, 0 = the kind's own (sperm_whale 1.17 male, shrimp 400 snaps) |
+| `muscle` | `150.0` | fish_grunt / fish_drum: drumming muscle Hz (100-250) |
+| `diameter` | `0.06` | sea_urchin: test diameter m |
+| `count` | `20` | fish_school: fish |
+| `dur` | `4.0` | s |
+| `seed` | `0` | variation |
+
 ### `match`
 
 Striking a match: scrape on the strip, flare of ignition, then a small flame.  *(module `matter`)*
@@ -8630,6 +12856,18 @@ Hospital machines: EKG (one beep per heartbeat), respirateur (piston, breath in 
 | `freq` | `880.0` | Hz of the beep, 150..1000 |
 | `rate` | `-1.0` | beats or breaths per minute (-1 = the kind's own) |
 | `dur` | `5.0` | s |
+| `seed` | `0` | variation |
+
+### `medical_device`
+
+Hospital imaging and emergency machines (see also `medical`): mri (gradient-coil knocking and buzzing by sequence: spin_echo knocks once a TR, gradient_echo buzzes at 1 / TR, epi sings at 1 / (2 echo spacing), diffusion thumps; helium cold head), ct_scanner (gantry spin-up, the whir pulsing once a turn, rotating-anode whine, spin-down), ultrasound (Doppler audio at 2 f0 v cos / c over the heartbeat, cooling fan, keys), defibrillator (charge whine rising as sqrt(t), ready tones, "stand clear", the shock and the body's jolt).  *(module `industry_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'mri'` | mri / ct_scanner / ultrasound / defibrillator |
+| `sequence` | `'spin_echo'` | mri: spin_echo / gradient_echo / epi / diffusion |
+| `rate` | `0.0` | mri: repetitions per second (1 / TR); ultrasound: heart beats per minute (0 = the kind's own) |
+| `dur` | `0.0` | s (0 = the kind's own: 6, defibrillator 12) |
 | `seed` | `0` | variation |
 
 ### `melee`
@@ -8676,6 +12914,31 @@ Struck steel plate with free edges (Kirchhoff plate, finite differences): clang 
 | `vel` | `0.8` | strike strength 0..1 (harder = shorter contact, brighter) |
 | `bright` | `0.5` | 0..1 output lowpass 1.5 kHz .. 12 kHz |
 | `quality` | `1.0` | 0.25..3 internal sample rate / grid size |
+
+### `meteor`
+
+A meteor: electrophonic (the crackle and sizzle some hear at the same moment as the light: radio turned to sound near the listener), hiss (DESIGNED: the film convention of a hypersonic tear; no sound travels that fast to the ground), boom (the line blast at the ground, its period from size, speed and altitude), bolide (all three; the boom only when the body is 5 cm or more and comes below 60 km).  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'bolide'` | electrophonic / hiss / boom / bolide |
+| `diameter` | `0.3` | m |
+| `speed` | `20000.0` | m/s |
+| `altitude` | `30000.0` | m of the boom's source |
+| `flight` | `3.0` | s of light |
+| `gap` | `2.0` | bolide: s from the light to the boom; -1 = the real altitude / c (about 90 s at 30 km) |
+| `seed` | `0` | variation |
+
+### `meteorite_impact`
+
+A meteorite landing at a distance, by mass and speed: below 2 km/s a thud into the ground; faster, the impact behaves as an explosion of the same energy (0.5 m v^2 in TNT). Then the crater's ejecta pattering down over sqrt(2 D / g) s, D = 0.019 E^0.29.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `mass` | `100.0` | kg |
+| `speed` | `3000.0` | m/s at the ground (small stones arrive at 100-300 m/s, slowed by the air) |
+| `distance` | `500.0` | m |
+| `seed` | `0` | variation |
 
 ### `mic_feedback`
 
@@ -8964,6 +13227,18 @@ Neon / fluorescent tube: bright mains buzz that flickers, with a small tick each
 | `flicker` | `0.5` | 0 steady .. 1 failing tube |
 | `seed` | `0` | variation |
 
+### `night_chorus`
+
+Night choruses: tropical (coquis, tree frogs, peepers and croakers together), coqui (two-note co-kee, 1.15 then 1.9-2.3 kHz), tree_frog (calls of ~120 Hz pulses on 2.3 kHz, 3.5 a second), toad (a long trill, pulse rate 2 x degC), nightjar (churring that switches between 28 and 40 pulses a second).  *(module `wildlife`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'tropical'` | tropical / coqui / tree_frog / toad / nightjar |
+| `frogs` | `6` | singers |
+| `temp` | `20.0` | degC: toad trill pulse rate |
+| `dur` | `8.0` | s |
+| `seed` | `0` | variation |
+
 ### `night_insects`
 
 Night insect bed: gated crickets, Farnell 'critters' and 'chirper' (loop it with "loop": true).  *(module `creatures`)*
@@ -9010,6 +13285,17 @@ Three-voice noise synth with named presets: stepped noise, crunched pink noise a
 | `dur` | `2.0` | s |
 | `seed` | `0` | variation |
 
+### `nunchaku`
+
+Nunchaku spun: the stick's Aeolian whoosh once a turn, the chain's clink at each turn, then stick-on-stick clacks.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `spin` | `5.0` | turns per second |
+| `dur` | `2.0` | s of spinning |
+| `clacks` | `2` | clacks ending it, 0..6 |
+| `seed` | `0` | variation |
+
 ### `office`
 
 Desk objects: agrafeuse (stapler: spring, staple through paper, release), stylo (retractable pen clicked twice), tampon (rubber stamp on paper), bouton_de_bureau (desk button), ecriture (pen writing, in strokes).  *(module `household`)*
@@ -9046,6 +13332,15 @@ Recorder-like flue pipe blown through a pressure swell: it whistles weakly at lo
 | `note` | `'G4'` | fingered note |
 | `peak` | `400.0` | Pa at the top of the swell |
 | `dur` | `3.0` | s |
+| `seed` | `0` | variation |
+
+### `owl`
+
+Owl hoots: 'horned' (deep hoo, hoo-hoo, hooo) or 'tawny' (the wavering hoo-hoooo).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'horned'` | horned/tawny |
 | `seed` | `0` | variation |
 
 ### `paper`
@@ -9162,6 +13457,16 @@ Old electromechanical telephone ringer: a hammer rattling between two slightly d
 | `bright` | `1.0` | 0.3 dull .. 3 all hammer partials |
 | `seed` | `0` | variation |
 
+### `phone_chime`
+
+Smartphone notification chimes, generic modern tones (none copies a ringtone): ding (soft bell), rise (two rising notes), pluck (three falling plucks), pop (two soft blips).  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'ding'` | ding / rise / pluck / pop |
+| `pitch` | `988.0` | Hz of the main note |
+| `seed` | `0` | variation |
+
 ### `phone_click`
 
 The click of a telephone line: the exchange current cut (hang-up, the dead line) or made (pick-up), a step edge that makes the line ring.  *(module `foley`)*
@@ -9171,6 +13476,16 @@ The click of a telephone line: the exchange current cut (hang-up, the dead line)
 | `kind` | `'hangup'` | hangup/pickup |
 | `listen` | `'handset'` | handset (loud, close) / line (the signal straight off the line) / room (thin, far, with the room around it) |
 | `dur` | `0.4` | s |
+
+### `phone_ring`
+
+Old electromechanical telephone bell: a clapper rattling between two small steel gongs ~20 times a second, each hit a little uneven and damping the gong it touches, in a bakelite case.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `2.0` | s of ringing (the gongs ring on after) |
+| `pattern` | `'single'` | single (US: one long ring) / double (UK: brr-brr) |
+| `seed` | `14` | variation |
 
 ### `phone_tone`
 
@@ -9183,6 +13498,20 @@ Telephone network tones: dial tone, busy signal or ringback, with each region's 
 | `dur` | `0.0` | s (0 = 2 s of dial tone, two busy cycles, or one ringback cycle) |
 | `line` | `False` | through the telephone line and handset (clipped, 2 kHz and 400 Hz band-passes) |
 | `listen` | `'handset'` | handset (loud, close) / line (the signal straight off the line) / room (thin, far, with the room around it) |
+
+### `phone_vibration`
+
+Phone vibration motor buzzing on a table: lra (linear resonant actuator, a sine at its resonance with ring-up and ring-down) or erm (eccentric mass: speed, and so frequency, follows the drive), plus the table rattle.  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'lra'` | lra / erm |
+| `freq` | `230.0` | Hz: LRA resonance (typical 230 +-10 %, 50-300) or ERM full-drive speed (100-200) |
+| `pulses` | `2` | buzzes |
+| `on` | `0.3` | s per buzz |
+| `off` | `0.15` | s between buzzes |
+| `table` | `0.5` | 0..1 table rattle |
+| `seed` | `0` | variation |
 
 ### `photon_torpedo`
 
@@ -9529,6 +13858,15 @@ Cat purr: glottal pulses near 26 Hz through the tract, breathing in and out.  *(
 | `voice` | `0.0` | 0..1 voicing during the purr: a ~200 Hz tone (/ size) swelling with each purr cycle, on expiration |
 | `inhale` | `0.0` | 0..1 stronger, rougher breath in: up to +3 dB level and 1.5x narrower pulses on the inspiration (the breath in is 60 % of the cycle) |
 | `breath` | `0.0` | breaths a minute, 8..60 (0 = 35, the default 1.7 s cycle; its value is not sourced) |
+
+### `quack`
+
+Duck quack: buzzy nasal 'kwaak' calls.  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `quacks` | `2` | how many |
+| `seed` | `0` | variation |
 
 ### `race_car`
 
@@ -10009,6 +14347,18 @@ Rubber duck squeezed: air whining through the squeaker into its small body, up o
 | `pitch` | `1.0` | 0.5..2 |
 | `seed` | `0` | variation |
 
+### `rubber_metro`
+
+Metro on rubber tyres (Paris lines 1, 4, 6, 11, 14 style): load tyres rolling on the track girders, horizontal guide wheels on the lateral bars (a soft thump pair at every bar joint, L / v apart), the traction inverter, the steel safety wheels clacking only over a switch; no wheel squeal. phase run (steady) | start (pulling away) | stop (braking, then the air).  *(module `industry_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `speed` | `50.0` | km/h |
+| `phase` | `'run'` | run / start / stop |
+| `switch` | `1` | 1 = cross a switch |
+| `dur` | `8.0` | s |
+| `seed` | `0` | variation |
+
 ### `rumble`
 
 Low rumble (earthquake, heavy machinery, distant collapse): enveloped noise into random low modes.  *(module `contact`)*
@@ -10093,7 +14443,7 @@ An ambience: a bed (wind, sea, fire, rooms) with layers and events of the catalo
 
 | param | default | meaning |
 |---|---|---|
-| `kind` | `'forest'` | air/alpine/amusement/birdsong/cacophony/celebration/construction/desert/designed/emergency/environmental/fantasy/farm/forest/grassland/historical/hitech/hospital/industrial/insect/lakeside/market/nautical/office/park/prison/protest/public/religious/residential/restaurant/room/rural/school/scifi/seaside/sport/suburban/swamp/town/traffic/transportation/tropical/tundra/underground/underwater/urban/warfare/wildfire/awakening/caravan/city/shore/wilds/place / a UCS CatID: AMBForst, AMBWar... |
+| `kind` | `'forest'` | air/alpine/amazon/amusement/barnyard/beehive/birdsong/boreal_forest/cacophony/celebration/construction/coral_reef/cowshed/desert/designed/emergency/environmental/fantasy/farm/forest/grassland/high_mountain/historical/hitech/hospital/industrial/insect/lakeside/mangrove/market/nautical/oasis/office/pack_ice/park/prison/protest/public/religious/residential/restaurant/rice_paddy/room/rural/savanna/school/scifi/seaside/sheep_flock/sport/suburban/swamp/town/traffic/transportation/tropical/tundra/underground/underwater/urban/warfare/wildfire/awakening/caravan/city/shore/wilds/place / a UCS CatID: AMBForst, AMBWar... |
 | `dur` | `20.0` | s |
 | `density` | `1.0` | x how often events come |
 | `modifier` | `''` | night / dawn / high_tide / dark: the bed's variant |
@@ -10489,6 +14839,18 @@ Shout (the nonverbal scream engine): cri de guerre, hurlement, encouragement. pe
 | `pitch` | `1.0` | f0 scale |
 | `seed` | `0` | variation |
 
+### `shouted_speech`
+
+Shouted speech: stadium announcer, drill sergeant or a plain shout (F0 up an octave, flatter spectrum, pressed voice, slower syllables).  *(module `vocal_styles`)*
+
+| param | default | meaning |
+|---|---|---|
+| `text` | `'everybody up'` | what is shouted (any lang; *word* = emphasised) |
+| `kind` | `'shout'` | shout / announcer / sergeant |
+| `voice` | `'male'` | male/female/child |
+| `lang` | `'en'` | en/es/fr/de/it/pt/ja/zh/ar/ru |
+| `seed` | `0` | variation |
+
 ### `siege_impact`
 
 A siege projectile on masonry: 60-250 kg at 34-66 m/s, the wall's blow, stone breaking and the debris.  *(module `melee`)*
@@ -10837,6 +15199,20 @@ Sonic boom: the N-wave at the ground from Carlson's simplified prediction. Heard
 | `interior` | `0` | 1 = heard inside a room |
 | `seed` | `0` | variation |
 
+### `space_bed`
+
+DESIGNED sonification beds of space, in the manner of the published spacecraft sonifications (data mapped to sound, nothing heard there): solar_wind (turbulence with the solar wind's f^-5/3 spectrum, gusting, an optional CME shock front), saturn (its kilometric radio: narrow tones drifting in slow arcs, mapped to 200-1500 Hz), jupiter (its decametric radio: trains of short falling S-bursts and slow L-burst swells). Sound in air, synthesised from the measured numbers: mars (the wind's turbulence, mostly under 300 Hz, its slope breaking at 200 Hz; 20 dB quieter than the same source on Earth; optional helicopter at 84 + 168 Hz and laser-spark bursts, sent across the ground with the two speeds of sound and the frequency-dependent absorption), venus (lander wind 0.35-0.57 m/s in its microphone's 400-2500 Hz band). uranus / neptune are NOT air: plasma-wave (radio) signals of the flybys played as audio through the receiver's 4-bit, packet-gapped chain (16.7 Hz flutter): uranus plasma hiss and chorus, neptune whistlers 50 Hz - 12 kHz.  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'solar_wind'` | solar_wind / saturn / jupiter / mars / venus / uranus / neptune |
+| `dur` | `10.0` | s |
+| `shock` | `0.0` | solar_wind: s at which a shock front passes (0 = none) |
+| `ingenuity` | `False` | mars: the helicopter flying (84 + 168 Hz, Doppler +-1.5 %, two-rotor beat) |
+| `laser` | `False` | mars: laser-spark bursts (30 shots at 3 Hz, ~300 us pulses 3-15 kHz) |
+| `distance` | `2.0` | mars: m from the laser target and the helicopter (0.5..50) |
+| `seed` | `0` | variation |
+
 ### `space_rocket`
 
 Rocket motor from far: broad two-pole roar with the Strouhal peak of its exhaust, crackle, high-frequency dispersion. phase=liftoff: ignition ramp, maximum, departure.  *(module `aero`)*
@@ -10917,6 +15293,18 @@ Struck balls: tennis (ball on strings, swing), golf (driver), bowling (roll down
 | `bat` | `'wood'` | batte: wood / aluminium |
 | `seed` | `0` | variation |
 
+### `sport_hit`
+
+Small sports: ping_pong (a ball dropped on the table, bounces closing by the restitution), badminton (string bed and the shuttle's swish dying as drag stops it), punch_bag (heavy bag thuds, chain jingle), gloves (pads: leather slap and air), fencing (blade clash with the blade's bending modes, then a scrape along it), kick (foot on a football, contact 9 ms), trampoline (landings: bed, springs, frame, at the flight plus bed period).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'ping_pong'` | ping_pong / badminton / punch_bag / gloves / fencing / kick / trampoline |
+| `height` | `0.3` | m: ping_pong drop, trampoline jump (0.8 if left at 0.3) |
+| `count` | `3` | punches, exchanges, kicks or jumps |
+| `speed` | `0.0` | m/s badminton shuttle off the racket (0 = 70) |
+| `seed` | `0` | variation |
+
 ### `spray`
 
 Aerosol spray can: valve tick, fine high hiss with a little can resonance, valve closing.  *(module `matter`)*
@@ -10963,6 +15351,20 @@ A weapon point driven into flesh, armour, wood, stone or a shell (no swing).  *(
 | `target` | `'flesh'` | flesh/armour/wood/stone/shell (shell = a creature's chitin) |
 | `force` | `0.7` | 0..1 |
 | `weapon` | `'blade'` | blade/heavy/spear/improvised (heavy = mace / axe head, improvised = a stick or bar) |
+| `seed` | `0` | variation |
+
+### `stadium`
+
+Stadium crowd: chant (one shout a beat, call and response between two groups), wave (the roar swelling as the ola passes), whistles (crowd whistling), drums (ultras bass drums and cracks). Mono: the wave moves in time and brightness, not across the stereo field.  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'chant'` | chant / wave / whistles / drums |
+| `bpm` | `116.0` | chant / drums tempo 100-130 |
+| `bars` | `4` | chant / drums bars |
+| `dur` | `8.0` | s (wave, whistles) |
+| `laps` | `1` | wave passes |
+| `density` | `10` | whistles |
 | `seed` | `0` | variation |
 
 ### `static`
@@ -11034,6 +15436,17 @@ Designed stingers: boom (reversed rise into a hit), bass_dive (sub falling away)
 |---|---|---|
 | `kind` | `'boom'` | boom / bass_dive / danger / defeat |
 | `freq` | `165.0` | danger, defeat: Hz of the first note |
+| `seed` | `0` | variation |
+
+### `stomach`
+
+Stomach gurgling (borborygmi): power bursts at 100-500 Hz with a flutter, groups of ~400 Hz clicks, long 500-1700 Hz sounds, optional ~200 Hz whistling.  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `4.0` | s |
+| `intensity` | `0.6` | 0..1 how many events |
+| `whistle` | `0.0` | 0..1 level of the ~200 Hz whistling |
 | `seed` | `0` | variation |
 
 ### `storm`
@@ -11137,6 +15550,21 @@ Japanese water-chime: drops fall into a buried, water-filled pot and its metalli
 | `pot` | `1.0` | pot size: pitches scale as 1 / size |
 | `dur` | `8.0` | s |
 | `earth` | `1500.0` | Hz: low-pass of the soil over the pot |
+| `seed` | `0` | variation |
+
+### `supporter_chant`
+
+Stadium supporters' chant: unison (the crowd sings a tune on 'allez allez allez', loosely together, over the ultras' drums), call_response (a leader shouts a line through a megaphone, the crowd answers with the tune), clap (the crowd claps x.x.xxx. and shouts on the next bar).  *(module `world_voices`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'unison'` | unison / call_response / clap |
+| `bpm` | `120.0` | tempo 70..180 |
+| `bars` | `4` | bars, even, 2..16 |
+| `crowd` | `12` | voices rendered, 2..24 (each stands for many) |
+| `tonic` | `'A2'` | the tune's tonic, sung an octave up |
+| `call` | `'allez les bleus'` | call_response: what the leader shouts (French) |
+| `drums` | `True` | ultras' bass drums under the unison / answer |
 | `seed` | `0` | variation |
 
 ### `surf`
@@ -11405,6 +15833,16 @@ Torpedoes under water: tube launch, steam and piston engines passing, a supercav
 | `depth` | `10.0` | m (hit) |
 | `seed` | `0` | variation |
 
+### `touch_tap`
+
+Touchscreen keyboard tap: a very short soft tick with a faint haptic thump.  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pitch` | `1800.0` | Hz of the tick |
+| `thump` | `0.4` | 0..1 haptic thump |
+| `seed` | `0` | variation |
+
 ### `toy`
 
 Toys: mecanique (wind-up: ratchet, spring, clockwork), telecommandee (RC: servo and a small buzzing motor), jouet_parlant (pull string, tiny speaker voice, a few music-box notes).  *(module `designed`)*
@@ -11424,6 +15862,17 @@ Toy boat engine (Klang procedural port, putt-putt): a 9 Hz valve pulse gating fo
 | `broken` | `0` | 1 = broken engine: the regular pulse is replaced by 9 Hz band-passed noise (sputtering) |
 | `dur` | `3.0` | s |
 | `seed` | `1` | noise seed |
+
+### `toy_motion`
+
+Toys in motion (see also `toy`): spinning_top (whir pulsing at the spin rate, which falls as (f0 + a/b) e^(-bt) - a/b; below 8 rev/s it wobbles, the rim ticking at the precession rate M g l / (I w) that speeds up as it dies; then it falls), yo_yo (string zip at the axle's turn rate, falling at g / (1 + I / m r^2), the jerk at the bottom, sleeping, the climb and the catch), baby_rattle (beads hitting a plastic shell at each reversal of the wrist).  *(module `industry_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'spinning_top'` | spinning_top / yo_yo / baby_rattle |
+| `rate` | `0.0` | baby_rattle: shakes per second (0 = 3) |
+| `dur` | `0.0` | s (0 = the kind's own) |
+| `seed` | `0` | variation |
 
 ### `tracks`
 
@@ -11525,6 +15974,17 @@ Power transformer / substation hum from the core's magnetostriction: 100 or 120 
 | `packet` | `0` | 1..3 the measured induction of one core packet in its five regions (0 = uniform) |
 | `grid` | `''` | grid whose frequency wanders: DE / US / EE / RU / GB / SE / ZA / ES-PM / ES-GC / IS / FO (1 s increments 1.1 to 9.8 mHz); empty = steady |
 | `tesla` | `0.0` | core induction in T (0.5..2): sets flux = tesla / 2.0 and the level follows the measured noise rise, 0 dB at 1.5 T; 0 = use flux |
+
+### `transport`
+
+Vehicles the other modules leave out: hovercraft (ducted props, lift fan, skirt spray), rowing / gondola / kayak (strokes: blade, oarlock or forcola, drips), carriage (trotting horse, iron-tyred wheels on cobbles, creaking body), combine (threshing drum, cutterbar knife, straw walkers, diesel), cable_car / chairlift (the rope humming at its strand rate, grips clacking over a tower's sheaves), monorail (rubber tyres, traction whine, beam joints), maglev (no wheels: the stator field's hum and the aero hiss), reentry (inside a ballistic entry: the roar following the dynamic pressure, structure creaks, thruster pops), lunar_rover (structure-borne only: hub motor whine, mesh tyres on regolith, the chassis).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'hovercraft'` | hovercraft / rowing / gondola / kayak / carriage / combine / cable_car / chairlift / monorail / maglev / reentry / lunar_rover |
+| `speed` | `0.0` | m/s (0 = the kind's own) |
+| `dur` | `8.0` | s |
+| `seed` | `0` | variation |
 
 ### `transporter`
 
@@ -11679,6 +16139,17 @@ Tyres scrubbing past their grip limit (a drift, a hard brake, a getaway).  *(mod
 | `model` | `'band'` | band = noise through a moving band; brush = the contact's brush model: a tyre that grips (slip 0.05) is 30 times quieter than one that slides |
 | `seed` | `0` | variation |
 
+### `ufo`
+
+Flying saucer hover: the classic warbling sci-fi tone over a low hum.  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `3.0` | s |
+| `freq` | `480` | Hz |
+| `warble` | `7.0` | Hz |
+| `seed` | `0` | variation |
+
 ### `ui_chime`
 
 Notification chimes from physical bells: Risset bell (discovery), a telephone bell pair (achievement), a low muted English bell (alert), a fingertip on a glass rim (spell).  *(module `klang`)*
@@ -11811,6 +16282,29 @@ Vinyl record surface: crackle, pops and a little hiss and rumble (the bed under 
 | `wear` | `0.0` | 0..1 worn record: a narrow band of noise near 5 kHz, and the crackle repeats every 1.6 s (one turn) |
 | `wow` | `0.0` | pitch wow depth as a fraction of the speed (0.005 = 0.5 %), once per turn of a 33 1/3 rpm record |
 
+### `vl1_rhythm`
+
+Casio VL-1 rhythm box: the three blips of its rhythm section (po, pi, sha) in its patterns.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pattern` | `'rock'` | rock / march / waltz / swing / bossanova / samba |
+| `bpm` | `120.0` | tempo |
+| `bars` | `2` | bars |
+
+### `vlf_radio`
+
+Natural VLF radio heard on a receiver (an audio-frequency radio signal, not sound in air): whistler (a falling tone from 8 to 1 kHz, each frequency arriving D / sqrt(f) s after the lightning, with echoes at 3 D, 5 D), chorus (the 'dawn chorus': rising chirps 1-5 kHz, bird-like), sferics (lightning clicks, each with its tweek ringing down to the 1.76 kHz waveguide cutoff), mix (sferics, a whistler now and then, faint chorus).  *(module `wild_misc`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'whistler'` | whistler / chorus / sferics / mix |
+| `dispersion` | `40.0` | s^1/2 (10-100: longer paths are larger) |
+| `echoes` | `2` | whistler: echoes at 3 D, 5 D ..., 0..4 |
+| `rate` | `6.0` | chorus elements or sferics per s |
+| `dur` | `4.0` | s |
+| `seed` | `0` | variation |
+
 ### `volcano`
 
 A volcano by stage: tremor (below 20 Hz, a rumble over it), eruption (blast, roaring column), retombees (ash and stones falling), complet (the three in order).  *(module `nature`)*
@@ -11867,6 +16361,29 @@ Warp / hyperspace jump: engines winding up faster and faster, then the jump.  *(
 | `end` | `1400.0` | Hz at the jump |
 | `seed` | `0` | variation |
 
+### `water_drip`
+
+One drop falling into still water (cave, leaky pipe): a tiny tick and a rising 'plink'.  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `pitch` | `1.0` | 0.5 big drop / deep water .. 2 tiny drop |
+| `seed` | `0` | variation |
+
+### `water_place`
+
+Water places: spring (trickle and bubbles welling up from the ground), well (bucket let go, the winch running, the splash after the fall and its echoes up the shaft, wound back up), canal (still water lapping stone walls, plops echoing between them, a far narrowboat), harbour (mooring lines and fenders creaking at each swell, lapping, a hull knock), under_ice (water running under a sheet of ice: muffled by its mass law, trapped air gulping, the ice ticking).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'spring'` | spring / well / canal / harbour / under_ice |
+| `depth` | `15.0` | m, well |
+| `width` | `8.0` | m between canal walls |
+| `swell` | `8.0` | s, harbour |
+| `ice` | `0.1` | m ice thickness, under_ice |
+| `dur` | `10.0` | s |
+| `seed` | `0` | variation |
+
 ### `water_whistle`
 
 Bird whistle dipped in water: an edge tone whose pitch warbles with the immersion, and bubbles. After the 1972 Mexico fountain ("similar to nightingale song").  *(module `designed`)*
@@ -11891,6 +16408,30 @@ Waterfall: near-white roar of countless bubbles with a low rumble that grows wit
 | `seed` | `0` | variation |
 | `bedload` | `0.0` | 0..1 level of the pebbles rolling on the bed under the water (0 = none) |
 | `pebble` | `30.0` | mm, 1..300: pebble diameter; the impact band is 87 / D(m) Hz |
+
+### `waves`
+
+Ocean surf on a beach: swell building, the break, then the hissing wash running back (loopable).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `8.0` | s |
+| `size` | `0.5` | 0 lapping lake .. 1 heavy surf |
+| `period` | `7.0` | seconds between waves |
+| `seed` | `0` | variation |
+
+### `weather`
+
+Weather the `rain_on` surfaces leave out (tin roof = rain_on surface=toit): sleet (ice pellets ticking among water drops; ice = their share), blizzard (wind howl and gusts, snow grains hissing with a flux growing as wind^3), gutter (water running in the gutter, drips, the downpipe ringing at its open-pipe modes), tent (drops on a flysheet, drop by drop, low and soft), car_roof (drops on a steel roof heard from inside).  *(module `daily_life`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'sleet'` | sleet / blizzard / gutter / tent / car_roof |
+| `intensity` | `0.5` | 0..1 (4..40 mm/h) |
+| `wind` | `15.0` | m/s, blizzard |
+| `ice` | `0.5` | 0..1 share of ice pellets, sleet |
+| `dur` | `6.0` | s |
+| `seed` | `0` | variation |
 
 ### `weight_shift`
 
@@ -11966,6 +16507,19 @@ Wild animals: ours (bear growl), cerf (stag bell), renard (fox scream), loup (wo
 | `kind` | `'ours'` | ours / cerf / renard / loup / hyene |
 | `seed` | `0` | variation |
 
+### `wild_mammal`
+
+Wild and farm mammals: goat (nasal bleat, 300-700 Hz with a fast vibrato), coyote (howl 475-590 Hz and high yips), wild boar (short grunt 100-200 Hz), red_deer (roar, f0 107 Hz, eight formants at the spacing a long lowered larynx gives), squirrel (3-8 kHz chatter pulses).  *(module `everyday`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'goat'` | goat / coyote / boar / red_deer / squirrel |
+| `dur` | `0.0` | s, 0 = the kind's own |
+| `delta_f` | `275.0` | red_deer: formant spacing Hz (vocal tract length = 350 / (2 spacing), 250-300 Hz measured) |
+| `rate` | `15.0` | squirrel: pulses per second (10-20) |
+| `part` | `'both'` | coyote: both / howl / yips |
+| `seed` | `0` | variation |
+
 ### `wind`
 
 Procedural causal wind field using the physical ambience engine.  *(module `sfx`)*
@@ -11974,6 +16528,16 @@ Procedural causal wind field using the physical ambience engine.  *(module `sfx`
 |---|---|---|
 | `dur` | `3.0` | s |
 | `scale` | `1.0` | strength |
+| `seed` | `0` | variation |
+
+### `wind_howl`
+
+Howling wind: gusts whistling through gaps (narrow moving resonances) over a broad rush (loopable).  *(module `more_nature`)*
+
+| param | default | meaning |
+|---|---|---|
+| `dur` | `4.0` | s |
+| `gust` | `0.5` | 0 steady breeze .. 1 storm |
 | `seed` | `0` | variation |
 
 ### `wind_kind`
@@ -12007,6 +16571,15 @@ Wing flaps (Farnell fan pulse into band-passed air, swept by the stroke).  *(mod
 | `dur` | `2.0` | s |
 | `seed` | `0` | variation |
 
+### `wood_crack`
+
+Wood snapping: a few fibre crackles, the main crack with a woody knock, then splinters tearing.  *(module `more_foley`)*
+
+| param | default | meaning |
+|---|---|---|
+| `size` | `0.5` | 0 = twig .. 1 = thick branch / plank |
+| `seed` | `2` | variation |
+
 ### `wood_panel`
 
 Knock on a wooden panel / soundboard (orthotropic plate, stiff along the grain).  *(module `plates`)*
@@ -12022,6 +16595,22 @@ Knock on a wooden panel / soundboard (orthotropic plate, stiff along the grain).
 | `vel` | `0.8` | strike strength 0..1 (harder = shorter contact, brighter) |
 | `bright` | `0.5` | 0..1 output lowpass 1.5 kHz .. 12 kHz |
 | `quality` | `1.0` | 0.25..3 internal sample rate / grid size |
+
+### `world_vocal`
+
+World vocal styles: qawwali (melismatic lead, chorus answer, claps, harmonium, tabla), call (a melismatic solo call in the style of the adhan, no text, on a maqam in true cents, with echo), joik (Sami: pentatonic motif pulsed by glottal re-articulations), pygmy (Aka polyphony: three interlocking parts on a 12-pulse cycle, yodelled), kecak (Balinese: groups of men shouting 'cak' on interlocking 3+3+2 patterns).  *(module `world_voices`)*
+
+| param | default | meaning |
+|---|---|---|
+| `kind` | `'qawwali'` | qawwali / call / joik / pygmy / kecak |
+| `tonic` | `''` | tonic note (empty = the style's own: qawwali A3, call C4, joik D3, pygmy C3) |
+| `tempo` | `0.0` | 0 = the style's own; qawwali bpm (96), joik pulses per second (4.5), pygmy / kecak pulse s (0.2 / 0.15) |
+| `cycles` | `0` | repeats: qawwali call+answer pairs (1), call phrases (4), joik motifs (3), pygmy / kecak cycles (3 / 4); 0 = default |
+| `maqam` | `'maqam_rast'` | call: maqam_rast/maqam_bayati/maqam_saba/maqam_sikah/maqam_hijaz/maqam_nahawand |
+| `echo` | `0.3` | call: reverb mix 0..1 |
+| `instruments` | `True` | qawwali: claps, harmonium and tabla under the voices |
+| `men` | `8` | kecak: men per group |
+| `seed` | `0` | variation |
 
 ### `yawn`
 
@@ -12097,11 +16686,11 @@ The ZzFX 1.3.2 sound function: paste a ZzFX array as `p`, or use named slots / a
 | `tremolo` | `None` | tremolo depth 0..1 (period = repeat_time); default 0 |
 | `filter` | `None` | Hz: >0 high-pass, <0 low-pass (actual corner about 2x); default 0 |
 
-## Effects (192)
+## Effects (203)
 
 Usage: `"fx": [{"type": "<name>", ...params}]  on a layer, a group or the whole spec`
 
-Index by module: **acoustic**: `body_morph`; **chiptune2**: `dpcm`; **contact**: `resonate`, `cavity`; **cyber**: `car_cabin`, `packet_loss`, `gsm_call`, `beat_repeat`, `paulstretch`, `waveset`, `formant_shift`, `cyber_voice`, `texturize`, `adaptive_fm`, `grain_delay`; **dsp**: `convolve`, `fir_eq`, `steep_lowpass`, `steep_highpass`, `steep_bandpass`, `overdrive`, `wavefold`, `serge_fold`, `multiband`, `deesser`, `exciter`, `tape_stop`, `crunch`, `chebyshev`, `diode_clipper`, `lockhart_fold`, `delta_sigma`, `mulaw`, `dither`, `codec`, `lofi`, `smooth`, `tape`, `wall`, `dc_block`; **family_v**: `binaural_move`, `binaural_room`, `body_measured`, `tape_bias`; **fdstring**: `spring_reverb`; **friction**: `sheet_radiator`, `cone_radiator`, `force_pitch`, `sympathetic`; **fx**: `reverb`, `shaker_comb`, `delay`, `vibrato`, `tremolo`, `distortion`, `bitcrush`, `lowpass`, `ladder`, `antisat_svf`, `random_allpass`, `cascade`, `ringz`, `bob`, `slop`, `korg35`, `highpass`, `bandpass`, `notch`, `eq`, `lowshelf`, `highshelf`, `sweep`, `wah`, `octaver`, `radio`, `virtual_bass`, `muffle`, `telephone`, `underwater`, `ringmod`, `compressor`, `dyno`, `expander`, `duck`, `gate`, `limiter`, `gain`, `normalize`, `loudness`, `truncate_silence`, `repair`, `declip`, `declick`, `rms_balance`, `pan`, `autopan`, `balance`, `exp_delay`, `width`, `fade`, `loop`, `reverse`, `speed`, `pitch`, `trim`, `stutter`, `mono`, `kasfilter`, `phase_bash`; **ordnance**: `earplug`; **plates**: `plate_reverb`, `room2d`; **reverbs**: `nrev`, `prcrev`, `jcrev`, `satrev`, `fdn_reverb`, `lucier`, `velvet_reverb`, `costello`, `early_reflections`, `room`, `coupled_room`, `zita`, `distance`, `doppler`, `directivity`, `occlude`, `leslie`, `flanger`, `phaser`, `chorus`, `decorrelate`, `tape_delay`, `shimmer`, `gated_reverb`, `reverse_reverb`, `dattorro`, `gverb`, `binaural`, `jpverb`, `greyhole`, `room_feedback`, `reflection`, `curtain`, `huggins`, `bell_swing`, `orchestra_seat`, `pv_reverb`, `delay_line`, `hilbert_shift`; **road**: `air_speaker`; **spectral**: `timestretch`, `hpss`, `autotune`, `gender`, `pitch_shift`, `harmonizer`, `vocoder`, `cross_synth`, `spectral_gate`, `sines_only`, `noise_only`, `scramble`, `freeze`, `fallaway`, `spectral_blur`, `mutate`, `freqshift`, `robotize`, `whisperize`, `spectral_tilt`, `spectacle`, `granular`, `granulate`, `fog`, `tf_pad`, `pv_mix`, `pv_freeze`, `partial_filter`, `partial_cross`, `pvoc_reverb`, `tonal_split`, `whiten`, `talkbox`; **synth_s**: `buchla_fold`, `lpg`, `serge_wavemult`; **synths**: `va_ladder`; **tubes**: `formant_tract`, `tube`, `tube_mesh`
+Index by module: **acoustic**: `body_morph`; **chiptune2**: `dpcm`; **contact**: `resonate`, `cavity`; **cyber**: `car_cabin`, `packet_loss`, `gsm_call`, `beat_repeat`, `paulstretch`, `waveset`, `formant_shift`, `cyber_voice`, `texturize`, `adaptive_fm`, `grain_delay`; **dsp**: `convolve`, `fir_eq`, `steep_lowpass`, `steep_highpass`, `steep_bandpass`, `overdrive`, `wavefold`, `serge_fold`, `multiband`, `deesser`, `exciter`, `tape_stop`, `crunch`, `chebyshev`, `diode_clipper`, `lockhart_fold`, `delta_sigma`, `mulaw`, `dither`, `codec`, `lofi`, `smooth`, `tape`, `wall`, `dc_block`; **electro**: `fuzz_face`, `tube_screamer`, `big_muff`, `guitar_amp`; **family_v**: `binaural_move`, `binaural_room`, `body_measured`, `tape_bias`; **fdstring**: `spring_reverb`; **friction**: `sheet_radiator`, `cone_radiator`, `force_pitch`, `sympathetic`; **fx**: `reverb`, `shaker_comb`, `delay`, `vibrato`, `tremolo`, `distortion`, `bitcrush`, `lowpass`, `ladder`, `antisat_svf`, `random_allpass`, `cascade`, `ringz`, `bob`, `slop`, `korg35`, `highpass`, `bandpass`, `notch`, `eq`, `lowshelf`, `highshelf`, `sweep`, `wah`, `octaver`, `radio`, `virtual_bass`, `muffle`, `telephone`, `underwater`, `ringmod`, `compressor`, `dyno`, `expander`, `duck`, `gate`, `limiter`, `gain`, `normalize`, `loudness`, `truncate_silence`, `repair`, `declip`, `declick`, `rms_balance`, `pan`, `autopan`, `balance`, `exp_delay`, `width`, `fade`, `loop`, `reverse`, `speed`, `pitch`, `trim`, `stutter`, `mono`, `kasfilter`, `phase_bash`; **mix_tools**: `ott`, `transient_shaper`, `ms_eq`, `dereverb`, `denoise`; **multichannel**: `binaural_hrtf`, `place_reverb`; **ordnance**: `earplug`; **plates**: `plate_reverb`, `room2d`; **reverbs**: `nrev`, `prcrev`, `jcrev`, `satrev`, `fdn_reverb`, `lucier`, `velvet_reverb`, `costello`, `early_reflections`, `room`, `coupled_room`, `zita`, `distance`, `doppler`, `directivity`, `occlude`, `leslie`, `flanger`, `phaser`, `chorus`, `decorrelate`, `tape_delay`, `shimmer`, `gated_reverb`, `reverse_reverb`, `dattorro`, `gverb`, `binaural`, `jpverb`, `greyhole`, `room_feedback`, `reflection`, `curtain`, `huggins`, `bell_swing`, `orchestra_seat`, `pv_reverb`, `delay_line`, `hilbert_shift`; **road**: `air_speaker`; **spectral**: `timestretch`, `hpss`, `autotune`, `gender`, `pitch_shift`, `harmonizer`, `vocoder`, `cross_synth`, `spectral_gate`, `sines_only`, `noise_only`, `scramble`, `freeze`, `fallaway`, `spectral_blur`, `mutate`, `freqshift`, `robotize`, `whisperize`, `spectral_tilt`, `spectacle`, `granular`, `granulate`, `fog`, `tf_pad`, `pv_mix`, `pv_freeze`, `partial_filter`, `partial_cross`, `pvoc_reverb`, `tonal_split`, `whiten`, `talkbox`; **synth_s**: `buchla_fold`, `lpg`, `serge_wavemult`; **synths**: `va_ladder`; **tubes**: `formant_tract`, `tube`, `tube_mesh`
 
 ### `adaptive_fm`
 
@@ -12200,6 +16789,16 @@ A church bell swinging in its tower: the mouth sweeps toward you and away, so ea
 | `distance` | `25.0` | metres to the listener |
 | `height` | `20.0` | metres the tower rises above the listener |
 
+### `big_muff`
+
+Big Muff Pi fuzz: two cascaded diode-clipping gain stages with low-pass between them (long, smooth sustain), then the scooped low-pass / high-pass tone stack.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `sustain` | `0.6` | 0..1 gain into the first clipping stage |
+| `tone` | `0.5` | 0 bass .. 0.5 scooped .. 1 treble |
+| `volume` | `0.5` | 0..1 output |
+
 ### `binaural`
 
 Headphone position: Brown & Duda's structural HRTF (head shadow, interaural delay, shoulder, pinna echoes). Stereo.  *(module `reverbs`)*
@@ -12210,9 +16809,19 @@ Headphone position: Brown & Duda's structural HRTF (head shadow, interaural dela
 | `elevation` | `0.0` | degrees, 0 level, 90 above |
 | `pinna` | `'PB'` | PB/RD: whose ears (Brown & Duda's two subjects) |
 
+### `binaural_hrtf`
+
+A mono source at a fixed direction heard through a measured HRTF (MIT KEMAR by default). Stereo.  *(module `multichannel`)*
+
+| param | default | meaning |
+|---|---|---|
+| `az` | `30.0` | azimuth, degrees (0 ahead, +90 right, 180 behind) |
+| `el` | `0.0` | elevation, degrees (-40..90 measured) |
+| `hrtf` | `'kemar'` | kemar / parametric / path of a .sofa (h5py) or stereo .wav HRIR |
+
 ### `binaural_move`
 
-Moving source heard through an HRTF: Woodworth ITD, head shadow, pinna notch (or a measured .sofa set); distance gain, optional Doppler. Stereo.  *(module `family_v`)*
+Moving source heard through an HRTF: Woodworth ITD, head shadow, pinna notch (parametric) or the measured MIT KEMAR set (default) or a .sofa set; distance gain, optional Doppler. Stereo.  *(module `family_v`)*
 
 | param | default | meaning |
 |---|---|---|
@@ -12222,7 +16831,7 @@ Moving source heard through an HRTF: Woodworth ITD, head shadow, pinna notch (or
 | `dist0` | `2.0` | start distance, m |
 | `dist1` | `2.0` | end distance, m |
 | `head` | `0.0875` | head radius, m (parametric model) |
-| `hrtf` | `''` | path of a .sofa (h5py) or stereo .wav HRIR; empty = parametric |
+| `hrtf` | `'kemar'` | kemar (measured MIT KEMAR) / parametric / path of a .sofa (h5py) or stereo .wav HRIR |
 | `doppler` | `0` | 1 = read the source through its travel time (pitch shift when it moves) |
 
 ### `binaural_room`
@@ -12244,7 +16853,7 @@ Binaural room: image-source reflections each through the HRTF of their arrival d
 | `order` | `4` | image-source order |
 | `yaw` | `0.0` | head turn, degrees to the right |
 | `head` | `0.0875` | head radius m |
-| `hrtf` | `''` | .sofa / stereo .wav path, empty = parametric |
+| `hrtf` | `'kemar'` | kemar / parametric / .sofa / stereo .wav path |
 | `mix` | `1.0` | wet 0..1 |
 
 ### `bitcrush`
@@ -12594,6 +17203,26 @@ One-bit DAC / PDM: the sound through a sigma-delta stream at a low oversampling 
 |---|---|---|
 | `order` | `1` | 1/2 |
 | `osr` | `16` | oversampling ratio 4..128 (lower = dirtier) |
+
+### `denoise`
+
+Spectral denoiser: noise spectrum learned from the start of the sound (or from its quietest moments), then a Wiener gain with a decision-directed SNR estimate (little musical noise).  *(module `mix_tools`)*
+
+| param | default | meaning |
+|---|---|---|
+| `learn` | `0.0` | s at the start holding only the noise (0 = estimate it from the quietest frames of each frequency) |
+| `reduction` | `25.0` | dB: most a bin is turned down |
+| `over` | `1.0` | noise over-estimate factor (more = cleaner, duller) |
+
+### `dereverb`
+
+De-reverb: the late reverberation of each frequency is predicted from the sound some 50 ms earlier decaying at `t60` and subtracted from the spectrum.  *(module `mix_tools`)*
+
+| param | default | meaning |
+|---|---|---|
+| `t60` | `1.0` | s: decay time of the room to remove |
+| `amount` | `1.5` | 0..3 how much of the predicted tail is removed (above 1 = over-subtraction) |
+| `floor` | `-25.0` | dB: deepest cut of a bin |
 
 ### `diode_clipper`
 
@@ -12953,6 +17582,16 @@ Frequency shifter: every component moves by the same number of Hz (inharmonic, m
 | `fold` | `False` | true = what crosses Nyquist or 0 Hz comes back mirrored (the raw ring-modulator artefact); false removes it first |
 | `hz_end` | `None` | shift at the end: the shift glides linearly from hz to it (barber-pole sweeps) |
 
+### `fuzz_face`
+
+Fuzz Face (germanium two-transistor fuzz): very high gain into an asymmetric soft clip, even and odd harmonics, cleans up as the input drops.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `fuzz` | `0.8` | 0..1 the fuzz pot |
+| `bias` | `0.3` | 0 symmetric .. 0.6 starved, sputtery germanium bias |
+| `level` | `0.5` | 0..1 output |
+
 ### `gain`
 
 Volume change.  *(module `fx`)*
@@ -13076,6 +17715,20 @@ A mobile phone call: the voice goes through the 8 kHz GSM coder with its long-te
 | `delay_ms` | `24.0` | coder and network delay, 20..28 ms |
 | `quality` | `0.5` | coder pulse resolution, 0..1 (0.5 = 3 bits, 13 kbit/s) |
 | `seed` | `0` | which frames are lost |
+
+### `guitar_amp`
+
+Guitar amplifier: Marshall plexi (two stages, EL34 push-pull), Vox AC30 top boost (class A, more even harmonics), Mesa high gain (four cascaded stages after a tight 200 Hz high-pass), each with its tone stack and cabinet.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `model` | `'marshall'` | marshall / ac30 / mesa |
+| `gain` | `0.5` | 0..1 preamp gain |
+| `treble` | `0.5` | 0..1 |
+| `middle` | `0.5` | 0..1 |
+| `bass` | `0.5` | 0..1 |
+| `cab` | `1` | 1 = the model's speaker cabinet, 0 = direct out |
+| `level` | `0.5` | 0..1 output |
 
 ### `gverb`
 
@@ -13351,6 +18004,18 @@ Room feedback by re-recording (Lucier): the sound played into a room and re-reco
 
 Collapse to mono.  *(module `fx`)*
 
+### `ms_eq`
+
+Mid/side EQ: one filter on the mid (L+R) or the side (L-R) only, e.g. cut side lows, add side air.  *(module `mix_tools`)*
+
+| param | default | meaning |
+|---|---|---|
+| `channel` | `'side'` | mid / side |
+| `kind` | `'highpass'` | peak / lowshelf / highshelf / highpass / lowpass |
+| `freq` | `150.0` | Hz |
+| `gain` | `0.0` | dB (peak, shelves) |
+| `q` | `0.707` | width / slope |
+
 ### `muffle`
 
 Sound heard through a wall / underwater / from another room.  *(module `fx`)*
@@ -13460,6 +18125,18 @@ Where a player sits in the orchestra: back desks of a string section are heard s
 |---|---|---|
 | `desk` | `1` | desk number from the front 1..8 |
 | `pit` | `False` | true = playing in an opera pit |
+
+### `ott`
+
+OTT: three bands (88 Hz, 2.5 kHz) each compressed downward above one threshold and upward below another (the loud get quieter, the quiet louder: dense, bright, 'in your face').  *(module `mix_tools`)*
+
+| param | default | meaning |
+|---|---|---|
+| `depth` | `1.0` | wet amount 0..1 against the dry sound |
+| `upward` | `1.0` | upward stage amount 0..2 |
+| `downward` | `1.0` | downward stage amount 0..2 |
+| `time` | `1.0` | scales every attack and release |
+| `out_db` | `0.0` | dB after |
 
 ### `overdrive`
 
@@ -13594,6 +18271,17 @@ Pitch shift at the same length (phase vocoder + band-limited resampling), option
 | `formant` | `'shift'` | shift = formants move with the pitch (chipmunk / giant) / keep = timbre stays (voices, instruments) |
 | `fine` | `0.0` | extra shift in cents |
 | `mode` | `'vocoder'` | vocoder / psola (pitch-synchronous grains, keeps formants; pulsed voices) / auto (psola where the voice pulses are sharp, vocoder elsewhere) |
+
+### `place_reverb`
+
+Convolution with the measured impulse response of a real place (OpenAIR, CC BY 4.0: York Minster, a mausoleum, caves, a mine...). jack_lyons_hall (concert hall) and st_patricks_church ship with genny; the other IR files are downloaded by the user; see multichannel.PLACES. Stereo.  *(module `multichannel`)*
+
+| param | default | meaning |
+|---|---|---|
+| `place` | `'york_minster'` | york_minster/st_albans_lady_chapel/hamilton_mausoleum/elveden_marble_hall/maes_howe/newgrange/creswell_crags/gill_heads_mine/bottle_dungeon/trollers_gill/koli_forest/tyndall_bruce_monument/terrys_typing_room/genesis_live_room/jack_lyons_hall/st_patricks_church |
+| `mix` | `0.35` | wet amount 0..1 |
+| `ir_dir` | `''` | folder holding the unzipped OpenAIR sets (default: $GENNY_IR_DIR, else ~/.genny/ir) |
+| `ir` | `''` | or the path of any .wav IR (mono, stereo or B-format) |
 
 ### `plate_reverb`
 
@@ -14262,6 +18950,17 @@ Split tones from noise by phase coherence between neighbouring bins (keeps or re
 | `keep` | `'tonal'` | tonal / noise |
 | `threshold` | `0.7` | coherence threshold 0..1 (higher = stricter tones) |
 
+### `transient_shaper`
+
+Transient shaper: louder or softer attacks and tails, independent of level (fast against slow envelope).  *(module `mix_tools`)*
+
+| param | default | meaning |
+|---|---|---|
+| `attack` | `6.0` | dB on the attacks (negative = softer) |
+| `sustain` | `0.0` | dB on the tails (negative = drier) |
+| `attack_time` | `0.02` | s: length of the attack the shaper sees |
+| `release_time` | `0.3` | s: length of the tail it sees |
+
 ### `tremolo`
 
 Amplitude wobble.  *(module `fx`)*
@@ -14325,6 +19024,16 @@ Heard down a long square duct (3-D mesh): the source sits at one end on the axis
 | `tail` | `0.3` | seconds of ring-out added after the input |
 | `mix` | `1.0` | 0..1 wet/dry |
 
+### `tube_screamer`
+
+Tube Screamer (TS808 overdrive): the clipping path is high-passed at 720 Hz and soft-clipped by diodes in the op-amp feedback, then summed with the clean signal: the mid hump; tone low-pass at 723 Hz blended in.  *(module `electro`)*
+
+| param | default | meaning |
+|---|---|---|
+| `drive` | `0.5` | 0..1 the drive pot (gain 12 .. 118) |
+| `tone` | `0.5` | 0 dark .. 1 bright |
+| `level` | `0.5` | 0..1 output |
+
 ### `underwater`
 
 Submerged wobble + heavy lowpass.  *(module `fx`)*
@@ -14361,7 +19070,7 @@ Velvet-noise convolution reverb: a sparse +-1 noise shaped per octave into a dec
 | `dark` | `0.5` | kind dark: pulse width 0..1 |
 | `t60_late` | `None` | seconds: a second, slower slope after the knee (double decay); None = single slope |
 | `knee` | `-20.0` | dB where the second slope starts |
-| `preset` | `None` | pori / cologne / musikverein: measured halls (decay and early-reflection time) |
+| `preset` | `None` | pori / cologne / musikverein: measured halls (decay and early-reflection time); york_minster / st_albans_lady_chapel / innocent_railway_tunnel / st_andrews_lyddington / central_hall_york: measured T30 per octave |
 
 ### `vibrato`
 
@@ -14500,7 +19209,7 @@ zita-rev1 (Fons Adriaensen): the smooth 8-line reverb with separate low and mid 
 | `width` | `1.0` | stereo width 0..1 |
 | `tail` | `None` | seconds of tail appended (auto = 1.2 x the longer decay, max 10) |
 
-## Extra layer types (15)
+## Extra layer types (22)
 
 Built-in: `synth`, `seq`, `drum`, `pattern`, `sfx`, `speech`, `file`, `silence`, `group` (see AGENTS.md).
 
@@ -14516,7 +19225,7 @@ state, each part of each state and each transition stinger is written as its own
 so the intensity differences between states survive. Returns the audible demo: the states in
 `order`, transition stingers on the boundaries.
 
-**arp** — Arpeggiate given chords (up, down, updown, random or a pattern).
+**arp** — Arpeggiate given chords (up, down, updown, random, a pattern, or a banjo forward_roll).
 
 ### `arp`  *(module `compose`)*
 
@@ -14542,6 +19251,12 @@ length, at least 60 ms), hit (60 ms: just the attack and the instrument's own ri
 (the `pizzicato` instrument at the same pitches), harmonic (an octave up, vel x 0.6),
 tremolo (re-struck ``rate`` times a second, alternating strong / weak), roll (the same with
 a crescendo over each note). ``rate``: strokes per second for tremolo / roll (default 12).
+
+**bugle_call** — A signal or hunting call on the natural harmonic series of a valveless horn: call (taps | charge | reveille | hunt), kind (signal_horn kind, default the call's), pitch (tube fundamental Hz), bpm, vel.
+
+### `bugle_call`  *(module `world_winds2`)*
+
+
 
 **chip** — A whole sound chip (`system`: nes | gb), hardware-accurate: one voice per channel, the chip's mixer and filters.
 
@@ -14571,6 +19286,28 @@ channel between its drums: the latest note wins. A chord in `steps` is played as
 
 
 
+**midi** — Play a Standard MIDI File (format 0/1) with genny instruments (channel -> instrument, GM program default) and drums (channel 10, GM map).
+
+### `midi`  *(module `midi_in`)*
+
+
+
+**ornament** — A melody whose notes carry ornaments: ``{"type": "ornament", "inst": "flute", "orn": "trill",
+
+### `ornament`  *(module `multichannel`)*
+
+A melody whose notes carry ornaments: ``{"type": "ornament", "inst": "flute", "orn": "trill",
+"steps": "G5:1 A5:1~mordent B5:2~gamaka"}``; ``~name`` after a step (or "orn" in a step dict) overrides the
+layer's `orn` for that note. Neighbour notes come from `key` / `scale` (C major by default; any compose scale or
+tuning). trill (alternation with the upper neighbour at `rate` notes/s, odd count), mordent (note, lower, note),
+appoggiatura (upper neighbour for half the value), turn (upper, note, lower, note), gliss (a harp run of `span`
+scale notes up to the note, each left ringing), cut (a 30 ms grace two steps up), roll (note, cut, note, tap, note
+in three equal parts), gamaka (pitch oscillating down from the upper neighbour at 6 Hz, settling on the note),
+bend (blues bend up from `bend` semitones below over 120 ms), grace (a short upper grace note). Grace, mordent and
+turn notes last `grace_time(bar)`: `bar` = bar length in the layer's time units (0 = the 2 s reference);
+`grace_mode` steal_prev (before the beat, shortening the previous note) | steal_main (on the beat, shortening the
+main note); empty = steal_prev for grace, steal_main for the others. Chords take only the time of the step.
+
 **resynth** — {"type": "resynth", "path": "in.wav", "stretch": 1.0, "transpose": 0, "formant": 0, "sines": 1, "noise": 1}
 
 ### `resynth`  *(module `spectral`)*
@@ -14579,6 +19316,12 @@ channel between its drums: the latest note wins. A chord in `steps` is played as
 optional: "window_ms" (46; analysis window, at least 4 periods of the lowest pitch), "seed" (noise),
 "transients" (false; a gain: true or 1 keeps attacks and clicks sharp and unstretched, 0.5 halves them),
 "partial_wander" (0; Hz step of a random walk on the partial frequencies, 15 for a flute).
+
+**rudiment** — A named snare rudiment (single/double stroke roll, paradiddle, flam, flam_tap, drag, 5/7/9-stroke roll, buzz_roll) played on any drum: name, kind (drum), params, bpm (default 120), reps, accent.
+
+### `rudiment`  *(module `world_percussion`)*
+
+
 
 **sampler** — Play a folder of recordings as an instrument:
 
@@ -14617,6 +19360,12 @@ section; "balance": [s, a, t, b] gains.
 
 
 
+**siku_hocket** — A melody shared by the two siku players the way the instrument is split: ira and arca rows alternate through the scale, so consecutive notes go to different players (own breath, own timing): steps, step, vel, params, jitter (s).
+
+### `siku_hocket`  *(module `world_winds2`)*
+
+
+
 **sing** — {"type": "sing", "voice": "soprano" | "section": "tenors", "steps": "C4:1 D4:1 E4:2",
 
 ### `sing`  *(module `choir`)*
@@ -14625,6 +19374,12 @@ section; "balance": [s, a, t, b] gains.
 "lyrics": "A-ve Ma-ri-a", "singers": 8, "legato": true, "dynamics": "mp<f>p", "style": "cathedral",
 "seed": 1}. One glottal source and one moving tract per singer across the whole phrase; stereo.
 The buffer is exactly `lead` + the steps' length (+ `tail` seconds): beat 1 is at `lead`.
+
+**slide808** — 808 bass line that glides between consecutive notes (trap slides): steps (notes, '-' = rest), step, glide (s to reach 95 % of the next note), decay, drive, punch, vel.
+
+### `slide808`  *(module `electro`)*
+
+
 
 **song** — Tracker layer (g17 §F.4, §D). Patterns are rows of cells per channel:
 
@@ -14640,6 +19395,12 @@ The result is exactly total_rows * row_length long (+ `tail` seconds of ring-out
 **stinger** — Generated jingle by mood: victory, defeat, mystery, danger, pickup, unlock.
 
 ### `stinger`  *(module `compose`)*
+
+
+
+**vintage_line** — Monophonic vintage_synth line played legato with portamento: consecutive notes share one gate (no retrigger) and the pitch glides between them; a rest ends the phrase. steps (notes, '-' = rest), step, model, glide (s, -1 = the model's), glide_shape (rc | ota, empty = the model's), cutoff, res, chorus, swell, vel.
+
+### `vintage_line`  *(module `electro`)*
 
 
 

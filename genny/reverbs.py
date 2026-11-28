@@ -804,7 +804,8 @@ def velvet_ir(sr: int, t60_low: float, t60_high: float, length: float | None = N
         dark=(0.5, "kind dark: pulse width 0..1"),
         t60_late=(None, "seconds: a second, slower slope after the knee (double decay); None = single slope"),
         knee=(-20.0, "dB where the second slope starts"),
-        preset=(None, "pori | cologne | musikverein: measured halls (decay and early-reflection time)"))
+        preset=(None, "pori | cologne | musikverein: measured halls (decay and early-reflection time); york_minster | "
+                "st_albans_lady_chapel | innocent_railway_tunnel | st_andrews_lyddington | central_hall_york: measured T30 per octave"))
 def velvet_reverb(x, sr=DEFAULT_SR, t60_low=2.0, t60_high=1.0, predelay=0.02, mix=0.3, width=1.0, density=2205.0, seed=0,
                   kind="velvet", dark=0.5, t60_late=None, knee=-20.0, preset=None):
     """Velvet-noise late reverberation: octave-band exponential envelopes on velvet noise, convolved by FFT.
@@ -852,6 +853,19 @@ def velvet_reverb(x, sr=DEFAULT_SR, t60_low=2.0, t60_high=1.0, predelay=0.02, mi
 HALL_PRESETS = {"pori": (2.3, 0.110), "cologne": (1.9, 0.119), "musikverein": (3.2, 0.052)}
 HALL_HF_RATIO = 0.75
 HALL_T60 = {"pori": ((125.0, 2.7), (250.0, 2.5), (500.0, 2.4), (1000.0, 2.3), (2000.0, 2.1), (4000.0, 1.7), (8000.0, 1.1))}
+# Measured T30 (s) per octave 31.25 Hz .. 16 kHz of real places (no audio shipped), velvet_reverb targets; the
+# predelay is the effect's default (not measured), the preset's nominal time the 1 kHz value.
+_OCT = (31.25, 62.5, 125.0, 250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0, 16000.0)
+PLACE_T30 = {
+    "york_minster": (7.16, 7.81, 7.74, 8.24, 8.33, 7.65, 5.94, 3.92, 1.81),       # 16 kHz not reliable
+    "st_albans_lady_chapel": (3.44, 3.28, 3.31, 2.78, 2.49, 2.34, 2.10, 1.71, 1.05, 0.62),
+    "innocent_railway_tunnel": (5.28, 4.88, 5.35, 4.88, 3.72, 2.82, 1.96, 1.31, 0.89, 0.48),
+    "st_andrews_lyddington": (1.92, 2.35, 1.42, 1.25, 1.22, 1.45, 1.42, 1.22, 0.85, 0.55),
+    "central_hall_york": (2.67, 1.58, 1.42, 1.07, 1.11, 1.12, 1.03, 0.86, 0.63),
+}
+for _k, _v in PLACE_T30.items():
+    HALL_T60[_k] = tuple(zip(_OCT, _v))
+    HALL_PRESETS[_k] = (_v[5], 0.02)
 
 
 # Costello's reverb as in Soundpipe modules/revsc.c: delay s, random variation s, its rate Hz, seed

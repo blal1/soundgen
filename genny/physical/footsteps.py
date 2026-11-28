@@ -717,13 +717,17 @@ def render(row: dict, variation: int, rng: np.random.Generator) -> np.ndarray:
     """Family entry point: ``sfx.foley.step.<ground>`` and, with the charter on, the variants
     ``sfx.foley.step.<ground>.chained`` / ``.<equipment>`` / ``.chained.<equipment>`` (proposed
     manifest ids, AUDIO_CHARTER §8.6)."""
-    from . import charter
+    try:                                    # the charter module belongs to the game project, absent from genny
+        from . import charter
+        on = charter.enabled()
+    except ImportError:
+        on = False
     rid = row["id"]
     if not rid.startswith(FAMILY_PREFIXES[0]):
         raise KeyError(rid)
     parts = rid[len(FAMILY_PREFIXES[0]):].split(".")
     ground, mods = parts[0], parts[1:]
-    if not charter.enabled():
+    if not on:
         return render_step(ground, variation, rng)
     eq = ("cloth",) + tuple(m for m in mods if m in EQUIPMENT and m != "cloth")
     return charter_step(ground, variation, rng, chained="chained" in mods, equipment=eq)

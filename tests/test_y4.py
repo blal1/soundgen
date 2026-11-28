@@ -18,7 +18,7 @@ from genny import cyber, drums, dsp, family_v, fdstring, fx, instruments, preset
 from genny.presets import F, PresetError  # noqa: E402
 
 TOML = Path(presets.__file__).with_name("presets")
-COUNTS = {"scene": 49, "lofi": 8, "spring": 5, "compressor": 3, "free_reed": 5, "bearing": 3, "patch": 0}
+COUNTS = {"scene": 62, "lofi": 8, "spring": 5, "compressor": 3, "free_reed": 5, "bearing": 3, "patch": 0}
 SR = 22050
 
 BUS_TRAM = """schema = "genny.preset/1"
@@ -83,7 +83,7 @@ def test_builtin_files_and_counts():
         assert (TOML / f"{f}.toml").is_file(), f
         assert len(presets.list(f)) == n, (f, len(presets.list(f)))
         assert all(presets.origin(f, k) == "builtin" for k in presets.list(f)), f
-    assert len(scenes.SCENES) == 49 and len(dsp.LOFI_PRESETS) == 8 and len(fdstring.SPRING_PRESETS) == 5
+    assert len(scenes.SCENES) == 62 and len(dsp.LOFI_PRESETS) == 8 and len(fdstring.SPRING_PRESETS) == 5
     assert len(fx._COMP_PRESETS) == 3 and len(family_v.FREE_REED_PRESETS) == 5 and len(cyber.BEARING_RESONANCE_PRESETS) == 3
 
 
@@ -252,7 +252,7 @@ def test_cli_sfx_render_list_presets():
     fams = json.loads(r.stdout)
     for f in ("scene", "patch", "lofi", "spring", "compressor", "free_reed", "bearing", "weapon", "cartridge", "two_stroke", "tracks", "rail_kind", "ship"):
         assert f in fams, f
-    assert len(fams["scene"]) == 49 and fams["patch"] == {}
+    assert len(fams["scene"]) == 62 and fams["patch"] == {}
 
 
 def test_broken_user_patch_does_not_break_import():

@@ -130,6 +130,14 @@ def layer_type(name: str, help: str | None = None):
     return deco
 
 
+def _kit(layer: dict, name: str, params: dict):
+    """`"kit": "909"` on a drum or pattern layer: `kind` is a role (snare, tom_lo...) of that named kit."""
+    if layer.get("kit") is None:
+        return name, params
+    from .drum_machines import kit_drum
+    return kit_drum(layer["kit"], name, params)
+
+
 def _params(layer: dict) -> dict:
     p = dict(layer.get("params") or {})
     return p
@@ -166,12 +174,13 @@ def render_layer(layer: dict, sr: int, bpm: float | None = None) -> tuple[np.nda
         y = render_sequence(layer, sr, q)
 
     elif kind == "drum":
-        y = D.render_drum(layer.get("kind", "kick"), sr, vel, **_params(layer))
+        name, params = _kit(layer, layer.get("kind", "kick"), _params(layer))
+        y = D.render_drum(name, sr, vel, **params)
 
     elif kind == "pattern":
         # drum pattern: {"type":"pattern","kind":"hihat","hits":[0,0.25,0.5],"params":{}} or "steps":"x-x-x-x-" with "step":0.125
         # In "steps": x = hit, X = accent, o = ghost note, anything else = rest; spaces and | are ignored.
-        name, params = layer.get("kind", "kick"), _params(layer)
+        name, params = _kit(layer, layer.get("kind", "kick"), _params(layer))
         if layer.get("hits") is not None or "steps" not in layer:
             one = D.render_drum(name, sr, vel, **params)
             y = mix([(one, float(t) * q) for t in (layer.get("hits") or [0.0])], sr)
@@ -386,6 +395,9 @@ def render_spec(spec: dict, sr: int | None = None) -> tuple[np.ndarray, int]:
 
 
 def render_to_file(spec: dict, out: str | Path | None = None, out_dir: str | Path | None = None, sr: int | None = None) -> Path:
+    if spec.get("layout") not in (None, "stereo"):          # 5.1 / 7.1 / ambix1-3 / binaural: genny.multichannel
+        from .multichannel import render_to_file as _mc
+        return _mc(spec, out, out_dir, sr)
     y, sr = render_spec(spec, sr)
     path = Path(out or spec.get("out") or "out.wav")
     if out_dir and not path.is_absolute():

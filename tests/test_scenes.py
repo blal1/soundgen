@@ -18,8 +18,8 @@ def one_take(monkeypatch):
 KINDS = sorted(Sc.SCENES) + sorted(Am.ACT_BEDS)
 
 # Each cause below was read sample by sample on the render (L20.md). A mix click traced to anything else, or to nothing, fails: the assembly makes none of its own.
-ATTACKS = {"firearm", "howitzer", "shell_incoming", "blast", "sand_storm", "fire", "eat", "truck", "slot_machine", "excavator", "saw", "conveyor", "applause", "swarm", "force_field", "foliage", "servo", "hard_drive", "medical", "keyboard_typing", "door_family"}    # head ticks, piston and beep edges, keystrokes, latches; hits, grains, saw edges of the sound itself; servo: the rotor edge (ph % 1)**4 once per turn at full speed, not servo_env
-KNOWN_DEFECTS = {"crowd_murmur"}     # NOT normal: almost_speech's 4 Hz phasor wraps on the same sample in every voice (L20.md, reported to the owner of creatures.py / voice.py)
+ATTACKS = {"firearm", "howitzer", "shell_incoming", "blast", "sand_storm", "fire", "eat", "truck", "slot_machine", "excavator", "saw", "conveyor", "applause", "swarm", "force_field", "foliage", "servo", "hard_drive", "medical", "keyboard_typing", "door_family", "marine", "mammal_species", "underwater_ambience"}    # marine, underwater_ambience biophony: snapping-shrimp snaps are clicks by nature; mammal_species: the noise mammal_call puts on each glottal closure, single pulses below 150 Hz; head ticks, piston and beep edges, keystrokes, latches; hits, grains, saw edges of the sound itself; servo: the rotor edge (ph % 1)**4 once per turn at full speed, not servo_env
+KNOWN_DEFECTS: set = set()     # crowd_murmur's shared 4 Hz phase is gone: almost_speech starts each voice's syllable phasor at random
 # Beds: rain (parabolic drops), wind_scene's leaves (thresholded noise), stream grains (1 ms bursts through vcf~).
 BEDS_WITH_GRAINS = {"seaside", "nautical", "shore", "fantasy", "forest", "wildfire", "swamp", "tropical", "park", "suburban", "farm", "grassland", "lakeside", "birdsong", "insect", "rural"}
 
@@ -95,11 +95,11 @@ def test_kind_renders_with_its_layers_and_no_fault(kind):
     for i in flagged:
         src = {n for n, c in own if c.size and np.min(np.abs(c - i)) <= 3}
         if not src:      # not over its own part's threshold: the part that makes at least 80 % of the second difference there
-            d = [(n, np.abs(np.diff(mono(p)[i - 3:i + 4], 2)).max()) for n, p in parts]
+            d = [(n, np.abs(np.diff(mono(p)[i - 3:i + 4], 2)).max()) for n, p in parts]   # (60 % for a part known to click: a loud bed takes the rest)
             top = max(d, key=lambda e: e[1])
-            if top[1] >= 0.8 * sum(v for _, v in d):
+            if top[1] >= (0.6 if top[0] in ATTACKS else 0.8) * sum(v for _, v in d):
                 src = {top[0]}
-        assert src & (ATTACKS | KNOWN_DEFECTS) or ("bed" in src and kind in BEDS_WITH_GRAINS), (kind, round(i / SR, 3), src)
+        assert src & (ATTACKS | KNOWN_DEFECTS) or ("bed" in src and (kind in BEDS_WITH_GRAINS or Sc.SCENES.get(kind, {}).get("bed") in BEDS_WITH_GRAINS)), (kind, round(i / SR, 3), src)
 
 
 EDGE_N = 0.01 * SR

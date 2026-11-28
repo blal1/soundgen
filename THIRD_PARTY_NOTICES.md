@@ -375,6 +375,11 @@ Behav. Res. Methods 51, 778-792 (2019) and the package's parameter documentation
    END OF TERMS AND CONDITIONS
 ```
 
+## genny/data/cmudict.txt.gz: CMU Pronouncing Dictionary
+
+The English pronunciation fallback ships the CMU Pronouncing Dictionary (Carnegie Mellon University), under its BSD-style licence:
+see `genny/data/CMUDICT_LICENSE`.
+
 ## Datasets read for validation (not shipped)
 
 Values measured on these datasets guided some constants; none of their audio, tables or code is in the package or the
@@ -385,7 +390,7 @@ repository.
 | TinySOL, NSynth, VocalSet, MoReS guitars, MP-RIR, InsectSet32 | CC BY 4.0 |
 | TinySOL (Zenodo, IRCAM; used as a test bench in `research/datasets_bench/`, the audio is not redistributed) | CC BY 4.0 |
 | Dresden room responses (Sci. Data 7:255) | licence of the article |
-| CIPIC HRTF, MIT KEMAR | free use |
+| CIPIC HRTF, MIT KEMAR | free use; `genny/data/hrtf_mit_kemar.npz` is converted from the MIT KEMAR normal-pinna set (Gardner & Martin, MIT Media Lab, 1994-95), "provided without any usage restrictions" |
 | SONICOM HRTF | MIT |
 | Lexique 3.83 | CC BY-SA 4.0 |
 | MAESTRO | CC BY-NC-SA 4.0 (non commercial; never embedded) |
@@ -402,6 +407,51 @@ Numerical facts only (values of hardware tables and published constants); no cod
 | The ROM1A voice bank used as a test file (`research/dx7_syx/rom1a.syx`, not in the package) | Yamaha factory bank, from yamahablackboxes.com; test only, not redistributed |
 | Chip facts (HuC6280, VRC6, FDS, SAA1099, WonderSwan, SNES, OPL, SID, Paula) | MAME, Nuked-OPL3 / OPLL, reSID, ymfm sources and the nesdev, ws.nesdev, fullsnes and Amiga Hardware Reference documentation; read, values and formulas only |
 | Moore-Glasberg tables (threshold, G, A, alpha) | open implementation of the Cambridge loudness model (M. Slaney, GitHub), values only; ISO 532-3 itself was not available |
+
+## genny/mix_tools.py: jfxr synthesis engine and presets
+
+- The `jfxr` sfx ports the sound engine, the seven preset generators (pickup, laser, explosion, powerup, hit, jump,
+  blip) and the mutation of **jfxr** by Thomas ten Cate (github.com/ttencate/jfxr, `lib/`), released under the BSD 3-Clause
+  licence reproduced below. The noise generator differs (numpy), so output is not bit-exact.
+
+```
+Copyright (c) 2014, Thomas ten Cate
+All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are met:
+
+1. Redistributions of source code must retain the above copyright notice, this
+   list of conditions and the following disclaimer.
+
+2. Redistributions in binary form must reproduce the above copyright notice,
+   this list of conditions and the following disclaimer in the documentation
+   and/or other materials provided with the distribution.
+
+3. Neither the name of the copyright holder nor the names of its contributors
+   may be used to endorse or promote products derived from this software
+   without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND
+ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
+WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
+DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE
+FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL
+DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR
+SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER
+CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
+OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+## genny/data/openair_irs.npz and genny/presets/mozart_dice.toml (measured-data round, 2026-11-28)
+
+- `genny/data/openair_irs.npz` key `jack_lyons_hall`: derived from "rir_jack_lyons_lp1_96k.wav", Jack Lyons Concert Hall, University of York, OpenAIR (www.openairlib.net). Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Audiolab, University of York; Alex Duffell, Aishwarya Sridhar, Zhong Li. Changes: B-format decoded to stereo (two cardioids at +-90 deg: L, R = (sqrt2 W +- Y)/2, FuMa W), resampled 96 -> 48 kHz, leading 13.8 ms removed, trimmed at -60 dB re peak (1.55 s), 10 ms fade, peak-normalised, float16.
+- `genny/data/openair_irs.npz` key `st_patricks_church`: derived from "ortf_s1r1.wav", St Patrick's Church, Patrington, OpenAIR (www.openairlib.net). Licence CC BY 4.0. Credit: www.openairlib.net, Audiolab, University of York, Damian T. Murphy. Changes: resampled 96 -> 48 kHz, leading 24.4 ms removed, trimmed at -60 dB re peak (1.36 s), 10 ms fade, peak-normalised, float16.
+- reverbs.PLACE_T30: factual numbers read from OpenAIR pages of CC BY-SA 3.0 sets (York Minster, Lady Chapel St Albans Cathedral, Innocent Railway Tunnel, St Andrew's Church Lyddington, Central Hall University of York); no audio shipped. Courtesy line suggested: "Octave-band T30 values from OpenAIR (www.openairlib.net), Audiolab, University of York."
+- `genny/presets/mozart_dice.toml`: W. A. Mozart (attr.), Musikalisches Würfelspiel K. 516f / K. Anh. C 30.01 (1787; Rellstab edition Op. 142, Berlin ~1790), public domain. Table and notes re-derived as facts by our own parser from the Humdrum encoding of Craig Stuart Sapp's Musikalisches-Wuerfelspiel repository (file has no licence: not copied, no kern syntax or comments kept). Courtesy credit suggested: "Dice table and measures transcribed from the Humdrum encoding by Craig Stuart Sapp (dice.humdrum.org)."
+- Mars/Venus/Voyager: numbers only (NASA public domain / papers); no clips shipped.
+- Read only, not shipped: Wikimedia Commons cymbal recordings (Crash.ogg CC BY-SA 4.0; Ride.ogg, Hi-Hat_Abierto, China_cymbal_music.ogg, Ride cloche by Clngre CC BY-SA 3.0), measured for spectral targets; numbers only.
 
 ## Papers read (web)
 

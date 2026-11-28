@@ -349,6 +349,43 @@ def soundboard(x: np.ndarray, sr: int, seed: int = 0, fit=None, ribs: bool = Fal
 _board_filter = soundboard
 
 
+def modal_board(sr: int, modes, eta: float, spacing: float, plate_hz: float, seed: int = 0,
+                n_poles: int = 100, f_lo: float = 30.0):
+    """(a1, a2, d0, d1) of a soundboard given by its low modes: the listed mode frequencies, then one mode every
+    ``spacing`` Hz (the plate's modal density) up to ``plate_hz``, all with loss factor ``eta`` (sigma = pi eta f);
+    above ``plate_hz`` the poles and damping of ``soundboard_filter``. Numerators as there (unit peak, random sign)."""
+    top = 0.45 * sr
+    edge = min(float(plate_hz), top)
+    m = np.sort(np.asarray(modes, float))
+    m = m[m < edge]
+    start = m[-1] + spacing if m.size else f_lo
+    grid = np.geomspace(f_lo, top, n_poles)
+    f = np.concatenate((m, np.arange(start, edge, float(spacing)), grid[grid >= edge]))
+    sigma = np.where(f < edge, math.pi * float(eta) * f, SB_A * f * f + SB_B * f)
+    p = np.exp(2j * np.pi * f / sr - sigma / sr)
+    rng = np.random.default_rng(1234 + seed)
+    d0 = rng.choice([-1.0, 1.0], f.size) * sigma / sigma.max()
+    return -2.0 * p.real, np.abs(p) ** 2, d0, -d0 * p.real
+
+
+def board_conductance(board: dict) -> float:
+    """Mean bridge conductance (s/kg) of a plate of mass M with one mode every `spacing` Hz: n / (4 M), n = 1 / spacing."""
+    return 1.0 / (4.0 * float(board["mass"]) * float(board["spacing"]))
+
+
+def string_B(freq: float, string: dict | None = None):
+    """(B, T) of the key at ``freq``: the Steinway string's, or with ``string`` = {"d": m, "rho": kg/m3, "E": Pa} a
+    plain wire of that gauge and metal on the same speaking length, its tension set by the pitch, T = 4 L^2 f^2 mu,
+    and B = pi^3 E d^4 / (64 T L^2)."""
+    midi = 69.0 + 12.0 * math.log2(max(freq, 1.0) / 440.0)
+    r = _row(midi)
+    if not string:
+        return steinway_B(midi), r["T0"]
+    d, L = float(string["d"]), r["L"]
+    T = 4.0 * L * L * float(freq) ** 2 * float(string["rho"]) * math.pi * d * d / 4.0
+    return math.pi ** 3 * float(string.get("E", E_STEEL)) * d ** 4 / (64.0 * T * L * L), T
+
+
 def _rms(x: np.ndarray) -> float:
     return float(np.sqrt(np.mean(x * x)))
 
@@ -474,7 +511,7 @@ def note(freq: float, dur: float, sr: int = 48000, vel: float = 0.8, *, tail: fl
          sympathetic_strings: bool = False, lid_state: str = "open", ribs: bool = False,
          action_kind: str = "tones", air: str = "stokes", bridge_profile: bool = False,
          orth_profile: bool = False, horiz_y: float | None = None,
-         horiz_cents: float | None = None) -> np.ndarray:
+         horiz_cents: float | None = None, board: dict | None = None, string: dict | None = None) -> np.ndarray:
     """One piano key: ``vel`` 0..1 maps to a hammer speed of 0.5..4.5 m/s; ``loss`` scales every string decay rate,
     ``hardness`` the felt stiffness K.
     ``una_corda``: the action shifts and the hammer misses one string of a bichord or trichord.
@@ -502,15 +539,19 @@ def note(freq: float, dur: float, sr: int = 48000, vel: float = 0.8, *, tail: fl
     27 dB down in the low register, level above 2 kHz) instead of the flat 10 dB.
     ``horiz_y``: with ``polarisations`` 2, the share of the vertical-plane loss the horizontal plane keeps (default 0.1;
     0.2 to 0.5 couples it more to the board: faster second decay); ``horiz_cents``: its detuning, held within +-1 cent
-    (default 0.1) so the two planes never beat as a mistuned pair."""
+    (default 0.1) so the two planes never beat as a mistuned pair.
+    ``board``: a soundboard given by its modes, {"modes": Hz, "eta", "spacing": Hz, "mass": kg, "plate_hz"} (see
+    ``modal_board``); the bridge conductance becomes the plate's mean n / (4 M). ``string``: a plain-wire stringing
+    {"d", "rho", "E"} whose stiffness B replaces the Steinway's (see ``string_B``); hammer, impedance and longitudinal
+    modes stay the Steinway's."""
     if soundboard not in ("filter", "fdn"):
         raise ValueError(f"soundboard must be 'filter' or 'fdn', not {soundboard!r}")
     midi = 69.0 + 12.0 * math.log2(max(freq, 1.0) / 440.0)
     r = _row(midi)
+    B = string_B(freq, string)[0]
     L, T0 = r["L"], r["T0"]
     S = math.pi * r["d"] ** 2 / 4.0
     mu = r["rho"] * S
-    B = steinway_B(midi)
     f0 = float(freq)
     nmax = int(min(max_modes, max(1, 0.45 * sr / f0)))
     k = np.arange(1, nmax + 1, dtype=float)
@@ -549,6 +590,8 @@ def note(freq: float, dur: float, sr: int = 48000, vel: float = 0.8, *, tail: fl
         struck[-1] = 0.0
     floor = float(loss) * b3 * wk_ * wk_ + (air_rate_vc if air == "vc" else air_rate)(fk, r["d"], r["rho"])
     yscale = 10.0 ** (bridge_mobility_db(midi) / 20.0) if bridge_profile else 1.0
+    if board is not None:
+        yscale *= board_conductance(board) / Y_BRIDGE
     if bridge_res > 0.0:
         Y = bridge_admittance(fk, float(bridge_res)) * yscale
         eta = wk_ * math.sqrt(T0 * mu) * Y.real / math.pi
@@ -628,7 +671,13 @@ def note(freq: float, dur: float, sr: int = 48000, vel: float = 0.8, *, tail: fl
         else:
             raise ValueError("action_kind must be tones or noise")
         y = np.concatenate((np.zeros(i), y)) + a
-    board = _board_filter(y, sr, seed, None if soundboard_ir is None else fit_parallel_filter(soundboard_ir, sr), ribs=ribs)
+    if soundboard_ir is not None:
+        fit = fit_parallel_filter(soundboard_ir, sr)
+    elif board is not None:
+        fit = (*modal_board(sr, board["modes"], board["eta"], board["spacing"], board["plate_hz"], seed), np.zeros(0))
+    else:
+        fit = None
+    board = _board_filter(y, sr, seed, fit, ribs=ribs)
     if soundboard == "fdn":
         from ..reverbs import soundboard_fdn
         wet = soundboard_fdn(y, sr, seed=seed)

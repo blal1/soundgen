@@ -57,6 +57,8 @@ genny list presets                     # the families and their names, as JSON w
 | `two_stroke`, `engine_layout`, `diesel`, `tracks`, `moto_2t`, `scooter`, `garden` | `two_stroke`, `engine_layout`, `diesel_engine`, `tracks`, `motorcycle`, `scooter`, `garden_machine` |
 | `ev`, `avas_style`, `interior`, `air_leak`, `door`, `horn`, `tyre_surface` | `road` sounds |
 | `rail_kind`, `ship`, `lap` | `rail`, `ship`, `lap` |
+| `drum_kit` | `drum` and `pattern` layers with `\"kit\"`: role (kick, snare, hat...) to drum name |
+| `vintage_synth` | `vintage_synth` instrument: named classic-synth patches (model, filter, chorus) |
 | `scene` | `scenes.scene kind=` (49 ambiences) |
 | `lofi`, `spring`, `compressor`, `free_reed`, `bearing` | `lofi`, `spring_reverb`, `compressor preset=`, free reeds, `bearing preset=` |
 | `patch` | a whole sound under a new name |

@@ -71,12 +71,84 @@ RATIO_SCALES = {
     "seven_eleven": [1, 7 / 6, 4 / 3, 3 / 2, 11 / 6],                # harmonics 6:7:8:9:11:12, g08 s4.3
     "slendro_equal": [2 ** (i / 5) for i in range(5)],               # octave in 5 equal parts
 }
+# Scales in cents from the tonic (not 12-TET): gamelan and maqam sets. Approximate nominal values (connaissance).
+CENTS_SCALES = {
+    "pelog_gamelan": [0, 124, 256, 544, 668, 788, 932],          # pelog degrees 1-7, saron 1 2 3 5 6 measured, 4 and 7 estimated
+    "pelog_9edo": [0, 133.33, 266.67, 533.33, 666.67, 800, 933.33],   # pelog as a 9-EDO subset
+    "pelog_solo": [0, 120, 270, 540, 670, 785, 950],
+    "slendro_gamelan": [0, 241, 502, 699, 945],                  # slendro degrees 1 2 3 5 6 of a measured saron
+    "slendro_5edo": [0, 240, 480, 720, 960],
+    "slendro_solo": [0, 231, 474, 717, 955],
+    "maqam_rast": [0, 200, 350, 500, 700, 900, 1050],            # 24-EDO nominal, neutral third near 350 c
+    "maqam_bayati": [0, 150, 300, 500, 700, 800, 1000],
+    "maqam_saba": [0, 150, 300, 400, 700, 800, 1000],
+    "maqam_sikah": [0, 150, 350, 500, 700, 850, 1050],
+    "maqam_hijaz": [0, 100, 400, 500, 700, 800, 1000],
+    "maqam_nahawand": [0, 200, 300, 500, 700, 800, 1000],
+    "rast_aeu": [round(c * 1200 / 53, 2) for c in (0, 9, 17, 22, 31, 40, 48)],   # Turkish AEU: 53 commas of 22.64 c
+}
+# `tuning` sets: retune the 12-TET degrees of a scale (semitone -> cents); degrees not listed keep 12-TET.
+# pelog degrees 1 2 3 4 5 6 7 sit on semitones 0 1 3 5 7 8 10, slendro 1 2 3 5 6 on 0 2 5 7 9.
+_PEL, _SLE = (0, 1, 3, 5, 7, 8, 10), (0, 2, 5, 7, 9)
+TUNINGS = {n: dict(zip(_PEL if n.startswith("pelog") else _SLE, CENTS_SCALES[n])) for n in CENTS_SCALES if n.startswith(("pelog", "slendro"))}
 RATIO_SCALES["7-11"] = RATIO_SCALES["seven_eleven"]
 RATIO_SCALES["ikeda_18"] = [2 ** (i / 18) for i in range(18)]
 RATIO_SCALES["pythagorean"] = sorted(1.5 ** i / 2 ** math.floor(i * math.log2(1.5)) for i in range(12))
 # 5-limit chromatic, used by "tuning": "just" to retune any 12-TET scale: every ratio is in Truax,
 # Handbook for Acoustic Ecology, "Just tuning" table (semitone 16:15 ... augmented fourth 45:32, minor seventh 9:5, major seventh 15:8)
 JUST12 = [1, 16 / 15, 9 / 8, 6 / 5, 5 / 4, 4 / 3, 45 / 32, 3 / 2, 8 / 5, 5 / 3, 9 / 5, 15 / 8]
+
+
+def _circle_of_fifths(temper, comma, start=0):
+    """12 cents (C = 0) from 11 fifth tempers (fractions of `comma`, negative = narrow) along C G D A E B F# C# G# Eb Bb,
+    the circle starting `start` fifths below C (meantone: -3, from Eb)."""
+    pos, c = {}, 0.0
+    for k in range(12):
+        pos[(7 * (start + k)) % 12] = c
+        if k < 11:
+            c += 1200 * math.log2(1.5) + temper[k] * comma
+    ref = pos[0]
+    return [round((pos[p] - ref) % 1200, 3) for p in range(12)]
+
+
+_PC_, _SC_ = 1200 * math.log2(3 ** 12 / 2 ** 19), 1200 * math.log2(81 / 80)       # Pythagorean and syntonic commas
+# Historical keyboard temperaments: cents of C C# D ... B, tuned on C (play them in another key and the colour changes)
+TEMPERAMENTS = {
+    "meantone": _circle_of_fifths([-0.25] * 11, _SC_, start=-3),                          # 1/4-comma, wolf G#-Eb
+    "werckmeister3": _circle_of_fifths([-0.25] * 3 + [0, 0, -0.25] + [0] * 5, _PC_),
+    "vallotti": _circle_of_fifths([-1 / 6] * 6 + [0] * 5, _PC_, start=-1),              # F-C ... E-B 1/6 PC narrow
+    "kirnberger3": _circle_of_fifths([-0.25] * 4 + [0, 0, -(_PC_ - _SC_) / _SC_] + [0] * 4, _SC_),   # schisma on F#-C#
+    "young": _circle_of_fifths([-1 / 6] * 6 + [0] * 5, _PC_),                             # Young 1799 (no. 2)
+}
+# 22 shrutis as just ratios, and ragas as subsets of them (Sa = 1)
+SHRUTI22 = [1, 256 / 243, 16 / 15, 10 / 9, 9 / 8, 32 / 27, 6 / 5, 5 / 4, 81 / 64, 4 / 3, 27 / 20, 45 / 32, 729 / 512,
+            3 / 2, 128 / 81, 8 / 5, 5 / 3, 27 / 16, 16 / 9, 9 / 5, 15 / 8, 243 / 128]
+RAGAS = {"yaman": (0, 4, 7, 11, 13, 17, 20), "bilawal": (0, 4, 7, 9, 13, 16, 20), "bhairav": (0, 1, 7, 9, 13, 14, 20),
+         "todi": (0, 1, 5, 12, 13, 14, 20), "darbari": (0, 4, 5, 9, 13, 14, 18), "bhairavi": (0, 1, 5, 9, 13, 14, 18),
+         "kafi": (0, 4, 6, 9, 13, 16, 19), "khamaj": (0, 4, 7, 9, 13, 16, 19)}
+
+
+def _edo(n: int, semis: float, integer: bool) -> float:
+    """A 12-TET degree in n-EDO: the step nearest its 5-limit ratio (JUST12); a fractional offset, the nearest step."""
+    c = 1200 * math.log2(JUST12[int(semis) % 12]) + 1200 * (int(semis) // 12) if integer else semis * 100
+    return round(c * n / 1200) * 12 / n
+
+
+def tuning_cents(tuning: str, key=0) -> list[float] | None:
+    """Cents of the 12 chromatic degrees above the tonic `key` (pitch class) in a temperament, EDO or "shruti"
+    tuning; None for a name this function does not handle. "meantone:D" = the temperament tuned on D instead of C."""
+    name, _, root = str(tuning).partition(":")
+    if name in TEMPERAMENTS:
+        t, r = TEMPERAMENTS[name], (float(key) - (_key_pc(root) if root else 0)) % 12
+        k = int(round(r))
+        return [round((t[(k + s) % 12] - t[k]) % 1200, 3) for s in range(12)]
+    m = re.fullmatch(r"edo(\d+)", name)
+    if m:
+        n = int(m.group(1))
+        if not 5 <= n <= 72:
+            raise SpecError("edo tunings: 5..72 divisions (edo19, edo24, edo31, edo53)")
+        return [round(_edo(n, s, True) * 100, 3) for s in range(12)]
+    return None
 
 
 def _ratio(v) -> float:
@@ -86,13 +158,15 @@ def _ratio(v) -> float:
     return float(v)
 
 
-def scale_offsets(scale="major", tuning: str = "equal") -> list[float]:
+def scale_offsets(scale="major", tuning: str = "equal", key=0) -> list[float]:
     """Scale -> ascending offsets from the tonic in (possibly fractional) semitones, first = 0.
 
     `scale`: a name (`genny list scales`, or ptolemy / seven_eleven ("7-11") / slendro_equal);
     a list starting with 0 = semitones; a list starting with 1 (or of "a/b" strings) = frequency
     ratios; {"ratios": [...]}, {"cents": [...]} or {"semitones": [...]}.
-    `tuning="just"` retunes the 12-TET degrees to 5-limit ratios (JUST12)."""
+    `tuning="just"` retunes the 12-TET degrees to 5-limit ratios (JUST12); `tuning="pelog_gamelan"` (or pelog_9edo,
+    pelog_solo, slendro_gamelan, slendro_5edo, slendro_solo) puts the pelog / slendro degrees of the scale on measured-style
+    cents. CENTS_SCALES names (maqam_rast / bayati / saba / sikah / hijaz / nahawand, rast_aeu, pelog_*, slendro_*) are scales."""
     if isinstance(scale, dict):
         if "ratios" in scale:
             offs = [12 * math.log2(_ratio(r)) for r in scale["ratios"]]
@@ -107,14 +181,28 @@ def scale_offsets(scale="major", tuning: str = "equal") -> list[float]:
             offs = [float(s) for s in scale]
     elif scale in RATIO_SCALES:
         offs = [12 * math.log2(r) for r in RATIO_SCALES[scale]]
+    elif scale in CENTS_SCALES:
+        offs = [c / 100 for c in CENTS_SCALES[scale]]
+    elif str(scale) == "shruti22" or str(scale).removeprefix("raga_") in RAGAS:
+        idx = range(22) if scale == "shruti22" else RAGAS[str(scale).removeprefix("raga_")]
+        offs = [12 * math.log2(SHRUTI22[i]) for i in idx]
     elif scale in N.SCALES:
         offs = [float(s) for s in N.SCALES[scale]]
     else:
-        raise SpecError(f"unknown scale {scale!r}; known: {sorted(N.SCALES) + sorted(RATIO_SCALES)}")
+        raise SpecError(f"unknown scale {scale!r}; known: {sorted(N.SCALES) + sorted(RATIO_SCALES) + sorted(CENTS_SCALES)}")
     if tuning == "just":
         offs = [12 * math.log2(JUST12[int(o)]) if float(o).is_integer() else o for o in offs]
+    elif tuning in TUNINGS:
+        offs = [TUNINGS[tuning].get(int(o), o * 100) / 100 if float(o).is_integer() else o for o in offs]
+    elif str(tuning).startswith("edo") and tuning_cents(tuning) is not None:
+        n = int(str(tuning)[3:])
+        offs = [_edo(n, o, float(o).is_integer()) for o in offs]
+    elif tuning_cents(tuning, key) is not None:
+        tc = tuning_cents(tuning, key)
+        offs = [tc[int(o) % 12] / 100 if float(o).is_integer() else o for o in offs]
     elif tuning != "equal":
-        raise SpecError('tuning must be "equal" or "just"')
+        raise SpecError(f'tuning must be "equal", "just", edoN, one of {sorted(TUNINGS) + sorted(TEMPERAMENTS)} '
+                        '(a temperament may name its root: "meantone:D")')
     offs = sorted({round(o % 12, 6) for o in offs})
     if not offs or offs[0] != 0:
         raise SpecError("a scale must contain its tonic (offset 0 / ratio 1)")
@@ -142,7 +230,15 @@ def quantize(pitch: float, key="C", scale="major") -> float:
 
 
 # ============================================================================ theory: chords
-_RN = re.compile(r"^([b#]?)([iv]+|[IV]+)(maj7|m7|7|9|5)?$")
+# chord quality suffixes -> semitones from the root (explicit, so they also work on altered degrees)
+QUALITIES = {"7b9": (0, 4, 7, 10, 13), "7#9": (0, 4, 7, 10, 15), "7#11": (0, 4, 7, 10, 18), "13": (0, 4, 7, 10, 14, 21),
+             "m7b5": (0, 3, 6, 10), "ø": (0, 3, 6, 10), "dim7": (0, 3, 6, 9), "6": (0, 4, 7, 9), "m6": (0, 3, 7, 9),
+             "6/9": (0, 4, 7, 9, 14), "7sus4": (0, 5, 7, 10)}
+_RN = re.compile(r"^([b#]?)([iv]+|[IV]+)(" + "|".join(re.escape(k) for k in sorted(QUALITIES, key=len, reverse=True)) + r"|maj7|m7|7|9|5)?$")
+for _k, _v in {"7b9": QUALITIES["7b9"], "7#9": QUALITIES["7#9"], "7#11": QUALITIES["7#11"], "13": QUALITIES["13"],
+               "m7b5": QUALITIES["m7b5"], "dim7": QUALITIES["dim7"], "6": QUALITIES["6"], "m6": QUALITIES["m6"],
+               "69": QUALITIES["6/9"], "7sus4": QUALITIES["7sus4"]}.items():
+    N.CHORDS.setdefault(_k, list(_v))          # also 'C4:7b9' in `chords` / note lists
 _DEG = {"i": 0, "ii": 1, "iii": 2, "iv": 3, "v": 4, "vi": 5, "vii": 6}
 _EXT = {None: 0, "maj7": 4, "m7": 4, "7": 4, "9": 5, "5": 2}
 
@@ -167,12 +263,18 @@ def parse_progression(text: str, offs: list[float], size: int = 3) -> list[dict]
     for tok in str(text).replace("|", " ").split():
         m = _RN.match(tok)
         if not m:
-            raise SpecError(f"bad chord {tok!r} in progression (roman numerals i..vii, optional 7/maj7/9/5)")
-        if m.group(1):
-            raise SpecError(f"{tok!r}: altered degrees are not supported; pick the mode that contains the chord "
-                            "(mixolydian for bVII, harmonic_minor for a major V in minor)")
+            raise SpecError(f"bad chord {tok!r} in progression (roman numerals i..vii, optional b/# prefix and a suffix: 7 maj7 m7 9 5 or an altered/extended quality, see QUALITIES)")
         d = _DEG[m.group(2).lower()] % len(offs)
-        pcs = chord_pcs(d, offs, _EXT[m.group(3)] or size)
+        q = m.group(3)
+        if q in QUALITIES or m.group(1):      # explicit intervals; a b/# degree is the scale degree moved a semitone
+            root = offs[d] + {"b": -1, "#": 1, "": 0}[m.group(1)]
+            iv = QUALITIES.get(q) or ((0, 3, 7) if m.group(2).islower() else (0, 4, 7))
+            if q in ("maj7", "m7", "7", "9", "5"):
+                iv = {"maj7": (0, 4, 7, 11), "m7": (0, 3, 7, 10), "7": (0, 4, 7, 10), "9": (0, 4, 7, 10, 14), "5": (0, 7)}[q]
+            pcs = list(dict.fromkeys(round((root + i) % 12, 6) for i in iv))
+            out.append({"roman": tok, "root": pcs[0], "pcs": pcs})
+            continue
+        pcs = chord_pcs(d, offs, _EXT[q] or size)
         out.append({"roman": tok, "root": pcs[0], "pcs": pcs})
     return out
 
@@ -834,6 +936,31 @@ STYLES = {
                     None, None, "pan_flute", arp="koto", dens=0.3),
     "gamelan": _st((90, 100), "pelog", ["i iii i iv"], {"gong": _CR},
                    ("handpan", "long"), None, "gamelan", arp="gamelan"),
+    "musette": _st((140, 180), "harmonic_minor", ["i iv V i", "i ii V i"], {"kick": "x-----", "brush": "--x-x-"},
+                   ("upright_bass", "root_fifth"), ("accordion", "backbeat"), "violin", meter=3, grid=0.5, ext=3, dens=0.6),
+    "flamenco": _st((180, 220), "phrygian", ["i VII VI V", "i VII VI V i"],
+                    {"cajon": "x-x--x-x-x-x", "clap": "--X--X-X-X-X"}, None, ("guitar", "eighths"), "guitar", meter=6, grid=0.5, dens=0.6),
+    "samba": _st((96, 108), "major", ["I vi ii V", "I IV V I"],
+                 {"surdo": "o---x---", "snare": "xoxoxoxo", "agogo": "x-x-x-xx", "rim": "x-xx-xx-", "shaker": "xoxoxoxo"},
+                 ("upright_bass", "root_fifth"), ("guitar", "synco"), "flute", meter=2, grid=0.25, ext=4),
+    "country": _st((110, 130), "major", ["I IV I V", "I I IV V"],
+                   {"kick": "x-------x-------", "snare": _BB, "brush": "xoxoxoxoxoxoxoxo"},
+                   ("upright_bass", "root_fifth"), ("guitar", "backbeat"), "lap_steel", counter="violin", ext=3),
+    "boom_bap": _st((80, 95), "minor", ["i iv VII III", "i VII VI v"],
+                    {"kick": "x-----x--x-x----", "snare": _BB, "hihat": "x-x-x-x-x-x-x-xo"},
+                    ("upright_bass", "long"), ("rhodes", "half"), "vibraphone", swing=0.16, ext=4, dens=0.3),
+    "dubstep": _st((138, 144), "minor", ["i VI", "i VII VI VII"],
+                   {"kick": "x---------x-----", "snare": "--------x-------", "hihat": _H8},
+                   ("wobble", "long"), None, "lead", pad="warm_pad", dens=0.3),
+    "trance": _st((135, 145), "minor", ["i VI III VII", "i VII VI VII"],
+                  {"kick": _K4, "clap": _BB, "openhat": "--x---x---x---x-", "hihat": "xxxxxxxxxxxxxxxx"},
+                  ("bass", "offbeat"), ("saw", "eighths"), "lead", pad="warm_pad", arp="synth_pluck", delay=("arp",)),
+    "afrobeat": _st((100, 115), "dorian", ["i7 IV7", "i7 i7 IV7 i7"],
+                    {"cowbell": "x-x-xx-x-x-x", "kick": "x-----x-----", "snare": "------x-----", "conga": "--x--o--x-o-", "shaker": "xoxoxoxoxoxo"},
+                    ("finger_bass", "syncopated"), ("electric_guitar", "synco"), "trumpet", counter="sax", meter=6, grid=0.5, ext=4, dens=0.6),
+    "military_march": _st((116, 124), "major", ["I IV V I", "I V I V"],
+                          {"snare": "XoxoXoxx", "kick": "x---x---", "crash": _CR},
+                          ("tuba", "root_fifth"), ("brass", "backbeat"), "trumpet", counter="trombone", meter=2, grid=0.25, dens=0.6),
     "ambient": _st((50, 70), "lydian", ["I II", "I iii"], None, None, ("warm_pad", "sustain"), "handpan",
                    pad="glass_pad", dens=0.2),
 }
@@ -842,7 +969,7 @@ STYLES = {
 DRUM_GAIN = {"kick": 1.0, "kick808": 1.0, "snare": 0.7, "snare808": 0.7, "clap": 0.6, "snap": 0.6, "rim": 0.45,
              "hihat": 0.25, "openhat": 0.25, "shaker": 0.18, "ride": 0.3, "crash": 0.4, "brush": 0.3, "tom": 0.5,
              "taiko": 0.6, "clave": 0.4, "conga": 0.4, "cowbell": 0.3, "timbale": 0.3, "guiro": 0.15,
-             "tambourine": 0.2, "sleigh": 0.2, "djembe": 0.6, "tabla": 0.45, "woodblock": 0.25, "gong": 0.6}
+             "tambourine": 0.2, "sleigh": 0.2, "djembe": 0.6, "tabla": 0.45, "woodblock": 0.25, "gong": 0.6, "surdo": 0.8, "agogo": 0.4, "cajon": 0.7}
 _HATS = {"hihat", "shaker", "ride", "tambourine", "guiro", "sleigh", "brush"}
 _ROLES = {"melody": ((60, 84), "soft_lead"), "bass": ((28, 55), "finger_bass"), "chords": ((48, 72), "piano"),
           "pad": ((48, 72), "warm_pad"), "arp": ((60, 84), "synth_pluck"), "counter": ((55, 79), "strings"),
@@ -889,6 +1016,56 @@ def style_bpm(style: str, seed: int = 0) -> int:
 # ============================================================================ context: key, form, harmony
 _RANGE = re.compile(r"^\s*([A-Ga-g][#b]?-?\d+)\s*-\s*([A-Ga-g][#b]?-?\d+)\s*$")
 
+# Named meters: (pulse in beats, groups in pulses, weight of each group start, drum kit written one char per pulse).
+# Tala weights: sam 1, tali (clap) 0.8, khali (wave, the "empty" section) 0.45; the kit is the theka on tabla
+# (ge = bass drum, on the bols Dha / Dhin / Dhi; na on every matra).
+METERS = {
+    "tintal": (1.0, (4, 4, 4, 4), (1.0, 0.8, 0.45, 0.8),
+               {"tabla:stroke=na": "Xxxx xxxx xxxx xxxx", "tabla:stroke=ge": "Xxxx xxxx ---- -xxx"}),
+    "rupak": (1.0, (3, 2, 2), (0.45, 0.8, 0.8), {"tabla:stroke=na": "xxxXxXx", "tabla:stroke=ge": "---X-X-"}),
+    "jhaptal": (1.0, (2, 3, 2, 3), (1.0, 0.8, 0.45, 0.8), {"tabla:stroke=na": "Xxxxxxxxxx", "tabla:stroke=ge": "X-xx---xx-"}),
+    "bell_12_8": (0.5, (3, 3, 3, 3), (1.0, 0.8, 0.8, 0.8),        # standard bell over dotted-quarter / quarter feet: 2 against 3
+                  {"agogo": "X-x-xx-x-x-x", "kick": "X--x--x--x--", "shaker": "x-x-x-x-x-x-"}),
+    "aksak_9_8": (0.5, (2, 2, 2, 3), None, None),
+    "lesnoto": (0.5, (3, 2, 2), None, None),
+    "kopanitsa": (0.5, (2, 2, 3, 2, 2), None, None),
+}
+
+
+def meter_info(meter, groups=None) -> NS:
+    """meter: beats per bar (4, 3, 3.5), a time signature "7/8" (x/8 groups: 2s with a 3 last, 3s when x divides by 3;
+    x/4: one group of x, 5/4 = 3+2) or a METERS name; `groups` ("2+2+3", in pulses) overrides the grouping.
+    Returns NS(beats, pulse, accents {beat: weight} or None, kit or None). Group starts are accented: bar start 1,
+    the others 0.8 (or the tala weights)."""
+    beats = None
+    if isinstance(meter, (int, float)) or re.fullmatch(r"\s*[\d.]+\s*", str(meter)):
+        if groups is None:
+            return NS(beats=float(meter), pulse=None, accents=None, kit=None)
+        beats, pulse, gs, w, kit = float(meter), 1.0, (), None, None
+    elif meter in METERS:
+        pulse, gs, w, kit = METERS[meter]
+    elif re.fullmatch(r"\d+/(2|4|8|16)", str(meter)):
+        num, den = map(int, str(meter).split("/"))
+        pulse, w, kit = 4.0 / den, None, None
+        if den <= 4:
+            gs = (3, 2) if num == 5 else (num,)
+        elif num % 3 == 0:
+            gs = (3,) * (num // 3)
+        else:
+            gs = (2, 2, 3, 2, 2) if num == 11 else (2,) * (num // 2 - (num % 2)) + ((3,) if num % 2 else ())
+    else:
+        raise SpecError(f'meter {meter!r}: beats per bar, "7/8", or one of {sorted(METERS)}')
+    if groups is not None:
+        gs = tuple(int(g) for g in (str(groups).split("+") if isinstance(groups, str) else groups))
+        w = None if w is None or len(w) != len(gs) else w
+        if beats is not None:
+            pulse = beats / sum(gs)
+    acc, p = {}, 0
+    for i, g in enumerate(gs):
+        acc[round(p * pulse, 6)] = w[i] if w else (1.0 if i == 0 else 0.8)
+        p += g
+    return NS(beats=p * pulse, pulse=pulse, accents=acc, kit=kit)
+
 
 def _context(layer: dict, bpm=None) -> NS:
     role = {"lead": "melody"}.get(layer.get("role", "melody"), layer.get("role", "melody"))
@@ -896,15 +1073,19 @@ def _context(layer: dict, bpm=None) -> NS:
         raise SpecError(f"compose role {role!r}: one of {sorted(_ROLES)} (or lead)")
     st = _style(layer.get("style"))
     bpm = layer.get("bpm") or bpm
+    mi = meter_info(layer.get("meter", st.meter if st else 4), layer.get("groups"))
     c = NS(role=role, style=st, seed=int(layer.get("seed", 0)), q=60.0 / float(bpm) if bpm else 1.0,
-           meter=float(layer.get("meter", st.meter if st else 4)), grid=float(layer.get("grid", st.grid if st else 0.25)),
+           meter=mi.beats, grid=float(layer.get("grid", st.grid if st else 0.25)), accents=mi.accents, pulse=mi.pulse,
            bars=int(layer.get("bars", 4)), kpc=_key_pc(layer.get("key", "C")),
            density=float(np.clip(layer.get("density", st.dens if st else 0.5), 0.0, 1.0)))
     if c.bars < 1 or c.grid <= 0 or c.meter < c.grid:
         raise SpecError("compose needs bars >= 1 and 0 < grid <= meter")
     c.S = max(1, int(round(c.meter / c.grid)))                   # steps per bar
     c.spb = max(1, int(round(1.0 / c.grid)))                     # steps per beat
-    c.offs = scale_offsets(layer.get("scale") or (st.scale if st else "major"), layer.get("tuning", "equal"))
+    c.offs = scale_offsets(layer.get("scale") or (st.scale if st else "major"), layer.get("tuning", "equal"), c.kpc)
+    if mi.kit:                                                   # the meter's own kit, one char per pulse, put on the grid
+        k = max(1, int(round(mi.pulse / c.grid)))
+        c.meter_kit = {n: "".join(ch + "-" * (k - 1) for ch in p if ch != " ") for n, p in mi.kit.items()}
     c.ext = int(layer.get("chord_size", st.ext if st else 3))
     c.loop_form = layer.get("loop_form") or None
     if c.loop_form not in (None, "interrupted", "answer_question"):
@@ -992,6 +1173,9 @@ def harmony(layer: dict, bpm=None) -> list[dict]:
 def _weight(c, s):
     """Metric weight of a step: bar start and half bar 1, beats 0.8, half beats 0.5, the rest 0.12.
     Order after Colley & Dean 2019 (PLoS ONE e0216088): drummers accent 16ths 1 and 9 > 3, 5, 7... > the rest."""
+    if getattr(c, "accents", None):                              # grouped meter / tala: group starts, then pulses
+        p = round(s * c.grid, 6)
+        return c.accents.get(p, 0.5 if abs(p / c.pulse - round(p / c.pulse)) < 1e-6 else 0.12)
     if s == 0 or (_strong(c, s) and c.meter == 4):
         return 1.0
     if s % c.spb == 0:
@@ -1002,6 +1186,8 @@ def _weight(c, s):
 
 
 def _strong(c, s):
+    if getattr(c, "accents", None):
+        return c.accents.get(round(s * c.grid, 6), 0.0) >= 0.6
     return s % (c.S // 2 if (c.S % 2 == 0 and c.meter != 3) else c.S) == 0
 
 
@@ -1058,6 +1244,23 @@ def _gen_melody(c, sec, rng, L):
     P = _pitches(c.kpc, c.offs, c.lo, c.hi)
     if len(P) < 3:
         raise SpecError("range too narrow for the scale")
+    if mode in ("dice", "ddm", "fract"):               # dice table / binary subdivision / fractal fill (mix_tools)
+        from . import mix_tools as MT
+        t0, pcs, mid = sec.bar0 * c.meter, [(c.kpc + o) % 12 for o in c.offs], _near(P, 0.5 * (c.lo + c.hi))
+        if mode == "dice" and L.get("table", "own") == "mozart":    # the 1787 table and measures, one bar per bar
+            tr = c.kpc % 12
+            ev = MT.mozart_dice(rng, sec.nbars, L.get("hand", "both"), c.meter / 3.0, tr - 12 if tr > 6 else tr)[0]
+        elif mode == "dice":
+            ev = MT.dice_game([_tones(c, ch) for ch in sec.chords], P, rng, c.meter, max(c.grid, 0.25))[0]
+        elif mode == "ddm":
+            sh = c.kpc + 12 * round((mid - 66 - c.kpc) / 12)
+            lines = [(_near(P, k + sh) if abs(k) > 12 else k, *r) for k, *r in L.get("lines", MT.DDM_SCAT)]
+            ev = MT.ddm(lines, sec.nbars, rng, c.meter, pcs, (c.lo, c.hi), start=int(round(mid)))
+        else:
+            walk = _gen_melody(c, sec, rng, {**L, "mode": "walk"})
+            keys = [next((e for e in walk if b * c.meter <= e["t"] < (b + 1) * c.meter), None) for b in range(sec.bar0, sec.bar0 + sec.nbars)]
+            ev = MT.fract([{**e, "t": e["t"] - t0} for e in keys if e], float(L.get("res", 0.5)), float(L.get("ruggedness", 2.0)), c.seed + 1, pcs)
+        return [{"t": e["t"] + t0, "dur": e["dur"], "pitch": e["pitch"], "vel": e["vel"]} for e in ev]
     if mode == "ga":
         t, end, out, j = sec.bar0 * c.meter, (sec.bar0 + sec.nbars) * c.meter, [], len(P) // 2
         for ch in ga_rhythm(L.get("fit", GA_FIT), int(L.get("generations", 25)), rng):
@@ -1174,7 +1377,7 @@ def _gen_melody(c, sec, rng, L):
     elif mode == "walk":
         raw = None
     else:
-        raise SpecError("melody mode: ga|riff|walk|markov|voss|collatz|logistic|row|montecarlo|ca|lsystem|koenig|tendency|motif|call_response")
+        raise SpecError("melody mode: ga|riff|dice|ddm|fract|walk|markov|voss|collatz|logistic|row|montecarlo|ca|lsystem|koenig|tendency|motif|call_response")
     vel = _contour(n, rng)
     out, cur = [], None
     for i, (b, s) in enumerate(onsets):
@@ -1372,7 +1575,13 @@ def _gen_chords(c, sec, rng, L, pad=False):
         raise SpecError(f"chords pattern {comp!r}: one of {sorted(_COMP) + ['broken', 'stabs']}")
     out, prev = [], None
     for b, ch in enumerate(sec.chords):
-        v = voice_lead(prev, ch["pcs"], c.kpc, c.lo, c.hi)
+        if L.get("voicing", "close") not in ("close", "lead"):
+            raise SpecError(f"chords voicing {L.get('voicing')!r}: close|lead")
+        if L.get("voicing") == "lead":                 # four-part rule-based voice leading (mix_tools.lead_step)
+            from .mix_tools import lead_step
+            v = lead_step(prev, ch["pcs"], c.kpc, c.lo, c.hi)
+        else:
+            v = voice_lead(prev, ch["pcs"], c.kpc, c.lo, c.hi)
         prev, t0 = v, (sec.bar0 + b) * c.meter
         if comp == "broken":                            # Alberti-style broken chord on half beats
             order = [0, len(v) - 1, len(v) // 2, len(v) - 1]
@@ -1416,9 +1625,22 @@ def _arp_order(tones, mode, n, rng, pattern=None):
     elif mode == "pattern":
         pat = pattern or [0, 2, 1, 2]
         idx = [int(pat[i % len(pat)]) % k for i in range(n)]
+    elif mode == "forward_roll":        # banjo forward roll, tones = (3rd string, 2nd string, 5th-string drone)
+        idx = [min(FORWARD_ROLL[i % len(FORWARD_ROLL)], k - 1) for i in range(n)]
     else:
-        raise SpecError("arp mode: up|down|updown|random|pattern|pool")
+        raise SpecError("arp mode: up|down|updown|random|pattern|pool|forward_roll")
     return [tones[i] for i in idx]
+
+
+# A playing convention, not a measurement: picking strings 3-2-5-3-2-5-3-2, the 5th string the high drone tuned to the key's root
+FORWARD_ROLL = (0, 1, 2, 0, 1, 2, 0, 1)
+
+
+def _roll_tones(kpc, pcs):
+    """(3rd string, 2nd string, drone) of a forward roll: the two lowest chord tones from G3, the key's root from D4."""
+    s = _pitches(kpc, pcs, 55, 72)
+    s = (s + [s[0] + 12] if len(s) == 1 else s) or [55.0, 59.0]
+    return [s[0], s[1], _pitches(kpc, [0], 62, 73)[0]]
 
 
 def _gen_arp(c, sec, rng, L):
@@ -1439,6 +1661,8 @@ def _gen_arp(c, sec, rng, L):
                     out.append(_ev(t0 + i * rate, rate * gate, pool[r], 0.75))
             continue
         tones = _pitches(c.kpc, ch["pcs"], c.lo, min(c.hi, c.lo + 12 * octs)) or _tones(c, ch)
+        if mode == "forward_roll":
+            tones = _roll_tones(c.kpc, ch["pcs"])
         for i, p in enumerate(_arp_order(tones, mode, n, rng, L.get("pattern"))):
             out.append(_ev(t0 + i * rate, rate * gate, p, 0.8 if i % max(1, c.spb) == 0 else 0.65))
     return out
@@ -1468,7 +1692,11 @@ def _gen_slots(c, sec, rng, L):
 
 # ============================================================================ generators: drums
 def _gen_drums(c, sec, rng, L):
-    kit = L.get("kit") or (c.style.kit if c.style and c.style.kit else {"kick": "x-----x-x-------", "snare": _BB, "hihat": _H8})
+    kit = L.get("kit") or getattr(c, "meter_kit", None) or (c.style.kit if c.style and c.style.kit else None)
+    if kit is None and getattr(c, "accents", None):              # grouped meter: kick on the group starts, hat on the pulses
+        kit = {"kick": "".join("X" if s == 0 else "x" if _weight(c, s) >= 0.6 else "-" for s in range(c.S)),
+               "hihat": "".join("x" if _weight(c, s) >= 0.5 else "-" for s in range(c.S))}
+    kit = kit or {"kick": "x-----x-x-------", "snare": _BB, "hihat": _H8}
     if isinstance(kit, str):
         kit = _style(kit, True).kit or {}
     fe = int(L.get("fill_every", 4))
@@ -2198,12 +2426,18 @@ def genre_styles(genre: str) -> tuple:
     return GENRE_STYLES[genre]
 
 
-def _tok(p: float):
+def _tok(p: float, a4: float = 440.0):
+    """A pitch (MIDI number) as a note token; `a4` != 440 (concert pitch) writes every note in Hz instead."""
+    if a4 != 440.0:
+        return f"{N.midi_to_freq(p) * a4 / 440.0:.4f}hz"
     return N.midi_to_name(int(round(p))) if abs(p - round(p)) < 1e-6 else f"{N.midi_to_freq(p):.4f}hz"
 
 
 def _layers_from_events(ev, layer, inst=None) -> list[dict]:
     out = []
+    a4 = float(layer.get("a4", 440.0))                 # concert pitch: A4 = a4 Hz (415 baroque, 432, 442)
+    if not 300.0 <= a4 <= 600.0:
+        raise SpecError("a4 is a frequency in Hz, 300..600 (440 default; 415, 432, 442)")
     notes = [e for e in ev if e["pitch"] is not None]
     if notes:
         groups = []                                     # notes sharing an onset form a chord step
@@ -2219,7 +2453,7 @@ def _layers_from_events(ev, layer, inst=None) -> list[dict]:
                 cursor += steps[-1]["dur"]
             room = groups[i + 1][0] - cursor if i + 1 < len(groups) else max(e["dur"] for e in es)
             d = round(max(1e-4, min(max(e["dur"] for e in es), room)), 6)
-            st = {"notes": [_tok(e["pitch"]) for e in es]} if len(es) > 1 else {"note": _tok(es[0]["pitch"])}
+            st = {"notes": [_tok(e["pitch"], a4) for e in es]} if len(es) > 1 else {"note": _tok(es[0]["pitch"], a4)}
             steps.append({**st, "dur": d, "vel": round(float(np.mean([e["vel"] for e in es])), 4)})
             cursor += d
         seq = {"type": "seq", "inst": inst or layer.get("inst") or "pluck", "steps": steps}
@@ -2295,7 +2529,7 @@ def _render_generated(layer, sr, q):
 
 layer_type("compose", "One generated part (role melody|bass|chords|arp|drums|pad|counter) from key, scale, progression, style and seed.")(_render_generated)
 layer_type("euclid", "Euclidean drum pattern E(k, n) with rotation: hits spread as evenly as possible over the steps.")(_render_generated)
-layer_type("arp", "Arpeggiate given chords (up, down, updown, random or a pattern).")(_render_generated)
+layer_type("arp", "Arpeggiate given chords (up, down, updown, random, a pattern, or a banjo forward_roll).")(_render_generated)
 layer_type("stinger", "Generated jingle by mood: victory, defeat, mystery, danger, pickup, unlock.")(_render_generated)
 layer_type("figure", "A short gestural figure (rise, run, blur, wobble, alert...) on one note, onset spacing drawn from the figure's range; any instrument.")(_render_generated)
 layer_type("scatter", "Random placement of child layers (count or rate, time / pitch / gain / pan jitter): ambiences, debris.")(_render_generated)
@@ -2365,6 +2599,8 @@ def _arp_events(layer, bpm=None):
     for ci, ch in enumerate(chords):
         base = sorted(69 + 12 * math.log2(f / 440.0) for f in N.parse_pitch_list(ch))
         tones = [round(p + 12 * o, 6) for o in range(max(1, octs)) for p in base]
+        if mode == "forward_roll":
+            tones = (base * 2)[:2] + [float(layer.get("drone", 67.0))]
         for i, p in enumerate(_arp_order(tones, mode, n, rng, layer.get("pattern"))):
             ev.append(_ev(ci * per + i * rate, rate * gate, p, 0.85 if i == 0 else 0.7))
     c = NS(bars=1, meter=per * len(chords), grid=rate, style=None, seed=int(layer.get("seed", 0)), q=q)
@@ -2614,8 +2850,8 @@ def automix(layers: list[dict], sr: int = DEFAULT_SR, bpm: float | None = None, 
 # part, role, gain (AGENTS.md "Mix by gain"), intensity threshold
 _PARTS = [("drums", "drums", 1.0, 0.4), ("bass", "bass", 0.85, 0.2), ("chords", "chords", 0.45, 0.0),
           ("pad", "pad", 0.3, 0.0), ("lead", "melody", 0.7, 0.5), ("arp", "arp", 0.35, 0.7), ("counter", "counter", 0.45, 0.85)]
-_SHARED = ("key", "scale", "tuning", "bars", "sections", "progression", "chords", "harmonic_rhythm", "seed", "meter",
-           "grid", "swing", "humanize", "drift", "intensity", "density", "chord_size", "ritard", "high_loud",
+_SHARED = ("key", "scale", "tuning", "a4", "bars", "sections", "progression", "chords", "harmonic_rhythm", "seed", "meter",
+           "grid", "swing", "humanize", "drift", "intensity", "density", "chord_size", "ritard", "high_loud", "groups",
            "high_sharp", "double_duration", "duration_contrast", "faster_uphill", "repetition", "rmd", "rmd_unit",
            "rmd_ref_bpm", "inegales", "leap_duration", "melodic_charge", "kth_phrase", "chromatic_charge", "drift_trend",
            "expression", "harmonic_charge", "leap_articulation", "phrase_arch", "phrase_turn", "phrase_shape", "kth_1983", "melodic_intonation",
@@ -2654,6 +2890,8 @@ def arrange(layer: dict, bpm: float | None = None) -> dict:
         p = {"type": "compose", "role": role, "name": pname, **shared, "threshold": thr, "gain": gain}
         if role != "drums":
             p["inst"] = inst[pname] or _ROLES[role][1]
+        if pname == "arp" and p.get("inst") == "banjo":
+            p["mode"] = "forward_roll"
         fx = []
         if pname == "chords" and st.dist:               # a distorted layer sits at full scale: turn it down
             fx.append({"type": "distortion", "drive": st.dist})

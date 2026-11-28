@@ -40,6 +40,27 @@ numbers its tests measure and the constants that have no source.
 | [`arms.md`](arms.md) | Firearms and heavy weapons: `firearm`, `minigun`, `gun_mech`, impacts, ricochets, blasts, launchers, shells, underwater charges; weapon and cartridge presets, recorder, cases |
 | [`presets.md`](presets.md) | TOML presets: format, user folder, `genny presets`, families (weapons, engines, vehicles, scenes...), patches |
 | [`world.md`](world.md) | Guzheng, oud, qanun, santur, erhu, morin khuur, shakuhachi, ney, bansuri, duduk, bonang, balafon |
+| [`drum_machines.md`](drum_machines.md) | 909, LinnDrum-, CR-78-, 707/727- and 606-style voices; `drum_kit` presets |
+| [`world_percussion.md`](world_percussion.md) | Indian and samba drums, kit and marching drums, `rudiment` layer, wooden and scraped idiophones |
+| [`world_strings.md`](world_strings.md) | Chinese, Russian, Latin, African, Indian, Turkish / Persian lutes and zithers, 12-string / archtop / flamenco / manouche guitars |
+| [`world_winds.md`](world_winds.md) | folk oboes, four saxophones, cornet to sousaphone, dizi to traverso, bandoneon, concertina, melodeon, bayan, uilleann pipes |
+| [`world_winds2.md`](world_winds2.md) | bugle / clairon / trompe / lur / carnyx and `bugle_call`, zampogna, gaida, biniou, sheng, hulusi, chromatic harmonica, bass melodica, siku (`siku_hocket`), quena, nose flute, multi-chamber ocarina |
+| [`world_strings2.md`](world_strings2.md) | yangqin, cimbalom, rebab to gadulka, viols, biwa to dan tranh, theorbo, archlute, baroque guitar, autoharp, dulcimers, harps, upright / honky-tonk / fortepiano, virginal, spinet |
+| [`world_percussion2.md`](world_percussion2.md) | batá, tumbadora, kendang, agung, wadaiko, janggu, goblet drum strokes, ocean / spring drum, mbira, mineral bars, angklung, bells, clash cymbals, tap dance |
+| [`electro.md`](electro.md) | `vintage_synth` models, `combo_organ`, Omnichord, Stylophone, VL-1, LPC speech, fuzz / overdrive / amps, growl and neuro bass, `slide808` |
+| [`wildlife.md`](wildlife.md) | `exotic_bird`, `night_chorus`, `mammal_species`, `marine`, `insect_species`, `animal_bell`, `animal_motion`, farm scenes |
+| [`daily_life.md`](daily_life.md) | `footwear`, `sport_hit`, `kitchen`, `city_machine`, `chime_clock`, `weather`, `water_place`, `biome`, `transport` |
+| [`vocal_styles.md`](vocal_styles.md) | `shouted_speech`, `opera_singer`, sung lyrics in fr/de/it, `*emphasis*`, French prosody |
+| [`speech_languages.md`](speech_languages.md) | `lang=ja|zh|ar|ru`: input scripts, tones, pitch accent, stress rules |
+| [`multichannel.md`](multichannel.md) | 5.1 / 7.1 / AmbiX / binaural `layout`, KEMAR HRTF, `place_reverb`, historical temperaments, EDO, shrutis, aksak and tala meters, `ornament` layer |
+| [`early_folk.md`](early_folk.md) | crumhorn to ophicleide, dungchen, dungkar, nyckelharpa, hardingfele, crwth, electric / slap basses, musical bow, monochord, mouth harps, Pianet, electric grand, Rhodes bass |
+| [`odd_percussion.md`](odd_percussion.md) | `water_drum`, `friction_drum`, `roto_tom`, `tabla_tarang`, `bullroarer`, `humming_top`, `body_percussion` |
+| [`world_voices.md`](world_voices.md) | qawwali, muezzin-style call, joik, Aka polyphony, kecak; elderly, hoarse, cold and child voices; `supporter_chant` |
+| [`industry_misc.md`](industry_misc.md) | `industry`, `medical_device`, `toy_motion`, `combustion`, `rubber_metro` |
+| [`wild_misc.md`](wild_misc.md) | `lizard`, `alligator`, `meteor`, `meteorite_impact`, `vlf_radio`, `space_bed`, blowgun, boomerang, nunchaku, bolas, harpoon, broadside |
+| [`mix_tools.md`](mix_tools.md) | `voicing: lead`, melody modes dice / ddm / fract, `jfxr` sfx, `ott`, `transient_shaper`, `ms_eq`, `dereverb`, `denoise` |
+| [`measured_models.md`](measured_models.md) | Measured data round: Russian/Arabic VOT, upright piano and fortepiano, banjo roll, synth glide, grace notes, height layouts, Mozart dice table, OpenAIR rooms, Mars/Venus/Voyager, duduk, free reeds, cymbals, sitar |
+| [`everyday.md`](everyday.md) | European birds, wild mammals, dogs and cats, stomach, stadium, phone vibration and chimes, gaming hardware |
 
 Modules without a page of their own (names and parameters in [`catalog.md`](catalog.md), "Index by module"):
 

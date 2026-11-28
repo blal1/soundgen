@@ -89,11 +89,11 @@ SHAMISEN_SAWARI_BELOW = "G3"                # second open string; below it the n
             family="plucked", span=("D3", "D6"), sawari=(0.6, "0..1 buzz of the low string (Annexos l.14410: a less firm contact at the nut)"),
             skin=(0.5, "0..1 slap of the plectrum on the skin"))
 def shamisen(freq, dur, sr=DEFAULT_SR, vel=1.0, sawari=0.6, skin=0.5):
-    y = banjo(freq, dur, sr, vel)
+    y = banjo(freq, dur, sr, vel, tuning="generic")      # the shamisen string set, not the banjo's measured open-G strings
     n = y.shape[0]
     if freq < note_to_freq(SHAMISEN_SAWARI_BELOW):
-        # Same buzz layer as acoustic.sitar, blooming after the pluck. Not fdstring.sitar_fd, the brick the plan names: measured at D3,
-        # its bridge leaves under 2 % of the energy above 8 f0 where the free string has 83 %, so it damps rather than buzzes.
+        # Same buzz layer as acoustic.sitar, blooming after the pluck. fdstring.sitar_fd now buzzes (its bridge raises the share of energy
+        # above 8 f0 late in a D3 note from 1 % to 11 %) but is a whole finite-difference string, tens of times slower than this layer.
         t = np.arange(n) / sr
         b = F.lowpass(F.peak(F.highpass(np.tanh(6.0 * y), 700, sr), 2400, sr, 1.2, 4.0), 2600.0, sr, 0.7, order=2) * (1 - np.exp(-t / 0.05)) * np.exp(-t / 0.9)   # its own lowpass: raw, the pick pulses read as one click per period at D3
         y = F.lowpass(y + float(np.clip(sawari, 0.0, 1.0)) * b, min(4200.0, 0.42 * sr), sr, 0.7, order=2)

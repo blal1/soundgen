@@ -188,13 +188,19 @@ def binaural_path(x, sr, az, el=0.0, dist=1.0, hrtf=None, head=HEAD_A, block=256
     return out[B:B + n + N]
 
 
-@effect("binaural_move", "Moving source heard through an HRTF: Woodworth ITD, head shadow, pinna notch (or a measured .sofa set); distance gain, optional Doppler. Stereo.",
+def _hrtf_set(name):
+    """None (parametric head) or a measured set: kemar (genny/data, the default) or a .sofa / .wav path."""
+    from .multichannel import _hrtf
+    return _hrtf(name)
+
+
+@effect("binaural_move", "Moving source heard through an HRTF: Woodworth ITD, head shadow, pinna notch (parametric) or the measured MIT KEMAR set (default) or a .sofa set; distance gain, optional Doppler. Stereo.",
         az0=(-60.0, "start azimuth, degrees (0 ahead, +90 right, 180 behind)"), az1=(60.0, "end azimuth"),
         el=(0.0, "elevation, degrees"), dist0=(2.0, "start distance, m"), dist1=(2.0, "end distance, m"),
-        head=(HEAD_A, "head radius, m (parametric model)"), hrtf=("", "path of a .sofa (h5py) or stereo .wav HRIR; empty = parametric"),
+        head=(HEAD_A, "head radius, m (parametric model)"), hrtf=("kemar", "kemar (measured MIT KEMAR) | parametric | path of a .sofa (h5py) or stereo .wav HRIR"),
         doppler=(0, "1 = read the source through its travel time (pitch shift when it moves)"))
-def binaural_move(x, sr=DEFAULT_SR, az0=-60.0, az1=60.0, el=0.0, dist0=2.0, dist1=2.0, head=HEAD_A, hrtf="", doppler=0):
-    db = load_hrir(hrtf) if hrtf else None
+def binaural_move(x, sr=DEFAULT_SR, az0=-60.0, az1=60.0, el=0.0, dist0=2.0, dist1=2.0, head=HEAD_A, hrtf="kemar", doppler=0):
+    db = _hrtf_set(hrtf)
     return binaural_path(x, sr, np.array([az0, az1]), el, np.array([dist0, dist1]), db, float(head), doppler=bool(doppler))
 
 
@@ -285,13 +291,13 @@ def binaural_room_ir(dims, src, lis, surfaces="plaster", sr=DEFAULT_SR, order=4,
         lx=(6.0, "room width m"), ly=(8.0, "room length m"), lz=(3.0, "room height m"), src_x=(3.5, "source x, m"), src_y=(5.0, "source y, m"),
         src_z=(1.5, "source z, m"), lis_x=(2.5, "listener x, m"), lis_y=(2.0, "listener y, m"), lis_z=(1.6, "listener z, m"),
         material=("plaster", "wall material of reverbs.ABSORPTION (the floor and ceiling too)"), order=(4, "image-source order"),
-        yaw=(0.0, "head turn, degrees to the right"), head=(HEAD_A, "head radius m"), hrtf=("", ".sofa / stereo .wav path, empty = parametric"),
+        yaw=(0.0, "head turn, degrees to the right"), head=(HEAD_A, "head radius m"), hrtf=("kemar", "kemar | parametric | .sofa / stereo .wav path"),
         mix=(1.0, "wet 0..1"))
 def binaural_room(x, sr=DEFAULT_SR, lx=6.0, ly=8.0, lz=3.0, src_x=3.5, src_y=5.0, src_z=1.5, lis_x=2.5, lis_y=2.0, lis_z=1.6,
-                  material="plaster", order=4, yaw=0.0, head=HEAD_A, hrtf="", mix=1.0):
+                  material="plaster", order=4, yaw=0.0, head=HEAD_A, hrtf="kemar", mix=1.0):
     m = to_mono(np.asarray(x, float))
     ir = binaural_room_ir((lx, ly, lz), (src_x, src_y, src_z), (lis_x, lis_y, lis_z), material, sr, int(order), yaw=yaw,
-                          hrtf=load_hrir(hrtf) if hrtf else None, head=float(head))
+                          hrtf=_hrtf_set(hrtf), head=float(head))
     wet = np.stack([sg.fftconvolve(m, ir[:, c]) for c in range(2)], 1)
     dry = np.zeros_like(wet)
     dry[:m.size] = m[:, None]
@@ -349,40 +355,64 @@ def _reed_kernel(u0, os, dt, w, Q, F, G, h0, kap, M, Z0, rr):
 
 FREE_REED_PRESETS = presets.schema("free_reed", {
     "Q": presets.F(float, lo=1.0, hi=1000.0), "h0": presets.F(float, lo=0.01, hi=5.0), "G": presets.F(float, lo=0.0, hi=100.0),
-    "u0": presets.F(float, lo=0.0, hi=5.0), "pipe": presets.F(float, lo=0.0, hi=10.0), "cents": presets.F(float, lo=-1200.0, hi=1200.0, unit="cents"),
+    "u0": presets.F(float, lo=0.0, hi=5.0), "pipe": presets.F(float, lo=0.0, hi=10.0),
+    "shift": presets.F(float, lo=-0.1, hi=0.1), "droop": presets.F(float, lo=0.0, hi=0.1, unit="1/kPa"),
     "tone": presets.F(float, lo=100.0, hi=20000.0, unit="Hz")})
-FREE_REED_SHIFT = 0.008
+# Blowing pressure (kPa) = a + b * vel: vel 0 near the speaking threshold, 0.5..1 the usual playing range; the tuner tunes at FREE_REED_P_REF.
+FREE_REED_P = (0.2, 0.8)
+FREE_REED_P_REF = 0.8
+# Celeste beat (Hz) against pitch f (Hz), sum b_i f^i, fitted over E2..A#7: about linear up to 500 Hz, then rising faster.
+MUSETTE_BEAT = (1.15, 4.42e-3, -3.34e-6, 1.63e-9, -2.21e-13)
+# Output lowpass of the reed instruments, Hz, the same at every pitch: a free reed is rich in high harmonics (strong ones up to
+# 5 kHz on a low note); 3200 Hz at order 2 keeps them and stays under the no-piercing limit on the top notes.
+FREE_REED_TOP = 3200.0
+
+
+def musette_beat(f, at_a4):
+    """Hz a celeste reed beats against the in-tune reed at pitch f, scaled to `at_a4` Hz at A4 (440 Hz)."""
+    c = lambda x: sum(b * x ** i for i, b in enumerate(MUSETTE_BEAT))
+    return float(at_a4) * c(float(np.clip(f, 82.4, 3729.3))) / c(440.0)
 
 
 def free_reed_voice(freq, dur, sr=DEFAULT_SR, preset="harmonica", vel=1.0, attack=0.03, **over):
-    """One self-oscillating free reed at `freq` (the reed's natural frequency is freq / (1 + FREE_REED_SHIFT): a reed blown open
-    sounds slightly above it). Output is the radiated sound, d(flow)/dt, peak normalised. A reed loaded by a pipe sounds off its
-    own frequency: a short pilot measures it and the reed is retuned."""
-    if {**FREE_REED_PRESETS[preset], **over}["pipe"] > 0:
-        from .friction import _spectral_peak
-        want, freq = float(freq), float(freq)
-        for _ in range(2):
-            pilot = _free_reed_raw(freq, 0.4, sr, preset, vel, attack, **over)
-            f = _spectral_peak(pilot[int(0.1 * sr):], want, sr)
-            if f <= 0.0 or abs(np.log2(f / want)) < 0.0015:
-                break
-            freq *= float(np.clip(want / f, 0.97, 1.03))
+    """One self-oscillating free reed tuned to `freq` at the reference blowing pressure. Output is the radiated sound,
+    d(flow)/dt, peak normalised. See `_free_reed_raw` for the pitch law."""
     return _free_reed_raw(freq, dur, sr, preset, vel, attack, **over)
 
 
 def _free_reed_raw(freq, dur, sr=DEFAULT_SR, preset="harmonica", vel=1.0, attack=0.03, **over):
+    """Pitch law: the note sounds at freq (1 - droop (P - P_REF)), P = FREE_REED_P blowing pressure in kPa, so it falls
+    about linearly as the player blows harder; the blade's natural frequency is that note / (1 + shift) (shift < 0: a
+    blown-closed reed sounds a little below its blade, > 0: a blown-open reed on a pipe a little above). The first blade
+    mode is retuned by short pilots so the note lands on the law (the air flow and the pipe pull it off the blade); the
+    higher blade modes stay at the natural frequency."""
     p = {**FREE_REED_PRESETS[preset], **over}
+    P = FREE_REED_P[0] + FREE_REED_P[1] * float(np.clip(vel, 0.0, 1.5))
+    want = float(freq) * (1.0 - float(p["droop"]) * (P - FREE_REED_P_REF))
+    f_nat = want / (1.0 + float(p["shift"]))
+    fk, d = want, float(np.clip(dur, 0.2, 0.45))
+    from .friction import _spectral_peak
+    for _ in range(3):
+        pilot = _free_reed_run(fk, f_nat, d, sr, p, vel, attack)       # tuned on what this note plays: the pitch glides down at first
+        got = _spectral_peak(pilot[int(min(0.1, d / 4.0) * sr):int(d * sr)], want, sr)
+        if got <= 0.0 or abs(np.log2(got / want)) < 0.0015:
+            break
+        fk *= float(np.clip(want / got, 0.9, 1.1))
+    return _free_reed_run(fk, f_nat, dur, sr, p, vel, attack)
+
+
+def _free_reed_run(fk, f_nat, dur, sr, p, vel, attack):
     os = 8
     fi = sr * os
-    f0 = float(freq) / (1.0 + FREE_REED_SHIFT)
     n = samples(dur + 0.06, sr)
     t = np.arange(n) / sr
     u0 = p["u0"] * (0.7 + 0.3 * float(vel)) * np.clip(t / max(attack, 1e-3), 0, 1) * np.clip((dur + 0.06 - t) / 0.05, 0, 1)
-    w = 2.0 * np.pi * f0 * np.array(FREE_REED_RATIOS)
+    w = 2.0 * np.pi * f_nat * np.array(FREE_REED_RATIOS)
+    w[0] = 2.0 * np.pi * fk
     from .physical.winds import FREE_REED_F
-    M = int(round(fi / (2.0 * f0 * p["pipe"]))) if p["pipe"] > 0 else 0
+    M = int(round(fi / (2.0 * f_nat * p["pipe"]))) if p["pipe"] > 0 else 0
     y = _reed_kernel(u0, os, 1.0 / fi, w, float(p["Q"]), np.asarray(FREE_REED_F, float), float(p["G"]), float(p["h0"]),
-                     3000.0 * f0 / 440.0, M, 0.3, 0.9)
+                     3000.0 * fk / 440.0, M, 0.3, 0.9)
     y = np.diff(y, prepend=0.0)
     y = F.highpass(y, 30.0, sr)
     y = F.lowpass(y, min(p["tone"], 0.45 * sr), sr)
@@ -392,27 +422,28 @@ def _free_reed_raw(freq, dur, sr=DEFAULT_SR, preset="harmonica", vel=1.0, attack
 def _reed_instrument(name, desc, preset, extra=None):
     params = dict(second=(0.0, "semitones of a second reed sounding with the first (0 = none, 7 = fifth, -12 = drone below)"))
     if preset == "accordion":
-        params["musette"] = (9.0, "cents the second reed is tuned above the first (0 = one reed)")
+        params["musette"] = (4.1, "Hz the sharp reed beats against the in-tune reed at A4; the beat grows with pitch (0 = no sharp reed). "
+                                  "Real accordions: 0.5 (dry) .. 7 (very wet)")
+        params["musette_low"] = (3.7, "Hz the flat third reed beats at A4, same growth with pitch (0 = no flat reed)")
 
     @instrument(name, desc, family="winds", span=("C3", "C6"), **params)
-    def make(freq, dur, sr=DEFAULT_SR, vel=1.0, second=0.0, musette=None):
+    def make(freq, dur, sr=DEFAULT_SR, vel=1.0, second=0.0, musette=4.1, musette_low=3.7):
         y = free_reed_voice(freq, dur, sr, preset, vel)
-        c2 = 0.0
         if preset == "accordion":
-            c2 = float(FREE_REED_PRESETS["accordion"]["cents"] if musette is None else musette)
-            if c2:
-                y = 0.6 * (y + free_reed_voice(freq * 2 ** (c2 / 1200.0), dur, sr, preset, vel))
+            parts = [y] + [free_reed_voice(freq + s * musette_beat(freq, b), dur, sr, preset, vel)
+                           for s, b in ((1.0, musette), (-1.0, musette_low)) if b]
+            y = 1.2 * sum(parts) / len(parts)
         if second:
             y = 0.7 * (y + 0.8 * free_reed_voice(freq * 2 ** (float(second) / 12.0), dur, sr, preset, vel))
-        y = F.lowpass(y, float(np.clip(6.0 * freq, 1800.0, 3200.0)), sr, order=2)
+        y = F.lowpass(y, FREE_REED_TOP, sr, order=2)
         t = np.arange(y.size) / sr
         return y * np.minimum(t / 0.004, 1.0) * np.clip((dur + 0.06 - t) / 0.03, 0, 1) * 0.5 * (0.5 + 0.5 * vel)
     make.__name__ = name
     return make
 
 
-harmonica_reed = _reed_instrument("harmonica_reed", "Harmonica reed: a blade of three cantilever modes opening a slot, plenum pressure feedback (blown-open free reed).", "harmonica")
-accordion_reed = _reed_instrument("accordion_reed", "Accordion reeds: free reed physical model, two reeds tuned a few cents apart (musette).", "accordion")
+harmonica_reed = _reed_instrument("harmonica_reed", "Harmonica reed: a blade of three cantilever modes opening a slot, plenum pressure feedback; sounds a little below its blade and goes flat as it is blown harder.", "harmonica")
+accordion_reed = _reed_instrument("accordion_reed", "Accordion reeds: free reed physical model, a three-reed musette (one reed in tune, one beating a few Hz flat, one a few Hz sharp; the beat grows with pitch).", "accordion")
 melodica_reed = _reed_instrument("melodica_reed", "Melodica: free reed in a small plenum, softer blade (lower Q).", "melodica")
 sho_reed = _reed_instrument("sho_reed", "Shō: a brass free reed loaded by a bamboo pipe tuned to it; `second` adds an aitake pipe.", "sho")
 khaen_reed = _reed_instrument("khaen_reed", "Khaen: free reed + long pipe, brighter and rougher than the shō; `second` -12 gives the drone pipe.", "khaen")

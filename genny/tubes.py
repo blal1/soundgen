@@ -606,6 +606,10 @@ FREE_REED_VENA = 0.61
 # Harmonium reed (B5) and its chamber; K = 3 E I / Lr^3 of the brass cantilever, Q from a measured accordion reed.
 FREE_REED_HARMONIUM = dict(Lr=16e-3, Wr=2e-3, er=0.4e-3, dh00=100e-6, fr=990.0, K=977.0, Q=167.0)
 FREE_REED_HARMONIUM_LOAD = dict(L2=50e-3, S2=6.4e-5, L1={"-+": 1.625, "+-": 1.625})
+# freq / fr range where a reed of this fixed geometry (only its stiffness rescaled) still plays within 30 cents of its own
+# offset and at full level, measured at the default supply; outside it the pitch jumps or the reed stays silent.
+FREE_REED_TRACK = {"+-": (330.0 / 444.0, 480.0 / 444.0), "-+": (330.0 / 444.0, 840.0 / 444.0)}
+FREE_REED_HARMONIUM_TRACK = {"-+": (440.0 / 990.0, 1760.0 / 990.0)}      # blown open, this reed never speaks
 
 
 def _cantilever(s):
@@ -669,15 +673,23 @@ def free_reed(freq=0.0, dur=1.0, sr=DEFAULT_SR, kind="+-", v0=0.0, L1=0.0, attac
     driven by the pressure between a supplied volume V1 -> short pipe -> reed -> open air; flow under the reed
     alpha Su(hn) vj with Bernoulli vj, plus the flow the reed pumps. The radiated sound is d(u)/dt. kind "+-"
     (blow-open, plays above the reed's frequency) or "-+" (blow-closed, plays below); freq rescales the reed's
-    natural frequency (0 = the measured reed); v0 m/s of supply velocity, L1 m of upstream volume length (0 = the
+    natural frequency, within FREE_REED_TRACK x fr (ValueError outside: the geometry is not rescaled, so the pitch
+    jumps or the reed falls silent; 0 = the measured reed); v0 m/s of supply velocity, L1 m of upstream volume length (0 = the
     defaults that let each kind speak). reed="harmonium" swaps in the harmonium reed and its chamber (play it
     kind="-+"); a dict overrides FREE_REED keys. full=True returns (sound, tip opening hn in m) at the internal rate."""
-    ld = FREE_REED_LOAD
+    ld, track = FREE_REED_LOAD, FREE_REED_TRACK
     if isinstance(reed, str):
         if reed != "harmonium":
             raise ValueError(f"unknown free reed preset: {reed!r}")
-        reed, ld = FREE_REED_HARMONIUM, {**FREE_REED_LOAD, **FREE_REED_HARMONIUM_LOAD}
+        reed, ld, track = FREE_REED_HARMONIUM, {**FREE_REED_LOAD, **FREE_REED_HARMONIUM_LOAD}, FREE_REED_HARMONIUM_TRACK
+    if kind not in track:
+        raise ValueError(f"free reed kind must be one of {sorted(track)} for this reed, got {kind!r}")
     r = {**FREE_REED, **(reed or {})}
+    if freq > 0:
+        lo, hi = (k * r["fr"] for k in track[kind])
+        if not lo <= float(freq) <= hi:
+            raise ValueError(f"free_reed: freq {float(freq):.0f} Hz is outside {lo:.0f}..{hi:.0f} Hz, where this reed (fr {r['fr']:.0f} Hz, "
+                             "fixed geometry) keeps its pitch")
     fr = float(freq) if freq > 0 else r["fr"]
     w0 = 2.0 * math.pi * fr
     s = np.linspace(0.0, 1.0, 129)
@@ -701,6 +713,8 @@ def free_reed(freq=0.0, dur=1.0, sr=DEFAULT_SR, kind="+-", v0=0.0, L1=0.0, attac
 
 def _reed_preset(name):
     from .physical import winds
+    if isinstance(name, dict):            # an instrument's own reed (REED keys)
+        return dict(name)
     if name == "default":
         return {}
     if name == "played":

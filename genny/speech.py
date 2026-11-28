@@ -16,6 +16,14 @@ from collections import defaultdict
 import numpy as np
 from scipy.signal import lfilter
 
+from . import speech_de as DE
+from . import speech_fr as FR
+from . import speech_it as IT
+from . import speech_pt as PT
+from . import speech_ar as AR
+from . import speech_ja as JA
+from . import speech_ru as RU
+from . import speech_zh as ZH
 from .core import DEFAULT_SR, samples
 from .osc import _polyblep
 from .physical.voice import PRAAT_LOCAL, cycle_jitter
@@ -66,6 +74,35 @@ PH: dict[str, dict] = {
     "I": dict(k=VOW, f=(290, 2250, 2950), dur=(135, 55)),
     "O": dict(k=VOW, f=(480, 900, 2450), dur=(145, 65)),
     "U": dict(k=VOW, f=(320, 780, 2300), dur=(140, 60)),
+    # French: front rounded vowels (y, ø, œ) and the nasal vowels (ɑ̃, ɔ̃, ɛ̃: the oral vowel with the velum open
+    # for its whole length, see `nasal` in _build_tracks)
+    "YY": dict(k=VOW, f=(300, 1800, 2425), dur=(135, 55)),
+    "EU": dict(k=VOW, f=(400, 1450, 2405), dur=(140, 60)),
+    "OE": dict(k=VOW, f=(500, 1450, 2440), dur=(140, 60)),
+    "AN": dict(k=VOW, f=(650, 1050, 2550), dur=(170, 80), nasal=True),
+    "ON": dict(k=VOW, f=(450, 800, 2450), dur=(170, 80), nasal=True),
+    "IN": dict(k=VOW, f=(580, 1550, 2500), dur=(170, 80), nasal=True),
+    # German: lax front rounded ʏ, central ɐ (also Portuguese), ç / affricates, Italian / Portuguese ɲ ʎ
+    "YH": dict(k=VOW, f=(340, 1650, 2350), dur=(110, 45)),
+    "AQ": dict(k=VOW, f=(600, 1300, 2500), dur=(100, 45)),
+    # Brazilian Portuguese tonic vowels (men's means) and the nasal vowels built on them
+    "IP": dict(k=VOW, f=(285, 2198, 2952), dur=(135, 55)),
+    "EP": dict(k=VOW, f=(357, 2028, 2719), dur=(140, 60)),
+    "EHP": dict(k=VOW, f=(518, 1831, 2572), dur=(150, 65)),
+    "AP": dict(k=VOW, f=(683, 1329, 2324), dur=(150, 70)),
+    "AOP": dict(k=VOW, f=(532, 927, 2335), dur=(150, 65)),
+    "OP": dict(k=VOW, f=(372, 804, 2380), dur=(145, 65)),
+    "UP": dict(k=VOW, f=(310, 761, 2309), dur=(140, 60)),
+    "IPN": dict(k=VOW, f=(285, 2198, 2952), dur=(170, 80), nasal=True),
+    "EPN": dict(k=VOW, f=(357, 2028, 2719), dur=(170, 80), nasal=True),
+    "APN": dict(k=VOW, f=(600, 1300, 2500), dur=(170, 80), nasal=True),
+    "OPN": dict(k=VOW, f=(372, 804, 2380), dur=(170, 80), nasal=True),
+    "UPN": dict(k=VOW, f=(310, 761, 2309), dur=(170, 80), nasal=True),
+    "CC": dict(k=FRIC, v=False, place="post", dur=(100, 70)),   # ç (ich-Laut)
+    "TS": dict(k=AFFR, v=False, place="alv", dur=(110, 70)),
+    "DZ": dict(k=AFFR, v=True, place="alv", dur=(90, 55)),
+    "NY": dict(k=NAS, v=True, place="post", dur=(80, 60), fnz=1800),   # ɲ
+    "LY": dict(k=LIQ, f=(300, 1900, 2800), b=(50, 120, 250), dur=(85, 45)),   # ʎ
     # stops
     "P": dict(k=STOP, v=False, place="lab", dur=(90, 50)),
     "B": dict(k=STOP, v=True, place="lab", dur=(85, 60)),
@@ -83,6 +120,7 @@ PH: dict[str, dict] = {
     "SH": dict(k=FRIC, v=False, place="post", dur=(105, 80)),
     "ZH": dict(k=FRIC, v=True, place="post", dur=(70, 40)),
     "X": dict(k=FRIC, v=False, place="vel", dur=(100, 70)),   # Spanish jota
+    "RH": dict(k=FRIC, v=True, place="uvu", dur=(70, 45)),    # French r: voiced uvular fricative
     "HH": dict(k=ASP, v=False, place="glot", dur=(80, 30)),
     # affricates
     "CH": dict(k=AFFR, v=False, place="post", dur=(120, 80)),
@@ -96,15 +134,21 @@ PH: dict[str, dict] = {
     "R": dict(k=LIQ, f=(310, 1060, 1380), b=(70, 100, 120), dur=(80, 30)),
     "W": dict(k=GLI, f=(290, 610, 2150), b=(50, 80, 60), dur=(80, 60)),
     "Y": dict(k=GLI, f=(260, 2070, 3020), b=(40, 250, 500), dur=(80, 40)),
+    "UY": dict(k=GLI, f=(260, 1750, 2200), b=(40, 200, 300), dur=(70, 40)),   # French ɥ (huit, nuit)
+    # Spanish soft b / g between vowels (approximants; soft d is DH)
+    "BH": dict(k=GLI, f=(300, 850, 2250), b=(60, 100, 150), dur=(55, 35), av=0.62),
+    "GH": dict(k=GLI, f=(330, 1350, 2350), b=(60, 100, 150), dur=(55, 35), av=0.62),
     # taps / trills (American flap, Spanish r / rr)
     "DX": dict(k=TAP, v=True, place="alv", dur=(28, 22)),
     "RR": dict(k=TRILL, v=True, place="alv", dur=(95, 75)),
 }
+for _m in (JA, RU, AR):   # vowels / consonants the ja ru ar front-ends add (ɯ, ɨ, Arabic vowels, ʕ ħ q)
+    PH.update(_m.PH_EXTRA)
 PHONEMES = list(PH)
 
 # consonant loci (F1, F2, F3) and how far F2/F3 lean toward the neighbouring vowel
 LOCUS = {"lab": (220, 850, 2200), "labd": (250, 1100, 2300), "dent": (260, 1400, 2650),
-         "alv": (240, 1700, 2650), "post": (270, 1900, 2500), "glot": (500, 1500, 2500)}
+         "alv": (240, 1700, 2650), "post": (270, 1900, 2500), "glot": (500, 1500, 2500), "uvu": (450, 1200, 2400)}
 COART = {STOP: 0.45, FRIC: 0.4, AFFR: 0.3, NAS: 0.35, TAP: 0.5, TRILL: 0.4}
 # locus="place": F2 onset slope of the labial stops, floor of the velar F2 onset
 COART_LABIAL, VELAR_FLOOR = 0.95, 750.0
@@ -115,6 +159,9 @@ FRIC_SPEC = {
     "Z": ([(4800, 1500, 0.55), (6500, 2000, 1.0), (8500, 3000, 0.6)], 0.0),
     "SH": ([(2600, 800, 1.0), (3800, 1500, 0.6), (6000, 2500, 0.35)], 0.0),
     "ZH": ([(2600, 800, 1.0), (3800, 1500, 0.6), (6000, 2500, 0.35)], 0.0),
+    "CC": ([(3500, 1500, 1.0), (5500, 2500, 0.6), (8000, 3000, 0.2)], 0.0),
+    "TS": ([(4800, 1500, 0.55), (6500, 2000, 1.0), (8500, 3000, 0.6)], 0.0),
+    "DZ": ([(4800, 1500, 0.55), (6500, 2000, 1.0), (8500, 3000, 0.6)], 0.0),
     "CH": ([(2600, 800, 1.0), (3800, 1500, 0.6), (6000, 2500, 0.35)], 0.0),
     "JH": ([(2600, 800, 1.0), (3800, 1500, 0.6), (6000, 2500, 0.35)], 0.0),
     "F": ([(2000, 3000, 0.3), (5500, 4000, 0.5), (8500, 4000, 0.4)], 0.25),
@@ -127,8 +174,8 @@ BURST_SPEC = {
     "alv": ([(3800, 1500, 0.6), (5000, 2000, 0.8), (7000, 3000, 0.4)], 0.1),
 }
 # levels in dB relative to the RMS of a stressed vowel
-FRIC_DB = {"S": -14, "Z": -21, "SH": -12, "ZH": -19, "F": -25, "V": -30, "TH": -27, "DH": -31, "X": -15,
-           "CH": -11, "JH": -16}
+FRIC_DB = {"S": -14, "Z": -21, "SH": -12, "ZH": -19, "F": -25, "V": -30, "TH": -27, "DH": -31, "X": -15, "RH": -26,
+           "CH": -11, "JH": -16, "CC": -17, "TS": -12, "DZ": -18}
 BURST_DB = {"lab": -17, "alv": -9, "vel": -9}
 
 VOICES = {
@@ -166,10 +213,22 @@ VOICES = {
     # ghost: breathy whisper that swims (tremolo + chorus)
     "ghost": dict(pitch=150.0, formant_shift=1.08, breath=0.0, oq=0.62, tilt=3200.0, jitter=0.0, shimmer=0.0, bw=1.35,
                   whisper=True, tremolo=(4.5, 0.5), chorus=0.8),
+    # --- voice qualities (genny.world_voices): aged voices (tremor of F0 and level, rough, breathy; women lower,
+    # men higher), a smoker's hoarse voice (rough, period doubling, low), a cold (nasals turned into oral stops)
+    "elderly_male": dict(pitch=132.0, formant_shift=0.97, breath=0.28, oq=0.56, tilt=3400.0, jitter=0.012, shimmer=0.08,
+                         bw=1.15, wobble=0.25, wobble_hz=5.0, tremolo=(5.0, 0.15)),
+    "elderly_female": dict(pitch=175.0, formant_shift=1.12, breath=0.32, oq=OQ_FEMALE, tilt=3000.0, jitter=0.012,
+                           shimmer=0.07, bw=1.25, wobble=0.25, wobble_hz=5.5, tremolo=(5.5, 0.12)),
+    "hoarse": dict(pitch=92.0, formant_shift=0.98, breath=0.3, oq=OQ_MALE, tilt=3200.0, jitter=0.015, shimmer=0.08,
+                   bw=1.2, diplophonia=0.25),
+    "cold": dict(pitch=112.0, formant_shift=1.0, breath=0.12, oq=OQ_MALE, tilt=3000.0, jitter=0.005, shimmer=0.04,
+                 bw=1.1, denasal=True),
 }
+# a blocked nose: nasal consonants come out as the oral stop at the same place, nasal vowels as their oral vowel
+DENASAL = {"M": "B", "N": "D", "NG": "G", "NY": "D", "AN": "A", "ON": "AO", "IN": "EH"}
 
 PARAMS = {
-    "voice": ("male", "male|female|child|robot|whisper|synth|android|bad_robot|evil_robot|monster|giant|alien|ghost|helium preset (sets the defaults below)"),
+    "voice": ("male", "male|female|child|robot|whisper|synth|android|bad_robot|evil_robot|monster|giant|alien|ghost|helium|elderly_male|elderly_female|hoarse|cold preset (sets the defaults below)"),
     "pitch": (None, "base F0 in Hz or a note name; default from voice (male 115, female 205, child 280, robot 100, evil_robot 62, monster 58, alien 240)"),
     "rate": (1.0, "speaking speed multiplier (1.3 = 30% faster, 0.8 = slower)"),
     "formant_shift": (None, "scale all formants = vocal-tract size / timbre (0.85 giant .. 1.3 child); default from voice"),
@@ -177,7 +236,7 @@ PARAMS = {
     "vibrato": (0.0, "vibrato depth in semitones (0.3 = sung / wobbly)"),
     "intonation": ("auto", "auto|statement|question|exclaim|flat (auto follows a final ? or !)"),
     "emphasis": (1.0, "pitch-accent strength (0 = level, 2 = very animated)"),
-    "lang": ("en", "en|es (Spanish: letter names, numbers, regular spelling rules)"),
+    "lang": ("en", "en|es|fr|de|it|pt|pt-pt|ja|zh|ar|ru (Spanish, French, German, Italian, Portuguese: Brazilian pt, European pt-pt; Japanese kana/romaji, Mandarin pinyin, romanised or vocalised Arabic, Russian Cyrillic; letter names, numbers, spelling rules + exception dictionary)"),
     "gap": (0.0, "extra silence between words in seconds (spelling / countdown style)"),
     "seed": (0, "noise/jitter seed (tiny natural variations between takes)"),
     "effort": (0.6, "vocal effort 0.3 soft .. 0.6 as voiced .. 0.9 loud: rougher when soft; when loud higher F0 and flatter spectrum, not louder (the output is peak-normalised), F1 a little higher. Conversation only spans about 9 dB"),
@@ -189,11 +248,12 @@ PARAMS = {
     "trajectory": ("linear", "linear | gesture: formants and F0 approach their targets as critically damped filters, in place of ramps"),
     "diplophonia": (0.0, "0..1 double pulsing (creaky ends of utterances): every other glottal pulse is delayed by up to the closed phase and weakened, 0.5 = half the delay at -6 dB"),
     "emotion": ("", "angry | happy | pleasant | sad (empty = off): duration, mean F0 and the pitch change from first to last syllable of the four emotions of acted speech"),
-    "prevoice": (False, "voicing bar before the release of utterance-initial b d g (lang=es): 138 / 110 / 108 ms of voicing lead, as in Spanish; off = a short lag"),
+    "prevoice": (None, "voicing bar before the release of utterance-initial b d g: lang=es 138 / 110 / 108 ms of voicing lead, lang=ru 70 / 75 / 78 ms, lang=ar b d ḍ 76-103 ms by following vowel; unset = on for ru and ar, off elsewhere; off = a short lag"),
     "nasal_vowels": (False, "nasalize the half of a vowel next to M N NG: F1 +100 Hz and a nasal zero between F1 and the 270 Hz nasal pole (weaker F1)"),
 }
-SPEECH_DESC = ("Formant speech synthesizer: letters, numbers, short words/phrases (English; Spanish with lang=es). "
-               "Text in /slashes/ or the layer key 'phonemes' is raw ARPAbet.")
+SPEECH_DESC = ("Formant speech synthesizer: letters, numbers, short words/phrases (English; Spanish with lang=es, "
+               "French, German, Italian, Portuguese, Japanese, Mandarin, Arabic, Russian with lang=fr|de|it|pt|ja|zh|ar|ru). Text in /slashes/ or the layer key 'phonemes' is raw ARPAbet.")
+ROMANCE = ("es", "fr", "it", "pt", "pt-pt")   # syllable-timed, unaspirated voiceless stops, short-lead voiced stops
 
 # soft / medium / loud, (women, men): SPL dB at 10 cm, F0 Hz, jitter %, shimmer dB; only the ratios to medium are
 # used; women's row above FEMALE_F0 Hz.
@@ -222,6 +282,7 @@ VOT_LANGUAGES = {
     "english": {"voiced": (1, 5, 21), "voiced_lead": (-101, -102, -88), "aspirated": (58, 70, 80)},
     "armenian": {"voiced": (-96, -102, -115), "unaspirated": (3, 15, 30), "aspirated": (78, 59, 98)},
     "thai": {"voiced": (-97, -78, None), "unaspirated": (6, 9, 25), "aspirated": (64, 65, 100)},
+    "russian": {"voiced": (-70, -75, -78), "unaspirated": (18, 20, 38)},
 }
 
 VOT_SENTENCES = {
@@ -231,7 +292,40 @@ VOT_SENTENCES = {
     "english": {"voiced": (7, 9, 17), "voiceless": (28, 39, 43)},
     "armenian": {"voiced": (-72, -107, -66), "unaspirated": (5, 13, 23), "aspirated": (51, 35, 83)},
     "korean": {"lenis": (7, 11, 20), "tense": (22, 30, 48), "aspirated": (89, 100, 125)},
+    "arabic_palestinian": {"voiced": (-91, -93, None), "unaspirated": (None, 25, 41), "emphatic": (None, 22, None),
+                           "emphatic_voiced": (None, -94, None)},
+    "arabic_najdi": {"voiced": (-85, -82, None), "voiceless": (None, 37, 52)},
 }
+
+# stop timing used by lang=ru and lang=ar (s): voiceless VOT word-initially / inside the word, voicing lead of an
+# utterance-initial voiced stop; Arabic rows by the following vowel a / u / i, "emph" = pharyngealised t d
+RU_VOT = {"initial": {"lab": 0.018, "alv": 0.020, "vel": 0.038}, "medial": {"lab": 0.018, "alv": 0.018, "vel": 0.035}}
+RU_LEAD = {"lab": 0.070, "alv": 0.075, "vel": 0.078}
+AR_VOT = {"a": {"alv": 0.016, "vel": 0.031, "emph": 0.018}, "u": {"alv": 0.023, "vel": 0.048, "emph": 0.024},
+          "i": {"alv": 0.035, "vel": 0.043, "emph": 0.024}, "medial": {"alv": 0.017, "vel": 0.028, "emph": 0.018}}
+AR_LEAD = {"a": {"lab": 0.093, "alv": 0.076, "emph": 0.093}, "u": {"lab": 0.083, "alv": 0.099, "emph": 0.094},
+           "i": {"lab": 0.098, "alv": 0.103, "emph": 0.094}}
+AR_GLOTTAL_VOT = 0.0125   # voicing delay after an Arabic glottal stop (hamza)
+LANG_STOP_ASP = {"ru": 0.3, "ar": 0.5}   # aspiration level of the short voiceless lag
+PREVOICE_LANGS = ("ru", "ar")            # voiced stops prevoiced unless prevoice=False
+
+
+def _lang_stop(lang, ph: str, info: dict, vowel: str, initial: bool):
+    """(vot, aspiration, voicing lead or None) of a prevocalic stop for lang=ru|ar; None = the general rules."""
+    place = "emph" if info.get("emph") else info["place"]
+    if lang == "ru":
+        if info["v"]:
+            return (0.004, 0.0, RU_LEAD[place]) if place in RU_LEAD else None
+        row = RU_VOT["initial" if initial else "medial"]
+        return (row[place], LANG_STOP_ASP["ru"], None) if place in row else None
+    if lang == "ar" and ph != "Q":
+        vrow = {"A": "a", "U": "u", "I": "i"}.get(vowel[:1], "a")
+        if info["v"]:
+            lead = AR_LEAD[vrow].get(place)
+            return None if lead is None else (0.004, 0.0, lead)
+        vot = AR_VOT[vrow if initial else "medial"].get(place)
+        return None if vot is None else (vot, LANG_STOP_ASP["ar"], None)
+    return None
 
 
 def _gesture_tau(ph: str) -> float:
@@ -351,6 +445,46 @@ for _line in _DICT_EN_SRC.strip().splitlines():
         if _w:
             DICT_EN[_w] = _p.strip()
 WORDS = sorted(DICT_EN)
+
+# Function words in running speech: unstressed, with their weak (reduced) vowel. A function word said on
+# its own, or stranded at the end of a phrase ("what is it for?"), keeps its full dictionary form.
+_FUNC_EN_SRC = """
+a AH0|an AH0 N|the DH AH0|and AH0 N D|of AH0 V|to T AH0|for F ER0|from F R AH0 M|at AH0 T|in IH0 N|on AA0 N
+by B AY0|with W IH0 DH|as AH0 Z|or ER0|nor N ER0|but B AH0 T|than DH AH0 N|that DH AH0 T|if IH0 F|into IH0 N T UW0
+onto AA0 N T UW0|upon AH0 P AA0 N|is IH0 Z|are ER0|was W AH0 Z|were W ER0|be B IY0|been B IH0 N|am AH0 M
+can K AH0 N|could K UH0 D|would W UH0 D|should SH UH0 D|will W IH0 L|shall SH AH0 L|must M AH0 S T
+do D UW0|does D AH0 Z|has HH AH0 Z|had HH AH0 D|it IH0 T|its IH0 T S|he HH IY0|she SH IY0|we W IY0|you Y UW0
+they DH EY0|me M IY0|him IH0 M|her HH ER0|them DH AH0 M|us AH0 S|my M AY0|your Y ER0|his HH IH0 Z|our AW0 ER0
+their DH EH0 R|there DH ER0|some S AH0 M|so S OW0|just JH AH0 S T
+"""
+FUNC_EN: dict[str, str] = {}
+for _line in _FUNC_EN_SRC.strip().splitlines():
+    for _entry in _line.split("|"):
+        _w, _, _p = _entry.strip().partition(" ")
+        if _w:
+            FUNC_EN[_w] = _p.strip()
+
+# Spanish unstressed words (articles, clitic pronouns, prepositions, conjunctions, possessives before a noun):
+# they lean on the next word and carry no accent of their own.
+FUNC_ES = set("""el la los las lo le les de del a al en con por para sin sobre tras hasta desde entre hacia
+y e o u ni que se me te nos os mi mis tu tus su sus si pero como cuando donde mas aunque pues""".split())
+
+_CMU: dict[str, str] | None = None
+
+
+def cmu_lookup(word: str) -> str | None:
+    """Pronunciation from the bundled CMU Pronouncing Dictionary (126k words, first variant)."""
+    global _CMU
+    if _CMU is None:
+        import gzip
+        from pathlib import Path
+        _CMU = {}
+        path = Path(__file__).parent / "data" / "cmudict.txt.gz"
+        if path.exists():
+            for line in gzip.decompress(path.read_bytes()).decode("utf-8").splitlines():
+                w, _, ph = line.partition(" ")
+                _CMU[w] = ph
+    return _CMU.get(word)
 
 _ONES = ("zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen "
          "seventeen eighteen nineteen").split()
@@ -586,7 +720,7 @@ def _g2p_es(word: str) -> list[tuple[str, int]]:
 # ----------------------------------------------------------------------------------------------
 # Text front-end
 # ----------------------------------------------------------------------------------------------
-_TOKEN_RE = re.compile(r"/[^/]*/|\d+|[A-Za-zÀ-ÿñÑ']+|[,.;:!?]")
+_TOKEN_RE = re.compile(r"/[^/]*/|\d+|[A-Za-zÀ-ÿñÑœŒæÆ']+|[,.;:!?*]")   # *word* = emphasised
 
 
 def _parse_raw(s: str) -> list[dict]:
@@ -615,30 +749,98 @@ def _parse_ph(s: str) -> list[tuple[str, int]]:
     return [(re.sub(r"\d", "", t), int(t[-1]) if t[-1].isdigit() else 0) for t in s.split()]
 
 
+_VOICELESS = ("P", "T", "K", "F", "TH", "S", "SH", "CH")
+_SIBILANT = ("S", "Z", "SH", "ZH", "CH", "JH")
+
+
+def _lookup_en(low: str) -> list[tuple[str, int]] | None:
+    """Built-in dictionary, then CMUdict, then the same with a regular suffix stripped (-s, -'s, -ed, -ing...)."""
+    if low in DICT_EN:
+        return _parse_ph(DICT_EN[low])
+    c = cmu_lookup(low)
+    if c:
+        return _parse_ph(c)
+
+    def base(*cands):
+        for b in cands:
+            if len(b) >= 2:
+                ph = DICT_EN.get(b) or cmu_lookup(b)
+                if ph:
+                    return _parse_ph(ph)
+        return None
+
+    def plural(b):
+        last = b[-1][0]
+        return b + ([("IH", 0), ("Z", 0)] if last in _SIBILANT else [("S", 0)] if last in _VOICELESS else [("Z", 0)])
+
+    if low.endswith("'s"):
+        b = base(low[:-2])
+        if b:
+            return plural(b)
+    if low.endswith("ing"):
+        b = base(low[:-3], low[:-3] + "e", low[:-4] if len(low) > 5 and low[-4] == low[-5] else "")
+        if b:
+            return b + [("IH", 0), ("NG", 0)]
+    if low.endswith("ed"):
+        b = base(low[:-2], low[:-1], low[:-3] if len(low) > 4 and low[-3] == low[-4] else "")
+        if b:
+            last = b[-1][0]
+            return b + ([("IH", 0), ("D", 0)] if last in ("T", "D") else [("T", 0)] if last in _VOICELESS else [("D", 0)])
+    if low.endswith("s"):
+        b = (base(low[:-2]) if low.endswith("es") else None) or base(low[:-1])
+        if b:
+            return plural(b)
+    for suf, add in (("ly", [("L", 0), ("IY", 0)]), ("er", [("ER", 0)]), ("ness", [("N", 0), ("AH", 0), ("S", 0)]),
+                     ("less", [("L", 0), ("AH", 0), ("S", 0)])):
+        if low.endswith(suf):
+            b = base(low[:-len(suf)], low[:-len(suf)] + "e")
+            if b:
+                return b + add
+    return None
+
+
 def _word_en(tok: str, single: bool) -> list[dict]:
     low = tok.lower()
     if len(low) == 1 and low.isalpha():
         if low == "a" and tok == "a" and not single:
-            return [{"ph": [("AH", 0)], "letter": False}]
+            return [{"ph": [("AH", 0)], "letter": False, "func": True, "strong": [("EY", 1)]}]
         return [{"ph": _parse_ph(LETTERS_EN[low]), "letter": True}]
-    if low in DICT_EN:
-        return [{"ph": _parse_ph(DICT_EN[low]), "letter": False}]
-    if low.endswith("'s") and low[:-2] in DICT_EN:
-        return [{"ph": _parse_ph(DICT_EN[low[:-2]]) + [("Z", 0)], "letter": False}]
-    if tok.isupper() and 2 <= len(tok) <= 5:
+    if low in FUNC_EN and not single and not tok.isupper():
+        strong = _lookup_en(low) or _parse_ph(FUNC_EN[low])
+        return [{"ph": _parse_ph(FUNC_EN[low]), "letter": False, "func": True, "strong": strong}]
+    if tok.isupper() and 2 <= len(tok) <= 5 and low not in DICT_EN:
+        c = cmu_lookup(low)
+        if c and len(low) >= 3 and any(ch in "aeiouy" for ch in low):
+            return [{"ph": _parse_ph(c), "letter": False}]
         return [{"ph": _parse_ph(LETTERS_EN[ch]), "letter": True} for ch in low if ch in LETTERS_EN]
-    # simple plural of a known word
-    if low.endswith("s") and low[:-1] in DICT_EN:
-        base = _parse_ph(DICT_EN[low[:-1]])
-        last = base[-1][0]
-        suf = [("S", 0)] if last in ("P", "T", "K", "F", "TH") else [("Z", 0)]
-        return [{"ph": base + suf, "letter": False}]
-    ph = _lts_en(low)
+    ph = _lookup_en(low)
+    if ph is None:
+        ph = _lts_en(low)
     return [{"ph": ph, "letter": False}] if ph else []
+
+
+def _flap_en(ph: list[tuple[str, int]]) -> list[tuple[str, int]]:
+    """American flap: T/D between a vowel (or R) and an unstressed vowel inside a word (water, better, ready).
+    Not before a syllabic n (button, sudden)."""
+    out = list(ph)
+    for j in range(1, len(out) - 1):
+        p, nx = out[j][0], out[j + 1]
+        if p not in ("T", "D") or PH[nx[0]]["k"] not in VOWELISH or nx[1] != 0:
+            continue
+        pv = out[j - 1][0]
+        if not (PH[pv]["k"] in VOWELISH or pv == "R"):
+            continue
+        if nx[0] in ("AH", "IH") and j + 3 == len(out) and out[j + 2][0] == "N":
+            continue
+        out[j] = ("DX", 0)
+    return out
 
 
 def _word_es(tok: str, single: bool) -> list[dict]:
     low = tok.lower()
+    if low in FUNC_ES and not single and not tok.isupper():
+        ph = [("I", 0)] if low == "y" else [(p, 0) for p, _ in _g2p_es(low)]
+        return [{"ph": ph, "letter": False, "func": True}]
     if len(low) == 1 and low in LETTERS_ES and (single or tok.isupper()):
         return [{"ph": _g2p_es(x), "letter": True} for x in LETTERS_ES[low].split()]
     if tok.isupper() and 2 <= len(tok) <= 5:
@@ -652,15 +854,22 @@ def _word_es(tok: str, single: bool) -> list[dict]:
     return [{"ph": ph, "letter": False}] if ph else []
 
 
-def text_to_phrases(text: str, lang: str = "en") -> list[dict]:
+def text_to_phrases(text: str, lang: str = "en", link: bool = True) -> list[dict]:
     """Returns [{"words": [{"ph": [(ph, stress)], "letter": bool} | {"pause": s}], "punct": "."}, ...]."""
-    if lang not in ("en", "es"):
-        raise ValueError(f"lang must be 'en' or 'es', got {lang!r}")
-    tokens = _TOKEN_RE.findall(text.replace("-", " "))
-    words_only = [t for t in tokens if t not in ",.;:!?"]
+    if lang not in _LANGS:
+        raise ValueError(f"lang must be one of {'|'.join(_LANGS)}, got {lang!r}")
+    numbers, word, connect = _LANGS[lang]
+    hooks = _LANG_HOOKS.get(lang, {})
+    tokens = hooks.get("tokens", _TOKEN_RE).findall(hooks.get("prepare", str)(text).replace("-", " ").replace("’", "'"))
+    words_only = [t for t in tokens if t not in ",.;:!?*"]
     single = len(words_only) == 1
     phrases, cur = [], []
+    emph = False
     for tok in tokens:
+        if tok == "*":
+            emph = not emph
+            continue
+        n0 = len(cur)
         if tok in ",.;:!?":
             if cur:
                 phrases.append({"words": cur, "punct": tok})
@@ -669,14 +878,97 @@ def text_to_phrases(text: str, lang: str = "en") -> list[dict]:
         if tok.startswith("/"):
             cur += _parse_raw(tok.strip("/"))
         elif tok.isdigit():
-            nums = number_words_en(int(tok)) if lang == "en" else number_words_es(int(tok))
-            for wd in nums:
-                cur += _word_en(wd, False) if lang == "en" else _word_es(wd, False)
+            for wd in numbers(int(tok)):
+                cur += word(wd, False)
         else:
-            cur += _word_en(tok, single) if lang == "en" else _word_es(tok, single)
+            cur += word(tok, single)
+        for w in cur[n0:] if emph else ():
+            w["emph"] = True
     if cur:
         phrases.append({"words": cur, "punct": ""})
+    for phr in phrases:
+        connect(phr["words"], link)
     return phrases
+
+
+# lang -> (number words, one word -> word dicts, running-speech pass over a phrase)
+_LANGS = {"en": (number_words_en, _word_en, lambda words, link: _connect_en(words)),
+          "es": (number_words_es, _word_es, lambda words, link: _connect_es(words, link)),
+          "fr": (FR.number_words_fr, FR.word_fr, FR.connect_fr),
+          "de": (DE.number_words_de, DE.word_de, DE.connect_de),
+          "it": (IT.number_words_it, IT.word_it, IT.connect_it),
+          "pt": (PT.number_words_pt, PT.word_pt, PT.connect_pt),
+          "pt-pt": (lambda n: PT.number_words_pt(n, "pe"), lambda t, s: PT.word_pt(t, s, "pe"), PT.connect_pt),
+          "ja": (JA.number_words_ja, JA.word_ja, JA.connect_ja),
+          "zh": (ZH.number_words_zh, ZH.word_zh, ZH.connect_zh),
+          "ar": (AR.number_words_ar, AR.word_ar, AR.connect_ar),
+          "ru": (RU.number_words_ru, RU.word_ru, RU.connect_ru)}
+# lang -> optional {"tokens": regex for the script, "prepare": text -> text (punctuation), "pitch": F0 breakpoints
+# function replacing _pitch_points (lexical tone / pitch accent)}
+_LANG_HOOKS = {"ja": JA.HOOKS, "zh": ZH.HOOKS, "ar": AR.HOOKS, "ru": RU.HOOKS}
+
+
+def _connect_en(words: list[dict]) -> None:
+    """Running-speech English: flaps, weak forms, 'the'/'to' before a vowel, stranded function words strong."""
+    real = [w for w in words if w.get("ph")]
+    for i, w in enumerate(real):
+        if not w.get("letter"):
+            w["ph"] = _flap_en(w["ph"])
+        if not w.get("func"):
+            continue
+        nxt = real[i + 1] if i + 1 < len(real) else None
+        if nxt is None:
+            w["ph"] = w.get("strong", w["ph"])
+            w["func"] = False
+            continue
+        if PH[nxt["ph"][0][0]]["k"] in VOWELISH:
+            if w["ph"] == [("DH", 0), ("AH", 0)]:
+                w["ph"] = [("DH", 0), ("IY", 0)]
+            elif w["ph"] == [("T", 0), ("AH", 0)]:
+                w["ph"] = [("T", 0), ("UW", 0)]
+
+
+_ES_SOFT = {"B": "BH", "D": "DH", "G": "GH"}
+
+
+def _connect_es(words: list[dict], link: bool = True) -> None:
+    """Running-speech Spanish across word boundaries.
+    - sinalefa: a vowel ending a word runs into the vowel starting the next (gira_a_la, la_izquierda);
+    - b/d/g are stops only after a pause or a nasal (and d after l); elsewhere they soften (lobo, nada, agua);
+      a word-final d is soft too (pared, verdad)."""
+    if link:
+        real = [w for w in words if w.get("ph")]
+        for w1, w2 in zip(real, real[1:]):
+            if w1.get("letter") or w2.get("letter") or not w1["ph"] or not w2["ph"]:
+                continue
+            (v1, s1), (v2, s2) = w1["ph"][-1], w2["ph"][0]
+            if PH[v1]["k"] not in VOWELISH or PH[v2]["k"] not in VOWELISH:
+                continue
+            if v1 == v2:
+                w1["ph"][-1] = (v1, max(s1, s2))
+                w2["ph"] = w2["ph"][1:]
+                w1["link"] = True
+            elif v1 in ("I", "U") and s1 == 0:
+                w1["ph"][-1] = ("Y" if v1 == "I" else "W", 0)
+            elif v2 in ("I", "U") and s2 == 0 and len(w2["ph"]) > 1 and PH[w2["ph"][1][0]]["k"] not in VOWELISH:
+                w2["ph"][0] = ("Y" if v2 == "I" else "W", 0)
+            else:
+                w1["link"] = True
+    prev = None   # previous phone in the phrase; None right after a pause
+    for w in words:
+        if "pause" in w:
+            prev = None
+            continue
+        if not w.get("ph"):
+            continue
+        ph = list(w["ph"])
+        for j, (p, st) in enumerate(ph):
+            if p in _ES_SOFT and not w.get("letter"):
+                hard = prev is None or prev in ("M", "N", "NG") or (p == "D" and prev == "L")
+                if not hard or (p == "D" and j == len(ph) - 1 and j > 0):
+                    ph[j] = (_ES_SOFT[p], st)
+            prev = ph[j][0]
+        w["ph"] = ph
 
 
 def to_phonemes(text: str | None = None, lang: str = "en", phonemes: str | None = None) -> str:
@@ -687,7 +979,7 @@ def to_phonemes(text: str | None = None, lang: str = "en", phonemes: str | None 
         for w in ph["words"]:
             if "pause" in w:
                 ws.append("_")
-            else:
+            elif w.get("ph"):   # a word swallowed whole by a sinalefa ("gira a la") has nothing left to print
                 ws.append(" ".join(p + (str(s) if PH[p]["k"] in VOWELISH else "") for p, s in w["ph"]))
         parts.append(" | ".join(ws) + (" " + ph["punct"] if ph["punct"] else ""))
     return "  ".join(parts)
@@ -696,7 +988,7 @@ def to_phonemes(text: str | None = None, lang: str = "en", phonemes: str | None 
 # ----------------------------------------------------------------------------------------------
 # Segments, durations
 # ----------------------------------------------------------------------------------------------
-def _build_segments(phrases, rate: float, gap: float, lang: str = "en", prevoice: bool = False) -> list[dict]:
+def _build_segments(phrases, rate: float, gap: float, lang: str = "en", prevoice: bool | None = None) -> list[dict]:
     segs: list[dict] = []
     for pi, phr in enumerate(phrases):
         words = phr["words"]
@@ -710,7 +1002,10 @@ def _build_segments(phrases, rate: float, gap: float, lang: str = "en", prevoice
                 continue
             for k, (p, st) in enumerate(w["ph"]):
                 segs.append({"ph": p, "st": st, "phrase": pi, "word": (pi, wi), "letter": w["letter"], "lang": lang,
-                             "wstart": k == 0, "wend": k == len(w["ph"]) - 1, "prevoice": prevoice})
+                             "wstart": k == 0, "wend": k == len(w["ph"]) - 1, "prevoice": prevoice,
+                             "func": w.get("func", False), "link": w.get("link", False) and k == len(w["ph"]) - 1,
+                             "emph": w.get("emph", False), "ap": w.get("ap_end", False),
+                             "glot": w.get("glot", False) and k == 0})
             is_last = w is real[-1] if real else True
             if not is_last:
                 g = gap + (0.07 if w["letter"] else 0.0)
@@ -751,12 +1046,23 @@ def _durations(segs, rate):
         prv = segs[i - 1] if i > 0 and segs[i - 1]["ph"] != "_" else None
         same_word_next = nxt is not None and nxt.get("word") == sg.get("word")
         if k in VOWELISH:
+            rom = sg.get("lang") in ROMANCE
             if sg["st"] == 0:
-                pct *= 0.5
+                pct *= 0.72 if rom else 0.5
+            elif rom and not sg.get("final"):
+                pct *= 0.8   # syllable-timed: stressed vowels are not much longer than the rest
+            if sg.get("func"):
+                pct *= 0.75   # function word: short and unaccented
+            if sg.get("link"):
+                pct *= 0.7    # vowel running into the next word's vowel (sinalefa)
             elif sg["st"] == 2:
                 pct *= 0.8
             if sg.get("final"):
                 pct *= 1.9
+            elif sg.get("ap") and sg["st"] >= 1:
+                pct *= 1.5    # accented last syllable of a French rhythmic group
+            if sg.get("emph") and (sg["st"] >= 1 or sg.get("func")):
+                pct *= 1.3
             if same_word_next:
                 nk = PH[nxt["ph"]]
                 if nk["k"] in (STOP, AFFR, FRIC) and not nk.get("v", True):
@@ -770,6 +1076,8 @@ def _durations(segs, rate):
                 pct *= 0.8
             if sg.get("final"):
                 pct *= 1.25
+            if sg.get("emph") and sg.get("wstart"):
+                pct *= 1.5    # emphatic onset
         sg["dur"] = (mn + (inh - mn) * pct) / 1000.0 * stretch * (citation if k in VOWELISH else 1.0)
     # stop release details / VOT
     for i, sg in enumerate(segs):
@@ -782,13 +1090,21 @@ def _durations(segs, rate):
         sg["post"] = 0.0
         sg["burst_amp"] = 1.0
         if nxt is not None and PH[nxt["ph"]]["k"] in SONORANT | {TAP, TRILL}:
-            if info["v"]:
-                vot = VOICED_VOT[info["place"]] if sg.get("lang") != "es" else 0.004
+            pv = sg.get("prevoice")
+            pv = sg.get("lang") in PREVOICE_LANGS if pv is None else pv
+            ls = _lang_stop(sg.get("lang"), sg["ph"], info, nxt["ph"], prv is None or bool(sg.get("wstart")))
+            if ls is not None:
+                vot, asp, lead = ls
+                if lead and pv and prv is None:
+                    sg["lead"] = lead / max(rate, 0.1) ** 0.5
+                    sg["dur"] = max(sg["dur"], sg["lead"] + sg["burst"])
+            elif info["v"]:
+                vot = VOICED_VOT[info["place"]] if sg.get("lang") not in ROMANCE else 0.004
                 asp = 0.0
-                if sg.get("prevoice") and sg.get("lang") == "es" and prv is None:
+                if pv and sg.get("lang") in ROMANCE and prv is None:
                     sg["lead"] = PREVOICE_LEAD[info["place"]] / max(rate, 0.1) ** 0.5
                     sg["dur"] = max(sg["dur"], sg["lead"] + sg["burst"])
-            elif sg.get("lang") == "es" or (prv is not None and prv["ph"] == "S" and prv.get("word") == sg.get("word")):
+            elif sg.get("lang") in ROMANCE or (prv is not None and prv["ph"] == "S" and prv.get("word") == sg.get("word")):
                 vot, asp = SPANISH_VOT[info["place"]], 0.5
             elif sg.get("wstart") or nxt.get("st", 0) >= 1:
                 vot, asp = ASPIRATED_VOT[info["place"]], 1.0
@@ -803,6 +1119,11 @@ def _durations(segs, rate):
             sg["dur"] += sg["post"]
         else:
             sg["burst_amp"] = 0.45
+    for sg in segs:   # vowel released from a glottal stop
+        if sg.get("glot") and sg["ph"] != "_" and PH[sg["ph"]]["k"] in VOWELISH:
+            sg["head"] = AR_GLOTTAL_VOT / max(rate, 0.1) ** 0.5
+            sg["head_asp"] = 0.0
+            sg["dur"] += sg["head"] * 0.7
     t = 0.012
     for sg in segs:
         sg["s"] = t
@@ -1000,7 +1321,15 @@ def _build_tracks(segs, vs, lang):
         fnz = info.get("fnz", FNP) * fshift if k == NAS else FNP * fshift
         rz = min(0.008, d / 3)
         nas = (not prv_pause and kinds[i - 1] == NAS, not nxt_pause and kinds[i + 1] == NAS)
-        if vs.get("nasal_vowels") and k in VOWELISH and any(nas):
+        if info.get("nasal"):   # nasal vowel: the velum opens over the first ms and stays open to the end
+            T.add("FNZ", s, fnz)
+            T.add("F1N", s, 0.0)
+            for t, f1 in ((s + rz, tgt[i][0][0]), (e - rz, tgt[i][1][0])):
+                T.add("FNZ", t, 0.5 * (f1 + NASAL_F1_RISE + FNP) * fshift)
+                T.add("F1N", t, NASAL_F1_RISE * fshift)
+            T.add("FNZ", e, fnz)
+            T.add("F1N", e, 0.0)
+        elif vs.get("nasal_vowels") and k in VOWELISH and any(nas):
             m = s + 0.5 * d
             T.add("FNZ", m, fnz)
             T.add("F1N", m, 0.0)
@@ -1014,7 +1343,7 @@ def _build_tracks(segs, vs, lang):
             if k in VOWELISH:
                 av = 1.0 if sg["st"] > 0 else 0.78
             else:
-                av = {NAS: 0.8, LIQ: 0.85, GLI: 0.88, TAP: 0.85, TRILL: 0.85}[k]
+                av = info.get("av", {NAS: 0.8, LIQ: 0.85, GLI: 0.88, TAP: 0.85, TRILL: 0.85}[k])
                 if k in (LIQ, GLI) and not nxt_pause and kinds[i + 1] in VOWELISH \
                         and (prv_pause or kinds[i - 1] not in VOWELISH):
                     av = (1.0 if segs[i + 1]["st"] > 0 else 0.78) * 10 ** (SONORANT_ONSET_DB / 20)
@@ -1166,6 +1495,10 @@ def _build_tracks(segs, vs, lang):
                 vt = _nearest_vowel(segs, i)
                 fv = float(np.clip((vt[1] if vt else 1400) * 1.0 + 100, 1200, 2600))
                 fl = ([(fv, 700, 1.0), (fv * 1.8, 1500, 0.5), (5000, 3000, 0.1)], 0.0)
+            elif p == "RH":   # uvular: noise lower and duller than the velar jota
+                vt = _nearest_vowel(segs, i)
+                fv = float(np.clip((vt[1] if vt else 1200) * 0.8, 900, 1800))
+                fl = ([(fv, 600, 1.0), (fv * 1.9, 1200, 0.35), (4000, 3000, 0.05)], 0.0)
             else:
                 fl = FRIC_SPEC[p]
         if fl is not None:
@@ -1186,6 +1519,8 @@ def _pitch_points(segs, phrases, vs, intonation, emphasis):
     pts = []
     if intonation == "flat" or vs.get("flat"):
         return [(0.0, base), (segs[-1]["e"] + 1.0, base)]
+    if next((s.get("lang") for s in segs if s["ph"] != "_"), "en") == "fr":
+        return _pitch_points_fr(segs, phrases, vs, intonation, emphasis)
     nph = len(phrases)
     for pi, phr in enumerate(phrases):
         idx = [j for j, s in enumerate(segs) if s.get("phrase") == pi and s["ph"] != "_"]
@@ -1209,16 +1544,19 @@ def _pitch_points(segs, phrases, vs, intonation, emphasis):
         stressed = [j for j in vows if segs[j]["st"] >= 1] or vows[-1:]
         nuclear = stressed[-1] if stressed else None
         pts.append((ps, decl(ps) * 0.97))
+        post = 1.0       # after an *emphasised* word the remaining accents are compressed
         for n_acc, j in enumerate(vows):
             s, e = segs[j]["s"] + segs[j].get("head", 0.0), segs[j]["e"]
             d = e - s
             st = segs[j]["st"]
             if j == nuclear:
                 break
-            if st == 1:
-                acc = (0.16 if j == stressed[0] else 0.1) * acc_scale
+            if segs[j].get("emph") and st >= 1:
+                acc, post = EMPH_ACC * emphasis, POST_FOCUS
+            elif st == 1:
+                acc = (0.16 if j == stressed[0] else 0.1) * acc_scale * post
             elif st == 2:
-                acc = 0.06 * acc_scale
+                acc = 0.06 * acc_scale * post
             else:
                 acc = -0.02
             pts.append((s + 0.3 * d, decl(s + 0.3 * d) * (1 + acc)))
@@ -1233,8 +1571,96 @@ def _pitch_points(segs, phrases, vs, intonation, emphasis):
                 pts.append((s + 0.3 * d, decl(s) * (1 + 0.1 * acc_scale)))
                 pts.append((pe, decl(pe) * 1.04))
             else:
-                acc = 0.13 * acc_scale
+                acc = EMPH_ACC * emphasis if segs[nuclear].get("emph") else 0.13 * acc_scale * post
                 pts.append((s + 0.2 * d, decl(s) * (1 + acc)))
+                end = 0.72 if mode == "exclaim" else 0.8
+                pts.append((pe, base * (end + (1 - end) * (1 - min(emphasis, 1.5) / 1.5) * 0.5)))
+    return pts
+
+
+EMPH_ACC = 0.32      # F0 peak of an *emphasised* syllable re the declination line, x emphasis
+POST_FOCUS = 0.3     # accents after it, x
+FR_TOP, FR_DROP = 1.04, 0.10     # French declination over a phrase
+FR_MINOR, FR_MAJOR = 0.12, 0.25  # continuation rises: end of a non-final rhythmic group, end of a non-final phrase
+FR_INITIAL = 0.05                # early rise on the first syllable of a group of three or more
+FR_QUESTION, FR_WH = 0.5, 0.25   # final rise of a yes/no question; height of a phrase-initial wh-word
+
+
+def _pitch_points_fr(segs, phrases, vs, intonation, emphasis):
+    """French F0: the phrase is cut into rhythmic groups (clitics + content word, speech_fr.connect_fr); each group
+    rises on its last full syllable (continuation), the last group of the phrase falls (statement), rises high
+    (yes/no question, with or without est-ce que), continues up (before a comma) or falls after a high wh-word
+    (wh-question). *word* = accent d'insistance: a peak on the word's first syllable, the rest compressed."""
+    base = vs["pitch"]
+    pts = []
+    nph = len(phrases)
+    sent = 0
+    for pi, phr in enumerate(phrases):
+        if pi and phrases[pi - 1]["punct"] not in ("", ","):
+            sent = pi
+        idx = [j for j, s in enumerate(segs) if s.get("phrase") == pi and s["ph"] != "_"]
+        if not idx:
+            continue
+        ps, pe = segs[idx[0]]["s"], segs[idx[-1]]["e"]
+        span = max(pe - ps, 1e-3)
+        mode = intonation
+        if mode == "auto":
+            mode = {"?": "question", "!": "exclaim"}.get(phr["punct"], "statement")
+        if pi < nph - 1 and phr["punct"] == "," and mode == "statement":
+            mode = "continue"
+        if mode == "question" and FR.is_wh_question([w.get("tok", "") for w in phrases[sent]["words"] if w.get("ph")]):
+            mode = "wh"
+        top = FR_TOP * (1.06 if mode == "exclaim" else 1.0)
+
+        def decl(t):
+            return base * (top - FR_DROP * (t - ps) / span)
+
+        by_word: dict = {}
+        for j in idx:
+            if PH[segs[j]["ph"]]["k"] in VOWELISH:
+                by_word.setdefault(segs[j]["word"], []).append(j)
+        groups, cur = [], []
+        for (wp, wi), vj in by_word.items():
+            cur += vj
+            if phr["words"][wi].get("ap_end"):
+                groups.append(cur)
+                cur = []
+        if cur:
+            groups.append(cur)
+        if not groups:
+            continue
+        pts.append((ps, decl(ps) * 0.96))
+        post = 1.0
+        if mode == "wh":
+            j = groups[0][0]
+            pts.append((segs[j]["s"] + 0.3 * (segs[j]["e"] - segs[j]["s"]), base * (1 + FR_WH * emphasis)))
+            post = 0.4
+        for gi, g in enumerate(groups):
+            acc = [j for j in g if segs[j]["st"] >= 1]
+            a = acc[-1] if acc else g[-1]
+            for j in g:                                   # emphasis: first syllable of the word
+                if segs[j].get("emph") and j == by_word[segs[j]["word"]][0]:
+                    s, e = segs[j]["s"], segs[j]["e"]
+                    pts.append((s + 0.4 * (e - s), decl(s) * (1 + EMPH_ACC * emphasis)))
+                    post = POST_FOCUS
+            if mode == "wh" and gi == 0 and a == g[0] and len(groups) > 1:
+                continue                                  # the wh-word is its own group: its peak is set above
+            if len(g) >= 3 and g[0] != a and not segs[g[0]].get("func"):
+                s, e = segs[g[0]]["s"], segs[g[0]]["e"]
+                pts.append((s + 0.5 * (e - s), decl(s) * (1 + FR_INITIAL * emphasis * post)))
+            s, e = segs[a]["s"] + segs[a].get("head", 0.0), segs[a]["e"]
+            d = e - s
+            if gi < len(groups) - 1:
+                pts.append((s + 0.2 * d, decl(s) * 0.98))
+                pts.append((e, decl(e) * (1 + FR_MINOR * emphasis * post)))
+            elif mode == "question":
+                pts.append((s + 0.2 * d, decl(s) * 0.96))
+                pts.append((pe, base * (1 + FR_QUESTION * max(emphasis, 0.3))))
+            elif mode == "continue":
+                pts.append((s + 0.2 * d, decl(s) * 0.98))
+                pts.append((pe, base * (1 + FR_MAJOR * max(emphasis, 0.3))))
+            else:
+                pts.append((s + 0.2 * d, decl(s) * (1 + (0.15 if mode == "exclaim" else 0.03) * emphasis * post)))
                 end = 0.72 if mode == "exclaim" else 0.8
                 pts.append((pe, base * (end + (1 - end) * (1 - min(emphasis, 1.5) / 1.5) * 0.5)))
     return pts
@@ -1360,7 +1786,7 @@ def _resolve(params: dict) -> dict:
         raise ValueError("locus must be class|place")
     vs["locus"] = p["locus"]
     vs["nasal_vowels"] = str(p["nasal_vowels"]).lower() in ("1", "true", "yes", "on")
-    vs["diplophonia"] = float(np.clip(p["diplophonia"], 0.0, 1.0))
+    vs["diplophonia"] = max(vs.get("diplophonia", 0.0), float(np.clip(p["diplophonia"], 0.0, 1.0)))
     p["emotion"] = str(p["emotion"] or "").lower()
     if p["emotion"]:
         if p["emotion"] not in EMOTION_SPEECH:
@@ -1383,12 +1809,15 @@ def render_speech(text: str | None = None, sr: int = DEFAULT_SR, phonemes: str |
     else:
         if not text or not str(text).strip():
             raise ValueError("speech needs 'text' (or 'phonemes')")
-        phrases = text_to_phrases(str(text), lang)
+        phrases = text_to_phrases(str(text), lang, link=float(p["gap"]) <= 0)
     phrases = [ph for ph in phrases if any("ph" in w and w["ph"] for w in ph["words"])]
+    if vs.get("denasal"):
+        phrases = [dict(ph, words=[dict(w, ph=[(DENASAL.get(q, q), s) for q, s in w["ph"]]) if w.get("ph") else w
+                                   for w in ph["words"]]) for ph in phrases]
     if not phrases:
         raise ValueError(f"nothing to say in {text!r}")
     rate = float(p["rate"])
-    segs = _build_segments(phrases, rate, float(p["gap"]), lang, bool(p["prevoice"]))
+    segs = _build_segments(phrases, rate, float(p["gap"]), lang, None if p["prevoice"] is None else bool(p["prevoice"]))
     # drop trailing pause segments
     while segs and segs[-1]["ph"] == "_":
         segs.pop()
@@ -1396,7 +1825,7 @@ def render_speech(text: str | None = None, sr: int = DEFAULT_SR, phonemes: str |
     intonation = p["intonation"]
     if intonation == "exclaim" or (intonation == "auto" and phrases[-1]["punct"] == "!"):
         vs["oq"] = max(0.45, vs["oq"] - 0.08)
-    pitch_pts = _pitch_points(segs, phrases, vs, intonation, float(p["emphasis"]))
+    pitch_pts = _LANG_HOOKS.get(lang, {}).get("pitch", _pitch_points)(segs, phrases, vs, intonation, float(p["emphasis"]))
     if p["emotion"] and pitch_pts:
         t0, t1 = pitch_pts[0][0], pitch_pts[-1][0]
         cents = EMOTION_SPEECH[p["emotion"]][2]
@@ -1473,7 +1902,7 @@ def _synth(segs, T: _Tracks, vs: dict, sr: int, vibrato: float, seed: int) -> np
     if vs.get("quantize"):
         f0 = 440.0 * 2 ** (np.round(12 * np.log2(np.maximum(f0, 1) / 440.0)) / 12)
     if not vibrato and vs.get("wobble"):
-        f0 = f0 * 2 ** (vs["wobble"] / 12 * np.sin(2 * np.pi * 7.0 * ts))
+        f0 = f0 * 2 ** (vs["wobble"] / 12 * np.sin(2 * np.pi * vs.get("wobble_hz", 7.0) * ts))
     if vibrato:
         f0 = f0 * 2 ** (vibrato / 12 * np.sin(2 * np.pi * 5.5 * ts) * np.clip(ts / 0.25, 0, 1))
     if vs.get("pitch_glitch"):

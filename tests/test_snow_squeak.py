@@ -65,3 +65,8 @@ def test_ground_presets_render():
     forest = distance(x, 48000, metres=50.0, ground="forest")
     asphalt = distance(x, 48000, metres=50.0, ground="asphalt")
     assert np.isfinite(forest).all() and np.isfinite(asphalt).all() and not np.allclose(forest, asphalt)
+
+
+def test_family_render_without_charter():
+    y = S.render({"id": "sfx.foley.step.snow"}, 0, np.random.default_rng(0))     # the game's charter module is absent
+    assert np.isfinite(y).all() and np.abs(y).max() > 0

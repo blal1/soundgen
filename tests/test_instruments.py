@@ -49,7 +49,7 @@ def test_tuning():
     loose = {"choir", "pad", "strings", "tubular_bell", "singing_bowl", "gamelan", "mandolin", "acid", "wobble", "didgeridoo", "piano"}
     # wound bass strings: the fundamental is exact but the stiff-string stretch (Rauhala dispersion) puts
     # partials 3-4 4-10 cents sharp on E1, and the autocorrelation pitch follows them over a weak fundamental
-    loose |= {"upright_bass", "finger_bass", "slap_bass"}
+    loose |= {"upright_bass", "finger_bass", "slap_bass", "electric_bass", "upright_slap"}
     # baschet: the two halves of the string are bent `bend` = 30 cents apart, one up one down (beating by design)
     loose |= {"baschet"}
     # musical_saw scoops up 2 semitones over its first 0.25 s, then a 0.25 semitone vibrato fades in, all inside the window
@@ -77,6 +77,9 @@ def test_tuning():
     # mesh_vowel: the formants of the mesh pull the autocorrelation peak 60-70 cents sharp while the first harmonic is
     # in tune; tests/test_tubes.py checks that harmonic on the spectrum
     inharmonic |= {"mesh_vowel"}
+    # accordion_reed: the measured three-reed musette beats ~2.5 Hz at C3, close to the autocorrelation window; the centre reed
+    # alone is within 3 cents (tests/test_q11_winds.py checks it)
+    inharmonic |= {"accordion_reed"}
     # pea_whistle: the pea crossing the jet drops the pitch 7 % for part of each orbit, so the mean pitch sits about 33 cents under the note
     inharmonic |= {"pea_whistle"}
     for name, e in I.REGISTRY.items():

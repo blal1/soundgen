@@ -4370,3 +4370,723 @@ Toutes les lignes `UNSOURCED →` de ce fichier sont requalifiées en `connaissa
 - DX7 profondeur AM maxi : introuvable. Dexed (source/msfa/dx7note.cc) la calcule par `exp(sensamp / 262144 * 0.07 + 12.2)` avec le commentaire « needs some real tuning » ; les manuels Yamaha ne donnent pas de dB. `AMS_DB` (18 dB) reste `connaissance`.
 - Trautonium : `web` partiel, Doepfer (https://doepfer.de/traut/traut_e.htm) : quatre diviseurs independants par melange (trois melanges, douze diviseurs), rapports 1 a 24 par commutateurs a 24 positions, maitre le plus bas environ 392 Hz (g1) donc sous-harmonique minimale environ 16 Hz, sorties rectangulaires converties en quasi-dents de scie (tous les harmoniques) ; huit filtres a formants (passe-bande et passe-bas, frequence et resonance reglables) sans valeurs en Hz : `TRAUTONIUM_FORMANTS` 500 / 1500 Hz reste `connaissance`. Le code melange f/1 ... f/(n+1) consecutifs (n jusqu'a 6) au lieu de quatre rapports libres 1-24 : simplification non changee.
 - Ondes Martenot : `web`, Wikipedia (https://en.wikipedia.org/wiki/Ondes_Martenot) : etendue C1 a C8 (`span` corrige en C1-C8), formes sinus / triangle ecrete / carre / impulsion / sinus redresse + bruit, quatre diffuseurs (principal, resonance, metallique = gong, palme = cordes accordees sur les 12 demi-tons) ; frequences des oscillateurs haute frequence : introuvables. `MARTENOT_WAVES` et les modes des diffuseurs : `connaissance`.
+
+## Port upstream 0.2.0 + français (2026-11-27 : `speech.py`, `speech_fr.py`, `more_instruments.py`, `more_drums.py`, `more_foley.py`, `more_nature.py`)
+
+- Sons `more_*` : repris de genny 0.2.0 (amont) sans changement de valeurs ; niveaux re-mesurés par `level_match.py` / `sfx_level_match.py`.
+- CMUdict : Carnegie Mellon University Pronouncing Dictionary (BSD), `genny/data/cmudict.txt.gz` ; repli anglais après le dictionnaire interne.
+- Formants des voyelles françaises `YY` (250, 1750, 2150), `EU` (370, 1550, 2250), `OE` (510, 1400, 2400), nasales `AN` (650, 1050, 2550), `ON` (450, 800, 2450), `IN` (580, 1550, 2500), glide `UY` (260, 1750, 2200) : `connaissance` (ordres de grandeur des voyelles orales du français, voix d'homme ; nasales = voyelle orale voisine abaissée en F2 + pôle/zéro nasal).
+- `RH` (r uvulaire) : fricative voisée, locus `uvu` (450, 1200, 2400), bruit centré à 0,8 × F2 de la voyelle (900-1800 Hz), -26 dB : `connaissance` (constriction uvulaire, bruit bas et faible).
+- Durées romanes : inaccentuée × 0,72, accentuée non finale × 0,8 (au lieu de 0,5 en anglais) : `connaissance` (langues à rythme syllabique, réduction vocalique faible) ; reprises de l'amont pour l'espagnol.
+- Règles d'orthographe, exceptions, liaison et numération française (`speech_fr.py`) : `connaissance` (orthographe et phonologie du français standard).
+
+## Manques P1 (2026-11-27 : `drum_machines.py`, `world_percussion.py`, `world_strings.py`, `world_winds.py`, `everyday.py`, `speech*.py`, `compose.py`, `midi_in.py`, `export.py`)
+
+### `drum_machines`
+
+- drum_machines.SNARE_DROP_MS = 20 — 909 service notes (Ressources manques 2026-11-27, section D, snare: the trigger resets VCO-1 and the pitch falls ~20 ms) | tau = 20 ms / 3 is connaissance
+- drum_machines.tr909_snare VCO-2/VCO-1 ratio 1.47 — 909 service notes (section D, snare: C69 0.01 uF vs C71 0.0068 uF, ratio ~1.47 inferred)
+- drum_machines.tr909_snare snappy = high-passed noise on the medium envelope + low-passed noise on a faster one — 909 service notes (IC39a/b, ENV5 on the high-pass part only) | corners 1.2-3.6 kHz and 5 kHz: connaissance
+- drum_machines.tr909_snare defaults tune 185 Hz, decay 0.2 s — connaissance (the manual gives no Hz or ms)
+- drum_machines.tr909_tom_* three VCOs per tom, pitch drop, noise click — 909 service notes (section D, toms) | defaults 96 / 148 / 220 Hz, ratios 1 : 1.5 : 2.2, drop tau 30 ms, decays: connaissance
+- drum_machines.tr909_rim resonances 500 / 1000 / 1800 Hz, Q 8, clip then high-pass 300 Hz — 909 service notes (three band-passes, diode clip, high-pass; centres not given, "about 400 Hz - 2 kHz" inferred) | exact values connaissance
+- drum_machines.CLAP_BURSTS, CLAP_SPACING = 4, 9 ms; tr909_clap band-pass 960 Hz — 909 service notes (section D, clap: scope photo, 4 bursts 8-10 ms apart, last stronger and longer; MFB band-pass about 0.96 kHz inferred) | burst tau 2.5 ms: connaissance
+- drum_machines.CYM_BITS, CYM_RATE = 6, 30000 — 909 service notes (hat / crash / ride ROM, 6-bit DAC, 60 kHz clock halved) ; CYM_LP = 10 kHz — same (output filter poles about 10 and 24 kHz, inferred)
+- drum_machines.tr909_hat/open_hat/crash/ride partial ranges and decays — connaissance (synthesised metallic cloud standing in for the ROM samples)
+- drum_machines.ACCENT_GAIN = 2 (1 + 2 = 3x) — 909 service notes (accent multiplies amplitude by about 3 on the scope photos)
+- drum_machines.linn_* (8 bits, 28 kHz, low-pass 4-9 kHz, tune = replay rate) — LinnDrum service manual (replay clock tunable through a VCO, CEM low-pass on kick / toms / congas) | 8 bits and 28 kHz are marked unverified in the resources doc: connaissance
+- drum_machines.cr78_* — connaissance (simple decaying sines and band-passed noise, no sampling)
+- drum_machines.tr707_* / tr727_* (8 bits, 25 kHz, low-pass 9 kHz) — connaissance (sampled-era machines; word length and rate approximate)
+- drum_machines.tr606_* — connaissance (analog kick, snare, toms, few-oscillator hats and cymbal)
+- drum_machines kits (`genny/presets/drum_kit.toml`: 909, linn, cr78, 707, 606, rock, acoustic_jazz, brush_jazz) — connaissance (role to drum mapping and tom tunings)
+
+### `world_percussion`
+
+- world_percussion.MRIDANGAM_SHELL = (487, 646, 1055, 1184, 1410) Hz — Ressources manques genny 2026-11-27 (Mridangam row: shell accelerance peaks, IOA vibro-acoustics of the mridangam)
+- world_percussion.HARM = near-harmonic first 5 head modes (1..5, amps .2-1) — Ressources doc (mridangam 5 first head modes; loaded-head model arXiv 0809.1320) | amplitudes: connaissance
+- world_percussion slit drum (teponaztli): two tongue pitches `interval` apart + Helmholtz hum at half the low tongue — Ressources doc (Slit drum row: 2 mechanical resonances + 1 Helmholtz) | interval 3 semitones, amplitudes: connaissance
+- world_percussion.FLAM_GAP = 0.030 s, DRAG_GAP = 0.020 s, GRACE_VEL = 0.35 — connaissance: typical flam/drag grace spacing and grace level
+- world_percussion._RUD rudiment stroke lists and accents (single/double stroke roll, paradiddle, flam, flam_tap, drag, 5/7/9 stroke roll, buzz_roll at 40 strokes/s) — PAS rudiment list (Ressources doc, "Rudiments (40)") for names and sticking | spacing at 16ths: connaissance
+- world_percussion.temple_block f0 = 800 * 0.7071^(block-1) (800 .. 200 Hz over 5 blocks) — connaissance: usual range of a 5-block set
+- world_percussion.tuned_wood_block f0 = 1200 * 10 cm / size — connaissance (pitch falls with length)
+- world_percussion.rack_tom f0 = 1900 / size_in, floor_tom same, marching_bass f0 = 1600 / size_in, tenor_drums ratio 0.84 per drum — connaissance (12 in ~160 Hz, 16 in ~120 Hz, 26 in ~62 Hz)
+- world_percussion.ghatam mouth resonance 260 Hz, shell ring tune*3.1 / 2.31 / 4.1 — connaissance (Helmholtz mouth + clay shell)
+- world_percussion.kanjira tune 420 Hz, one jingle pair, press bend in semitones; dholak, dhol, pakhawaj tunings — connaissance
+- world_percussion.pandeiro tune 300 Hz, 5 jingle pairs (3 discs each, 3.5-9.5 kHz); repinique 330, caixa 260, tamborim 900, atabaque 120, timbal_brasileiro 160 Hz — connaissance
+- world_percussion marching_snare tune 520 Hz, wires at 6.5 kHz; piccolo_snare 420 Hz; jazz_kick 75 Hz; rimclick 1250 Hz — connaissance
+- world_percussion washboard ridge pitch 3 mm, frottoir 2 mm, scrape speed 0.45 / 0.6 m/s, tick rate = speed / pitch — connaissance
+- world_percussion spoons 14 clacks/s at 2.6 kHz, bones 16/s at 1.3 kHz; mokugyo 480 Hz; cajun_triangle = triangle drum at tune 1500 — connaissance
+
+### `world_strings`
+
+- world_strings.PL["pipa"/"yueqin"].body peaks 700 Hz / 500 Hz — Ressources manques §B (JASA radiation of pipa and yueqin: spectral maxima yueqin ~500 Hz, pipa ~700 Hz)
+- world_strings.PL["balalaika"].scale = 0.435, open E4 E4 A4 — Ressources §3 (commercial spec, balalaika prima 430-440 mm, e'-e'-a')
+- world_strings.PL["charango"].scale = 0.37, open G C E A E re-entrant — Ressources §3 (370-384 mm, 5 double courses)
+- world_strings.PL["kora"] span D2-F5, 21 strings nylon, calabash + cowhide — Ressources §3 (Kora article); low cavity peak 110 Hz: connaissance (calabash breathing mode, harp-lute modal studies listed in §B)
+- world_strings.SAZ_TUNINGS = bozuk A-D-G, duzen A-D-E, abdal A-A-G, kayseri A-E-A, mustezat A-D-F, misket A-D-F#, ummi A-A-D, yeksani A-D-A — Ressources §3 (baglama), octaves of the letters: connaissance
+- world_strings.PL["saz"].scale = 0.88 — Ressources §3 (long neck 88 cm)
+- world_strings.PL["setar"].open = C3 G3 C4 — Ressources §3 (example C3 C4 G3 C4)
+- world_strings.PL["dutar"].open = two strings in fourths — Ressources §3 (87 cm total length); scale 0.65: connaissance
+- world_strings.PL["sarod"].scale = 0.70, 11 sympathetic strings (taraf 9-15) — Ressources §3 (Sarod article)
+- world_strings._DEG = 1, 9/8, 5/4, 4/3, 3/2, 5/3, 15/8 — connaissance (just-intonation raga scale for the sympathetic strings)
+- world_strings.PL scale lengths of ruan, liuqin, yueqin, domra, cuatro, tres, cavaquinho, timple, ngoni, valiha, veena, tar, dombra, komuz; tensions; contact times; t60; body banks — connaissance (no measured source: Ressources "sans source trouvee")
+- world_strings.PL archtop/flamenco/manouche scale 0.635-0.65, body peaks — connaissance
+- world_strings._sympathetic: resonator bank (3 partials per string, t60 3 s) scaled so a tone on a partial rings back at `mix` times its amplitude — connaissance
+- world_strings.BOWED_IN sarangi/esraj skin and string data — connaissance (same engine as erhu)
+
+### `world_winds`
+
+- world_winds.SAX_LATTICE_FC soprano 1340 Hz, tenor 760 Hz (reused from physical.winds) — Ressources doc §3 (Chen/Smith/Wolfe, JASA, tone-hole lattice cutoff)
+- world_winds.ALTO_FC = 760 x 138.59 / 103.83 (about 1015 Hz) — connaissance: cutoff scales with the lowest sounding note; the alto article (MDPI Acoustics 7(1):15) gives bell 12 cm and length about 105 cm but no cutoff was read; the scaling reproduces soprano within 14 % (1520 vs 1340)
+- world_winds.BARI_FC = 760 x 69.30 / 103.83 (about 507 Hz) — connaissance, same scaling; baritone sounding length 2109 mm (Ressources doc B, museum extract) is the size check, not used numerically
+- world_winds sax cone half-angles 1.74 deg soprano / 1.52 deg tenor — Ressources doc §3: NOT used (the additive voice has no bore geometry); documented only
+- world_winds.SAXES spans (sounding, Ab3-E6, Db3-Ab5, Ab2-E5, Db2-Ab4) — connaissance: written ranges Bb3-F6 etc. transposed by instrument key
+- world_winds.OBOES bore length (zurna 0.40, shehnai 0.38, suona 0.40, nadaswaram 0.70, gaita 0.30 m) — connaissance: typical lengths; first body formant 3c/(2L) is a model choice, no measured spectrum was read (Campbell & Parks shawm spectrum: conical, no odd dominance, not opened)
+- world_winds.OBOES even harmonics kept (even = 1) — Ressources doc §3 (shawm: conical bore, no odd-harmonic dominance); pirouette (lip disc, no lip damping: brighter, steadier) — connaissance
+- world_winds.gaita drones (ronco two octaves, ronquillo one octave below the tonic, levels 0.12 / 0.08) — connaissance
+- world_winds.BRASS conical share (cornet 0.45, baritone_horn 0.6, euphonium 0.8, sousaphone 0.9) and body formants — connaissance: bore-profile taxonomy (cornet more conical than trumpet, euphonium fully conical); sousaphone bell 660 mm, bore 17.4-18.6 mm (Ressources doc B, Wikipedia extract) only motivates the low body formant (200 Hz) and is not a number in the code
+- world_winds.BRASS spans (cornet E3-Bb5, euphonium/baritone E2-Bb4, sousaphone E1-Bb3) — connaissance
+- world_winds.basset_horn (F, sounding F2-F5, clarinet recipe with a darker body) — connaissance
+- world_winds.FLUTES spans, spectral tilts, corners, breath levels — connaissance
+- world_winds dizi membrane: extra resonance at 2.5 kHz and a tone-gated noise band at 3 kHz scaled by `dimo` — Ressources doc §3 (Luan et al., arXiv 2409.04853: the membrane lowers the resonances and shapes the peaks, a buzz results); the 2.5 / 3 kHz placement and gains are connaissance. The lowering of the resonances is NOT modelled (the pitch is the requested note)
+- world_winds tin whistle cut / roll (+-2 semitones, 25 ms, 4 ms dips) — connaissance
+- world_winds traverso open notes = D major scale (one-key flute, cross fingerings veiled by 45 % corner, quieter) — connaissance
+- world_winds.BELLOWS push Q 120 / tone 5 kHz, pull Q 70 / tone 7 kHz — connaissance: reed sets differ between push and pull; no measured values (bandoneon source: reed set differs per direction, 142 voices on 71 keys, Ressources doc B)
+- world_winds.bandoneon octave reed (12 semitones above, level 0.45) — connaissance: forum hint, unverified
+- world_winds.concertina (single reed, 4 dB shelf at 1.5 kHz for the small chambers; english sounds the same both ways) — connaissance (Wikipedia extract in Ressources doc B: anglo bisonoric, english unisonore)
+- world_winds.melodeon wet musette 14 cents, 3 reeds (0, +14, -11.2) — connaissance
+- world_winds.bayan dry (no musette) with 16-foot reed at 0.35 — connaissance
+- world_winds.uilleann_pipes chanter body formants 900 / 2000 Hz, drones D/2, D/4, D/8 at 0.08 / 0.1 / 0.12 — connaissance; chanter geometry (throat 4.1-5.4 mm, length 360-411 mm, chanter about 362 mm = D4) from Ressources doc B (uilleannobsession.com) is descriptive only. Regulators not done.
+
+### `everyday`
+
+- everyday.C_SOUND = 350 m/s — Ressources manques §A (cerf élaphe, VTL = c/(2 dF)) | lecture
+- everyday.formant_bank: F_k = (2k-1) dF/2, 8 formants, dF default 275 Hz — Ressources §A (red deer roar, dF 250-300 Hz) | formant bandwidth 0.35 dF: connaissance
+- red_deer f0 112 -> 107 -> 96 Hz — Ressources §A (F0 ~107 Hz) | contour: connaissance
+- coyote howl f0 475 -> 590 Hz, yips 700-1260 Hz with 3.5-7 kHz squeak — Ressources §A (PMC8060013, acoustics.org squeaks 3-11 kHz) | yip contour: connaissance
+- goat bleat f0 330-620 Hz, vibrato 28 Hz depth 5 % — Ressources §A (136-1141 Hz, coarse) | vibrato: connaissance
+- wild boar grunt f0 185 -> 115 Hz, 0.1-0.5 s — brief | connaissance
+- squirrel chatter 3-8 kHz pulses 10-20/s, 14 ms each — brief | connaissance
+- BIRD_PRESETS swift 4 -> 6.2 -> 6.4 kHz, fundamental 2.5 kHz band (tf) — Ressources §A (wildechoes common swift) | lecture
+- BIRD_PRESETS barn_swallow 2.5-6.5 kHz — Ressources §A (Auk 88) | lecture
+- BIRD_PRESETS song_thrush 1-6 kHz, phrases repeated 2-4x — Ressources §A (Birdwatch) | lecture
+- BIRD_PRESETS skylark 2-8 kHz continuous, great_tit tea-cher 3.5-4.5 kHz, chaffinch descending trill 6.5->4.8 kHz + flourish, golden_oriole 1-3 kHz, common_buzzard 3.9->2 kHz mew, peregrine kak 9/s (0.05 s + 0.061 s gap) 2.8-3.5 kHz, wren 3-7.5 kHz trill — brief / Ressources "sans chiffre lu" | connaissance
+- DOG_CONTEXTS (aggression, pitch multiplier, barks): aggressive (1.0, 0.75, 6), playful (0.35, 1.15, 4), fearful (0.1, 1.6, 3), alone (0.0, 1.35, 4) — brief (low/noisy/fast vs high/tonal/slow) | multipliers: connaissance
+- dog pant 4/s, lap 3.5/s, whine 600-1100 Hz — connaissance
+- cat spit/kitten/fight: contours and hiss band 5 kHz — connaissance
+- stomach: bands 50-1700 Hz, power burst 100-500 Hz (centre 250), clicks 400 Hz tau 8 ms, long sounds 500-1700 Hz, whistle 200 Hz — brief (borborygmi study) | lecture of the bands, event statistics: connaissance
+- stadium chant bpm 116 default (range 100-130), group pitches 170 / 215 Hz, two-beat call and response — brief | connaissance; wave: 1 or more Gaussian swells; whistles 2.3-3.6 kHz; ultras kick 85 Hz — connaissance
+- phone_vibration LRA 230 Hz default (typ. 230 +-10 %, 50-300), ring-up 20 ms, ring-down 35 ms — Ressources §A (TI SLOA207A) | time constants: connaissance
+- phone_vibration ERM speed follows drive (tau up 70 ms, down 120 ms), force ~ speed^2, 100-200 Hz — Ressources §A (TI sloa194) | time constants: connaissance
+- phone_chime partial ratios and decays; touch_tap 1800 Hz + 150 Hz thump — connaissance (generic, no ringtone copied)
+- gaming rumble: heavy 35 Hz (20-50), light 90 Hz (60-100), ERM spin tau 120/60 ms — brief | connaissance
+- gaming disc_spin fundamental = rpm / 60, 6 harmonics 1/h, spin-up tau = 0.3 dur — connaissance
+- gaming floppy step 3 ms, tick resonance 1.5 kHz, spindle 300 rpm = 5 Hz modulation — connaissance
+- gaming button/trigger/cartridge/power_on/tray: modal frequencies and timings — connaissance
+
+### `speech`
+
+- speech.PH["YY"] = (300, 1800, 2425), PH["EU"] = (400, 1450, 2405), PH["OE"] = (500, 1450, 2440) — Calliope 1989 reference F1/F2 for men (quoted in Gendrot & Adda-Decker 2005, interspeech, table 3) + F3 men from the same paper, table 5 (y 2425, ø 2405, œ 2440) | previously connaissance
+- speech.PH["IP","EP","EHP","AP","AOP","OP","UP"] (Brazilian Portuguese tonic vowels, men) — Escudero, Boersma, Rauber, Bion 2009, JASA 126:1379, table I, BP male geometric means: i 285/2198/2952, e 357/2028/2719, ɛ 518/1831/2572, a 683/1329/2324, ɔ 532/927/2335, o 372/804/2380, u 310/761/2309
+- speech.PH["IPN","EPN","APN","OPN","UPN"] = oral vowel formants of IP EP AQ OP UP with the nasal flag — connaissance: no measured nasal table (APN uses AQ)
+- speech.PH["AQ"] = (600, 1300, 2500) (ɐ, German -er and Portuguese unstressed a) — connaissance: Escudero has no reduced vowels
+- speech.PH["YH"] = (340, 1650, 2350) (German ʏ) — connaissance: no German table obtained (Pätzold & Simpson not found)
+- speech.FRIC_SPEC["CC"/"TS"/"DZ"], FRIC_DB — connaissance: ç peak 3.5 kHz, ts / dz reuse the S spectrum
+- speech.PH["NY"] (ɲ, fnz 1800) and PH["LY"] (ʎ, 300/1900/2800) — connaissance
+- speech_fr.H_ASPIRE — Wiktionnaire annexe prononciation/français/disjonction + OQLF h aspiré (lists in "Ressources manques genny", section C); verbs get -e -es -ent -é -ée -ons -ez -ant forms, plural / feminine by suffix stripping
+- speech_fr liaison rules (no liaison after et, before h aspiré / onze / huit / oui / yo- words, adjectives only before their noun, neuf + ans / heures = V, bon ami denasalised) — OQLF fiche liaison interdite | connaissance for the adjective / neuf / bon rules
+- speech_de / speech_it / speech_pt spelling rules, stress and number words — connaissance (Wiktionnaire pronunciation annexes not re-read); Italian and German vowels reuse the Spanish / English / French vowel formants (no measured table)
+
+### `music`
+
+- compose.CENTS_SCALES pelog_gamelan = 0/124/256/(544)/668/788/(932) — saron degrees 1 2 3 5 6 from the existing pelog entry (Rahn 2016 / Surjodiningrat et al. 1972); degrees 4 and 7 | connaissance: estimated
+- compose.CENTS_SCALES pelog_9edo = 9-EDO subset (steps 0 1 2 4 5 6 7) — Ressources §4 "pelog proche d'un sous-ensemble 9-EDO" | connaissance for the step choice
+- compose.CENTS_SCALES pelog_solo, slendro_solo = 0/120/270/540/670/785/950 and 0/231/474/717/955 — | connaissance: typical Central Javanese values, gamelans differ
+- compose.CENTS_SCALES slendro_gamelan = 0/241/502/699/945 — existing slendro entry (Surjodiningrat et al. 1972 Table 1 via Rahn 2022); slendro_5edo = 5-EDO (Ressources §4, about 240 c)
+- compose.CENTS_SCALES maqam_rast/bayati/saba/sikah/hijaz/nahawand — 24-EDO nominal, neutral third 350 c (Ressources §4 "tierces neutres 340-360 c") | connaissance: degree lists
+- compose.CENTS_SCALES rast_aeu — Turkish AEU, 53 commas of 22.64 c, rast = 9 8 5 9 9 8 5 commas (Ressources §4) | connaissance: rast comma counts
+- compose.QUALITIES 7b9 0 4 7 10 13; 7#9 0 4 7 10 15; 7#11 0 4 7 10 18; 13 0 4 7 10 14 21; m7b5 0 3 6 10; dim7 0 3 6 9; 6/9 0 4 7 9 14 — Ressources §4 (theory standard) | connaissance: 6 = 0 4 7 9, m6 = 0 3 7 9, 7sus4 = 0 5 7 10
+- compose styles musette/flamenco/samba/country/boom_bap/dubstep/trance/afrobeat/military_march — tempos and grooves from Ressources §4 (boom bap 80-95, dubstep ~140 snare on 3, trance 135-145, bulería 12 counts accents 3 6 8 10 12, cloche 12/8 x.x.xx.x.x.x) | connaissance: instrumentation, progressions, 2/4 samba and march patterns, musette 3/4 tempo
+- export.AUDIO_FORMATS — libsndfile FLAC / OGG Vorbis / Opus / MP3 via python-soundfile (Ressources §4)
+
+## Manques P2 (2026-11-27 : `world_winds2`, `world_strings2`, `world_percussion2`, `electro`, `wildlife`, `daily_life`, `vocal_styles`, `speech_ja/zh/ar/ru`, `multichannel`)
+
+### `world_winds2`
+
+- (No measured table in `Ressources manques genny 2026-11-27.md` covers these instruments: the free-reed row there names papers but gives no numbers I could use, so every value below is `connaissance`.)
+- ### world_winds2
+- world_winds2.SIGNAL_HORNS["bugle"] f0 = 98.00 Hz (G2) — connaissance: US G bugle, tube about 1.75 m, c / 2L
+- world_winds2.SIGNAL_HORNS["clairon"] f0 = 116.54 Hz (Bb2) — connaissance: French clairon in Bb, same tube length as a Bb trumpet
+- world_winds2.SIGNAL_HORNS["trompe"] f0 = 36.71 Hz (D1) — connaissance: trompe de chasse in D, 4.545 m tube; played on harmonics 4-16
+- world_winds2.SIGNAL_HORNS["lur"] f0 = 74.6 Hz — connaissance: bronze-age lur about 2.3 m, c / 2L; played on low harmonics 2-8
+- world_winds2.SIGNAL_HORNS["carnyx"] f0 = 92.7 Hz, rattle 0.35 — connaissance: Deskford-type reconstruction about 1.85 m; the boar's-head bell had a loose wooden tongue
+- world_winds2.SIGNAL_HORNS body peaks / ceilings / attacks / harmonics kept — connaissance: voiced by ear on the `traditional_horn` lip-reed kernel (narrow bugle/clairon bright, wide trompe bell, conical lur mellow, carnyx raw)
+- world_winds2.CALLS["taps"] — connaissance: US "Taps" (1862, public domain), 24 notes on harmonics 3-6 of a bugle, 50 bpm
+- world_winds2.CALLS["charge"] — connaissance: US cavalry "Charge" (public domain), harmonics 3-4-5-6 then 5-6
+- world_winds2.CALLS["reveille"] — connaissance: a reveille-style arpeggio on harmonics 3-6, written from memory, not a transcription of a particular call
+- world_winds2.CALLS["hunt"] — connaissance: a generic trompe de chasse fanfare on harmonics 8-16, composed for the preset, not a transcription
+- world_winds2.natural_harmonic: harmonic 5 sits 13.7 cents and harmonic 7 31.2 cents under equal temperament — computed (1200 log2(5/4) - 400, 1200 log2(7/4) - 1000)
+- world_winds2.zampogna tonic 392 Hz, left chanter level 0.35, drone an octave under the tonic at 0.15 — connaissance: two conical double-reed chanters on one stock (right melody, left accompaniment), drone(s) under; levels kept where the autocorrelation pitch of the melody stays within 4 cents
+- world_winds2.gaida drone two octaves under the tonic (293.66 Hz), cylindrical single-reed chanter — connaissance: Balkan gaida construction
+- world_winds2.GAIDA_SWELL_HZ = 0.4, depth 12 % at bag=1 — connaissance: slow arm pressure on a large goat-skin bag
+- world_winds2.biniou tonic 932.33 Hz (Bb5), drone two octaves under, BINIOU_BORE_M = 0.16 — connaissance: biniou kozh sounds an octave above the Bb bombarde; short flared conical bore, first body resonance 3c/2L as for the world_winds oboes
+- world_winds2.biniou bombarde = reed_cone an octave under the chanter — connaissance: the Breton couple plays the tune in octaves
+- world_winds2.SHENG_G = 4.0 (blade force gain over the free_reed `sho` preset) — connaissance: tuned so the reed speaks in 0.1-0.3 s; the preset's G = 1 takes 0.2-0.65 s in G3-G5, slower than a sheng
+- world_winds2.SHENG_CHORDS octave / fifth / fourth / fifth_octave at 0.45 — connaissance: the sheng's usual parallel harmonies over the melody
+- world_winds2.hulusi `sho` preset, tone 3000 Hz, G 3, drone 392 Hz at 0.3 — connaissance: free reed under a bamboo pipe in a gourd wind chest, soft; the drone pipe's pitch varies by instrument (default the tonic)
+- world_winds2.chromatic_harmonica `harmonica` preset, G 4, slide travel 12 ms — connaissance: valved single reeds, the slide moves the air to the reed a semitone up
+- world_winds2.bass_melodica `melodica` preset, Q 50, G 6, u0 0.6, span E2-E4 — connaissance: longer, softer blades in a larger plenum blown harder; with the preset's G = 1 an E2 reed takes over 1 s to speak
+- world_winds2._reed pilot retune (0.45 s pilot, peak from 0.1 s) — connaissance: a strongly driven free reed without a pipe sounds up to 40 cents sharp of its natural frequency
+- world_winds2.P_REF = 500 Pa, jet_tilt = 2.4 - 2.4 log2(u / u_ref), u = sqrt(2 p / rho) — connaissance: edge-tone harmonic content falls as the jet slows; slope chosen so 150 Pa gives about k^-4.5 and 900 Pa about k^-1.4
+- world_winds2 blowing pressures: siku 700 Pa, quena 900 Pa, nose_flute 150 Pa — connaissance: Andean players blow hard; nasal blowing pressure is a few hundred Pa at most
+- world_winds2.siku even-harmonic gain 0.12 — connaissance: stopped cane pipe, odd series
+- world_winds2.quena vibrato 6 Hz, depth 0.12 semitone — connaissance: wide expressive Andean quena vibrato
+- world_winds2.OCARINA_CHAMBER_SPAN = 12 semitones from A4 — connaissance: each chamber of a double / triple ocarina covers about an octave of the range
+- world_winds2._vessel tilt 4.5 / 3.6 (second harmonic under -20 dB) — connaissance: a Helmholtz vessel has one resonance, the overtones come only from the jet
+- world_winds2.hocket_rows: alternate degrees of the scale go to ira and arca — connaissance: the two rows of a siku hold alternating notes of the scale and two players interlock (jitter 12 ms)
+
+### `world_strings2`
+
+- (section `world_strings2`)
+- HAMMERED["cimbalom"].courses = 4 treble steel, CIMBALOM_BASS_COURSES = 3 wound copper; damper pedal — Ressources manques 2026-11-27 §B (Cimbalom, Wikipedia [lu])
+- HAMMERED["cimbalom"] span A2-A6 — Ressources §B (moderne AA–a‴, 5 octaves [lu])
+- HAMMERED["cimbalom"].wound_below = 146.83 (D3) — connaissance: boundary of the wound bass courses, approximate
+- HAMMERED (tension, L_ref, t60, contact, spread, body peaks) — connaissance: hammered-dulcimer data in line with world_t.STRINGS["santur"]; cimbalom cotton hammers = longer contact (1.1 ms) than yangqin rubber-tipped bamboo (0.5 ms)
+- DAMPER_S = 0.06 s — connaissance: felt damper bar, same order as the piano damper (bank_piano.DAMPER_TAU 0.12)
+- cimbalom pedal-down sympathetic strings (f/2, fifth, 2f; level 0.12) — connaissance
+- VIOL_MODES = 424, 512, 724, 1097, 1157, 1254 Hz (treble viol) — Ressources §B (Viole de gambe, Ågren & Stetson via Brown 2004 [extrait])
+- VIOL_A0 = 270 Hz — Ressources §B (violon A0 ≈ 270–280 Hz, analogie [extrait]); used for a treble-viol-sized box: connaissance
+- wood_body: modes scaled by VIOL_L / L (VIOL_L = 0.36 m) — connaissance: plate and air modes scale inversely with linear size, string length as the size proxy
+- BOWED2 viol tunings (treble D3 G3 C4 E4 A4 D5, tenor G2.., bass D2 G2 C3 E3 A3 D4; violone G1 C2 F2 A2 D3 G3) and string lengths 0.36/0.50/0.69/1.0 m — connaissance
+- FINGER_T60 = 0.35 — connaissance: fingertip stop damps the string far more than a gut fret
+- viola_d_amore: 7 bowed + 7 sympathetic strings in D major (A2 D3 A3 D4 F#4 A4 D5; AMORE_SYMPATHETIC an octave up from A3) — connaissance (common baroque D-major tuning)
+- BOWED2 rebab / kamancheh / kemenche / gadulka / gusle (open strings, lengths, skin radius/tension/density, B, t60) — connaissance: rebab goatskin ~12 cm, kamancheh fish/sheep skin ~14 cm on a round bowl, kemençe Pontic tuning B E A, gadulka A E A-type, gusle single horsehair string
+- BOWED2["gusle"].t60_hi = 0.12 s — connaissance: a bundle of horsehairs loses its upper partials faster than gut (0.3)
+- gadulka sympathetic strings: `_taraf` scale degrees, 8 strings — connaissance (gadulka: up to ~10 sympathetic strings)
+- sanshin (C3 F3 C4 honchoshi, 0.61 m, python skin body) — connaissance
+- gayageum (12 silk strings, L_ref 1.0 m at G2, tension 30 N) — connaissance; proxy guzheng (Ressources §3, BioResources 2026)
+- dan_tranh (16 steel strings, L_ref 0.8 m at C3) — connaissance; proxy guzheng (Ressources §3)
+- PLUCK2["biwa"] (E2 B2 E3 A3, 0.80 m, silk as gut) and sawari — connaissance; sawari: Ressources §3 (Yoshikawa et al. 2008, not read)
+- PLUCK2["geomungo"] (A#1 C#2 D#2 G#2 A#2, 1.1 m) — connaissance
+- PLUCK2["dan_bau"], BAU_PLUCK = 0.06, BAU_MAX_HARMONIC = 8, open C3 — connaissance: played in harmonics 2..8 of one steel string, lever bends the whole string
+- LUTES["theorbo"]: 14 courses (6 stopped re-entrant + 8 diapasons), lowest G; scale 0.85 m (Italian 85–95 cm) — Ressources §B (Théorbe [lu]); long = 1.60 m — connaissance
+- LUTES["archlute"].scale = 0.55 m — Ressources §B (archiluth ≈ 55 cm [lu]); long = 1.40 m, diapasons F1..F2 — connaissance
+- DIAPASON_T60 = 1.8 — connaissance: long unstopped bass strings ring longer
+- baroque_guitar re-entrant A3 D4 G3 B3 E4, 0.68 m, double gut courses — connaissance
+- AUTOHARP (chromatic steel strings, wound below 130 Hz, felt-bar MUTED_T60 = 0.04 s) — connaissance
+- DRONE_ZITHERS: Appalachian DAD (D3 A3 drones, melody D4 pair, 0.70 m), épinette tonic C3 + fifth, 0.55 m — connaissance
+- HARPS lever / wire / paraguayan (nylon vs brass-like steel, nail contact 0.3 ms) — connaissance; harp pedal mechanism (7 pedals, flat/natural/sharp per letter) — connaissance
+- UPRIGHT_LOSS = 1.6, HALF_BLOW = 0.6, FORTE_LOSS = 2.2, FORTE_LEATHER = 2.0, MODERATOR = 0.35 — connaissance
+- honky_tonk detune 12 cents default — connaissance (bar-room pianos, deliberately or by drift, 10–20 cents)
+- octave_tuned (string set so its stretched 2nd partial is 2 f) — connaissance: octave tuning against inharmonicity
+- VIRGINAL_PLUCK muselar 0.47, spinett 0.10 — connaissance (muselar plucks near the middle of the string)
+
+### `world_percussion2`
+
+- world_percussion2.MBIRA["dzavadzimu"]["over"] = 7.6 (ratio of the tine's first overtone to its fundamental) — Ressources manques genny 2026-11-27, mbira section (sympathetic-resonances.org instrument 38: fundamentals 78.1–741.4 Hz, overtone ratio 6.0–8.7, typical 7–8.2)
+- world_percussion2.MBIRA["nyunga"]["over"] = 7.0 — connaissance: lies inside the measured 6.0–8.7 range; nyunga tines are shorter and wider
+- world_percussion2.MBIRA["array"]["over"] = 6.267 — connaissance: clamped-free cantilever second mode (beam theory: (4.694/1.875)^2)
+- world_percussion2.ANGKLUNG_TUBES = (1.0, 2.072) — Ressources manques genny 2026-11-27, angklung section (BioResources, Hamdan 2022: C5 long tube 528 Hz, short tube 1093–1095 Hz; marked "à vérifier")
+- world_percussion2.rayleigh_t60 uses physics.MATERIALS stone (1.3, 2.5e-8) and glass (1.0, 1e-7) — the values already in genny (Rayleigh damping, mode tau = 2/(α+βω²)); the representative stone and glass densities and moduli are in the Ressources doc ("RP.Sound")
+- world_percussion2 gambang/jegog bar decays use fdstring.bar_t60("padouk"/"rosewood_bar") and the mallet uses fdstring.MALLET_HERTZ["rubber"] with hertz_contact_time — these are existing genny constants (already sourced)
+- world_percussion2.spring_modes uses fdstring.spring_dispersion / spring_wire_length / spring_echo_time — existing genny spring dispersion model (already sourced); defaults turns=400, wire=0.25 mm, coil=4.5 mm — connaissance: a typical thunder-drum spring (cutoff ~1.7 kHz)
+- world_percussion2.BESSEL = (1, 1.594, 2.136, 2.296, 2.653, 2.918) — connaissance: ideal circular membrane mode ratios (Bessel zeros)
+- world_percussion2.helmholtz_hz end correction 1.45·r — connaissance: flanged + unflanged neck end corrections (0.85 r + 0.6 r)
+- world_percussion2.BATA (enú/chachá Hz and radius) iya 110/300, itotele 160/400, okonkolo 220/520 — connaissance: typical tunings; chachá tuned well above enú
+- world_percussion2.TUMBADORA requinto 360, quinto 300, conga 220, tumba 150, supertumba 120 Hz (radius 0.135–0.178 m) — connaissance: usual tunings and head diameters (11"–14")
+- world_percussion2.KENDANG gending 95/260, ciblon 125/320, ketipung 190/420 Hz — connaissance
+- world_percussion2.KULINTANG ratios (1, 1.52, 2.23, 3.05) — connaissance: bossed-gong partials (inharmonic, weak above fundamental)
+- world_percussion2.AGUNG ratios (1, 2.01, 2.93, 4.12, 5.3), beat pair ±beat/2 — connaissance: large bossed gong, near-harmonic second partial, beating doublet
+- world_percussion2.WADAIKO shime 420 Hz/0.135 m/T60 0.3 s, okedo 130/0.22/0.9, nagado 95/0.24/1.4, odaiko 40/0.55/3.0 — connaissance
+- world_percussion2.GOBLET doumbek (330 Hz, r 0.11 m, neck 35×120 mm, 3 L, metal) and tombak (240 Hz, r 0.14, neck 40×150 mm, 5 L, wood) — connaissance: typical sizes
+- world_percussion2.COWBELL ratios (1, 1.50, 2.03, 2.55, 3.22) and amps/t60 — connaissance: cowbell modes (open box shell)
+- world_percussion2.CROTAL ratios (1, 1.42, 2.16, 2.9), PELLET_GAP = 12 ms — connaissance: small closed spherical bell; pellet rebound time
+- world_percussion2.BEAD_CONTACTS = 8 — connaissance: impacts per bead per swing
+- world_percussion2.CLASH turkish 0.46 m/1.0 mm, bo 0.32, nao 0.40, xiaobo 0.20 m; peak clash force 400 N (150 N for xiaobo) — connaissance: pair sizes; small plates need a lighter force to stay inside the plate scheme's stable range
+- world_percussion2.TAP_PLATE toe (2100, 3400, 4700) Hz, heel (1500, 2500, 3600) Hz — connaissance: tap-shoe plate resonances (heel plate larger, lower)
+- world_percussion2.marimbula_box_hz ≈ 73.5 Hz (box 0.5×0.35×0.3 m, 50 mm hole) — connaissance
+- world_percussion2.bamboo_tube_length(f) = c/(4f) closed tube with 0.6 r end correction — connaissance
+- world_percussion2.bounce_times first gap 90 ms, shortest 12 ms — connaissance: stick bounce on a tight head
+
+### `electro`
+
+- ### electro
+- vintage_synth minimoog: three independent oscillators (osc 3 usable as a modulator), Moog ladder low-pass that self-oscillates, white/pink noise — Minimoog Model D service manual (D:/synthgen/service-manuals/vintagesynthparts/MINIMOOG-D_SERVICE_MANUAL.pdf, p.4, boards 93-113/116) ; preset numbers (tune 0 / +7 cents / -12, cutoff 700 Hz, res 0.35, env 2500 Hz, decay 0.35 s, drive 1.6) | connaissance: typical bass/lead patch
+- vintage_synth moog_modular (saw/pulse/saw, -12, ladder, res 0.55, cutoff 180 Hz) | connaissance: typical Moog modular bass patch
+- vintage_synth prophet5 / prophet5_rev3: 2 VCO (saw + pulse), poly-mod osc B -> freq A and filter (polymod 0.12), SSM2040 (rev 1/2, modelled as a 4-stage OTA cascade with tanh per stage, drive 2) / CEM3320 (rev 3, ladder with tanh on every stage) 24 dB | connaissance: Prophet-5 architecture (the service manuals in D:/synthgen/service-manuals are scans, no text layer)
+- vintage_synth juno60 / juno106: single DCO saw + pulse with PWM (0.35 @ 0.8 Hz / 0.25 @ 1.1 Hz), sub square one octave down (0.5 / 0.3), IR3109 4-pole OTA filter, HPF 120 Hz (106) | connaissance (Juno service notes are scans)
+- electro.JUNO_CHORUS = I: 0.513 Hz, II: 0.863 Hz, I+II: 9.75 Hz; BBD delay 1.66..5.35 ms (I+II 3.3..3.7 ms), triangle LFO, the two BBDs in antiphase | connaissance: widely published measurements of the Juno-60 chorus board (MN3009 BBDs)
+- vintage_synth jupiter8: 2 VCO saws +10 cents, IR3109 24 dB, slow attack, drift 2 cents | connaissance
+- vintage_synth cs80: two layers 7 cents apart, 12 dB high-pass (80 Hz) then 12 dB low-pass per layer, swell 0.8 over 0.6 s (polyphonic aftertouch to brightness and level, +25 % level at swell 1) | connaissance: CS-80 voice (IG00156 HPF+LPF per layer)
+- vintage_synth obxa: 2 saws +12 cents, SEM-style 12 dB state-variable low-pass (tanh in front), drift 3 cents | connaissance
+- vintage_synth arp2600: 3 VCO (saw, square +12, saw -10 cents), 4-pole ladder (4012/4072 type), ring modulator 0.15 | connaissance
+- vintage_synth ms20: saw + pulse, Korg 35 high-pass (150 Hz) into Korg 35 low-pass, res 0.8 (1.98 x res of the Korg 35 loop gain, self-oscillation at 2), drive 2 | connaissance (MS-20 service manual is a scan)
+- vintage_synth vcs3: saw + triangle at +12.02 semitones, ring modulator 0.35 (the pin-matrix ring + noise routing), noise 0.08, diode ladder res 0.6, drift 5 cents rms | connaissance: VCS3's unstable oscillators and diode filter
+- electro._pulse_c: PWM edges moved symmetrically about mid-cycle | connaissance: same magnitude spectrum as a one-edge comparator PWM, without the phase drift that detunes low notes by up to 40 cents
+- electro.COMBO farfisa = stops 8' 4', reed tabs (30 % pulse, HP 300 Hz, +6 dB at 1.8 kHz), vibrato 6.5 Hz +-0.12 semitone | connaissance
+- electro.COMBO vox = 16' 8' 4', rounded divider squares (low-pass at 6 f0), vibrato 5.5 Hz +-0.1 semitone | connaissance
+- electro.COMBO theatre = unified tibia ranks 16' 8' 4' 2 2/3' 2' (fundamental + twelfth at 0.08), 40 ms speech, tremulant 7 Hz, +-0.05 semitone pitch | connaissance: Wurlitzer theatre-organ tibia and tremulant
+- electro.THEATRE_TREMULANT = 0.35 amplitude depth | connaissance
+- electro.OMNICHORD_CHORDS maj/min/7, plate notes: divider square, low-pass 2..8 f0 closing in 0.15 s, decay sustain 0.6 s, strum spacing 35 ms | connaissance
+- stylophone: narrow pulse (18 %) + 0.3 saw, speaker HP 400 Hz 12 dB, peaks 1.2 kHz +8 dB and 2.8 kHz +4 dB, LP 4 kHz; vibrato 6 Hz, 0.33 semitone; span A2-E4 | connaissance
+- electro.VL1 presets (pulse width, octave, ADSR, vibrato) | connaissance: the VL-1's five tone presets, values set by ear
+- electro.VL1_RHYTHMS (po 180 Hz square, pi 900 Hz square, sha noise > 3 kHz) | connaissance: not a transcription of the VL-1 ROM patterns
+- electro.LPC_SR = 8000, LPC_FRAME = 25 ms (40 frames/s), order 10, LPC_BITS = 5,5,4,4,4,4,4,3,3,3, energy 4 bits in 2 dB steps, pitch from the frame autocorrelation (50..400 Hz, voiced above 0.35), 8-bit output | connaissance: TMS5220-class LPC-10 coding; the excitation chirp is made in code (no TI ROM data)
+- electro.TS_R = 4.7 k, 51 k, 500 k pot, 51 pF, 47 nF; TS_TONE_HZ = 723; TS_CLIP = 0.6 | connaissance: TS808 schematic values (720 Hz high-pass of the gain leg, 723 Hz tone low-pass)
+- electro.MUFF_TONE = 39 k / 10 nF low-pass (408 Hz), 22 k / 3.9 nF high-pass (1.86 kHz); stage gains, 3.4 kHz inter-stage low-pass | connaissance: Big Muff Pi schematic
+- fuzz_face: gain 5..100, clip +1 / -(1 - bias), bias 0.3, HP 80 Hz, LP 5 kHz | connaissance
+- acoustic.TONESTACKS marshall = 220 k, 1 M, 22 k, 33 k, 470 pF, 22 nF, 22 nF; mesa = 250 k, 250 k, 10 k, 100 k, 250 pF, 100 nF, 47 nF; ac30 = 1 M, 1 M, 10 k, 100 k, 50 pF, 22 nF, 22 nF (top boost approximated by the FMV network) | connaissance: published amp tone-stack values (Yeh & Smith tone-stack study, Duncan TSC)
+- electro.AMPS (input HP 90 / 60 / 200 Hz, stage gains, tube bias, power-amp bias, cabinet HP/peaks/LP) | connaissance: Marshall 4x12 Greenback, AC30 2x12 Blue, Mesa 4x12 V30 responses
+- slide808: glide one-pole in log f with time constant glide/3 (95 % at `glide`) | connaissance
+- growl_bass: FM index and formant o (570/840 Hz) to a (730/1090 Hz) moved together | connaissance: formants from VOWELS-type tables
+- neuro_bass: comb 0.6..1.6 ms, formant band 400..1500 Hz, both at `rate` | connaissance
+
+### `wildlife`
+
+- ### wildlife
+- wildlife.EXOTIC_BIRDS (syllable contours, band-pass pairs, pulse widths, chaos/noise of parrot, cockatoo, toucan, hummingbird chips, peacock, flamingo, penguin, albatross, pelican, crane, pheasant, partridge, quail, turtle_dove, eagle, kookaburra, loon, loon_tremolo) — connaissance: shapes and ranges from field-guide descriptions of the calls (no measured table read; the resources doc §A lists parrot, flamingo, kookaburra, stork, eagle as "sans chiffre lu")
+- wildlife.EXOTIC_BIRDS["loon"] energy below 1.6 kHz — Barklow 1979, Condor 81:53 (resources doc §A: "énergie < 1,6 kHz"); the "pic ≈ 210 Hz au milieu du trémolo" figure was ambiguous (no carrier near 210 Hz fits a loon) and is not used | tremolo note rate 9 /s — connaissance
+- wildlife.TWO_VOICE["penguin"] = 0.6 (second syrinx source) — two harmonic series in penguin calls, PMC5310857 (resources doc §A: "manchot royal : deux séries harmoniques"); level 0.6 connaissance
+- wildlife.HUMMINGBIRD_WING_HZ = 50 Hz — connaissance: hovering wingbeat of small hummingbirds (ruby-throated about 50-55 Hz)
+- wildlife.PARROT_PITCH = 520 Hz — connaissance: imitated speech of parrots sits well above human F0; formant_shift 1.3, rate 1.15 connaissance
+- wildlife.STORK_CLAP_HZ = 12 /s — connaissance: white stork bill clattering is a fast run of claps (about 10-14 a second)
+- wildlife._stork clap modes 1100 / 2400 / 3900 Hz, tau 4 ms, throat thump 300 Hz — connaissance
+- wildlife._vulture (hiss 3 kHz, grunts 160→120 Hz) — connaissance: vultures lack syrinx muscles, only hiss and grunt
+- wildlife.LYRE_MIMIC (medley of catalog sounds) — connaissance: lyrebirds mimic other species, camera shutters, chainsaws, car alarms
+- wildlife.flap_hz = 4.8 M^(-1/3) Hz — connaissance: isometric scaling of wingbeat frequency with body mass (pigeon 0.4 kg ≈ 6.5 Hz, swan ≈ 2-3 Hz, small birds > 15 Hz); constant fitted to a pigeon
+- wildlife.COQUI = co 0.10 s at 1150 Hz, kee 0.15 s 1900→2300 Hz — connaissance (Eleutherodactylus coqui two-note call)
+- wildlife.TREE_FROG = carrier 2300 Hz, 3.5 calls/s, call 0.08 s, 120 pulses/s — connaissance (Hyla arborea)
+- wildlife.toad_pulse_rate = 2 T pulses/s — connaissance: toad trill pulse rate rises with temperature (about 40 /s at 20 degC); carrier 1800 Hz connaissance
+- wildlife.NIGHTJAR = carrier 1600 Hz, pulse rates 28 and 40 /s switching every 3 s — connaissance (European nightjar churr)
+- night_chorus peeper 2800→3000 Hz 0.12 s — connaissance
+- wildlife.GIRAFFE_HUM = 92.0 Hz mean, 35-144 Hz — Baotic et al. 2015, PMC4565008 (resources doc §A: 92,0 ± 25,8 Hz, 65 hums, no infrasound); tract 0.6 m connaissance
+- wildlife.KOALA = F0 27 Hz, apparent VTL 0.22 m — connaissance: koala bellow from velar vocal folds (Charlton et al.), formant spacing c/(2 VTL), c = 350 m/s (as everyday.formant_bank)
+- wildlife.FOX_WHINE = 320-1210 Hz — red fox F0 range, PMC4701476 (resources doc §A)
+- wildlife.LEOPARD_STROKE = 0.45 s — connaissance: leopard "sawing" (alternate exhaled / inhaled rasps, 10-15 strokes)
+- wildlife.HIPPO_HONK = 0.4 s, honk 180→120 Hz, wheeze 400→700 Hz — connaissance (wheeze-honk, heard in air and water)
+- wildlife.ELK = whistle 1200→1800→1000 Hz over a 150 Hz roar — connaissance: elk bugle biphonation
+- mammal_species contours for camel, llama, zebra, rhinoceros, kangaroo, panda, cheetah, jackal, bison, moose, marmot (2.4→2.2 kHz), rabbit, rabbit_thump, hedgehog — connaissance
+- wildlife.SEAL_KNOCK_HZ = 1100 Hz — harbour seal underwater knocks, NPS Glacier Bay (resources doc §A: "pic moyen 1,1 kHz")
+- wildlife.WALRUS_KNOCK_S = 1.2 s — walrus underwater knocks, dosits.org (resources doc §A); bell tone 400 / 1080 / 1900 Hz connaissance
+- wildlife.SPERM rate_male = 1.17 /s, rate_female = 1.95 /s, fc = 15 kHz (centroid) — PMC4682957 / NOAA 17947 / Goold 1998 (resources doc §A); pulse amplitudes (0.35, 1, 0.55, 0.3) connaissance
+- wildlife.sperm_ipi_ms: L = 4.833 + 1.453 IPI - 0.001 IPI^2 — connaissance: Gordon 1991 length-IPI regression; gives 2.1-6.4 ms over 8-14 m, the measured IPI range (resources doc §A)
+- wildlife.SHRIMP_BAND = 2-5 kHz — snapping shrimp peak, Frontiers Mar. Sci. 2023 10.3389/fmars.2023.1029003 (resources doc §A); default 400 snaps/s connaissance
+- wildlife.ORCA prr 800→1200→900 Hz, whistle 4→7.5→5.5 kHz — connaissance
+- marine muscle = 150 Hz (fish_grunt 1.5 grunts/s, fish_drum 7 knocks/s) — connaissance: sonic muscles contract at 100-250 Hz, the sound fundamental
+- wildlife.urchin_hz = 50 / d — connaissance: test resonance falls with size (about 0.8 kHz at 60 mm)
+- fish_school tail beats 3-8 Hz, swish 500 Hz — connaissance
+- wildlife.WINGBEAT bumblebee = 180 Hz — PMC10072941 (resources doc §A: ≈ 180 Hz) | wasp 160 Hz, hornet 110 Hz, body bands 2400 / 1500 / 1600 Hz — connaissance
+- wildlife.LOCUST_HZ = 19 Hz — connaissance: desert locust wingbeat 17-20 Hz
+- wildlife.DRAGONFLY_HZ = 30 Hz — connaissance
+- wildlife.BEETLE_HZ = 70 Hz, band 800 Hz — connaissance (cockchafer-size beetle)
+- wildlife.TERMITE = 25 knocks/s, 3-6 per burst, a burst a second — connaissance (soldier head-drumming)
+- wildlife.BEE_HUM = 230 Hz — the genny honey-bee wingbeat (creatures._BUZZ); resources doc §A gives 150-200 Hz | QUEEN_PIPE = 450 Hz — connaissance (queen tooting)
+- wildlife.CICADAS green_grocer: carrier 4300 Hz and second band 1.4 x = 6.0 kHz — JEB 198:1001 (resources doc §A: Cyclochila porteuse ≈ 4,3 kHz, cymbale ≈ 6 kHz); pulse rate 230 Hz connaissance
+- wildlife.CICADAS okanagana: pulse rate 550 Hz — JEB 198:1001 (resources doc §A: impulsions ≈ 550 Hz, cymbales alternées); carrier 7 kHz connaissance
+- wildlife.CICADAS periodical (1.3 kHz, 200 Hz), dog_day (4.5 kHz, 200 Hz), mediterranean (4 kHz, 300 Hz, 5 echemes/s) — connaissance
+- wildlife.BELLS sheep 1400 Hz / goat 1900 Hz / cow 620 Hz, decays 0.25 / 0.2 / 0.45 s, masses 60 / 50 / 600 kg — connaissance
+- wildlife.BELL_MODES ratios 1, 1.58, 2.37, 3.1 — connaissance (sheet-metal bell)
+- wildlife.WALK_OF_TROT = 0.7 — connaissance: walking stride rate re the trot stride rate (creatures.stride_pace)
+- wildlife.paddle_hz = trot stride rate — connaissance: swimming quadrupeds paddle at about their stride rate
+
+### `daily_life`
+
+- ### daily_life
+- daily_life.SPIN_RPM = 1200 rpm (drum, 20 Hz spin): measured, "Lave-linge: essorage 1200 tr/min = 20 Hz" (Ressources manques 2e passage §A, https://dael.euracoustics.org/confs/fa2025/data/articles/000040.pdf)
+- daily_life.SPIN_PULLEY = 14 | connaissance: belt drive ratio of a direct-belt washer, motor ~ 15-17 k rpm at full spin
+- daily_life.CABINET_HZ = 4.5 Hz | connaissance: suspension resonance of a washer tub, passed through near 270 rpm
+- daily_life.WALK_PACE = 105 /min | the `footsteps` walk default (creatures)
+- daily_life.STEP_ONSET = 0.013 s | measured on a one-step `footsteps` take (contact onset)
+- daily_life.FLIP_HEEL_OFF = 0.35 of the gait cycle | connaissance: heel rise at 30-40 % of the gait cycle
+- daily_life.SKATE_R = 0.029 m, SKATE_WHEELBASE = 0.25 m, SLAB = 1.5 m | connaissance: 58 mm wheels, quad/inline wheelbase, sidewalk slab length
+- daily_life.WHEEL_R = 0.30 m, CASTER_R = 0.0635 m, PUSH_HZ = 1.0 | connaissance: 24-inch drive wheel, 5-inch caster, ~1 push/s
+- daily_life.CRUTCH_CYCLE = 1.2 s, CRUTCH_SWING = 0.5 s, STILT_PACE = 70 /min | connaissance
+- daily_life.TT_E = sqrt(0.25/0.305) = 0.905 | connaissance: ITTF ball rule, dropped from 305 mm it bounces 240-260 mm (mid value)
+- daily_life.SHUTTLE_VT = 6.8 m/s | connaissance: feather shuttle terminal speed ~6.7-6.9 m/s; v(t) = v0 / (1 + v0 g t / vt^2) is quadratic drag
+- daily_life.SHUTTLE_V0 = 70 m/s, SWISH_HZ_PER_MS = 45 | connaissance / by design
+- daily_life.STEEL = (200 GPa, 7850 kg/m3), BLADE = (0.88 m, 4 mm) | connaissance: epee blade length, mean thickness
+- daily_life.CANTILEVER = (1.8751, 4.6941, 7.8548, 10.9955), then (2n-1) pi / 2 | connaissance: clamped-free beam roots
+- daily_life.KICK_T = 9 ms | connaissance: foot-ball contact 8-12 ms
+- daily_life.FOOT_BALL modes (140, 470, 780, 1150 Hz) | connaissance, by design (size-5 ball cavity and shell)
+- daily_life.TRAMP_K = 5000 N/m, JUMPER = 60 kg | connaissance: bed stiffness so that the bed half-period is ~0.34 s
+- daily_life.FRY_TAU = 4 s | connaissance: surface water of chips boils off in seconds
+- daily_life.ROCK_HZ = 2.5 | connaissance: weighted pressure-cooker valve jiggle
+- daily_life.VEND_DROP = 0.75 m | connaissance: spiral shelf to delivery bin
+- daily_life.DOOR_OPEN_S = 2 s | by design
+- espresso pump strokes at the mains | connaissance: vibratory (ULKA-type) pumps are solenoid pistons on half-wave mains, one stroke per mains cycle
+- daily_life.MIXER_RPM = 12, MIXER_BLADES = 2 | connaissance: truck mixer drum 12-18 rpm while mixing, two helical blades
+- daily_life.TURNSTILE_CLICKS = 12 | connaissance / by design: ratchet teeth over the 120 degrees of a tripod turnstile
+- daily_life.BROOM_RPM = 100, BROOM_ROWS = 4 | connaissance: gutter broom speed
+- daily_life.ROPE_STRANDS = 6, ROPE_LAY = 7 d | connaissance: 6-strand wire rope, lay length 6.5-7.5 diameters
+- daily_life.GARBAGE_BANGS = (3.2, 3.7) s | by design
+- daily_life.QUARTER_BELLS = G#4 F#4 E4 B3, HOUR_BELL = E3, CHANGES (1234, 3124, 3213, 1324, 4213), QUARTERS {1: 1, 2: 2-3, 3: 4-5-1, 4: 2-3-4-5} | connaissance: the Westminster Quarters (Big Ben bells, the five changes and the quarter rule)
+- daily_life.CHANGE_BEATS = (0, 1, 2, 3), a change = 6 beats, beat 0.6 s (1.0 s church), STRIKE_BEATS = 3 | connaissance: three crotchets and a dotted minim in 3/4
+- daily_life.CUCKOO = F#5, D#5 | connaissance: two stopped pipes a minor third apart (some clocks a major third)
+- daily_life.CALL_S = 1.1 s, GONG_HZ = 150 Hz | connaissance
+- daily_life.TENT_HZ = 35 Hz, TENT_AREA = 4 m2, CAR_AREA = 2 m2, car roof 0.8 mm steel | connaissance
+- daily_life.DOWNPIPE = (3 m, 80 mm), modes n c / (2 (L + 0.8 d)) | connaissance: open-open pipe with two unflanged end corrections 0.4 d each
+- daily_life.SALTATION_POWER = 3 | connaissance: saltation flux ~ u*^3
+- rain drops (tent, car_roof, sleet): nature.drop_force and ambience.rain_drops (already sourced in nature / ambience); rate 4..40 mm/h = nature.RAIN_MM_H
+- daily_life.SPRING_R_MM = 1.5 mm | connaissance
+- daily_life.PAWL_TEETH = 12, WINCH_D = 0.25 m, ECHO_GAIN = 0.45 | connaissance / by design; well echo every 2 h / c, splash at sqrt(2 h / g) + h / c (physics)
+- through_ice: transmission into the air falls 6 dB/octave and as 1/thickness | connaissance: mass law (corner rho_air c / (pi rho_ice h) ~ 1.4 Hz for 10 cm, so the whole audio band is on the -6 dB/oct slope)
+- daily_life.STROKES_MIN rowing 32, gondola 18, kayak 64 /min | connaissance: racing eight 32-38 spm, gondolier slower, kayak 60-80 blade entries/min
+- daily_life.HOVER_PROP = (1800 rpm, 4 blades) | connaissance (SR.N4-type ducted props, scaled)
+- daily_life.COBBLE = 0.15 m | connaissance
+- daily_life.THRESH = (900 rpm, 8 bars), KNIFE_SPM = 550, WALKER_RPM = 200 | connaissance: combine threshing cylinder, cutterbar 500-600 strokes/min
+- daily_life.SHEAVE_GAP = 0.5 m, SHEAVES = 8, CHAIR_GAP = 12 m, ROPE_D = 40 mm | connaissance: chairlift tower sheave train
+- daily_life.BEAM_L = 25 m, BOGIE = 1.5 m | connaissance: straddle monorail beam span
+- daily_life.POLE_PITCH = 0.258 m | connaissance: long-stator maglev (Transrapid) pole pitch; f = v / (2 tau)
+- daily_life.SCALE_H = 7200 m, RHO0 = 1.225, BALLISTIC = 290 kg/m2, ENTRY_GAMMA = 1.5 deg, ENTRY_H = 120 km | connaissance: exponential atmosphere, orbiter-like ballistic coefficient; Allen-Eggers closed form for the peak-q altitude
+- daily_life.LRV = (0.818 m, 80:1) | connaissance: Apollo LRV wire-mesh wheel diameter and harmonic drive ratio
+
+### `vocal_styles`
+
+- ### genny.speech (French prosody, emphasis)
+- speech.FR_TOP, FR_DROP = 1.04, 0.10 — connaissance: French declination is shallower than English (en model 1.06 / 0.14); value chosen by ear.
+- speech.FR_MINOR = 0.12 — connaissance: minor continuation rise (LH*) at the end of each non-final rhythmic group / accentual phrase (Delattre 1966 "continuation mineure"; Jun & Fougeron 2000 AP model /LHiLH*/), about 2 semitones.
+- speech.FR_MAJOR = 0.25 — connaissance: major continuation (end of a non-final phrase, before a comma) higher than the minor one (Delattre 1966), about 4 semitones.
+- speech.FR_INITIAL = 0.05 — connaissance: optional early rise Hi on the first syllable of a group of 3+ syllables (Jun & Fougeron 2000).
+- speech.FR_QUESTION = 0.5 — connaissance: yes/no question (intonation, inversion or est-ce que) ends in a high rise, the highest level of the system (Delattre 1966 "question" level 4+); ~7 semitones.
+- speech.FR_WH = 0.25 — connaissance: wh-questions start high on the wh-word then fall to the low final (Delattre 1966 "interrogation", falling).
+- speech._durations AP lengthening x1.5 on pct — connaissance: French final (group) accent is mainly lengthening, ~1.5-2x the unaccented syllable (Delattre; Di Cristo 1998).
+- speech.EMPH_ACC = 0.32, POST_FOCUS = 0.3 — connaissance: narrow focus = a raised accent (~ +5 semitones) and post-focal compression of later accents (Xu & Xu 2005 for English; French accent d'insistance on the first syllable with lengthened onset consonant, Léon / Di Cristo).
+- speech._durations emphasis: vowel x1.3, word-initial consonant x1.5 — connaissance (emphatic lengthening, accent d'insistance lengthens the onset).
+- speech_fr.PRENOMINAL_FR, WH_FR — connaissance: closed lists (pre-nominal adjectives / degree adverbs that do not close a rhythmic group; interrogative words).
+- ### genny.vocal_styles (shouted speech)
+- vocal_styles.SHOUTS f0 (shout 2.0, announcer 1.8, sergeant 1.7) — connaissance: shouted speech raises F0 by about an octave re conversational (e.g. Rostolland 1982; Traunmüller & Eriksson 2000 F0 rises ~0.5 semitone per dB of effort). Includes speech's loud-effort row (x1.40 men).
+- vocal_styles.SHOUTS slow (1.25 / 1.45 / 1.05) — connaissance: vowels in shouted speech are ~20-40 % longer (Rostolland 1982); the announcer stretches more. Applied through `rate` (consonants slow too: simplification).
+- vocal_styles.SHOUTS tl (0.3-0.5 dB at 3 kHz) and h1h2 (-2.5..0 dB) — connaissance: loud / shouted voice has a flatter spectral tilt and pressed phonation (smaller open quotient, lower H1-H2; Sundberg; Holmberg et al. 1988).
+- vocal_styles.SHOUT_EFFORT = 0.9 — speech's own loudest effort row (existing EFFORT_* tables: F1 +3.5 Hz/dB, effort shelf).
+- ### genny.vocal_styles / genny.choir (opera)
+- vocal_styles.OPERA vib 65-85 cents, rate 5.5-6.3 Hz — connaissance: operatic vibrato rate 5.5-6.5 Hz, extent +-50-100 cents (Prame 1994, 1997; Sundberg 1987); lower voices slower and wider.
+- vocal_styles.OPERA ring 1.15 (men) / 0.5-0.7 (women) — connaissance: the singer's formant cluster 2.5-3 kHz is a feature of male operatic voices; sopranos rely on F1 tuning instead (Sundberg 1974, 1987).
+- vocal_styles.OPERA f1 = 1 semitone (sopranos) — connaissance: sopranos tune F1 to (just above) F0 when F0 exceeds the vowel's F1, above ~ 500-600 Hz (Sundberg 1975; Joliveau, Smith & Wolfe 2004). Uses the existing choir.tuned_formants.
+- choir.VOICES["coloratura"] tscale 1.04, sc 1.19, lo 64 hi 89 (E4-F6) — connaissance: light/coloratura soprano tessitura to F6 and a slightly shorter tract than the lyric soprano.
+- choir.STYLES["opera"] vib 75, rate 6.0, delay 0.18, ring 1.15, rd -0.15, breath 0.06 — connaissance (as above).
+- choir._VT YY EU OE YH AQ AN ON IN blends — fitted to genny.speech.PH F1/F2 by least squares over the five cardinal vowels (log F2), hand-rounded; F3 x0.88 for front rounded vowels (speech.PH F3 2405-2440 vs blend ~2750). Nasal vowels sung as their oral blend — connaissance: classical diction reduces nasality.
+
+### `speech_p2`
+
+- speech_zh.TONES (T1 55, T2 35, T3 214, T4 51, Chao levels) — Ressources manques 2026-11-27 §5 (zh row, [nv]) | connaissance: standard Chao tone letters
+- speech_zh.HALF_THIRD (21 before a non-final syllable), sandhi 3-3 -> 2-3, yi1 -> yi2 / yi4, bu4 -> bu2 — connaissance: standard Mandarin phonology
+- speech_zh.NEUTRAL_AFTER = {1: 2, 2: 3, 3: 4, 4: 1} — connaissance: neutral-tone pitch after each tone (textbook)
+- speech_zh.SEMITONES_PER_LEVEL = 2.2 — connaissance: five levels over about 9 semitones of a man's range
+- speech_zh.DECLINATION_ST = 1.5 st/s, QUESTION_ST = 4.0 — connaissance: gentle declination, raised register in questions
+- speech_ja.PH_EXTRA UU = (350, 1350, 2350) Hz — connaissance: Japanese unrounded ɯ, F2 well above rounded u (Kyoto 6-group table listed in the resources doc not read)
+- speech_ja.H_LEVEL / L_LEVEL = 4.0 / 2.5 (about 3.3 semitones H-L), downstep 0.5 level per accented word — connaissance: Tokyo pitch accent
+- speech_ja accent rules (heiban default, loanwords -3 rule, ACCENT dictionary) — connaissance: Tokyo accent, loanword antepenultimate-mora rule
+- speech_ja devoicing (i u between voiceless consonants / after one before the end) — connaissance
+- speech_ru.PH_EXTRA YI = (300, 1550, 2400) Hz — connaissance: Russian ɨ (ы), central high unrounded
+- speech_ru reduction (akanye ɐ / ə, ikanye ɪ), final devoicing, regressive assimilation, stress dictionary — connaissance: standard Russian phonology; stress dictionary entries from general knowledge
+- speech_ar._V vowel formants: a (640, 1550), i (340, 2100), u (360, 950), ā (700, 1650), ī (300, 2250), ū (330, 850); emphatic variants F1 +40..60, F2 -150..-500 — connaissance: pharyngealisation lowers F2 (strongest on a) and raises F1
+- speech_ar.PH_EXTRA AIN = GLI f (700, 1250, 2450), av 0.55; HQ = aspirate 110 ms; Q = velar-place stop — connaissance: ʕ is a high-F1 low-F2 approximant, often creaky; ħ voiceless; q approximated at the velar place (no uvular burst place in the engine)
+- speech_ar stress rule (final superheavy, else heavy penult, else antepenult) — connaissance: MSA teaching rule
+- speech_ar.HAMZA_BREAK = 0.035 s — connaissance: glottal closure duration order
+
+### `multichannel`
+
+- compose.TEMPERAMENTS["meantone"]: 11 fifths each 1/4 syntonic comma narrow, wolf G#-Eb; cents 0 76.0 193.2 310.3 386.3 503.4 579.5 696.6 772.6 889.7 1006.8 1082.9 — Ressources manques genny 2026-11-27 §"Tempéraments" (Wikipedia, Well temperament / Quarter-comma meantone, CC BY-SA, values only)
+- compose.TEMPERAMENTS["werckmeister3"]: C-G, G-D, D-A, B-F# 1/4 Pythagorean comma narrow, the rest pure; 0 90.2 192.2 294.1 390.2 498.0 588.3 696.1 792.2 888.3 996.1 1092.2 — same row (Wikipedia, Werckmeister temperament)
+- compose.TEMPERAMENTS["vallotti"]: F-C ... E-B (6 fifths) 1/6 PC narrow — connaissance: standard definition (Wikipedia, Vallotti temperament); computed table 0 94.1 196.1 298.0 392.2 502.0 592.2 698.0 796.1 894.1 1000.0 1090.2
+- compose.TEMPERAMENTS["kirnberger3"]: C-G-D-A-E 1/4 syntonic comma narrow, F#-C# a schisma narrow, the rest pure — connaissance (Wikipedia, Kirnberger temperament)
+- compose.TEMPERAMENTS["young"]: Young 1799 no. 2, C ... F# (6 fifths) 1/6 PC narrow — connaissance (Wikipedia, Young temperament)
+- compose._PC_ / _SC_: Pythagorean comma 3^12/2^19 = 23.460 c, syntonic comma 81/80 = 21.506 c — connaissance (definitions)
+- compose._edo: an n-EDO degree = the step nearest the 12-TET degree's 5-limit ratio (JUST12) — connaissance: gives the usual 19/31/53-EDO thirds and fifths (19: 378.9 / 694.7, 31: 387.1 / 696.8, 53: 384.9 / 701.9)
+- compose.SHRUTI22: 1 256/243 16/15 10/9 9/8 32/27 6/5 5/4 81/64 4/3 27/20 45/32 729/512 3/2 128/81 8/5 5/3 27/16 16/9 9/5 15/8 243/128 — Ressources §"Dastgah persan, shrutis" ("22 shrutis en rapports justes") | connaissance: the standard 22-shruti just table
+- compose.RAGAS (yaman, bilawal, bhairav, todi, darbari, bhairavi, kafi, khamaj as shruti indices) — connaissance: common just-intonation renderings (e.g. Bhairav komal re 256/243, komal dha 128/81; Darbari ati-komal ga 32/27 / dha 128/81); approximate, ragas vary by school
+- compose.METERS / meter_info: aksak 7/8 = 2+2+3, 9/8 = 2+2+2+3, 11/8 = 2+2+3+2+2, lesnoto 3+2+2, tintal 16 = 4x4, rupak 7 = 3+2+2, jhaptal 10 = 2+3+2+3, bell 12/8 = x.x.xx.x.x.x — Ressources §"Mesures et motifs" ([nv])
+- compose.METERS tala weights (sam 1, tali 0.8, khali 0.45) and thekas (tintal Dha Dhin Dhin Dha / Dha Dhin Dhin Dha / Dha Tin Tin Ta / Ta Dhin Dhin Dha; rupak Tin Tin Na / Dhi Na / Dhi Na; jhaptal Dhi Na / Dhi Dhi Na / Ti Na / Dhi Dhi Na) — connaissance: standard thekas; bass (ge) on Dha/Dhin/Dhi, none in the khali
+- compose.METERS["bell_12_8"] feet: dotted quarters (4) against quarters (6) — connaissance (12/8 African bell-pattern polyrhythm)
+- multichannel.LAYOUTS: 5.1 = FL FR FC LFE BL BR, mask 0x3F; 7.1 = FL FR FC LFE BL BR SL SR, mask 0x63F — Ressources §"Ambisonie / multicanal" ([nv]); WAVE_FORMAT_EXTENSIBLE tag 0xFFFE, cbSize 22, KSDATAFORMAT_SUBTYPE_PCM GUID — connaissance (Microsoft WAVEFORMATEXTENSIBLE)
+- multichannel.LAYOUTS angles: front +-30, centre 0, 5.1 surrounds +-110, 7.1 sides +-90 / backs +-150 — connaissance (ITU-R BS.775 / BS.2051)
+- multichannel.LFE_HZ = 120 Hz — connaissance (usual LFE band limit)
+- multichannel.ambix_gains: AmbiX = ACN order + SN3D, no Condon-Shortley phase — Ressources §"Ambisonie / multicanal"; closed forms checked in the test (order 2, order 3 ACN 9 = sqrt(5/8) cos^3 el sin 3az)
+- multichannel.kemar_hrtf: MIT KEMAR normal pinna, 710 directions, 44.1 kHz (genny/data/hrtf_mit_kemar.npz, 384 taps = 99.95 % of the energy, float16 + scale), from D:/synthgen/telech_20261107/data/hrtf/mit_kemar_normal_pinna.sofa — licence in the SOFA file: "This HRTF data is provided without any usage restrictions. It is requested that you cite Gardner and Martin (1995)". Gardner & Martin 1995, JASA 97(6) 3907-3908. THIRD_PARTY_NOTICES should get this line.
+- multichannel ornaments: TRILL_RATE 12 notes/s, GRACE 60 ms, CUT 30 ms, GAMAKA_HZ 6, BEND_TIME 120 ms — connaissance (typical performance values)
+- multichannel.PLACES: OpenAIR (Audio Lab, University of York), CC BY 4.0, attribution "www.openairlib.net", files https://webfiles.york.ac.uk/OPENAIR/IRs/<slug>/<slug>.zip — D:/synthgen/samples/PROVENANCE.toml (impulse_response rows)
+
+## Manques P3 (2026-11-27 : `early_folk`, `odd_percussion`, `world_voices`, `industry_misc`, `wild_misc`, `mix_tools`)
+
+### `early_folk`
+
+- ### early_folk
+- early_folk.CRUMHORN_P = 1.15 (mouth / closing pressure) | connaissance: a capped reed beats on every cycle; chosen so reed_tube buzzes hard at every pitch of F2..D5
+- early_folk.CRUMHORN_VEL = 0.9 (fixed reed drive) | connaissance: the wind cap keeps the lips off the reed, so the dynamic barely changes timbre (the crumhorn's known lack of dynamics)
+- early_folk.SHAWM_P = 1.3 | connaissance: loud outdoor double reed, blown hard (pirouette: no lip damping)
+- early_folk.SHAWM_BELL_HZ = 1500 | connaissance: bell cutoff of a wide flared shawm bell; first-order radiation rise (f / fc) below it, mixed 1 : 0.4 with the bore signal; reed_cone bright=2, output lowpass 3 kHz (kept under the sharpness limit)
+- early_folk.SACKBUT_BODY = [(480,180,1.0),(1200,350,0.3)], tilts 2.6 / 2.0, top 3000 Hz | connaissance: narrow bore and small, little-flared bell; brassiness grows less with dynamic than the modern trombone's (2.2 / 1.2, top 3800)
+- early_folk.CORNETT_FC = 1200 Hz | connaissance: tone-hole lattice cutoff of a six-holed wooden cone (order of the woodwinds' 1-1.5 kHz)
+- early_folk.SERPENT_FC = 520 Hz | connaissance: small widely spaced holes on a wide bore give a low cutoff
+- early_folk.SERPENT_OPEN = {0,2,4,5,7,9,10} above C | connaissance: notes fingered with the six holes alone on a serpent in C; others forked or lipped
+- early_folk.OPHICLEIDE_C = 65.41 Hz (C2) | connaissance: ophicleide in C, the closed-key tube's natural series speaks from the bell
+- early_folk.OPHICLEIDE_FC = 1100 Hz | connaissance: open-key cutoff (keyed notes radiate from a side hole)
+- early_folk.DUNGCHEN_L = 3.0 m | connaissance: dungchen extended length 3 m or more; natural tones n c / 2L (cone closed at the lips)
+- early_folk.DUNGCHEN_BODY = [(300,150,1.0),(700,250,0.5)] | connaissance: long copper horn with a wide bell, low formant
+- early_folk.DUNGKAR_BODY = [(650,280,1.4)] | taken from instruments_extra.TRAD_HORNS["conch"]
+- early_folk.dungkar pair = 6 cents | connaissance: conchs blown in pairs that beat slowly
+- early_folk.NYCKEL open C3 G3 C4 A4, 12 sympathetic strings | 3 melody + 1 drone + 12 sympathetic — Ressources manques genny 2026-11-27, "Nyckelharpa" (Wikipedia, lu); open tuning C G C A and the chromatic C4..B4 sympathetic tuning: connaissance
+- early_folk.NYCKEL L_open = 0.40 m, t60 2.0 s (tangent stops ring like frets) | connaissance
+- early_folk.HARDING open A3 D4 A4 E5, sympathetic B4 D5 E5 F#5 A5 | Ressources manques genny 2026-11-27, "Hardingfele" (A-D-A-E, sympathetics B-D-E-F#-A, Wikipedia, lu)
+- early_folk.HARDING L_open = 0.33 m, bow_dist 0.03 | connaissance: violin size
+- early_folk.CRWTH open pairs C4/C5, D4/D5 bowed; G3/G4 off the board, thumb-plucked | connaissance: tuning g g' c' c'' d' d'' (Edward Jones), flat bridge
+- early_folk.BASS_OPEN 4/5/6 strings (E1 A1 D2 G2; + B0; + C3) and BASS_SCALE 0.864 / 0.889 m (34" / 35") | connaissance
+- early_folk.FRETLESS_T60 = 0.6 | connaissance: a fingertip stop damps the string more than a fret
+- early_folk.MWAH_HZ, MWAH_RISE, MWAH_DECAY = 900 Hz, 0.04 s, 0.6 s | connaissance: the nasal bloom of a fretless string grazing the fingerboard (a jawari-like distributed contact)
+- early_folk.UPRIGHT_SCALE = 1.06 m | connaissance: 3/4 double bass, gut strings for slap
+- early_folk.SLAP_CLICK_HZ = 2200 Hz | connaissance: the string snapping onto the fingerboard
+- early_folk.MOUTH_Q = 12 | connaissance: the mouth cavity over a mouth bow or jaw harp selects one harmonic at a time (harmonics 2..8 used as melody)
+- early_folk.MOUTH_PICKUP = 0.04 | connaissance: the mouth sits over the end of the struck string (mouth bow struck with a stick, berimbau-like strike point 0.11)
+- early_folk.musical_bow brace = 2 semitones default | connaissance: braced gourd bows (umakhweyana type) divide the string a whole tone to a minor third apart
+- early_folk.MONOCHORD_BOX = [(180,2.5,4),(390,3,3),(800,3,2)] | connaissance: box-resonator modes, order of a long zither
+- early_folk.JAW_HARPS (tau, slot clearance, plucks/s, lowpass): morsing (0.8, 0.25, 6, 4000), khomus (1.6, 0.15, 0, 4500), kubing (0.12, 0.35, 8, 2500) | connaissance: steel lamellas ring long, a bamboo idioglot lamella damps in about 0.1 s; morsing struck in rhythm, khomus a long pluck
+- early_folk.lamella_flow = max(x - gap, 0) | connaissance: the slot opens only while the lamella swings beyond the clearance; one pulse per cycle, narrower as the swing decays; radiated pressure taken as dU/dt (monopole)
+- early_folk.PIANET_SWING = 0.55, PIANET_VEL = 0.25 | connaissance: the adhesive pad lets the reed go at about the same pull whatever the key speed
+- early_folk.PIANET_PAD_S = 0.02 s | connaissance: pad falling back on the reed at key-up
+- early_folk.PIANET_MODE2 = 6.267 | clamped-free Euler-Bernoulli second mode (as acoustic.rhodes)
+- early_folk.pianet pickup N electrostatic (1 / (1 - x), as acoustic.wurli), T electromagnetic (linear in x) | connaissance: Pianet N electrostatic, Pianet T electromagnetic
+- early_folk.CP_LOSS = 1.8 | connaissance: short strings in a portable frame ring shorter than the grand (2.5 = measured grand)
+- early_folk.PIEZO_HP = 120 Hz | connaissance: a bridge piezo reads string force, not the board's low air and plate modes
+- early_folk.CP_PRESENCE = (1800 Hz, Q 1, +5 dB) | connaissance: the CP's forward mid bite
+- early_folk.BASSMAN_CAB = [(100, 1, +3 dB)], BASSMAN_TOP = 2500 Hz | connaissance: closed 4x10 bass cabinet
+- early_folk.rhodes_bass voicing 0.7, bell 0.6, span E1-B3 | connaissance: 32-key Piano Bass, pickups off-axis for a round fundamental
+
+### `odd_percussion`
+
+- (under `genny/odd_percussion.py`)
+- odd_percussion.water_drum_hz: air-spring model k = gamma p0 A^2 / V, reduced mass of calabash and water piston (added mass 8/3 rho a^3) — connaissance: textbook Helmholtz / air-spring piston, baffled-piston mass loading at low ka
+- odd_percussion.GAMMA_P0 = 1.4 x 101325 Pa — physics constant (adiabatic air at sea level)
+- odd_percussion.water_drum shell = 0.3 kg, size = 0.15 m, decay = 0.5 s — connaissance: typical half calabash 25-35 cm across; T60 of the deep thump by ear on recordings
+- odd_percussion.CALABASH_HZ = 520 Hz at 0.15 m, SHELL_RATIOS = 1 : 1.62 : 2.31 : 3.1, shell T60 0.09 s — connaissance: thin-shell dome modes of a dried gourd, scaled 1/size
+- odd_percussion.J0_RATIOS = 1 : 2.2954 : 3.5985 — Bessel J0 zeros 2.405, 5.520, 8.654 (axisymmetric membrane modes)
+- odd_percussion.J0_MASS = 0.2695, 0.1158, 0.0737 — J1(j0n)^2: modal mass at the centre of a uniform membrane, normalised to its mass (physics)
+- odd_percussion.FRICTION_DRUMS zambomba (80 Hz, skin 0.03 kg, rod 0.02 kg, hand 0.3 m/s, grip 3 N, xi 0.03), rommelpot (135 Hz, 0.012 kg, 0.008 kg, 0.2 m/s, 1.5 N, xi 0.035) — connaissance: pot 25-30 cm / 15-20 cm with goat skin / pig bladder, cane rod; low growl on recordings; friction solver and its constants are `friction.elastoplastic_friction` / `_rub_engine` (already sourced)
+- odd_percussion.TURN_TENSION = 1.5 per turn (an octave in two turns) — connaissance: roto-tom range about an octave over the frame's travel; tension linear in thread advance, f ~ sqrt(T)
+- odd_percussion.tabla_tarang harmonic_loading = 1 (loaded head, harmonic series), t60 na 0.9 s / tin 0.35 s / tun 1.3 s at 370 Hz scaled (370/f)^0.3 — connaissance: tabla dayan strokes (na, tin, tun) and the `percussion.tabla` model
+- odd_percussion.SPIN_RATIO = 0.4 (pi f_spin w / V) and f = 2 f_spin — tone at twice the spin: Fletcher et al. 2002 JASA 111:1189 (resources doc §6: 90 rpm swing -> ~70 Hz); 0.4 = connaissance: tip-speed ratio of an autorotating flat plate, chosen so 1.5 rev/s on 1.5 m with a 5 cm slat gives 72 Hz (matches the ~70 Hz point)
+- odd_percussion.bullroarer twist = 1.6 s between reversals, spin profile |sin|^0.35 — connaissance: cord twists until the slat stops and reverses, every 1-2 s on recordings
+- odd_percussion.bullroarer Doppler / distance from the orbit geometry (listener 3 m away in the plane) — physics
+- odd_percussion.humming_top_hz: Helmholtz f = c/2pi sqrt(A/(V L)), L = wall + 1.7 sqrt(a/pi) — physics (end corrections 0.85 r each side)
+- odd_percussion.humming_top slot 5 x 30 mm, wall 0.5 mm, radius 0.06 m, spin 14 rev/s — connaissance: tin toy humming top dimensions; pumped tops spin 600-1000 rpm
+- odd_percussion.TOP_LOCK = 2.5 (slot reduced velocity U / (f L)), lock width 0.6 in ln — connaissance: grazing-flow cavity tones lock at reduced velocities about 1.5-4
+- odd_percussion.humming_top spin-down: air drag tau = 0.6 dur plus constant tip friction — connaissance (dw/dt = -a - w/tau)
+- odd_percussion.FLESH thigh (180 Hz, Q 1.6, skin 750 Hz, contact 4 ms, crack 0.5), chest (110 Hz, Q 3, skin 450 Hz, 6 ms, crack 0.12) — connaissance: soft tissue over bone heavily damped; chest wall / lung resonance ~100-200 Hz (percussion diagnosis); slap air-crack 1-4 kHz
+- clap / cupped clap / snap / stomp strokes reuse `creatures.handclap` (cup 0.1 / 0.9), drums `snap`, `stomp` (already sourced)
+
+### `world_voices`
+
+- (no measured numbers for this group in the resources doc or under D:/synthgen/; all values connaissance)
+- world_voices.KAFI = 0 200 300 500 700 900 1000 c — connaissance: raga Kafi (Dorian) used as the qawwali scale
+- world_voices.QAWWALI_REFRAIN / QAWWALI_WORDS = 7-note refrain on vocables "ma-la-ro ma-la-re ho" — connaissance: invented refrain, no real lyrics
+- world_voices.KAHERVA = dha ge na ti na ka dhi na, one bol per half beat — connaissance: kaherva theka (8 matras), bols mapped to genny tabla strokes ge / na / ke
+- world_voices.qawwali_plan: call = held 2 beats + 16 sixteenths melisma + landing 2 beats, answer 8 beats; lead tenor style belt vibrato 25 c; chorus 6 men — connaissance: lead / chorus alternation of qawwali
+- world_voices.call_plan: phrase = held 1.0-1.5 s + 8-note turn of 0.13-0.2 s + final 1.6-2.2 s, breath 1.0-1.5 s, centre degree 0 2 2 4 4 2 0 — connaissance: adhan phrase shape (long notes, melismatic turns, rising register); maqam cents from compose.CENTS_SCALES (already sourced there)
+- world_voices.PENTA_MINOR = 0 300 500 700 1000 c; JOIK_VOCABLES lo voi na lu — connaissance: anhemitonic pentatonic and vocables of joik
+- world_voices.joik_plan pulse = 4.5 /s, 2-3 pulses a motif note, leaps up to 3 degrees — connaissance: pulsed (glottal re-articulation) joik delivery
+- world_voices.AKA_PENTA = 0 200 400 700 900 c; 12-pulse cycle; parts onsets (0 3 6 9) (1 4 7 10) (2 5 8 11); pulse 0.2 s — connaissance: Aka polyphony is anhemitonic pentatonic, cyclic, interlocking, yodelled; the patterns are a model (a hocket that fills every pulse), not a transcription
+- world_voices.KECAK = (0 3 6) (1 4 7) (2 5) on 8 pulses, pulse 0.15 s, KECAK_F0 150 175 130 Hz — connaissance: kecak "cak" groups interlock (3+3+2 rotations fill the grid); tempo and pitches estimated
+- world_voices.CAK_LEAD = 0.035 s, CAK_LEN = 0.09 s — connaissance: a short shouted "cak", vowel onset on the pulse
+- world_voices.SUPPORTER_TUNE / SUPPORTER_LYRICS / CLAP_BAR = x.x.xxx. — connaissance: generic stadium tune (invented), common supporters' clap rhythm
+- speech.VOICES elderly_male / elderly_female: F0 132 / 175 Hz (men up, women down with age), jitter 1.2 %, shimmer 7-8 %, breath 0.28-0.32, formants x0.97 / x1.12, F0 tremor 0.25 semitone at 5.0 / 5.5 Hz plus level tremor 15 / 12 % — connaissance: presbyphonia (F0 shifts, raised jitter / shimmer, breathiness, 4-7 Hz tremor)
+- speech.VOICES hoarse: F0 92 Hz, jitter 1.5 %, shimmer 8 %, breath 0.3, diplophonia 0.25 — connaissance: smoker's voice (Reinke's oedema): low F0, roughness, subharmonics
+- speech.VOICES cold + speech.DENASAL (M->B, N->D, NG->G, NY->D, AN->A, ON->AO, IN->EH) — connaissance: hyponasal speech
+- choir.STYLES elderly (vib 40 c, 5.0 Hz, delay 0.05 s, breath 0.4, jit x4, shim x3) / hoarse (vib 12 c, breath 0.45, jit x8, shim x4); voice_quality hoarse sub = 0.35 — connaissance: same as the speech presets, sung
+
+### `industry_misc`
+
+- (section `industry_misc`)
+- industry_misc.POUR_AT = 1.5 s, POUR_KG = 30 kg, POUR_KGS = 6 kg/s — connaissance: hand-shank ladle into a small sand mould; pour time = mass / flow
+- industry_misc.BAND_V = 45 m/s, BAND_PITCH = 0.045 m — connaissance: wide band head-saw rim speed 40-50 m/s, tooth pitch 38-50 mm; tooth passing = v / pitch
+- industry_misc.CIRC = (600 rpm, 48 teeth) — connaissance: 1.2-1.5 m circular head saw; passing = rpm teeth / 60 (as machines.saw_bpf)
+- industry_misc.SAW_DROOP = 0.08 — connaissance: induction-motor slip plus belt creep under full cut, 5-10 %
+- industry_misc.CUT = (1.5 s, 4.0 s) — connaissance: 4 m log at ~1 m/s carriage feed
+- industry_misc.PLATEN_IPH = 3000 — connaissance: Heidelberg-type platen 2000-5000 impressions per hour
+- industry_misc.ROTARY_CPH = 36000, ROTARY_TEETH = 60 — connaissance: newspaper rotary 30-70 k copies/h, one copy per plate-cylinder turn
+- industry_misc.LOOM_PPM = 180, LOOM_WIDTH = 1.5 m, SHUTTLE_V = 12 m/s, PICK_PHASE = 0.28 — connaissance: Lancashire overpick loom 160-220 picks/min, shuttle 10-15 m/s, picking at ~100 deg of the crank after beat-up
+- industry_misc.WATERWHEEL = (6 rpm, 40 buckets) — connaissance: overshot wheel 4-10 rpm
+- industry_misc.WATER_GEARS = (96, 24, 120, 24) — connaissance: pit wheel / wallower / great spur / stone nut giving a runner stone ~120 rpm
+- industry_misc.WIND_SAILS = (15 rpm, 4), WIND_GEARS = (80, 30, 100, 24) — connaissance: tower mill sails 10-20 rpm, brake wheel ~80 cogs, stone 120-170 rpm
+- industry_misc.DAMSEL = 4 — connaissance: four-sided damsel knocks the hopper shoe four times a stone turn
+- industry_misc.PUMP_SPM = 50, PUMP_PRIME = 3 — connaissance: pitcher / lever pump worked at ~1 stroke/s; a few dry strokes before the column fills
+- industry_misc bucket modes 180 / 410 / 690 Hz — connaissance: 10 l galvanised bucket
+- industry_misc.MRI_SEQ — connaissance: typical clinical 1.5 T protocols: spin echo TR 500 ms, gradient echo TR 8 ms (buzz at 1 / TR), EPI echo spacing 0.5 ms (tone at 1 / (2 esp) = 1 kHz), 64 lobes per readout, TR 80 ms per slice; diffusion two 20 ms lobes
+- industry_misc.MRI_MODES = (600, 1400, 2300, 3100 Hz, t60 12 ms) — connaissance: gradient-coil structural resonances in the 0.5-3 kHz range; the force follows the current, the radiation its derivative
+- industry_misc.COLDHEAD_HZ = 1.2 — connaissance: helium cold-head (Gifford-McMahon) cycle ~1 Hz
+- industry_misc.CT_ROT_S = 0.5, CT_ANODE_RPM = 9000, CT_SPIN = (2.5, 2.0) — connaissance: modern CT gantry 0.3-0.5 s/turn, rotating anode 150-180 Hz
+- industry_misc.US_PROBE = 3.5 MHz, US_C = 1540 m/s, US_ANGLE = 60 deg, US_V = (0.8, 0.2) m/s, HEART_BPM = 72 — connaissance: carotid Doppler; shift 2 f0 v cos / c (textbook)
+- industry_misc.US_FAN = (2400 rpm, 7 blades) — connaissance: cart cooling fan
+- industry_misc.DEFIB_CHARGE_S = 5, DEFIB_HZ = (600, 3200) — connaissance: 200 J charge in 3-8 s; constant-power charge E = P t gives V ~ sqrt(t), the flyback whine follows V
+- industry_misc.TOP_F0 = 25 rev/s, TOP_DRAG = (1.5 rev/s^2, 0.15 /s), TOP_MASS = (0.03 kg, 0.015 m, 0.025 m), TOP_SLEEP = 8 rev/s — connaissance: small wooden top; spin-down df/dt = -a - b f (tip friction + air); precession M g l / (I3 w)
+- industry_misc.YOYO = (0.05 kg, 0.004 m, 0.028 m, 1.0 m, 2.0 m/s), YOYO_SLEEP = 1 s — connaissance: a = g / (1 + I / m r^2) with a solid disc (textbook)
+- industry_misc.RATTLE_HZ = 3, RATTLE_BEADS = 8, RATTLE_SPREAD = 15 ms, RATTLE_SHELL = (2100, 3400, 4600 Hz, t60 30 ms) — connaissance: infant plastic rattle
+- industry_misc.EMBER_TICKS = (6 /s, 8 s) — connaissance: ticking rate taken proportional to the cooling rate, Newton cooling
+- industry_misc.DEFLAG = (3 m, 7.5, 0.45 m/s, 4), VENT = 0.3 — connaissance: methane-air: expansion ratio 7-8, laminar burning speed 0.4-0.45 m/s, turbulence factor a few; rise R / (sigma S_u tf); burnt volume ~ t^3 so the monopole source d2V/dt2 ~ t
+- industry_misc.FLUE = (3 m, 500 K) — connaissance: stovepipe; quarter-wave c(T) / 4L with c = 20.05 sqrt(T)
+- industry_misc.STOVE_TAU = 6 s, STOVE_TICKS = 4 /s — connaissance: thin steel stove warming; tick rate follows dT/dt
+- industry_misc.GUIDE_BAR = 12 m, METRO_BOGIE = 2 m, GUIDE_TREAD = 0.06 m, METRO_KMH = 50, SWITCH_AT = 0.6 — connaissance: MP-type rubber-tyred stock (load tyres on track girders, horizontal guide wheels on lateral bars, steel safety flanged wheels only bearing at switches)
+
+### `wild_misc`
+
+- ### genny/wild_misc.py
+- wild_misc.STRIDE_HZ = 12 Hz (sprint stride of a ~10 g lizard; 2 footfalls per stride, trotting diagonal pairs) | connaissance: lizard sprint kinematics, order of magnitude 10-14 Hz
+- wild_misc.TOKAY = rattle 16 /s for 0.5 s, call period 1.2 s, "to" 0.12 s, gap 0.06 s, "kay" 0.22 s; contours to 560->700 Hz, kay 640->430 Hz; calls fade by 40 % | connaissance: tokay gecko call descriptions (2-12 bisyllabic calls after a chuckling rattle); exact durations and F0 not measured
+- wild_misc.BELLOW_F0 = 30 Hz, BELLOW_S = 1.6 s | connaissance: American alligator bellow energy mostly below ~250 Hz, bellows 1-2 s in bouts
+- wild_misc.INFRA_HZ = 10 Hz (infrasonic component that makes the "water dance"; drops launched 0.2-0.6 m/s) | connaissance: alligator infrasound/water-dance descriptions; the tone itself is not rendered (inaudible)
+- wild_misc.meteor_boom_period: tau = 2.81 R0/c x 0.562 (x/R0)^(1/4), R0 = M d | connaissance: weak-shock line-source (cylindrical blast) theory for meteor booms (ReVelle-type relation)
+- wild_misc.boom_relevant: d >= 5 cm and source <= 60 km | connaissance: only bodies penetrating deep give booms heard on the ground; thresholds are a rule of thumb
+- wild_misc._electrophonic: pops up to 80 /s + 3 kHz sizzle, following the light curve | connaissance: electrophonic meteor sounds (VLF transduced near the listener), simultaneous with the light; rates designed
+- wild_misc._entry_hiss: DESIGNED (film convention); no physical source
+- wild_misc.crater_diameter = 0.019 E^0.29 m (calibrated to ~1.2 km for 4e16 J, Meteor Crater) | connaissance: energy scaling of simple craters, exponent ~0.29 (gravity regime); coefficient fitted to one crater
+- wild_misc.ejecta_span = sqrt(2) sqrt(g D) / g (launch at <= sqrt(g D), 45 deg) | connaissance: ballistic ejecta, launch speed ~ sqrt(g D)
+- meteorite_impact: v >= 2 km/s treated as an explosion of 0.5 m v^2 (TNT 4.184 MJ/kg) | connaissance: hypervelocity impact ~ explosion equivalence; 2 km/s threshold a rule of thumb
+- wild_misc.whistler_freq: t = D / sqrt(f) (Eckersley dispersion), WHISTLER_D = 40 s^1/2, band 1-8 kHz, echoes at 3D, 5D | connaissance: whistler-mode dispersion; typical D 10-100 s^1/2
+- wild_misc.TWEEK_FC = 1760 Hz = c / 2h, h = 85 km; tweek f(t) = fc / sqrt(1 - (d/ct)^2), d 1000-3000 km | calculated (earth-ionosphere waveguide first-mode cutoff and group delay)
+- wild_misc.chorus_plan: elements 1.2-2.5 kHz rising 4-12 kHz/s for 0.1-0.35 s, below 5 kHz | connaissance: whistler-mode chorus ("dawn chorus") rising tones; numbers representative, not measured
+- wild_misc.KOLMOGOROV = -5/3 (power slope of solar-wind turbulence) | connaissance: inertial-range spectrum of the solar wind; the audio mapping is designed
+- space_bed saturn (200-1500 Hz arcs) / jupiter (S-bursts 5-20 ms falling 20 %, L-burst swells): DESIGNED sonifications, mapping chosen here
+- blowgun: dart exit 2L/v (constant acceleration), tube closed at the lips (c/4L odd modes) then open (`ordnance.launch_tube`), dart 60 m/s, 1 cm whisper diameter | connaissance (blowgun dart speeds 40-90 m/s)
+- wild_misc.BOOMERANG_ARM = 0.25 m, BOOMERANG_THICK = 8 mm; flight circle R 12 m at 25 m/s, 10 rev/s, 2 arms | connaissance: sport boomerang flight (~25 m out, 3-6 s); path a circle through the thrower (calculated: dr/dt = v cos(v t / 2R))
+- wild_misc.NUNCHAKU_D = 3 cm, NUNCHAKU_R = 0.45 m | connaissance (stick 30 cm x 3 cm)
+- wild_misc.BOLAS_CORD = 1 m, BOLAS_LEG = 4 cm; wrap period ∝ r^2 (angular momentum m w r^2 kept) | calculated
+- wild_misc.HARPOON_SPEED gun 30 / hand 15 m/s, HARPOON_D 7 mm / 25 mm | connaissance (band speargun shafts ~ 25-35 m/s in air)
+- broadside: guns fired one after another bow to stern ("ripple"), 0.4 s apart, lock jitter 6 % of the interval, gun deck 50 m; each gun `foley._gunshot("cannon")` over hard (water) ground, height 3 m | connaissance: sailing-navy broadside practice
+
+### `mix_tools`
+
+- (under a new heading `### mix_tools.py`)
+- mix_tools.lead_step rules (root in bass, no crossing, complete chord, smallest motion, common tones held, leading tone up to the tonic, no parallel/hidden perfects, upper voices within an octave) — Huron 2001, "Tone and Voice", Music Perception 19(1) (`huron2001.pdf`, rules as already used by `choir.voice_lead`/`parallel_perfects`, D22 p. 39 for the outer hidden octave)
+- mix_tools.LEAD_PARALLEL = 60, LEAD_COMMON = 2, LEAD_TENDENCY = 10, LEAD_MISSING = 6, LEAD_SPACING = 3 /semitone, LEAD_OVERLAP = 2, LEAD_UNISON = 1.5 | connaissance: rule weights (Huron gives the rules, not their weights); parallel cost large so any other voicing wins
+- mix_tools.divvy (span halved with chance density % [rand()%101 < density] while longer than res) — Langston 1988, "Six techniques for algorithmic music composition" (`D:/synthgen/amc.pdf`), Fig. 1 p. 4 and App. 1 ddm.c p. 20-24
+- mix_tools.DDM_SLOTS = 64 (MAXRES), res = 64 / division, priority = first line, a key <= 12 is a step (in the scale when one is given), out-of-limit notes skipped, a pattern set kept for 1..maxrep bars (maxrep = 2) — amc.pdf App. 1 ddm.c p. 20-24
+- mix_tools.DDM_DRUMS (9 lines BD..TOM1) — amc.pdf Fig. 2 p. 4; mix_tools.DDM_SCAT (6 lines, A4/E4/up/down) — amc.pdf Fig. 4 p. 5
+- mix_tools.kpa / _sinterp (linear in-betweening, pitch pulled to the scale by the +-0.5 search up to 7) — amc.pdf p. 12-13 and App. 5 kpa.c p. 40-41; WHITE default scale = kpa/fract default white-note scale
+- mix_tools.fract (midpoint recursion while gap > res; offset hash i = ((now^2) & 0x0FFFFFFF) % 2001 with now = clock + seed, 120 clocks per quarter, dmid = mean + rug * d * (1000 - i) / 120000; velocity mean; diatonic pull toward dmid) — amc.pdf p. 13-15 and App. 6 fract.c p. 41-44 (default ruggedness 4 there; genny compose uses 2)
+- mix_tools.dice_game mechanism (sum of two dice 2..12 chooses one of 11 measures per bar position, 16-bar minuet = two 8-bar phrases, last bar of a phrase always the same measure) — MIT 21M.380 lecture notes 2010 (`research/root_text/db9cf51a20dbbc9a15b6dc737f681138_MIT21M_380S10_notes.txt`, l. 88-105)
+- mix_tools._dice_bar (bar rhythm by divvy density 60, res 1 grid step; downbeat chord tone nearest mid-range; 60 % scale step, else chord tone) | connaissance: the 176 K. 516f measures are not in the local sources, so the cells are generated
+- mix_tools.JFXR (knob defaults, ranges, steps), jfxr_params presets pickup/laser/explosion/powerup/hit/jump/blip and mutation (5 % of range, 30 % chance on default knobs, ints -1/0, enum/boolean flips 10 %) — jfxr by Thomas ten Cate, `D:/synthgen/jfxr/lib/src/sound.js`, `presets.js` (BSD 3-clause, `jfxr/lib/LICENSE`)
+- mix_tools.jfxr_render (frequencyAt with jumps and the `+ 1 - depth*(...)` vibrato as written, oscillators incl. tangent clamp 0.3 tan, whistle 0.75/0.25 x20, breaker sqrt(0.75) phase, noise at 2 draws per period with seed 0x3CF78BA3, pink = pk3 filter, brown = 0.1 clamped walk; chain envelope -> flanger (<= 100 ms) -> bit crush -> one-pole LP -> HP -> power compression) — `jfxr/lib/src/synth.js`; genny draws noise with numpy's generator, not jfxr's xorshift (same statistics, not bit-exact)
+- mix_tools.OTT_SPLIT = 88.3 Hz, 2500 Hz; OTT_BANDS (down thr -33.8/-30.2/-35.5 dB ratio 66.7, up thr -40.8/-41.8/-40.8 dB ratio 4.17, attack 47.8/22.4/13.5 ms, release 282/282/132 ms, output +10.3/+5.7/+10.3 dB) | connaissance: the Ableton Live "OTT" Multiband Dynamics preset as commonly reported; not checked against a local document
+- mix_tools.OTT_MAX_UP = 30 dB | connaissance: cap so silence is not lifted into noise
+- mix_tools.transient_shaper (attack = fast-attack minus slow-attack envelope in dB, sustain = slow-release minus fast-release; detectors 0.5 ms / attack_time, release 2.5 x attack_time; 1 ms attack, release_time vs release_time / 15) | connaissance: differential-envelope transient designer
+- mix_tools.TS_SCALE = 6 dB | connaissance
+- mix_tools.ms_eq (M = (L+R)/2, S = (L-R)/2, RBJ biquad on one) | connaissance
+- mix_tools.dereverb (late PSD = exp(-2 delta T_d) * P(t - T_d), delta = 3 ln 10 / T60, gain sqrt(max(1 - amount * late / P, floor^2))) | connaissance: single-channel statistical late-reverberation suppression (exponential-decay room model)
+- mix_tools.DR_DELAY = 0.05 s, DR_SMOOTH = 0.9 per 11.6 ms frame, amount default 1.5 | connaissance; amount 1.5 with smoothing 0.9 measured in tests/test_mix_tools.py: T60 1.2 s -> about 0.5 s (EDC -5..-25 dB)
+- mix_tools.denoise (Wiener gain xi/(1+xi), decision-directed a priori SNR, alpha DN_ALPHA = 0.98; noise from the learned start or from the 10 % quantile of each bin divided by -ln(0.9)) | connaissance: decision-directed Wiener filtering with a minimum-statistics-like noise floor; measured: SNR -1 dB -> about +19 dB on a 440 Hz tone in white noise
+
+## Mesures web (2026-11-28 : `vot`, `keys_banjo`, `glide_orn_mc`, `downloads`, `q11_winds`, `q11_cym_sitar`)
+
+### `vot`
+
+- speech.RU_VOT["initial"] = lab 18, alv 20, vel 38 ms; RU_VOT["medial"] = 18, 18, 35 ms — Ringen & Kulikov 2012, "Voicing in Russian Stops", J. Slavic Linguistics 20(2), tables (9) and (11) (via Mesures web 2026-11-28 §3.1) [source]
+- speech.RU_LEAD = 70, 75, 78 ms (b d g word-initial voicing lead) — Ringen & Kulikov 2012, table (9) [source]
+- speech.VOT_LANGUAGES["russian"] = voiced (-70, -75, -78), unaspirated (18, 20, 38) — same
+- speech.AR_VOT a/u/i rows = t 16/23/35, k 31/48/43, ṭ 18/24/24 ms; "medial" = t 17, k 28, ṭ 18 ms — Tamim 2017, MA thesis UvA (Palestinian Arabic, carrier sentences), Tables 5 and 6, papers/web_2026-11-28/tamim_2017_MA.txt lines 395-410 [source]
+- speech.AR_LEAD a/u/i rows = b 93/83/98, d 76/99/103, ḍ 93/94/94 ms — Tamim 2017, Table 7 (lines 459-468) [source]
+- speech.VOT_SENTENCES["arabic_palestinian"] = voiced (-91, -93), unaspirated t 25 k 41, emphatic ṭ 22, emphatic_voiced ḍ -94 (averages before long vowels) — Tamim 2017 p.11-12 text [source]
+- speech.VOT_SENTENCES["arabic_najdi"] = voiced b -85 d -82, voiceless t 37 k 52 — Flege 1979 as cited by Tamim 2017 p.4 [secondaire]
+- speech.AR_GLOTTAL_VOT = 12.5 ms — Tamim 2017 p.8 (ʔ VOT 10-15 ms where uttered) [source; midpoint = calcul]
+- speech.LANG_STOP_ASP = ru 0.3 (report §3.3 proposal, not measured), ar 0.5 (genny's existing short-lag aspiration level, as Romance; not measured)
+
+### `keys_banjo`
+
+- Under genny/world_strings2.py / genny/presets/soundboard.toml:
+- soundboard.toml [upright].modes = 81, 114, 134, 159, 177, 205, 253, 274, 295, 303 Hz: Ege, Boutillon & Rébillat 2013, "Vibroacoustics of the piano soundboard: (Non)linearity and modal properties in the low- and mid-frequency ranges", JSV / arXiv:1212.2323, Fig. 14 (experimental lines); Atlas upright in playing condition.
+- soundboard.toml [upright].eta = 0.02: Boutillon & Ege, "Synthetic description of the piano soundboard mechanical mobility", arXiv:1210.5688 (ISMA 2010), loss factor used for synthesis (Ege et al. 2013 §5.1: 1-3 % up to 1.2 kHz, mean 2.3 % over 55 modes).
+- soundboard.toml [upright].spacing = 19.5 Hz (modal density 1/19.5 per Hz), plate_hz = 1100: arXiv:1210.5688 ("plate" regime below 1.1 kHz).
+- soundboard.toml [upright].mass = 9 kg: arXiv:1210.5688.
+- bank_piano.board_conductance = 1 / (4 M spacing) = 1.42e-3 s/kg (impedance 702 kg/s): [calcul] mean plate conductance n/(4M); agrees with the ~10^3 kg/s bridge impedance at 100-1000 Hz of arXiv:1210.5688 (citing Nakamura 1983, Conklin 1996).
+- world_strings2.FORTE_GAUGE = 0.90 mm brass (bass, F1) .. 0.36 mm iron (treble, F6): Hoheisel & Huber, "The Restoration of the Fortepiano by Nannette Streicher", KHM Technologische Studien 14 (2025), restored stringing (§3.8, p. 167-168).
+- fortepiano span F1-F6: id., p. ~166 (Streicher 1813, SAM 844, FF-f'''').
+- fortepiano a1 = 435 (option): id. (restored pitch).
+- world_strings2.BRASS = (1.0e11 Pa, 8500 kg/m3): [connaissance / secondaire] (values written in the report's "À changer", no source given).
+- world_strings2.IRON = (2.02e11, 7850): iron taken as the steel values already in genny (E_STEEL, STEEL_RHO): connaissance, LACUNE for wrought iron.
+- world_strings2.FORTE_BRASS_TOP = 52 (E3): convention, LACUNE (where brass ends on the Streicher is not in the sources read).
+- honky_tonk help "2-4 cents = just out of tune": Piano Technicians Journal, "Unison drift" (scribd 728465945): drift 4.3 cents (bichord), 4.4 cents (trichord, mean 2.2 cents) [secondaire]. The 12-cent default stays a convention (LACUNE: no measured honky-tonk value).
+- Under genny/early_folk.py:
+- early_folk.RHODES_BASS_STRIKE = 57.2 / 156.4 (0.366): strike line 2 1/4" = 57.2 mm (Rhodes service manual 1979, ch. 4 §4-5, fenderrhodes.com) over the lowest tine 0.1564 m (Sonderbo, "Real time physical model of the Rhodes Electric Piano", AAU, §3.2.1, citing the manual's Tine Cutting Chart); ratio [calcul].
+- early_folk.rhodes_bass_bell() = 0.6 x 0.840 = 0.504: [calcul] second clamped-free mode shape over the first at 0.366 vs at RHODES_STRIKE 0.3.
+- early_folk.RHODES_BASS_BELL = 0.6: unchanged value (soft Shore-30 tips on notes 1-30, manual ch. 4, qualitative: LACUNE for a Shore-to-stiffness mapping).
+- rhodes_bass span E1-B3: already so; [calcul] in the report (Wikipedia [secondaire] for E1 lowest).
+- Under genny/acoustic.py / genny/presets/banjo_tuning.toml:
+- banjo_tuning.toml [open_g] freq 293.7/246.9/196.0/146.8/392.0 Hz, diameter_mm 0.25/0.28/0.33/0.53/0.24, length_m 0.67 (5th 0.50), tension_kg 6.19/5.29/4.66/5.76/5.56: Woodhouse, Politzer & Mansour 2021, "Acoustics of the banjo: measurements and sound synthesis", Acta Acustica 5, 15, doi:10.1051/aacus/2021009, Table 2 (Deering Eagle II).
+- acoustic.BANJO_HEAD = (0.268 m, 0.30 kg/m2, 5330 N/m): id., Table 1 (tension estimated by their model, not measured).
+- acoustic.banjo_head_modes: (0,1) 380.7, (1,1) 606.7, (2,1) 813.1 Hz: [calcul] ideal membrane f = j c/(pi d), c = sqrt(T/sigma); Bessel zeros 2.405, 3.832, 5.136 (connaissance). LACUNE: measured per-mode frequencies only on Politzer 2018 (arXiv:1806.08857) Fig. 2 and 5.
+- acoustic.BANJO_BODY_Q = 100: Woodhouse et al. 2021 §2.3/§3.2 ("Q ≈ 100 or less" for body modes).
+- acoustic.BANJO_FORMANT = (500, 800) Hz -> centre 632 Hz, Q 2.1 [calcul]: Woodhouse et al. 2021 abstract and §2 (formant-like peak 500-800 Hz); consistent with the ~600 Hz bridge resonance of Politzer 2021, "Arithmetic of spring forces on the banjo bridge", arXiv:2104.06616 §VI-VII.
+- acoustic.BANJO_HEAD_SHARE = 0.73: Politzer 2021 arXiv:2104.06616 (73 % of the 31 kN/m bridge stiffness due to the head).
+- banjo head_tension help "0.55 lowers the modes by 0.74 (91 -> 85 DrumDial)": Politzer 2018, "Banjo drum physics", arXiv:1806.08857 §IV.
+- acoustic.BANJO_WOUND = 1.05: model threshold (the 4th string's listed tension is 16 % under a solid steel wire of its gauge, the plain ones within 2 %): [calcul] from Table 2.
+- acoustic.BANJO_FORMANT_GAIN = 0.6 (unchanged), BANJO_BODY_GAIN = 0.3, BANJO_DRONE_CENTS = 50: model levels / convention, no source.
+- Under genny/compose.py:
+- compose.FORWARD_ROLL = strings 3-2-5-3-2-5-3-2: playing convention (no measured roll timing: LACUNE). The rate ~8 notes/s at bluegrass tempos (16ths of the style grid) follows the report's "double of Politzer's 4 notes/s remark" (Politzer, Woodhouse & Mansour, "Pickers' Guide to Acoustics of the Banjo", arXiv:2104.02480) — convention.
+
+### `glide_orn_mc`
+
+- genny.electro / presets/vintage_synth.toml
+- vintage_synth tb303.glide = 0.066 s, glide_shape = "rc" (tau = glide/3 = 22 ms) — Whittle, Devil Fish Manual, "Slide Slew Times" and p. 32: 100 kOhm DAC impedance into C35 = 0.22 uF, tau = RC = 22 ms [calcul from source]; "normally 60 ms" [source]. (whittle_devil_fish_manual.pdf)
+- vintage_synth prophet5_rev3.glide_shape = "ota", prophet5.glide_shape = "ota" — Prophet-5 rev 3 service manual, §2 "Glide": OTA charging C376 + follower U380, Iabc lowered by GLIDE CV; constant-rate (slew) for large steps, exponential end [calcul, circuit analysis]. Applied to prophet5 (rev 1/2) too: assumption, the rev 1/2 circuit was not read.
+- vintage_synth minimoog.glide_down = 1.6 — Moog forum "Minimoog Glide question" 15/11/2011, one Minimoog D: max glide 2.6 s up, 4.2 s down over the keyboard, ratio kept when the pot is lowered [secondaire, anecdotal, single unit].
+- electro.OTA_KNEE = 1/3 octave — convention, not measured: makes the OTA small-signal time constant equal the rc one (glide/3) with a linear rate of 1/glide oct/s. connaissance: the real knee (2 VT over the CV attenuation) is LACUNE.
+- vintage_synth tb303 waves = ["saw"], filter = "diode", other fields schema defaults — connaissance (TB-303 is a saw/square VCO into a diode ladder); only the slide is measured.
+- ARP Odyssey, Juno-60, Juno-106 glide: LACUNE, kept glide_shape default "rc", glide 0.
+- genny.multichannel
+- multichannel.GRACE_C60 = 0.062 s, GRACE_BETA = 0.018 s/s, GRACE_BAR = 2.0 s — Timmers, Ashley, Desain, Honing & Windsor, "Timing of ornaments in the theme from Beethoven's Paisiello Variations", MMM-34, Table 7 (fragment 1, the short grace: mean .062 s at tempo 60 = reference bar IOI 2 s, slope .018) and formula (4) c' = d + beta * bar IOI [source]. (Fragments 2/3: .113/.038 and .076/.024, not used.)
+- multichannel grace_mode default steal_prev for "grace" — same paper, p. 7-8: the grace is generally "stolen" from the previous note (pre-note Vorschlag) [source].
+- multichannel.GRACE = grace_time(2.0) = 0.062 s (was 0.06, convention).
+- multichannel.TRILL_RATE = 12 notes/s (unchanged) — documented as a virtuoso ceiling: Goebl & Palmer 2009 (ISPS, "Touch"), 12 pianists, scales: all up to 11.7 tones/s, 8 to 12.3, 7 to 13.3, 6 to 14.0, 3 to 16.0 [source]. A comfortable trill rate: LACUNE.
+- multichannel CUT, roll, appoggiatura half, GAMAKA_HZ, BEND_TIME: unchanged, LACUNE (no measured cut/mordent/turn durations).
+- multichannel.LAYOUTS "5.1.2" (System C 2+5+0), "5.1.4" (D 4+5+0), "7.1" (I 0+7+0), "7.1.4" (J 4+7+0): azimuths and elevations from the SP labels M±030, M000, M±110, M±090, M±135, U±030 (+30 el), U±110, U±045, U±135 — ITU-R BS.2051-3 (2022), Table 1 and Tables 5, 6, 11, 12 [source]; ITU azimuth +left negated to genny +right.
+- multichannel._TOP masks TFL 0x1000, TFR 0x4000, TBL 0x8000, TBR 0x20000 (and 0x1..0x400 base bits) — Microsoft Learn, WAVEFORMATEXTENSIBLE (mmreg.h), dwChannelMask table SPEAKER_TOP_FRONT_LEFT .. SPEAKER_TOP_BACK_RIGHT [source, verified 2026-11-28, https://learn.microsoft.com/en-us/windows/win32/api/mmreg/ns-mmreg-waveformatextensible]. BS.2051 "top rear" (U±110, 5.1.4) is written to the TOP_BACK bits.
+- multichannel.STEREO_WIDTH = 60 deg — the ±30 stereo pair of BS.2051 System A (0+2+0) [source].
+- multichannel 3-D VBAP: triangulation = convex hull of the speaker directions plus a virtual speaker below (dropped) and one at the zenith (shared by the height layer at 1/sqrt(k)) — connaissance (usual VBAP practice).
+
+### `downloads`
+
+- presets/mozart_dice.toml [table] r2..r12, cadence_8, cadence_16 = 11 x 16 dice table, Rellstab Op. 142 (~1790) of K. 516f / K. Anh. C 30.01 — D:/synthgen/downloads/mozart_dice/tables.json (from craigsapp/Musikalisches-Wuerfelspiel, commit 55f93e6); REPORT_downloads.md "Dés de Mozart"
+- presets/mozart_dice.toml [m001]..[m176] = note facts (onset/duration in eighths, MIDI, hand) parsed by our own script from mozart-kanhc30-01.krn (music public domain, Mozart 1787 / Rellstab ~1790; the encoding file itself not copied)
+- mix_tools.MOZART_BPM = 80 — the *MM80 mark of the same edition (read as quarter = 80, humdrum convention)
+- data/openair_irs.npz jack_lyons_hall — OpenAIR Jack Lyons Concert Hall, rir_jack_lyons_lp1_96k.wav (B-format, Soundfield ST450, source centre of orchestra, receiver conductor's position, 3.00 m), ReadMe.txt
+- data/openair_irs.npz st_patricks_church — OpenAIR St Patrick's Church, Patrington, ortf_s1r1.wav (ORTF stereo, 24-bit), ReadMe.txt
+- reverbs.PLACE_T30 (York Minster, Lady Chapel St Albans, Innocent Railway Tunnel, St Andrew's Lyddington, Central Hall York) = T30 per octave 31.25 Hz..16 kHz — OpenAIR pages (downloads/openair/pages/*.html), REPORT_downloads.md table "T30 OpenAIR"
+- wild_misc.MARS_C_LOW = 237.7 m/s (< 240 Hz), MARS_C_HIGH = 251.5 m/s (mid of 246-257 m/s, > 2 kHz) — Maurice et al. 2022, Nature 605:653 [source via REPORT_downloads.md "Mars"]
+- wild_misc.MARS_ALPHA = 0.21 / 0.34 / 0.43 1/m (3-6 / 6-11 / 11-15 kHz), MARS_SPREAD = 0.698 — same
+- wild_misc.MARS_QUIET_DB = -20 (Z ~ 4.76 kg m^-2 s^-1) — same
+- wild_misc.MARS_WIND_BREAK = 200 Hz (most power <= 300 Hz) — same
+- wild_misc.MARS_ROTOR = 84, 168 Hz; MARS_ROTOR_DOPPLER = 1.5 %; MARS_ROTOR_BEAT = 0.05 Hz — same
+- wild_misc.MARS_SPARK = 30 shots at 3 Hz, 300 us, 3-15 kHz, dips 6 and 12 kHz — same
+- wild_misc.VENUS_BAND = 400-2500 Hz, VENUS_PEAK = 1700 Hz, VENUS_WIND = 0.35-0.57 m/s — Ksanfomaliti et al. 1982 (via REPORT_downloads.md "Vénus")
+- wild_misc.PWS_RATE = 28800, PWS_BITS = 4, PWS_PACKET = 1600, PWS_GAP = 128 (flutter 16.7 Hz) — Voyager 2 PWS archive (PDS) (REPORT_downloads.md "Voyager 2 PWS")
+- wild_misc.PWS_WHISTLER_BAND = 50-12000 Hz — Gurnett et al. 1992 (Neptune whistlers), same report
+- Model checks (tests/test_downloads.py): mars_gain(8 kHz) = -10.1 dB at 2 m (measured -9), -36 dB at 8 m (measured -40); table example roll 7 on bar 1 -> measure 104, and the 16-measure example of the source.
+
+### `q11_winds`
+
+- world_t.DUDUK_REED omega0 = 2 pi 480 rad/s (Fr 480 Hz, Fr > 471 Hz), sigma0 = omega0 / (2 x 3.3) = 457 1/s (Qr 3.3; genny's reed equation has a 2 sigma0 damping term, so the report's "sigma0 ~ 914" is 2 sigma0), H0 = 0.3 mm, Mr = K Sr / omega0^2 with K = 15 MPa/m (closing pressure K H0 = 4.5 kPa) — Maugeais & Dalmont, "What makes the duduk special", Acta Acustica 8, 60 (2024), Tab. 2, §4.1, §4.4, §5.1-5.2. Sr = 1.46e-4 m^2 kept from tubes.REED (LACUNE: not given).
+- world_t duduk span E3..A4 — same paper §5.1 (Fplay < Fr: no upper register) and §2.1 (range one octave + a fourth); top note A4 is [calcul]: the highest note this model plays within 15 cents at every velocity 0.2..1 (A#4 does not speak at vel 0.2).
+- world_t duduk spectrum checks (soft: every harmonic > 10 dB under H1; loud: H2 ~15 dB under H1) — same paper §3.2-3.3, Fig. 4, Fig. 15.
+- family_v free_reed presets `shift` sign (harmonica / accordion / melodica < 0, sho / khaen > 0) — Cottingham, "Acoustics of free-reed instruments", Physics Today 64(3) 44-48 (2011), p. 45-46. Magnitude 0.008 kept from the old FREE_REED_SHIFT (LACUNE: no number given).
+- family_v free_reed presets `droop` = 0.015 /kPa (harmonica / accordion / melodica; sho / khaen 0, LACUNE) — Cottingham, Lilly & Reed, "The motion of air-driven free reeds", Forum Acusticum Berlin 1999, Fig. 3 (organ C3 reed, about 133 -> 127 Hz from 0.5 to 3.5 kPa, read on the figure).
+- family_v.FREE_REED_P = (0.2, 0.8) kPa, FREE_REED_P_REF = 0.8 kPa — threshold about 0.2 kPa (Cottingham et al., BERLIN1 p. 1); typical playing 0.6-1.0 kPa (Cottingham, ICA paper).
+- family_v.MUSETTE_BEAT = (1.15, 4.42e-3, -3.34e-6, 1.63e-9, -2.21e-13) Hz — Hergert, "Targeted detuning aiming for sensory pleasantness", Acta Acustica 8 (2024), eq. (6) (fit E2..A#7).
+- family_v accordion_reed musette = 4.1 Hz, musette_low = 3.7 Hz at A4 — Hergert 2024 §3.2 (Borsini Super Star 2000 VE musette: 3.7 Hz flat and 4.1 Hz sharp at A4; builders' beat grows linearly with pitch, Fig. 6); range 0.5..7 Hz at A4 same paper.
+- family_v.FREE_REED_TOP = 3200 Hz — [calcul]: the widest flat order-2 lowpass that keeps the repo's no-piercing rule on C6; free reeds rich in high harmonics up to 5 kHz on a 237 Hz bawu (Cottingham 2011, Fig. 3, read qualitatively).
+- tubes.FREE_REED_TRACK = {"+-": (330/444, 480/444), "-+": (330/444, 840/444)}, tubes.FREE_REED_HARMONIUM_TRACK = {"-+": (440/990, 1760/990)} — [calcul] measured on the model (pitch within 30 cents of the measured reed's own offset, full level). No source gives reed length / thickness / opening vs frequency (report: LACUNE), so the range is restricted, not rescaled.
+- instruments_extra.steam_speed / STEAM_DRAW unchanged — [calcul] IAPWS-IF97 saturated vapour at 40 psig (377 kPa abs): T 414.65 K, sound speed 490 m/s, cp/cv 1.36; at 44 psig 491 m/s (+3 cents for +10 % gauge). The field estimates 404-412 m/s and the "pitch ~ sqrt(P_abs)" law (+60 cents) are [secondaire] (Horn and Whistle, MMD forums) and contradict the real-gas sound speed, so they were not applied.
+
+### `q11_cym_sitar`
+
+- (physics)
+- physics.CYMBAL_TOP_HZ = 20000 Hz: report "Mesures web qualite 2026-11-28" §5 "À changer: étendre les modes à 20 kHz" (Vorbis recordings cut near 19 kHz; energy to 60 kHz per hometheaterhifi [secondaire]). Bounded by 0.45 × the output rate.
+- presets/cymbal.toml [crash] t60_1k/4k/8k/16k = 3.0 / 1.8 / 1.5 / 1.0 s: Crash.ogg (Wikimedia, CC BY-SA 4.0), measured with scratchpad/cymstats.py, report §5 table [calcul].
+- presets/cymbal.toml [ride] t60 = 5.7 / 4.0 / 1.9 / 1.1 s: Ride.ogg, report §5 table [calcul].
+- presets/cymbal.toml [hihat] t60 = 1.2 / 1.4 / 1.2 / 1.15 s: Hi-Hat_Abierto (open hat), report §5 table [calcul]. (The closed hat is the same preset with more damping.)
+- presets/cymbal.toml [china] t60 = 2.5 / 2.8 / 2.8 / 2.7 s: China_cymbal_music.ogg, report §5 table [calcul].
+- presets/cymbal.toml [ride_bell] t60_4k/8k/16k = 4.2 / 1.5 / 0.85 s: Ride cloche (Clngre, CC BY-SA 3.0), report §5 table [calcul]; t60_1k = 4.2 is the 4 kHz value held (LACUNE: no 1 kHz value measured).
+- presets/cymbal.toml damping = genny voice damping at which the T60 rows apply (crash 1.0, ride 0.82, hihat 0.85: the defaults of drums.crash/ride/openhat) — connaissance (mapping, not a measurement).
+- presets/cymbal.toml wash / rise / tilt (crash 3.0 / 0.05 s / -1; ride 1.5 / 0 / -1; hihat 1.0 / 0 / 0; china 1.0 / 0 / -2; ride_bell 1.0 / 0 / -1): fitted [calcul] so that cymstats.py on genny output reproduces report §5 rows (crash centroid 50-200 ms 3.6-4.0 kHz, 16-23 % > 5 kHz, darker first 50 ms; ride ping 5 kHz then 2.5-3.4 kHz; hi-hat 10-12 kHz; china 1.6-2.1 kHz, 2 %; ride cup 2.9-3.4 kHz, 7 %). The crash rise 0.05 s is the upper end of the report's "montée de 20-50 ms".
+- physics.cymbal_wash two-stage build-up 1 - (1 + t/τ) e^(-t/τ): connaissance (reduced model of the low -> mid -> high energy cascade; the report names the cascade, Nguyen & Touzé JASA 145(2) 2019 simulate it, no measured shape).
+- physics.CymbalPlate mode extension above the listed series at its top spacing (jitter ±30 %): connaissance (constant modal density of a thin plate; the measured CRASH_HZ series stops at 5.9 kHz).
+- (fdstring)
+- fdstring.SITAR_BRIDGE = (0.04, 0.4): chosen (connaissance) — contact line at 4 % of the length, depth there 0.4 (1 - buzz) of the string's full-velocity downswing; fitted so the bridge raises the share above 8 f0 and the centroid falls through the note, as Siddiq, Archives of Acoustics 37(1) 73-79 (2012) §2.1 Fig. 1 ("descending formants") requires. No measured descent rate (LACUNE).
+- fdstring.sitar_fd triangle pluck at 1/5: Siddiq 2012 §2.1 Fig. 3 (plucked at one fifth).

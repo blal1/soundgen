@@ -40,7 +40,8 @@ def _finish(args, layer: dict) -> Path:
     spec = {"layers": [layer], "fx": _fx_chain(args.fx), "sr": args.sr, "normalize": args.normalize, "out": args.out}
     if getattr(args, "no_trim", False):
         spec["trim"] = False
-    path = SP.render_to_file(spec)
+    from .export import render_to_file as _rtf   # .flac / .ogg / .mp3 by extension
+    path = _rtf(spec)
     _report(path)
     return path
 
@@ -129,7 +130,10 @@ def cmd_render(args):
     for i, sp in enumerate(specs):
         try:
             sp = _use_presets(sp)
-            path = SP.render_to_file(sp, out_dir=args.out_dir, sr=args.sr)
+            if getattr(args, "layout", None):
+                sp = {**sp, "layout": args.layout}
+            from .export import render_to_file as _rtf
+            path = _rtf(sp, out_dir=args.out_dir, sr=args.sr)
             if not args.quiet:
                 _report(path)
             ok += 1
@@ -168,12 +172,31 @@ def _catalog() -> dict:
     }
 
 
+def _filtered(entries, flt: str):
+    """Keep entries whose name, description or family contains `flt` (case-insensitive)."""
+    if not flt:
+        return entries
+    f = flt.lower()
+    if isinstance(entries, list):
+        return [e for e in entries if f in str(e).lower()]
+    if isinstance(entries, dict):
+        out = {}
+        for k, v in entries.items():
+            hay = k + " " + (json.dumps(v) if not isinstance(v, dict) else " ".join(str(v.get(x, "")) for x in ("desc", "family")))
+            if f in hay.lower():
+                out[k] = v
+        return out
+    return entries
+
+
 def cmd_list(args):
     cat = _catalog()
     cat["words"] = SPK.WORDS
     what = args.what
     if what == "all":  # the word list is long; only on request
         cat.pop("words")
+    if args.filter:
+        cat = {k: _filtered(v, args.filter) for k, v in cat.items()}
     if args.json:
         print(json.dumps(cat if what == "all" else cat[what], indent=2))
         return
@@ -196,6 +219,62 @@ def cmd_list(args):
                 print(f"  {name:<12} {tag}{e['desc']}")
                 if ps:
                     print(f"  {'':<12}   params: {ps}")
+        print()
+
+
+def cmd_manual(args):
+    from .docs import manual
+    try:
+        print(manual(args.topic))
+    except ValueError as e:
+        sys.exit(f"error: {e}")
+
+
+def cmd_styles(args):
+    from .docs import styles
+    by = styles()
+    if not args.name:
+        if args.json:
+            print(json.dumps({k: v.get("about", "") for k, v in by.items()}, indent=1))
+            return
+        print("music styles (`genny styles <name>` prints the loop spec):")
+        for k, v in by.items():
+            print(f"  {k:<20} {v.get('bpm', '')!s:>4} bpm  {v.get('about', '')}")
+        return
+    if args.name not in by:
+        sys.exit(f"error: unknown style {args.name!r}; styles: {', '.join(by)}")
+    print(json.dumps(by[args.name], indent=1))
+
+
+def cmd_catalog(args):
+    """Compact, always-current overview of everything genny can render (names only; `list` has the details)."""
+    from .docs import styles
+    fams: dict[str, list[str]] = {}
+    for n, e in I.REGISTRY.items():
+        fams.setdefault(e.get("family", "other"), []).append(n)
+    cat = _catalog()
+    out = {
+        "instruments (by family; `genny list instruments <name>` for range and params)": dict(sorted(fams.items())),
+        "drums": list(D.REGISTRY),
+        "sfx": list(S.REGISTRY),
+        "fx": list(FX.REGISTRY),
+        "layers": list(cat["layers"]),
+        "speech": {"voices": cat["speech"]["speech"]["params"]["voice"]["help"],
+                   "languages": cat["speech"]["speech"]["params"]["lang"]["help"],
+                   "details": "genny list speech; genny manual speech"},
+        "music": {"styles": list(styles()), "scales": cat["scales"], "chords": cat["chords"], "waves": cat["waves"]},
+        "presets": list(cat["presets"]),
+    }
+    if args.json:
+        print(json.dumps(out, indent=1))
+        return
+    for sec, val in out.items():
+        print(f"== {sec} ==")
+        if isinstance(val, list):
+            print(f"  ({len(val)}) " + ", ".join(val))
+        else:
+            for k, v in val.items():
+                print(f"  {k}: " + (", ".join(v) if isinstance(v, list) else str(v)))
         print()
 
 
@@ -384,12 +463,27 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--sr", type=int, default=None)
     s.add_argument("--quiet", "-q", action="store_true")
     s.add_argument("--strict", action="store_true", help="stop at first error")
+    s.add_argument("--layout", help="5.1 | 5.1.2 | 5.1.4 | 7.1 | 7.1.4 | ambix1 | ambix2 | ambix3 | binaural (layers placed by their azimuth / elevation)")
     s.set_defaults(fn=cmd_render)
 
     s = sub.add_parser("list", help="list instruments, drums, sfx, fx, extra layer types and their params")
     s.add_argument("what", nargs="?", default="all", choices=["all", "instruments", "drums", "sfx", "fx", "layers", "speech", "phonemes", "words", "waves", "scales", "chords", "presets"])
+    s.add_argument("filter", nargs="?", default="", help="substring of a name, description or family, e.g. `genny list sfx water`")
     s.add_argument("--json", action="store_true")
     s.set_defaults(fn=cmd_list)
+
+    s = sub.add_parser("catalog", help="compact overview of every instrument family, drum, sfx and effect (names only)")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_catalog)
+
+    s = sub.add_parser("manual", help="print the manual (spec format, notation, music, design rules); `genny manual <topic>` for one section")
+    s.add_argument("topic", nargs="?", help="music, speech, pinball, vehicle, loops, presets, ... or `all`")
+    s.set_defaults(fn=cmd_manual)
+
+    s = sub.add_parser("styles", help="list the music styles, or print one worked loop spec")
+    s.add_argument("name", nargs="?")
+    s.add_argument("--json", action="store_true")
+    s.set_defaults(fn=cmd_styles)
 
     s = sub.add_parser("presets", help="list, show and check the preset files (builtin, user folder, GENNY_PRESETS)")
     s.add_argument("action", choices=["list", "show", "check", "path"])

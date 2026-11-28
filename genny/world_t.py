@@ -55,11 +55,15 @@ BOWED = {
 SKIN_MODES = ((0, 1), (1, 1), (2, 1), (0, 2), (3, 1), (1, 2))
 
 # ------------------------------------------------------------------------------------------------ data: blown
+# Duduk reed: resonance 480 Hz, quality factor 3.3 (damping 2 sigma0 = omega0 / Q), opening 0.3 mm, stiffness
+# 15 MPa/m (closing pressure K H0 = 4.5 kPa); Mr = K Sr / omega0^2 with the default reed area Sr.
+_W_DUDUK = 2.0 * math.pi * 480.0
+DUDUK_REED = dict(omega0=_W_DUDUK, sigma0=_W_DUDUK / (2.0 * 3.3), H0=3e-4, Mr=15e6 * 1.46e-4 / _W_DUDUK ** 2, Sr=1.46e-4)
 BLOWN = {
     "shakuhachi": dict(kind="jet", jet=0.32, breath=0.30, top=4200.0, gain=1.0, span=("D4", "D6")),
     "ney": dict(kind="jet", jet=0.30, breath=0.20, top=4600.0, gain=1.0, span=("D4", "D6")),
     "bansuri": dict(kind="jet", jet=0.32, breath=0.12, top=4800.0, gain=1.0, span=("G3", "G6")),
-    "duduk": dict(kind="reed", cone=0.15, embouchure=1.2, breath=0.05, bright=0.8, span=("A3", "A5")),
+    "duduk": dict(kind="reed", reed=DUDUK_REED, cone=0.15, embouchure=1.0, pressure=0.7, breath=0.05, bright=0.8, span=("E3", "A4")),
 }
 
 # ------------------------------------------------------------------------------------------------ data: struck
@@ -376,11 +380,18 @@ def _blown(name, freq, dur, sr, vel, breath, c, **extra):
         from .tubes import _reed_voice
 
         def voice(f, d):
-            return _reed_voice(f, d, sr, vel, extra.get("cone", s["cone"]), 1.0, s["embouchure"], breath if breath is not None else s["breath"],
-                               0.0, 0.03, 0.5, 0.0, 0.0, s["bright"], 0)
-        pilot = voice(freq, min(dur, 0.4))                                  # the loose embouchure flattens the reed: pilot, then retune
-        f = _spectral_peak(pilot[int(0.1 * sr):], freq, sr)
-        y = voice(freq * float(np.clip(freq / f, 0.97, 1.03)) if f > 0 else freq, dur)
+            return _reed_voice(f, d, sr, vel, extra.get("cone", s["cone"]), s.get("pressure", 1.0), s["embouchure"],
+                               breath if breath is not None else s["breath"], 0.0, 0.03, 0.5, 0.0, 0.0, s["bright"], 0,
+                               reed=s.get("reed", "default"))
+        # A low reed resonance pulls the note flat as it nears it, more at soft blowing: pilots, then retune the bore
+        ask = freq
+        for _ in range(3):
+            pilot = voice(ask, min(dur, 0.4))
+            f = _spectral_peak(pilot[int(0.1 * sr):], freq, sr)
+            if f <= 0 or abs(f / freq - 1.0) < 0.002:
+                break
+            ask = float(np.clip(ask * freq / f, 0.8 * freq, 1.25 * freq))
+        y = voice(ask, dur)
     if any(c.values()):
         y = _warp(y, _ratio(y.size, sr, dur, **c))
     return y
@@ -410,8 +421,11 @@ def bansuri(freq, dur, sr=DEFAULT_SR, vel=1.0, breath=0.12, bend=0.0, bend_at=0.
     return _blown("bansuri", freq, dur, sr, vel, breath, c)
 
 
-@instrument("duduk", "Duduk: Armenian apricot-wood double reed, a wide reed on a nearly cylindrical bore: warm, nasal, with slow slides.",
-            family="wind", span=("A3", "A5"), breath=(0.05, "turbulence on the mouth pressure, 0..0.5"),
+@instrument("duduk", "Duduk: Armenian apricot-wood double reed, a wide soft reed (resonance 480 Hz, Q 3.3) on a nearly "
+            "cylindrical bore: dark, almost only the fundamental when soft, with slow slides. The note always sounds below the "
+            "reed resonance, so there is no upper register: in tune at every dynamic up to A4. A dam (drone) is a second duduk "
+            "layer holding the tonic.",
+            family="wind", span=("E3", "A4"), breath=(0.05, "turbulence on the mouth pressure, 0..0.5"),
             cone=(0.15, "0..1 bore taper (0 = cylinder, odd harmonics)"), **_CONTOUR)
 def duduk(freq, dur, sr=DEFAULT_SR, vel=1.0, breath=0.05, cone=0.15, bend=0.0, bend_at=0.5, bend_time=0.25, scoop=0.0, scoop_time=0.08, vib=0.0,
           vib_hz=5.5, vib_delay=0.3):

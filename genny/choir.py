@@ -88,6 +88,9 @@ from .instruments import instrument
 from .notes import midi_to_freq, parse_pitch_list, parse_sequence
 from .physical.voice import PRAAT_LOCAL, STK_PHONEMES, _autobend, formant_table, lf_waveform
 from .spec import SpecError, layer_type
+from .speech_de import g2p_de
+from .speech_fr import g2p_fr
+from .speech_it import g2p_it
 
 # ==============================================================================================
 # Tables
@@ -109,6 +112,8 @@ VOICES = {
     # treble = soprano row x 1.16: Peterson & Barney 1952 (JASA 24:175) Table II, children/women formant
     # ratio, mean over F1-F3 of /i e ae a u/ = 1.16 (range 1.12-1.23); applied to the sung soprano row
     "treble": dict(tab={"soprano": 1.0}, tscale=1.16, sc=1.28, lo=60, hi=81, brk=None, male=False, sf=3400.0),
+    # light (coloratura) soprano: a slightly shorter tract than the lyric soprano, tessitura up to F6
+    "coloratura": dict(tab={"soprano": 1.0}, tscale=1.04, sc=1.19, lo=64, hi=89, brk=None, male=False, sf=3300.0),
 }
 _ALIAS = {"child": "treble", "boy": "treble", "boys": "treble", "girl": "treble", "contralto": "alto",
           "counter": "countertenor", "mezzo-soprano": "mezzo", "sopranos": "soprano", "altos": "alto",
@@ -170,10 +175,16 @@ VIB_DYN = (0.20, 0.86, 0.37, 0.48, 5.38, 5.21)     # pp and ff levels; vibrato e
 VIB_CYCLE_SD = (0.42, 0.105 / 0.43)                # rate sd Hz, extent sd relative, drawn once per vibrato cycle
 END_BOOST = (0.15, 1.7)                             # end_boost: rate rise at the last cycle, e-folding in cycles
 VIB_ARCH = (0.56, 0.73)                           # vib_arch: extent at the first and last semicycle, share of the plateau
+STYLES["opera"] = dict(STYLES["classical"], vib=75.0, rate=6.0, delay=0.18, ring=1.15, rd=-0.15, breath=0.06, scoop=10.0)
 STYLES["cathedral"] = STYLES["classical"]
 STYLES["chant"] = STYLES["gregorian"]
 STYLES["trailer"] = STYLES["epic"]
 STYLES["overtone"] = STYLES["throat"]
+# voice qualities (genny.world_voices): jit / shim = factors on the singer's jitter and shimmer. elderly: a 5 Hz
+# tremor in place of the vibrato, breathy, rough; hoarse: rough and breathy, pressed, little vibrato
+STYLES["elderly"] = dict(STYLES["classical"], vib=40.0, rate=5.0, delay=0.05, ring=0.25, rd=0.15, breath=0.40,
+                         drift=10.0, jit=4.0, shim=3.0)
+STYLES["hoarse"] = dict(STYLES["classical"], vib=12.0, rate=5.2, ring=0.2, rd=-0.1, breath=0.45, jit=8.0, shim=4.0)
 
 C_SOUND = 350.0             # m/s, warm humid tract air (procedural/choir.py)
 TUBE_F1 = C_SOUND / (4 * 0.175)   # 500 Hz: first resonance of a 17.5 cm neutral tube (Fant 1960)
@@ -211,7 +222,12 @@ _VT = {
     "EY": ({"e": 1.0}, {"e": 0.4, "i": 0.6}), "AY": ({"a": 1.0}, {"i": 0.7, "e": 0.3}),
     "OY": ({"o": 1.0}, {"i": 0.7, "e": 0.3}), "AW": ({"a": 1.0}, {"u": 0.6, "o": 0.4}),
     "OW": ({"o": 1.0}, {"u": 0.7, "o": 0.3}),
+    # French / German vowels (speech_fr, speech_de); nasal vowels sung as their oral blend
+    "YY": ({"i": 0.75, "u": 0.25},), "EU": ({"e": 0.65, "u": 0.35},), "OE": ({"e": 0.5, "a": 0.3, "o": 0.2},),
+    "YH": ({"i": 0.5, "e": 0.25, "u": 0.25},), "AQ": ({"a": 0.8, "e": 0.2},),
+    "AN": ({"a": 0.6, "o": 0.4},), "ON": ({"o": 0.8, "u": 0.2},), "IN": ({"a": 0.5, "e": 0.5},),
 }
+_ROUND_FRONT = ("YY", "EU", "OE", "YH")       # lip rounding lowers F3 (speech.PH)
 # wordless syllables and hums (whole-token match in any language)
 _SPECIAL = {"a": "A", "ah": "A", "aa": "A", "aah": "A", "ahh": "A", "e": "E", "eh": "E", "ee": "I", "eee": "I",
             "i": "I", "o": "O", "oh": "O", "ohh": "O", "oo": "U", "ooh": "U", "u": "U", "uh": "AX"}
@@ -222,7 +238,7 @@ _HUM_B = (90.0, 280.0, 260.0, 320.0, 380.0)
 
 _KIND = {SP.STOP: "stop", SP.FRIC: "fric", SP.ASP: "asp", SP.NAS: "nasal", SP.LIQ: "liquid",
          SP.GLI: "glide", SP.TAP: "tap", SP.TRILL: "trill"}
-_AFFR = {"CH": ("T", "SH"), "JH": ("D", "ZH")}
+_AFFR = {"CH": ("T", "SH"), "JH": ("D", "ZH"), "TS": ("T", "S"), "DZ": ("D", "Z")}
 # stop internals (s): burst length as genny.speech (_durations), short-lag VOT for sung diction
 # (Lisker & Abramson 1964 via procedural/choir.py)
 _VOT = {"P": 0.022, "T": 0.028, "K": 0.034, "B": 0.006, "D": 0.008, "G": 0.012}
@@ -516,6 +532,9 @@ def _g2p_la(word: str) -> list[str]:
     return out
 
 
+_G2P = {"fr": g2p_fr, "de": g2p_de, "it": g2p_it}
+
+
 def _phones(word: str, lang: str) -> list[str]:
     if lang == "la":
         ph = _g2p_la(word)
@@ -526,8 +545,10 @@ def _phones(word: str, lang: str) -> list[str]:
         ph = []
         for wd in (SP._word_en(word, False) if (low in SP.DICT_EN or len(low) > 1) else [{"ph": SP._lts_en(low)}]):
             ph += [p for p, _ in wd.get("ph", [])]
+    elif lang in _G2P:
+        ph = [p for p, _ in _G2P[lang](word)]
     else:
-        raise ValueError(f"lang must be en, es or la, got {lang!r}")
+        raise ValueError(f"lang must be la, en, es, fr, de or it, got {lang!r}")
     out = []
     for p in ph:
         out += list(_AFFR.get(p, (p,)))
@@ -1107,6 +1128,8 @@ def _render_singer(sg: dict, notes: list[dict], P: dict, n: int, sr: int, cons_g
                 fb[:2] *= 1.0 + (0.0 if solo else 1.0) * np.clip(dv, -0.05, 0.05)   # this singer's vowel
                 if v in ("ER", "AXR"):
                     fb[2] *= 0.72                        # r-colouring: F3 lowered (speech.PH ER)
+                elif v in _ROUND_FRONT:
+                    fb[2] *= 0.88
                 tg.append(fb)
         first, last = tg[0], tg[-1]
         hold = last
@@ -1347,7 +1370,7 @@ def _render_singer(sg: dict, notes: list[dict], P: dict, n: int, sr: int, cons_g
     e_mean = float(np.mean(eff)) if np.size(eff) else 0.6
     kj = float(np.exp(np.interp(e_mean, (0.3, 0.6, 0.9), np.log((2.6, 1.0, 0.65)))))
     ks = float(np.exp(np.interp(e_mean, (0.3, 0.6, 0.9), np.log((3.1, 1.0, 0.32)))))
-    jit, shim = sg["jitter"] * kj * PRAAT_LOCAL, sg["shimmer"] * ks * PRAAT_LOCAL
+    jit, shim = sg["jitter"] * kj * PRAAT_LOCAL * st.get("jit", 1.0), sg["shimmer"] * ks * PRAAT_LOCAL * st.get("shim", 1.0)
     rj = np.clip(rng.normal(0, jit, Pn), -3 * jit, 3 * jit)
     rs = np.clip(rng.normal(0, shim, Pn), -0.2, 0.2)
     y, yf = _kernel(up(f0b), amp, (rds - RD_GRID[0]) / 0.1, up(tla), np.full(n, float(P["sub"]) if sg["idx"] % 3 == 1 or solo else 0.0),
@@ -1519,7 +1542,7 @@ def _note(freq, dur, sr, vel, *, vowel="ah", level_db=0.0, **kw) -> np.ndarray:
 
 
 _VIB_HELP = "vibrato extent, +- cents peak (-1 = the style's own: classical solo 60, choir 30; 0 = straight tone)"
-_STYLE_HELP = "classical|cathedral|gregorian|gospel|pop|children|epic|throat|bulgarian|belt|cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)|roar (each note starts 11 semitones under its pitch and rises in about 0.1 s)"
+_STYLE_HELP = "classical|opera (vibrato +-75 cents at 6 Hz, strong singer's formant)|cathedral|gregorian|gospel|pop|children|epic|throat|bulgarian|belt|cossack (a loose men's chorus: singers up to 60 cents apart, vowels 6 % apart)|roar (each note starts 11 semitones under its pitch and rises in about 0.1 s)|elderly (5 Hz tremor, breathy, rough)|hoarse (rough, breathy)"
 
 
 def _v(x):
@@ -1528,14 +1551,14 @@ def _v(x):
 
 @instrument("voice", "Solo singer: LF glottal source through a five-formant vocal tract; sings a vowel or a syllable.",
             family="voice", span=("C2", "C6"),
-            voice=("auto", "auto (by pitch)|bass|baritone|tenor|countertenor|alto|mezzo|soprano|treble"),
+            voice=("auto", "auto (by pitch)|bass|baritone|tenor|countertenor|alto|mezzo|soprano|coloratura|treble"),
             vowel=("ah", "vowel or syllable: ah eh ee oh oo, mm (hum), or a syllable such as la, ta, sanc; /T AA/ = raw phonemes"),
             vibrato=(-1.0, _VIB_HELP), vib_rate=(-1.0, "vibrato rate Hz, 4.5..7 (-1 = style)"),
             breath=(-1.0, "breathiness 0 (clean) .. 1 (airy); -1 = style"),
             effort=(1.0, "vocal effort x velocity: 0.5 soft/dark .. 1.4 pressed/bright (changes the source spectrum)"),
             ring=(-1.0, "singer's formant 0 (untrained) .. 1 (operatic) .. 1.5; -1 = style"),
             mode=("sing", "sing|whisper|shout|falsetto"), style=("classical", _STYLE_HELP),
-            lang=("la", "how a syllable is read: la (Latin vowels)|en|es"),
+            lang=("la", "how a syllable is read: la (Latin vowels)|en|es|fr|de|it"),
             bright=(1.0, "0.5 dark .. 2 bright (shelf above 3 kHz)"),
             ra_bw=(False, "true = F1 and F2 bandwidths widen with the glottal return phase Ra (breathy voices have wider formants)"),
             mech_rd=(False, "true = Rd held to the laryngeal mechanism: chest voice (M1) below 1.0, falsetto (M2) 1.0 to 2.3"),
@@ -1554,7 +1577,7 @@ def voice(freq, dur, sr=DEFAULT_SR, vel=1.0, voice="auto", vowel="ah", vibrato=-
             vowel=("ah", "vowel or syllable: ah eh ee oh oo, mm (hum), la, ta, ..."),
             spread=(1.0, "how different the singers are: scales pitch scatter and timing spread (0 = tight, 2 = loose)"),
             vibrato=(-1.0, _VIB_HELP), breath=(-1.0, "breathiness 0..1; -1 = style"),
-            style=("classical", _STYLE_HELP), lang=("la", "la|en|es"),
+            style=("classical", _STYLE_HELP), lang=("la", "la|en|es|fr|de|it"),
             bright=(1.0, "0.5 dark .. 2 bright"), seed=(0, "which choir / take"))
 def vocal_choir(freq, dur, sr=DEFAULT_SR, vel=1.0, section="auto", singers=8, vowel="ah", spread=1.0, vibrato=-1.0,
                 breath=-1.0, style="classical", lang="la", bright=1.0, seed=0):

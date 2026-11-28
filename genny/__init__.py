@@ -1,5 +1,5 @@
 """genny - procedural and physically informed sound synthesis."""
-__version__ = "1.3.1"
+__version__ = "1.4.0"
 
 # High-level physical API (existing module-level APIs remain backward compatible).
 from .physics import (Material, MATERIALS, ModalBody, ParticleMaterial, BubblePopulation,
@@ -46,7 +46,12 @@ from . import spec as _spec  # noqa: F401
 for _name in ("retro", "chiptune", "chiptune2", "contact", "friction", "fdstring", "plates", "tubes", "spectral", "dsp",
               "reverbs", "matter", "creatures", "choir", "foley", "arms", "geo", "compose", "klang", "cyber", "ordnance", "melee", "energy_arms", "engines", "road",
               "heavy_vehicles", "rail", "aero", "marine", "viscous", "fauna", "human", "household", "machines", "nature",
-              "designed", "sports", "instruments_extra", "scenes"):
+              "designed", "sports", "instruments_extra", "scenes",
+              "more_instruments", "more_drums", "more_foley", "more_nature",
+              "drum_machines", "world_percussion", "world_strings", "world_winds", "everyday", "midi_in",
+              "world_winds2", "world_strings2", "world_percussion2", "electro", "vocal_styles", "wildlife",
+              "daily_life", "multichannel",
+              "early_folk", "odd_percussion", "world_voices", "industry_misc", "wild_misc", "mix_tools"):
     try:
         _importlib.import_module(f"{__name__}.{_name}")
     except ModuleNotFoundError as _e:

@@ -1065,6 +1065,19 @@ def vbap_gains(azimuth: float, speakers=(-30.0, 30.0)) -> np.ndarray:
     return g / max(float(np.linalg.norm(g)), 1e-12)
 
 
+def _unit(azimuth: float, elevation: float) -> np.ndarray:
+    a, e = math.radians(azimuth), math.radians(elevation)
+    return np.array([math.cos(e) * math.cos(a), math.cos(e) * math.sin(a), math.sin(e)])
+
+
+def vbap3_gains(azimuth: float, elevation: float, triplet) -> np.ndarray:
+    """3-D vector-base amplitude panning in one loudspeaker triplet ((azimuth, elevation) of each, degrees): g = p^T L^-1,
+    normalised to unit power. A negative gain means the direction lies outside the triplet."""
+    p = _unit(azimuth, elevation)
+    g = p @ np.linalg.inv(np.array([_unit(a, e) for a, e in triplet]))
+    return g / max(float(np.linalg.norm(g)), 1e-12)
+
+
 def transaural_gain(theta: float, D: float = 2.0, delta: float = 0.18, c: float = None) -> dict:
     """Cross-talk path of a loudspeaker pair at +-theta degrees, distance D: relative gain D / (delta sin th + D),
     extra delay about 1.5 delta sin th / c."""

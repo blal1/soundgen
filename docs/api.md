@@ -246,10 +246,6 @@ Plucked string with the clipper inside its loop: delay, one-pole loss, cubic sof
 
 
 
-### `banjo(freq, dur, sr=44100, vel=1.0, glide=0.0)`
-
-
-
 ### `mandolin(freq, dur, sr=44100, vel=1.0, tremolo=0.0, glide=0.0)`
 
 
@@ -451,6 +447,31 @@ displacement and not differentiated: what is added is the curvature of phi, with
 tilt (deviation). ``horizontal``: the string also swings across the pole, in quadrature (an elliptical orbit),
 `horizontal` x the vertical swing; across, the field is a bell, phi_h = exp(-(x_h / PICKUP_HORIZ_R_MM)^2), which
 a symmetric swing rectifies (even harmonics only).
+
+### `banjo_tuning(name='open_g')`
+
+Strings 1-5 of a banjo tuning (the 5th is the short drone string): freq, diameter_mm, length_m, tension_kg.
+
+### `banjo_string(freq, tuning='open_g')`
+
+(string 1..5, speaking length m, wire radius m) of a note: the 5th string when the note is its open pitch, else the
+highest of strings 1-4 tuned at or below the note, stopped at L f_open / f (the lowest string, slackened, below it).
+A string whose listed tension is under a solid steel wire's of its gauge is wound: it plays as the solid wire of
+its mass, radius sqrt(T / (rho pi (2 L f)^2)).
+
+### `banjo_head_modes(head_tension=1.0)`
+
+(0,1), (1,1), (2,1) frequencies Hz of the head as an ideal membrane, f = j c / (pi d), c = sqrt(T / sigma); the
+tension x `head_tension`, so the modes move as its square root.
+
+### `banjo_formant(head_tension=1.0)`
+
+(centre Hz, Q) of the bridge-on-head formant: the geometric centre of BANJO_FORMANT and the band's Q; the head's
+share of the bridge stiffness scales with its tension, so the centre moves as sqrt(share h + 1 - share).
+
+### `banjo(freq, dur, sr=44100, vel=1.0, glide=0.0, tuning='open_g', head_tension=1.0)`
+
+
 
 ### `strings(freq, dur, sr=44100, vel=1.0, attack=0.12, release=0.3, players=6, scatter=0.0, vibrato=0.12, level='matched', sordino=0)`
 
@@ -2559,6 +2580,18 @@ genny command line interface.
 
 
 
+### `cmd_manual(args)`
+
+
+
+### `cmd_styles(args)`
+
+
+
+### `cmd_catalog(args)`
+
+Compact, always-current overview of everything genny can render (names only; `list` has the details).
+
 ### `cmd_presets(args)`
 
 
@@ -2619,14 +2652,21 @@ Sources (findings files in out/research):
 `TempoMap`-style drift, the sine velocity contour and the motif operators follow
 procedural/music.py by Chris Nash (Klang Open License 1.0, see THIRD_PARTY_NOTICES.md).
 
-### `scale_offsets(scale='major', tuning: 'str' = 'equal') -> 'list[float]'`
+### `tuning_cents(tuning: 'str', key=0) -> 'list[float] | None'`
+
+Cents of the 12 chromatic degrees above the tonic `key` (pitch class) in a temperament, EDO or "shruti"
+tuning; None for a name this function does not handle. "meantone:D" = the temperament tuned on D instead of C.
+
+### `scale_offsets(scale='major', tuning: 'str' = 'equal', key=0) -> 'list[float]'`
 
 Scale -> ascending offsets from the tonic in (possibly fractional) semitones, first = 0.
 
 `scale`: a name (`genny list scales`, or ptolemy / seven_eleven ("7-11") / slendro_equal);
 a list starting with 0 = semitones; a list starting with 1 (or of "a/b" strings) = frequency
 ratios; {"ratios": [...]}, {"cents": [...]} or {"semitones": [...]}.
-`tuning="just"` retunes the 12-TET degrees to 5-limit ratios (JUST12).
+`tuning="just"` retunes the 12-TET degrees to 5-limit ratios (JUST12); `tuning="pelog_gamelan"` (or pelog_9edo,
+pelog_solo, slendro_gamelan, slendro_5edo, slendro_solo) puts the pelog / slendro degrees of the scale on measured-style
+cents. CENTS_SCALES names (maqam_rast / bayati / saba / sikah / hijaz / nahawand, rast_aeu, pelog_*, slendro_*) are scales.
 
 ### `quantize(pitch: 'float', key='C', scale='major') -> 'float'`
 
@@ -2778,6 +2818,13 @@ Stretch the rhythm (factor 0.5 = diminution).
 ### `style_bpm(style: 'str', seed: 'int' = 0) -> 'int'`
 
 The tempo an `arrangement` uses when no `bpm` is set: a seeded pick in the style's range.
+
+### `meter_info(meter, groups=None) -> 'NS'`
+
+meter: beats per bar (4, 3, 3.5), a time signature "7/8" (x/8 groups: 2s with a 3 last, 3s when x divides by 3;
+x/4: one group of x, 5/4 = 3+2) or a METERS name; `groups` ("2+2+3", in pulses) overrides the grouping.
+Returns NS(beats, pulse, accents {beat: weight} or None, kit or None). Group starts are accented: bar start 1,
+the others 0.8 (or the tala weights).
 
 ### `harmony(layer: 'dict', bpm=None) -> 'list[dict]'`
 
@@ -4663,6 +4710,143 @@ zero-crossing rate (crossings per second), windows of 23.2 ms every 2.9 ms. Retu
 
 
 
+## `genny.daily_life`
+
+Daily life, the city, the weather and the ways of getting about: footwear and mobility aids, small sports, kitchen
+machines, street machines, chiming clocks, weather on surfaces, water places, whole biomes and the vehicles the other
+modules leave out. Each entry is a compact model built on the catalogue's kernels (contact, matter, foley, engines...).
+
+Sources of every value: research/SOURCES.md, section daily_life. See tests/test_daily_life.py for what is measured.
+
+### `flip_flop_times(steps: 'int', pace: 'float' = 105.0, t0: 'float' = 0.1)`
+
+(heel strikes, sole slaps): the slap comes when the heel rises, FLIP_HEEL_OFF of the gait cycle after the strike.
+
+### `skate_joint_times(speed: 'float', dur: 'float', t0: 'float' = 0.3)`
+
+Front and rear wheels over each slab joint: pairs SKATE_WHEELBASE / speed apart, one pair every SLAB / speed.
+
+### `caster_period(speed: 'float') -> 'float'`
+
+s per turn of the caster: 2 pi r / v.
+
+### `footwear(sr=44100, kind='slippers', steps=6, speed=0.0, ground='wood', seed=0)`
+
+
+
+### `table_bounce_times(height: 'float' = 0.3, seed: 'int' = 0)`
+
+Dropped ball: first impact at speed sqrt(2 g h), then intervals 2 e v / g shrinking by e each bounce.
+
+### `shuttle_speed(t, v0: 'float' = 70.0) -> 'np.ndarray'`
+
+Quadratic drag alone: v = v0 / (1 + v0 g t / vt^2).
+
+### `cantilever_modes(length: 'float', thickness: 'float', fmin: 'float' = 800.0, fmax: 'float' = 14000.0) -> 'np.ndarray'`
+
+Bending modes of a blade held at the guard: f = beta^2 / (2 pi L^2) sqrt(E / rho) h / sqrt(12).
+
+### `half_sine(T: 'float') -> 'np.ndarray'`
+
+
+
+### `trampoline_period(height: 'float') -> 'float'`
+
+Flight 2 sqrt(2 h / g) plus half an oscillation on the bed, pi sqrt(m / k).
+
+### `sport_hit(sr=44100, kind='ping_pong', height=0.3, count=3, speed=0.0, seed=0)`
+
+
+
+### `spin_rpm(t, dur: 'float') -> 'np.ndarray'`
+
+Drum speed: a smooth ramp to SPIN_RPM over the first 75 % of the cycle.
+
+### `kitchen(sr=44100, kind='spin', mains=50.0, dur=0.0, seed=0)`
+
+
+
+### `rope_hum_hz(speed: 'float', diameter: 'float') -> 'float'`
+
+Strands passing a sheave: strands x v / lay.
+
+### `turnstile_clicks(t0: 'float' = 0.8, dur: 'float' = 0.8)`
+
+Clicks at equal angles, the arm pushed with a sine speed profile: angle(t) = (1 - cos(pi u)) / 2.
+
+### `city_machine(sr=44100, kind='parking_meter', dur=0.0, seed=0)`
+
+
+
+### `westminster_plan(quarter: 'int', hour: 'int' = 0, beat: 'float' = 0.6, t0: 'float' = 0.1)`
+
+(time, note) of the quarter chimes, then the hour strokes on the hour bell when quarter is 4.
+
+### `chime_clock(sr=44100, kind='westminster', hour=3, quarter=4, bells='tubular_bell', beat=0.0, seed=0)`
+
+
+
+### `downpipe_modes(length: 'float' = 3.0, diameter: 'float' = 0.08, count: 'int' = 40) -> 'np.ndarray'`
+
+Open-open pipe: n c / (2 (L + 0.8 d)).
+
+### `snow_flux(wind: 'float') -> 'float'`
+
+Relative grain flux, wind^3 (10 m/s = 1).
+
+### `weather(sr=44100, kind='sleet', intensity=0.5, wind=15.0, ice=0.5, dur=6.0, seed=0)`
+
+
+
+### `well_times(depth: 'float')`
+
+(splash heard, echo spacing) after the bucket is let go: free fall sqrt(2 h / g), the sound back up h / c, echoes 2 h / c.
+
+### `flutter(x, delay: 'float', gain: 'float' = 0.45, count: 'int' = 6) -> 'np.ndarray'`
+
+Echoes every ``delay`` s, each ``gain`` down and duller.
+
+### `through_ice(x, thickness: 'float') -> 'np.ndarray'`
+
+Mass law of the ice sheet into the air: transmission falls 6 dB per octave and as 1 / thickness.
+
+### `water_place(sr=44100, kind='spring', depth=15.0, width=8.0, swell=8.0, ice=0.1, dur=10.0, seed=0)`
+
+
+
+### `biome(sr=44100, kind='savanna', dur=20.0, density=1.0, loop=0, seed=0)`
+
+
+
+### `stroke_times(kind: 'str', dur: 'float', t0: 'float' = 0.2)`
+
+
+
+### `cobble_times(speed: 'float', dur: 'float', rng)`
+
+One wheel over cobbles: a joint every COBBLE m, jittered by a quarter of the gap.
+
+### `maglev_hum_hz(speed: 'float') -> 'float'`
+
+Travelling field of the long stator: f = v / (2 tau).
+
+### `reentry_profile(v0: 'float' = 7800.0, beta: 'float' = 290.0, gamma_deg: 'float' = 1.5, h0: 'float' = 120000.0, dt: 'float' = 0.5)`
+
+Ballistic entry, constant flight-path angle: dv/dt = -rho v^2 / (2 beta) (gravity left out), dh/dt = -v sin(gamma).
+Returns t, h, v, q = rho v^2 / 2 down to 15 km or Mach 1.
+
+### `peak_q_altitude(beta: 'float' = 290.0, gamma_deg: 'float' = 1.5) -> 'float'`
+
+Closed form of the same entry: q peaks where rho = beta sin(gamma) / H.
+
+### `lrv_whine_hz(speed: 'float') -> 'float'`
+
+Hub motor: wheel turns v / (pi D) times the harmonic drive ratio.
+
+### `transport(sr=44100, kind='hovercraft', speed=0.0, dur=8.0, seed=0)`
+
+
+
 ## `genny.designed`
 
 Designed sounds, signals, toys: cartoon, magic, creatures, radio, modem, morse, alarms, CRT, toys and the books' oddities.
@@ -4855,6 +5039,48 @@ gusts, a Poisson stream whose rate swells and falls slowly.
 ### `creature(sr=44100, kind='dragon', dur=2.5, seed=0)`
 
 `monster` tract and layers.
+
+## `genny.docs`
+
+The manual printed by `genny manual`, and the style cookbook printed by `genny styles`.
+
+`data/MANUAL.md` is generated from the repo's AGENTS.md by `build_manual` (run `python examples/sync_manual.py`
+after editing AGENTS.md; a test fails while they differ). It drops the repo setup and the hand-written catalog
+overview: the catalog comes from the tool itself (`genny catalog`, `genny list`), so it is never out of date.
+
+### `build_manual(agents_md: 'str') -> 'str'`
+
+
+
+### `manual(topic: 'str | None' = None) -> 'str'`
+
+
+
+### `styles() -> 'dict'`
+
+
+
+## `genny.drum_machines`
+
+Drum-machine voices (909 snare, toms, rim, clap and sampled cymbals; sampled-era linn / 707 / 727 kits; analog cr78 / 606) and named drum kits.
+
+### `tr909_snare(sr=44100, vel=1.0, **kw)`
+
+
+
+### `tr909_rim(sr=44100, vel=1.0, **kw)`
+
+
+
+### `tr909_clap(sr=44100, vel=1.0, **kw)`
+
+
+
+### `kit_drum(kit, role, params=None)`
+
+Resolve `role` (kick, snare, hat, tom_lo...) of a named kit (`909`, `linn`, `cr78`, `707`, `606`, `rock`, `acoustic_jazz`,
+`brush_jazz`, or your own `drum_kit` preset) into (drum name, params). A role the kit leaves empty, or a name that is not
+a role, is returned unchanged. A kit entry is `name` or `name:param=value,...`; `params` win over the entry's.
 
 ## `genny.drums`
 
@@ -5770,6 +5996,222 @@ least-squares fit of the partials to n w (n the nearest harmonic number); a part
 below ``coupling * (a / a_max) * f / (n + 1)``: the stronger the mode and the lower its order, the wider the capture range.
 Returns (locked frequencies, boolean mask of the locked partials, w).
 
+## `genny.early_folk`
+
+Early and folk instruments: Renaissance and baroque winds (crumhorn, shawm, sackbut, cornett, serpent, ophicleide),
+Tibetan horns (dungchen, dungkar), Nordic and Welsh bowed strings with sympathetic or drone strings (nyckelharpa,
+hardingfele, crwth), extended basses (fretless and 5 / 6-string electric, slapped upright), mouth and braced bows and
+the monochord, jaw harps by kind (morsing, khomus, kubing), and electric keyboards (Pianet, CP-70-style electric grand,
+Rhodes piano bass). Built on the library's reed, lip-reed, bowed-modal, plucked-string, finite-difference and piano kernels.
+
+### `period_pitch(y, sr, f)`
+
+Pitch (Hz) of y from the autocorrelation peak next to the period of f (what the ear follows over stretched partials).
+
+### `crumhorn(freq, dur, sr=44100, vel=1.0, breath=0.02)`
+
+
+
+### `shawm(freq, dur, sr=44100, vel=1.0, bell=1.0, breath=0.03)`
+
+
+
+### `sackbut(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `cornett(freq, dur, sr=44100, vel=1.0, vibrato=0.5)`
+
+
+
+### `serpent(freq, dur, sr=44100, vel=1.0, uneven=1.0)`
+
+
+
+### `ophicleide_keyed(freq)`
+
+True if `freq` is not a natural harmonic of the closed tube (within 40 cents): it needs an open key and radiates there.
+
+### `ophicleide(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `dungchen_harmonic(freq, length=3.0)`
+
+Natural tone n (1 = the pedal the monks mostly hold) of a horn `length` m long nearest `freq`, and its frequency.
+
+### `dungchen(freq, dur, sr=44100, vel=1.0, snap=0, length=3.0, growl=0.3)`
+
+
+
+### `dungkar(freq, dur, sr=44100, vel=1.0, pair=6.0)`
+
+
+
+### `drone_string(freq, spec)`
+
+Open string bowed with a stopped note across a flat bridge: the one under the string that plays it (or the next above
+on the lowest string).
+
+### `slide_semitones(n, sr, slide, slide_time, fretted)`
+
+Pitch offset (semitones) of a slide into the note from `slide` below over `slide_time` s: a smooth glide on a fretless
+neck, stepped fret by fret on a fretted one.
+
+### `electric_bass(freq, dur, sr=44100, vel=1.0, kind='fretted', strings=4, tone=1700, mwah=0.5, slide=0.0, slide_time=0.08, vib=0.0, pickup_pos=0.0)`
+
+
+
+### `slap_times(dur, slaps)`
+
+Times (s) of the clicks of a slapped note: the string snap at 0, then `slaps` hand slaps evenly through the note.
+
+### `upright_slap(freq, dur, sr=44100, vel=1.0, slaps=2, click=1.0)`
+
+
+
+### `musical_bow(freq, dur, sr=44100, vel=1.0, kind='mouth', harmonics='3 4 5 6 5 4', brace=2.0, gourd=0.8)`
+
+
+
+### `monochord_other(freq, bridge)`
+
+Frequency of the string's other segment when the movable bridge leaves `bridge` of the length to the plucked side.
+
+### `monochord(freq, dur, sr=44100, vel=1.0, bridge=0.6666666666666666, sympathetic=0.5)`
+
+
+
+### `lamella_flow(x, gap)`
+
+Air let through the frame slot: the lamella opens it only while it swings out further than the clearance.
+
+### `pluck_times(dur, rate)`
+
+
+
+### `mouth_harp(freq, dur, sr=44100, vel=1.0, kind='morsing', rate=-1.0, harmonics='4 6 8 6')`
+
+
+
+### `pianet(freq, dur, sr=44100, vel=1.0, pickup='N', decay=1.0)`
+
+
+
+### `electric_grand(freq, dur, sr=44100, vel=1.0, bright=1.3, chorus=0.0)`
+
+
+
+### `rhodes_bass_bell()`
+
+`bell` of the bass: the soft-tip level moved to the bass strike line, by the second tine mode's shape at the strike
+point (relative to the first) against its value at the 73-key's strike point.
+
+### `rhodes_bass(freq, dur, sr=44100, vel=1.0, drive=0.3, decay=1.0)`
+
+
+
+## `genny.electro`
+
+Electrophones: classic analog synthesizers, combo and theatre organs, toy and pocket instruments, an LPC talking
+toy, guitar pedals and amplifiers, and the bass sounds of trap, dubstep and neurofunk.
+
+Built on the shared filters (ladders, state variable, Korg 35), the band-limited oscillators, the amp tone stack of
+`acoustic` and the speech synthesizer; the per-model settings of `vintage_synth` live in presets/vintage_synth.toml.
+
+### `glide_track(targets, sr, glide, shape='rc', down=1.0)`
+
+Pitch track (log2 Hz per sample) that glides towards the piecewise-constant `targets` (log2 Hz per sample),
+starting on targets[0]; `down` multiplies the glide time of falling moves.
+
+### `bbd_chorus(x, sr, mode='I')`
+
+Juno-style BBD chorus folded to mono: two delay taps swept by one triangle LFO in antiphase (the left and right
+BBDs), averaged with the dry signal; the wet path is low-passed like the BBD's clock filter.
+
+### `vintage_synth(freq, dur, sr=44100, vel=1.0, model='minimoog', cutoff=0.0, res=-1.0, chorus='', swell=-1.0, glide=-1.0, glide_shape='', glide_from=0.0)`
+
+
+
+### `render_vintage_line(layer, sr, q)`
+
+
+
+### `combo_organ(freq, dur, sr=44100, vel=1.0, kind='farfisa', stops='', vibrato=1.0)`
+
+
+
+### `omnichord(freq, dur, sr=44100, vel=1.0, chord='maj', strum=0, spacing=0.035, sustain=0.6)`
+
+
+
+### `stylophone(freq, dur, sr=44100, vel=1.0, vibrato=0.0)`
+
+
+
+### `casio_vl1(freq, dur, sr=44100, vel=1.0, preset='piano')`
+
+
+
+### `vl1_rhythm(sr=44100, pattern='rock', bpm=120.0, bars=2)`
+
+
+
+### `lpc_toy(x, pitch_scale=1.0, seed=0)`
+
+LPC-10 speech coder of a talking toy on a signal already at 8 kHz: 25 ms frames, ten reflection coefficients
+quantised (5, 5, 4 x 5, 3 x 3 bits on the arcsine scale), energy in 2 dB steps, voiced frames excited by a chirp
+per pitch period, unvoiced ones by random +-1, 1/A(z) lattice, 8-bit output.
+
+### `lpc_speech(sr=44100, text='spell', pitch=110.0, rate=0.9, lang='en', seed=0)`
+
+
+
+### `fuzz_face(x, sr=44100, fuzz=0.8, bias=0.3, level=0.5)`
+
+
+
+### `tube_screamer_linear(drive, sr)`
+
+(gain at 100 Hz, 1 kHz, 3 kHz) of the small-signal Tube Screamer path, tone at 0.5 (for checks).
+
+### `tube_screamer(x, sr=44100, drive=0.5, tone=0.5, level=0.5)`
+
+
+
+### `muff_tone(x, sr, tone=0.5)`
+
+Big Muff tone stack: a passive low-pass and high-pass blended by the pot, the scoop between them.
+
+### `big_muff(x, sr=44100, sustain=0.6, tone=0.5, volume=0.5)`
+
+
+
+### `cabinet(x, sr, model='marshall')`
+
+Guitar speaker cabinet as filters: the low resonance, the cone's presence peaks, the steep top roll-off.
+
+### `guitar_amp(x, sr=44100, model='marshall', gain=0.5, treble=0.5, middle=0.5, bass=0.5, cab=1, level=0.5)`
+
+
+
+### `render_slide808(layer, sr, q)`
+
+
+
+### `slide808(steps, sr, q=1.0, glide=0.08, decay=1.5, drive=0.3, punch=0.5, vel=1.0)`
+
+Consecutive notes form one phrase with no retrigger: the pitch follows a one-pole glide in log frequency
+(time constant glide / 3), the amplitude one decay from the phrase's first note.
+
+### `growl_bass(freq, dur, sr=44100, vel=1.0, rate=3.0, index=3.0, fb=0.6, drive=2.0)`
+
+
+
+### `neuro_bass(freq, dur, sr=44100, vel=1.0, rate=0.5, comb=0.6, detune=0.15)`
+
+
+
 ## `genny.energy_arms`
 
 Electric weapons and science fiction: stun guns, arcs, blaster, phaser, beam, laser breakdown, plasma, railgun, coilgun.
@@ -6090,6 +6532,59 @@ Frequency ratio of a sung or played vibrato (1 = no deviation): parabolic half-c
 with its own rate (+-``rate_var``) and each half with its own depth (+-``depth_var``), silent for ``delay`` s then
 fading in over ``onset`` s. Multiply a frequency by it, or play a sound at that rate.
 
+## `genny.everyday`
+
+Everyday and animal gaps: European game birds, wild mammals, dogs and cats by context, stomach noises, stadium crowds,
+phone vibration and chimes, console / PC gaming sounds. Reuses the creatures kernels (syrinx, mammal tract, crowd-free helpers).
+
+### `bird_species_plan(species, seed=0, repeats=1, tempo=1.0)`
+
+Syllable list (onset t, dur, contour f) of a game-bird preset.
+
+### `bird_species(sr=44100, species='song_thrush', repeats=1, tempo=1.0, pitch=1.0, two_voice=0.0, seed=0)`
+
+
+
+### `formant_bank(x, df, n_formants=8, bw=0.35)`
+
+Parallel resonators of a tube closed at the glottis and open at the lips: F_k = (2k - 1) df / 2, spacing df, vtl = c / (2 df).
+
+### `wild_mammal(sr=44100, kind='goat', dur=0.0, delta_f=275.0, rate=15.0, part='both', seed=0)`
+
+
+
+### `dog(sr=44100, kind='bark', context='aggressive', size='medium', count=0, dur=2.0, rate=0.0, seed=0)`
+
+
+
+### `cat_voice(sr=44100, kind='spit', dur=2.5, seed=0)`
+
+
+
+### `stomach(sr=44100, dur=4.0, intensity=0.6, whistle=0.0, seed=0)`
+
+
+
+### `stadium(sr=44100, kind='chant', bpm=116.0, bars=4, dur=8.0, laps=1, density=10, seed=0)`
+
+
+
+### `phone_vibration(sr=44100, kind='lra', freq=230.0, pulses=2, on=0.3, off=0.15, table=0.5, seed=0)`
+
+
+
+### `phone_chime(sr=44100, kind='ding', pitch=988.0, seed=0)`
+
+
+
+### `touch_tap(sr=44100, pitch=1800.0, thump=0.4, seed=0)`
+
+
+
+### `gaming(sr=44100, kind='button', heavy=35.0, light=90.0, rpm=8000.0, steps=24, step_ms=3.0, read=0.6, dur=1.2, seed=0)`
+
+
+
 ## `genny.export`
 
 Export helpers: scripts that carry rendered files into a game audio tool.
@@ -6103,6 +6598,16 @@ Run it from Studio's Scripts menu, or send it with `fmod_send`.
 ### `fmod_send(script: 'str', host: 'str' = '127.0.0.1', port: 'int' = 3663, timeout: 'float' = 5.0) -> 'str'`
 
 Send a script to a running FMOD Studio over its scripting TCP port and return what it answers.
+
+### `write_audio(path, y, sr: 'int', bits: 'int' = 16, **wav_kw) -> 'Path'`
+
+Write `y` to `path`, the format chosen by the extension: .wav (the dependency-free writer, `core.write_wav`,
+`wav_kw` passed on) or .flac / .ogg / .opus / .mp3 through python-soundfile (`pip install soundfile`, extra `audio`;
+ogg/opus/mp3 also need a libsndfile that supports them: `soundfile.available_formats()`).
+
+### `render_to_file(spec: 'dict', out=None, out_dir=None, sr=None) -> 'Path'`
+
+`spec.render_to_file` that also writes .flac / .ogg / .opus / .mp3 (see `write_audio`).
 
 ## `genny.family_v`
 
@@ -6157,7 +6662,7 @@ Mono source -> (n + N, 2) binaural, the source moving along az / el / dist (scal
 duration). Blocks of 2 `block` samples with periodic Hann windows (they sum to 1 at a hop of `block`) are each convolved with the
 HRIR of the direction at their centre; gain 1 / dist (1 m = unity); `doppler` reads the source through the travel time dist / c.
 
-### `binaural_move(x, sr=44100, az0=-60.0, az1=60.0, el=0.0, dist0=2.0, dist1=2.0, head=0.0875, hrtf='', doppler=0)`
+### `binaural_move(x, sr=44100, az0=-60.0, az1=60.0, el=0.0, dist0=2.0, dist1=2.0, head=0.0875, hrtf='kemar', doppler=0)`
 
 
 
@@ -6169,33 +6674,36 @@ right; x right, z up) and by the per-band wall reflection sqrt(1 - alpha); fract
 gain 1. After `tmax`: an uncorrelated exponential noise tail per ear at the Sabine decay time (`rt` overrides), level matched to the
 last 20 ms of the image-source part. `surfaces`: one material or six (x0, x1, y0, y1, floor, ceiling) of `reverbs.ABSORPTION`.
 
-### `binaural_room(x, sr=44100, lx=6.0, ly=8.0, lz=3.0, src_x=3.5, src_y=5.0, src_z=1.5, lis_x=2.5, lis_y=2.0, lis_z=1.6, material='plaster', order=4, yaw=0.0, head=0.0875, hrtf='', mix=1.0)`
+### `binaural_room(x, sr=44100, lx=6.0, ly=8.0, lz=3.0, src_x=3.5, src_y=5.0, src_z=1.5, lis_x=2.5, lis_y=2.0, lis_z=1.6, material='plaster', order=4, yaw=0.0, head=0.0875, hrtf='kemar', mix=1.0)`
 
 
+
+### `musette_beat(f, at_a4)`
+
+Hz a celeste reed beats against the in-tune reed at pitch f, scaled to `at_a4` Hz at A4 (440 Hz).
 
 ### `free_reed_voice(freq, dur, sr=44100, preset='harmonica', vel=1.0, attack=0.03, **over)`
 
-One self-oscillating free reed at `freq` (the reed's natural frequency is freq / (1 + FREE_REED_SHIFT): a reed blown open
-sounds slightly above it). Output is the radiated sound, d(flow)/dt, peak normalised. A reed loaded by a pipe sounds off its
-own frequency: a short pilot measures it and the reed is retuned.
+One self-oscillating free reed tuned to `freq` at the reference blowing pressure. Output is the radiated sound,
+d(flow)/dt, peak normalised. See `_free_reed_raw` for the pitch law.
 
-### `harmonica_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=None)`
-
-
-
-### `accordion_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=None)`
+### `harmonica_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=4.1, musette_low=3.7)`
 
 
 
-### `melodica_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=None)`
+### `accordion_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=4.1, musette_low=3.7)`
 
 
 
-### `sho_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=None)`
+### `melodica_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=4.1, musette_low=3.7)`
 
 
 
-### `khaen_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=None)`
+### `sho_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=4.1, musette_low=3.7)`
+
+
+
+### `khaen_reed(freq, dur, sr=44100, vel=1.0, second=0.0, musette=4.1, musette_low=3.7)`
 
 
 
@@ -6436,13 +6944,14 @@ inharmonicity, `strings.matched_tuning_cents`) or railsback (aural tuning curve,
 
 ### `sitar_fd(freq, dur, sr=44100, vel=1.0, buzz=0.45, B=0.0001)`
 
-Sitar: a dispersive string whose first points rest on the flat bridge, a one-sided obstacle that the string
-strikes and leaves every period (so the vibrating length changes and a pluck at a node no longer silences that
-partial). The stiff string of this module, the bridge a row of rigid one-sided stops over the first 1 % of the
-string, curved as depth (x / l)^2 (jawari), depth = 2e-3 (1 - buzz) string lengths; buzz 0 = no bridge; plucked
-at one fifth. Bridge length, curvature, contact stiffness and the 5 mm pluck are chosen. Measured at D3, buzz .45: 30 % of the
-energy above 8 f0 late in the note (free string 43 %); a 4 % bridge at 2e-4 pinned the string and left .5 %, and a
-coarser grid (oversample 1) has no point inside 1 %. Higher buzz presses harder and takes this share down again.
+Sitar: a dispersive string plucked (triangle) at one fifth over the curved flat bridge, which it strikes and leaves every
+period while it swings wide (so the vibrating length changes, energy is thrown to the upper partials and a pluck at a
+node no longer silences that partial). The bridge is an energy-conserving one-sided obstacle under the string at
+SITAR_BRIDGE[0] of its length, below it by the bridge's curvature there: SITAR_BRIDGE[1] (1 - buzz) of the string's
+downswing at full velocity (buzz 1 = grazing, 0 = no bridge). A loud pluck clears that gap longer, so the buzz, and with
+it the formant, falls as the note decays. Output: string velocity at two points. Measured at D3, buzz .45, vel .9: 11 % of the
+energy above 8 f0 late in the note (free string 1 %), centroid 0.8 kHz falling to 0.3 kHz by 1 s. A row of lossy
+stops over the first 1 % (the older bridge) took energy out at each contact and left less above 8 f0 than the free string.
 
 ### `string_bridge_plate(freq, dur, sr=44100, vel=1.0, config='body')`
 
@@ -8889,6 +9398,124 @@ Materials ranked by how well the modes' f/d (Hz over 1/s amplitude decay) fit ea
 distribution: ln(f/d) Gaussian around ln(fd) with sd ln(1 + scatter) (genny.contact.MATERIALS).
 Returns [(name, mean log-likelihood), ...], best first.
 
+## `genny.industry_misc`
+
+Old industry, hospital machines, toys, fire leftovers and the rubber-tyred metro: foundry, sawmills, printing presses,
+the loom, water and wind mills, the hand pump; MRI, CT, ultrasound, defibrillator; spinning top, yo-yo, baby rattle;
+embers, gas deflagration, wood stove; Paris-style metro on tyres. Each entry is a compact model built on the
+catalogue's kernels (contact, matter, foley, rail, road...), with the rate laws exposed as functions.
+
+Sources of every value: research/SOURCES.md, section industry_misc. See tests/test_industry_misc.py for what is measured.
+
+### `pour_window()`
+
+Start and end of the pour, s: mass / flow.
+
+### `tooth_hz(kind: 'str', droop: 'float' = 0.0) -> 'float'`
+
+Tooth passing frequency of the saw, idle (droop 0) or in the cut: band v / pitch, circular rpm teeth / 60.
+
+### `loom_times(dur: 'float', ppm: 'float' = 180.0)`
+
+Beat-up, pick and shuttle arrival times: one pick per crank turn, arrival = pick + width / shuttle speed.
+
+### `mill_rates(kind: 'str', rpm: 'float' = 0.0)`
+
+(drive rpm, bucket or sail passes /s, first mesh knocks /s, stone rpm, damsel knocks /s).
+
+### `pump_strokes(dur: 'float', spm: 'float' = 50.0)`
+
+Start of each cycle, s; the spout gushes in the first half of a cycle once primed.
+
+### `industry(sr=44100, kind='foundry', rate=0.0, dur=8.0, seed=0)`
+
+
+
+### `doppler_hz(v: 'float', f0: 'float' = 3500000.0, angle: 'float' = 60.0, c: 'float' = 1540.0) -> 'float'`
+
+Doppler shift 2 f0 v cos(angle) / c.
+
+### `flow_velocity(t, bpm: 'float' = 72.0)`
+
+Arterial velocity over the cardiac cycle: a systolic peak 0.1 s into the beat, a falling diastolic floor.
+
+### `defib_whine_hz(t, charge: 'float' = 5.0)`
+
+Constant-power charge: E = P t so V ~ sqrt(t); the converter whine follows V.
+
+### `mri_gradient(seq: 'str', n: 'int', tr: 'float' = 0.0) -> 'np.ndarray'`
+
+Gradient current of a sequence: trapezoid lobes per TR (rise a quarter of the lobe), plus an EPI readout train of
+alternating lobes at the echo spacing (fundamental 1 / (2 esp)).
+
+### `ct_rotation_hz(t, d: 'float')`
+
+Gantry turns per second: smooth spin-up, plateau at 1 / CT_ROT_S, spin-down at the end.
+
+### `medical_device(sr=44100, kind='mri', sequence='spin_echo', rate=0.0, dur=0.0, seed=0)`
+
+
+
+### `top_spin(t, f0: 'float' = 25.0, a: 'float' = 1.5, b: 'float' = 0.15)`
+
+Spin rate rev/s under constant tip friction and linear air drag: (f0 + a/b) e^(-bt) - a/b, floored at 0.
+
+### `top_stop_time(f0: 'float' = 25.0, a: 'float' = 1.5, b: 'float' = 0.15) -> 'float'`
+
+
+
+### `precession_hz(spin_hz)`
+
+Gyroscopic precession M g l / (I3 w), I3 = m r^2 / 2: faster as the top slows.
+
+### `yoyo_accel() -> 'float'`
+
+Unwinding fall: a = g / (1 + I / (m r^2)), solid disc I = m R^2 / 2.
+
+### `yoyo_fall_time(length: 'float' = 1.0, v0: 'float' = 2.0) -> 'float'`
+
+
+
+### `rattle_times(dur: 'float', rate: 'float' = 3.0)`
+
+Wall hits: the beads fly at each reversal of the wrist, twice a shake.
+
+### `toy_motion(sr=44100, kind='spinning_top', rate=0.0, dur=0.0, seed=0)`
+
+
+
+### `ember_rate(t, r0: 'float' = 6.0, tau: 'float' = 8.0)`
+
+Cooling ticks follow the cooling rate: r0 e^(-t / tau).
+
+### `deflagration_rise() -> 'float'`
+
+Time for the flame to cross the cloud: R / (sigma S_u turbulence).
+
+### `deflagration_env(t, tau: 'float | None' = None)`
+
+Radiated pressure of the burnt volume growing as t^3: d2V/dt2 ~ t up to tau, then vented.
+
+### `flue_hz(length: 'float' = 3.0, temp: 'float' = 500.0) -> 'float'`
+
+Quarter-wave resonance of a stovepipe closed at the firebox: c(T) / (4 L), c = 20.05 sqrt(T).
+
+### `stove_temp(t, t_shut: 'float')`
+
+Fraction of the stove's warming reached: 1 - e^(-(t - t_shut) / tau) after the door shuts.
+
+### `combustion(sr=44100, kind='embers', dur=0.0, seed=0)`
+
+
+
+### `guide_joint_times(kmh: 'float', dur: 'float', t0: 'float' = 0.2)`
+
+Guide wheels over the bar joints: (j L + a b) / v, both axles of a bogie.
+
+### `rubber_metro(sr=44100, speed=50.0, phase='run', switch=1, dur=8.0, seed=0)`
+
+
+
 ## `genny.instruments`
 
 Synthesized instruments. Each takes (freq_hz, dur_seconds, sr, vel, **params) and returns a mono buffer.
@@ -10465,6 +11092,486 @@ as 1 / L, a bar whose thickness grows with it, and clips f1 at 20 Hz (measured: 
 
 
 
+## `genny.midi_in`
+
+Standard MIDI File reader and the `midi` layer: play a .mid file with genny's instruments and drums.
+
+`read_midi(path_or_bytes)` is a small pure-Python SMF parser (MThd / MTrk, variable-length quantities, running
+status, tempo map, format 0 and 1, ticks-per-quarter timing); it returns notes in seconds.
+Layer: {"type": "midi", "file": "song.mid", "channels": {"1": "piano", "2": {"inst": "strings", "params": {}}},
+        "drum_channel": 10, "transpose": 0, "speed": 1.0, "a4": 440, "max_seconds": null}
+Channels are numbered 1..16 as in a sequencer; channel 10 plays the GM drum map. A channel without an entry takes the
+instrument of its General MIDI program (`GM_FAMILY`, one instrument per family of 8 programs).
+
+### `read_midi(src) -> 'dict'`
+
+Parse a Standard MIDI File (path or bytes). Returns {"ppq", "format", "tempos": [(tick, us per quarter)],
+"notes": [{"tick", "end_tick", "t", "dur", "pitch", "vel", "ch"}] (t, dur in seconds, ch 0..15, vel 0..1),
+"programs": {ch: first program}}.
+
+### `midi_layers(layer: 'dict') -> 'list[dict]'`
+
+The `midi` layer as ordinary `seq` (one per channel and polyphony lane) and `pattern` (drums) layers, in seconds.
+
+## `genny.mix_tools`
+
+Music-writing helpers and modern mixing effects.
+
+Music: `lead_voicing` (rule-based voice leading of a chord progression, compose `voicing="lead"`),
+`dice_game` (dice-chosen bars from a table of 11 candidates per bar, compose melody mode `dice`),
+`mozart_dice` / `mozart_dice_spec` (the 1787 dice minuet in C, 3/8: real table and 176 measures, compose
+melody mode `dice` with `table="mozart"`),
+`divvy` / `ddm` (stochastic binary subdivision, compose melody mode `ddm`), `kpa` (in-betweening of two
+phrases), `fract` (fractal interpolation of a melody, compose melody mode `fract`).
+
+Sound: `jfxr` sfx (the jfxr engine with its seeded preset generators: pickup, laser, explosion, powerup,
+hit, jump, blip).
+
+Effects: `ott` (3-band upward + downward compressor), `transient_shaper`, `ms_eq`, `dereverb`, `denoise`.
+
+### `lead_step(prev, pcs, key_pc: 'float' = 0, lo: 'float' = 48, hi: 'float' = 72, n: 'int | None' = None) -> 'list[float]'`
+
+Next voicing of chord `pcs` (offsets from the key, root first) after `prev` (MIDI, low to high, or None):
+root in the bass, no crossing (an inner unison may double a tone), every chord tone present, the smallest total motion, common tones kept,
+the leading tone rising to the tonic, no parallel fifths or octaves, upper voices within an octave.
+
+### `lead_voicing(progression, key_pc: 'float' = 0, lo: 'float' = 48, hi: 'float' = 72, n: 'int | None' = None) -> 'list[list[float]]'`
+
+Voicings (MIDI, low to high) of a list of chords given as pitch-class offsets from the key.
+
+### `divvy(n: 'int', density: 'float', res: 'int', rng) -> 'list[bool]'`
+
+Pattern of n slots: slot 0 is struck; the span is halved again with chance density % while longer than res.
+
+### `ddm(lines, nbars: 'int', rng, meter: 'float' = 4.0, scale=None, limits=(0, 127), maxrep: 'int' = 2, start: 'int' = 60) -> 'list[dict]'`
+
+One instrument at a time from prioritised lines (key or step, density, division, dur, vel, name): each
+line's bar pattern is a `divvy`; at a slot the first line that wants it plays. A key of 12 or less moves
+the current note by that many steps of `scale` (pitch classes) or semitones. A pattern set is kept for
+1..maxrep bars. Events: t, dur in beats, pitch, vel 0..1, name.
+
+### `kpa(a: 'list[dict]', b: 'list[dict]', steps: 'int' = 3, len_a: 'float | None' = None, len_b: 'float | None' = None, scale=(0, 2, 4, 5, 7, 9, 11)) -> 'list[dict]'`
+
+Phrase a, then `steps` phrases interpolated from a to b (the last one is b): onsets, ends and velocities
+linearly, pitches linearly then pulled to the nearest note of `scale` (pitch classes). Same note count.
+
+### `fract(events: 'list[dict]', res: 'float' = 1.0, rug: 'float' = 4.0, seed: 'int' = 1, scale=None) -> 'list[dict]'`
+
+Fractal interpolation: between two successive notes farther apart than `res` quarter notes a note is put
+at the midpoint, its pitch the mean of the two plus a reproducible offset of at most +-rug semitones per
+quarter note of the gap (hashed from its time and `seed`), recursively; `scale` (pitch classes) pulls the
+new notes into a scale. Every note then lasts until the next one (the last keeps its length).
+
+### `dice_game(bar_tones, scale, rng, meter: 'float' = 3.0, grid: 'float' = 0.5, columns: 'int' = 11)`
+
+Table of `columns` candidate bars per bar position (each over that bar's chord tones), one chosen by the
+sum of two dice (2..12 -> column 0..10); the last bar is the same in every column (the cadence, the chord's
+tone nearest the middle of `scale`, held). Returns (events, rolls, table).
+
+### `mozart_data() -> 'dict'`
+
+The dice table (`table`: rows r2..r12 of 16 measure numbers, cadence sets) and the measures
+(`m001`..`m176`: per hand a list of [onset, duration in eighths of the 3/8 bar, MIDI pitch];
+a measure with two endings has the second in left/right and the first in left_1/right_1).
+
+### `mozart_measures(rolls) -> 'list[int]'`
+
+Measure numbers (1..176) chosen by the dice sums `rolls` (2..12), output bar i -> column i % 16.
+
+### `mozart_dice(rng, bars: 'int' = 16, hand: 'str' = 'both', eighth: 'float' = 0.5, transpose: 'float' = 0, repeats: 'bool' = False)`
+
+The dice minuet: two dice per output bar pick one of 11 measures from the table; `bars` bars (the
+16 of the table, cycled), both hands or one (`hand` left|right|both), an eighth note lasting `eighth`
+time units (0.5 = beats at the quarter-note tempo `MOZART_BPM`), `transpose` semitones. `repeats`
+plays each 8-bar half twice, bar 8 taking its first ending the first time. Returns (events, rolls, measures).
+
+### `mozart_dice_spec(seed: 'int' = 1, inst: 'str' = 'piano', bars: 'int' = 16, repeats: 'bool' = False, gain: 'float' = 0.8) -> 'dict'`
+
+A render-ready group (tempo `MOZART_BPM`, one `seq` layer per hand on `inst`) of a seeded dice minuet.
+
+### `jfxr_params(preset='none', seed=0, mutate=0) -> 'dict'`
+
+jfxr knobs drawn by its seeded preset generator (pickup|laser|explosion|powerup|hit|jump|blip|none), then
+`mutate` rounds of its mutation (each changed knob +-5 % of its range; enums and booleans flip at 10 %).
+
+### `jfxr_render(p: 'dict', max_dur: 'float' = 3.0) -> 'np.ndarray'`
+
+jfxr synthesis at 44.1 kHz: oscillator (with overtones) -> envelope -> flanger -> bit crush -> low-pass ->
+high-pass -> compression; raw, not normalised.
+
+### `jfxr(sr=44100, preset='pickup', seed=0, mutate=0, wave=None, interpolate_noise=None, level=0.8, max_dur=3.0, soften=1.0, **knobs)`
+
+
+
+### `ott(x, sr=44100, depth=1.0, upward=1.0, downward=1.0, time=1.0, out_db=0.0)`
+
+
+
+### `transient_shaper(x, sr=44100, attack=6.0, sustain=0.0, attack_time=0.02, release_time=0.3)`
+
+
+
+### `ms_eq(x, sr=44100, channel='side', kind='highpass', freq=150.0, gain=0.0, q=0.707)`
+
+
+
+### `dereverb(x, sr=44100, t60=1.0, amount=1.5, floor=-25.0)`
+
+
+
+### `denoise(x, sr=44100, learn=0.0, reduction=25.0, over=1.0)`
+
+
+
+## `genny.more_drums`
+
+More drums ported from upstream genny 0.2.0 (more_drums.py): cymbals, 909 kick, rimshot, hand drums, small percussion and textures. agogo, anvil and cabasa keep genny's own voices.
+
+### `china(sr=44100, vel=1.0, decay=1.1)`
+
+
+
+### `splash(sr=44100, vel=1.0, decay=0.55)`
+
+
+
+### `pedal_hat(sr=44100, vel=1.0, decay=0.05)`
+
+
+
+### `ride_bell(sr=44100, vel=1.0, tune=720, decay=1.4)`
+
+
+
+### `kick909(sr=44100, vel=1.0, tune=52, decay=0.5, click=0.6)`
+
+
+
+### `rimshot(sr=44100, vel=1.0, tune=190, decay=0.22)`
+
+
+
+### `stomp(sr=44100, vel=1.0, tune=68, decay=0.3)`
+
+
+
+### `darbuka(sr=44100, vel=1.0, tune=330, stroke='dum')`
+
+
+
+### `frame_drum(sr=44100, vel=1.0, tune=75, stroke='bass')`
+
+
+
+### `udu(sr=44100, vel=1.0, tune=140, bend=0.6)`
+
+
+
+### `talking_drum(sr=44100, vel=1.0, tune=190, bend=5.0, decay=0.45)`
+
+
+
+### `surdo(sr=44100, vel=1.0, tune=58, stroke='open')`
+
+
+
+### `cuica(sr=44100, vel=1.0, tune=520, slide=5.0, dur=0.2)`
+
+
+
+### `maracas(sr=44100, vel=1.0, dur=0.07)`
+
+
+
+### `castanets(sr=44100, vel=1.0, roll=1, tune=2300)`
+
+
+
+### `vibraslap(sr=44100, vel=1.0, dur=0.9)`
+
+
+
+### `slapstick(sr=44100, vel=1.0)`
+
+
+
+### `finger_cymbals(sr=44100, vel=1.0, open=1.0, tune=2400)`
+
+
+
+### `log_drum(sr=44100, vel=1.0, tune=220, decay=0.4)`
+
+
+
+### `rainstick(sr=44100, vel=1.0, dur=2.0, density=350, seed=0)`
+
+
+
+### `windchimes(sr=44100, vel=1.0, dur=3.0, density=4.0, tune=880, seed=0)`
+
+
+
+## `genny.more_foley`
+
+Foley sound effects ported from upstream genny 0.2.0 (foley.py): camera, cards, till, chips, clock, doorbell, footfall, glass, keyboard, phone, wood.
+
+### `glass_break(sr=44100, size=0.5, seed=1)`
+
+
+
+### `wood_crack(sr=44100, size=0.5, seed=2)`
+
+
+
+### `keyboard(sr=44100, key='normal', seed=6)`
+
+
+
+### `camera(sr=44100, advance=1.0, seed=8)`
+
+
+
+### `clock_tick(sr=44100, rate=1.0, dur=3.0, seed=9)`
+
+
+
+### `cash_register(sr=44100, bell=1.0, seed=13)`
+
+
+
+### `phone_ring(sr=44100, dur=2.0, pattern='single', seed=14)`
+
+
+
+### `doorbell(sr=44100, high='E5', low='C5', gap=0.55, seed=15)`
+
+
+
+### `card(sr=44100, action='flip', seed=17)`
+
+
+
+### `chips(sr=44100, action='stack', count=6, seed=18)`
+
+
+
+### `footfall(sr=44100, surface='concrete', steps=1, pace=0.55, weight=0.5, seed=27)`
+
+
+
+## `genny.more_instruments`
+
+More instruments ported from upstream genny 0.2.0 (more_instruments.py): plucked strings, brass, free reeds and 80s/90s synths. The instruments genny already had keep their own voices.
+
+### `bouzouki(freq, dur, sr=44100, vel=1.0, tremolo=0.0)`
+
+
+
+### `lute(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `lap_steel(freq, dur, sr=44100, vel=1.0, slide=2.0, vibrato=0.12)`
+
+
+
+### `hammered_dulcimer(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `flugelhorn(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `melodica(freq, dur, sr=44100, vel=1.0, breath=0.15)`
+
+
+
+### `kazoo(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `steel_tongue(freq, dur, sr=44100, vel=1.0, decay=2.5)`
+
+
+
+### `fm_epiano(freq, dur, sr=44100, vel=1.0, tine=0.5, decay=1.6)`
+
+
+
+### `moog_bass(freq, dur, sr=44100, vel=1.0, cutoff=500, env=1400, res=0.4, decay=0.18)`
+
+
+
+### `hoover(freq, dur, sr=44100, vel=1.0, dip=3.0, cutoff=2600)`
+
+
+
+### `sync_lead(freq, dur, sr=44100, vel=1.0, sync=2.6, sweep=0.25, cutoff=3000)`
+
+
+
+### `talkbox(freq, dur, sr=44100, vel=1.0, vowel='a')`
+
+
+
+### `house_organ(freq, dur, sr=44100, vel=1.0, perc=0.6)`
+
+
+
+## `genny.more_nature`
+
+Nature, animal and sci-fi sound effects ported from upstream genny 0.2.0 (nature.py).
+
+### `water_drip(sr=44100, pitch=1.0, seed=0)`
+
+
+
+### `waves(sr=44100, dur=8.0, size=0.5, period=7.0, seed=0)`
+
+
+
+### `wind_howl(sr=44100, dur=4.0, gust=0.5, seed=0)`
+
+
+
+### `crickets(sr=44100, dur=4.0, count=4, freq=2900, seed=0)`
+
+
+
+### `birds(sr=44100, dur=4.0, species='song', seed=0)`
+
+
+
+### `owl(sr=44100, kind='horned', seed=0)`
+
+
+
+### `insect(sr=44100, dur=3.0, kind='bee', seed=0)`
+
+
+
+### `caw(sr=44100, caws=3, seed=0)`
+
+
+
+### `quack(sr=44100, quacks=2, seed=0)`
+
+
+
+### `airplane(sr=44100, dur=6.0, kind='prop', seed=0)`
+
+
+
+### `charge(sr=44100, dur=1.5, seed=0)`
+
+
+
+### `forcefield(sr=44100, dur=3.0, seed=0)`
+
+
+
+### `ufo(sr=44100, dur=3.0, freq=480, warble=7.0, seed=0)`
+
+
+
+### `computer(sr=44100, dur=2.0, density=10.0, seed=0)`
+
+
+
+## `genny.multichannel`
+
+Multichannel and spatial output, ornaments, a measured default HRTF and real-place convolution reverbs.
+
+* `layout` on a spec: "5.1" / "7.1" / "5.1.2" / "5.1.4" / "7.1.4" (WAV with WAVE_FORMAT_EXTENSIBLE and its channel
+  mask; the height layouts pan by 3-D VBAP), "ambix1".."ambix3" (AmbiX: ACN channel order, SN3D normalisation),
+  "binaural" (each layer through the measured HRTF), "stereo" (the ordinary renderer, unchanged). Every top-level layer
+  is placed by its own `azimuth` (degrees, 0 ahead, +90 right, 180 behind), `elevation` (degrees up), `width` (degrees
+  between the two objects of a stereo layer) and `lfe` (0..1 send to the LFE channel). `render_multichannel`,
+  `render_to_file`.
+* layer `ornament`: a melody with trills, mordents, appoggiaturas, turns, harp glissandi, Irish cuts / rolls,
+  gamaka and blues bends, on any instrument.
+* effect `binaural_hrtf`: a mono source at a fixed direction through the measured KEMAR HRTF (genny/data).
+* effect `place_reverb`: convolution with a measured impulse response of a real place (OpenAIR files the user
+  downloads; see `PLACES`).
+
+### `speaker_gains(azimuth: 'float', layout: 'str' = '5.1', elevation: 'float' = 0.0) -> 'np.ndarray'`
+
+Loudspeaker gains (one per channel, LFE 0), unit power: 3-D VBAP over the loudspeaker triplets of a layout with
+a height layer (`HEIGHTS`), else pairwise 2-D VBAP on the horizontal ring (elevation ignored).
+
+### `ambix_gains(azimuth: 'float', elevation: 'float' = 0.0, order: 'int' = 1) -> 'np.ndarray'`
+
+Real spherical harmonics, ACN order, SN3D (W = 1), no Condon-Shortley phase: the AmbiX encoding gains of a
+plane wave from (azimuth +right, elevation up). (order + 1)^2 values.
+
+### `channel_mask(layout: 'str') -> 'int'`
+
+
+
+### `write_wav_ext(path, y, sr: 'int', bits: 'int' = 16, mask: 'int' = 0, **kw) -> 'Path'`
+
+`core.write_wav` (same quantisation and dither), then the header rewritten as WAVE_FORMAT_EXTENSIBLE with
+`mask` (speaker positions; 0 for ambisonics).
+
+### `binaural_hrtf(x, sr=44100, az=30.0, el=0.0, hrtf='kemar')`
+
+
+
+### `render_multichannel(spec: 'dict', sr: 'int | None' = None) -> 'tuple[np.ndarray, int]'`
+
+Render a spec with `layout` (5.1, 7.1, 5.1.2, 5.1.4, 7.1.4, ambix1..3, binaural): each top-level layer is
+rendered by `spec` and placed by its `azimuth` / `elevation` / `lfe`; a stereo layer as two objects `width`
+degrees apart (default 60; 0 = folded to mono), a mono one as one object. Length (`duration`, `beats` + `bpm`, `tail`),
+trim, declick, `normalize` (peak dB over all channels, default -1) and `gain` as in `spec.render_spec`.
+A top-level `fx` chain is refused (the effects are mono/stereo): put effects on the layers.
+
+### `render_to_file(spec: 'dict', out=None, out_dir=None, sr=None) -> 'Path'`
+
+
+
+### `grace_time(bar: 'float' = 2.0) -> 'float'`
+
+Duration of a short grace note (s) in a bar of `bar` seconds: c60 + beta (bar - 2).
+
+### `ornament_events(orn: 'str', midi: 'float', d: 'float', up: 'float', up2: 'float', lo: 'float', pool=(), rate=12.0, span: 'int' = 7, bend: 'float' = 1.0, grace: 'float' = 0.062, mode: 'str' = '')`
+
+One written note (MIDI `midi`, `d` seconds) -> [(t, dur, midi, vel scale, cents curve or None)].
+`up` / `lo` = scale neighbours, `up2` the note two steps up (the cut), `pool` the scale's pitches (glissando),
+`grace` the grace-note duration (s), `mode` where grace, mordent and turn take their time (steal_prev |
+steal_main; empty = steal_prev for a grace note, steal_main for the others).
+
+### `bend_pitch(y, sr, cents_fn)`
+
+Varispeed read of a rendered note so its pitch follows `cents_fn(t)` (cents vs the rendered pitch).
+
+### `ornament_layer(layer: 'dict', sr: 'int', q: 'float') -> 'np.ndarray'`
+
+A melody whose notes carry ornaments: ``{"type": "ornament", "inst": "flute", "orn": "trill",
+"steps": "G5:1 A5:1~mordent B5:2~gamaka"}``; ``~name`` after a step (or "orn" in a step dict) overrides the
+layer's `orn` for that note. Neighbour notes come from `key` / `scale` (C major by default; any compose scale or
+tuning). trill (alternation with the upper neighbour at `rate` notes/s, odd count), mordent (note, lower, note),
+appoggiatura (upper neighbour for half the value), turn (upper, note, lower, note), gliss (a harp run of `span`
+scale notes up to the note, each left ringing), cut (a 30 ms grace two steps up), roll (note, cut, note, tap, note
+in three equal parts), gamaka (pitch oscillating down from the upper neighbour at 6 Hz, settling on the note),
+bend (blues bend up from `bend` semitones below over 120 ms), grace (a short upper grace note). Grace, mordent and
+turn notes last `grace_time(bar)`: `bar` = bar length in the layer's time units (0 = the 2 s reference);
+`grace_mode` steal_prev (before the beat, shortening the previous note) | steal_main (on the beat, shortening the
+main note); empty = steal_prev for grace, steal_main for the others. Chords take only the time of the step.
+
+### `place_ir_path(place: 'str', ir_dir: 'str' = '') -> 'Path'`
+
+
+
+### `read_ir(path, sr: 'int') -> 'np.ndarray'`
+
+An impulse response as (n, 2) at `sr`: stereo as is, mono doubled, B-format (W X Y Z, FuMa) decoded to two
+virtual cardioids at +-60 degrees.
+
+### `place_reverb(x, sr=44100, place='york_minster', mix=0.35, ir_dir='', ir='')`
+
+
+
 ## `genny.nature`
 
 Nature, disasters, fireworks: lot L16 of reports/sons/Plan sons.md, spec in reports/sons/taxonomie_universelle.md.
@@ -10805,6 +11912,70 @@ Step notation for melodies. Tokens separated by whitespace:
   |             bar line, ignored (for readability)
 
 Returns list of {"pitches": [hz...], "dur": float, "vel": float}; pitches empty for a rest.
+
+## `genny.odd_percussion`
+
+Odd percussion: a water drum (half calabash floating on trapped air), friction drums (rommelpot, zambomba), roto-toms
+tuned by turning the frame, a tabla tarang (a row of tuned tablas played as a melody), the bullroarer and the humming top,
+and body percussion (thigh slaps, chest pats, claps, snaps, stomps) played as patterns.
+
+Struck bodies are modal banks hit by a contact pulse (`friction._struck`) or `physics.MembraneDrum` strikes; the friction
+drums run the elasto-plastic stick-slip solver of `friction` on the axisymmetric modes of a membrane driven at its centre;
+the whirled and spun toys are aeroacoustic tones whose frequency follows the spin (bullroarer: twice the blade's spin,
+Doppler-shifted along its orbit; humming top: the Helmholtz resonance of the top's cavity, driven while the slot speed
+locks onto it).
+
+### `water_drum_hz(size=0.15, air=1.0, shell=0.3)`
+
+Bobbing mode of a half calabash of rim radius `size` m floating upside down: the calabash (mass `shell` kg) and the
+water surface under it (a piston of added mass 8/3 rho a^3) on the spring of the trapped air, k = gamma p0 A^2 / V,
+V = `air` x the dome's 2/3 pi a^3. f = sqrt(k / mu) / 2 pi with mu the reduced mass of the two.
+
+### `water_drum(sr=44100, vel=1.0, size=0.15, air=1.0, shell=0.3, stroke='hand', decay=0.5)`
+
+
+
+### `friction_drum(sr=44100, vel=1.0, kind='zambomba', tune=0.0, strokes=4, rate=2.5, pressure=1.0, seed=0)`
+
+
+
+### `roto_hz(tune, turn)`
+
+f = tune sqrt(T / T0): the threaded frame stretches the head, the tension rising linearly with the turns.
+
+### `roto_tom(sr=44100, vel=1.0, tune=180.0, turn=0.0, turn_end=None, decay=0.4)`
+
+
+
+### `tabla_tarang(freq, dur, sr=44100, vel=1.0, stroke='na', decay=1.0)`
+
+
+
+### `bullroarer_hz(orbit=1.5, radius=1.5, width=0.05)`
+
+Tone of a bullroarer whirled at `orbit` rev/s on a radius m: the blade autorotates at f_s = SPIN_RATIO V / (pi w),
+V = 2 pi radius orbit, and the pressure pattern repeats twice per spin: f = 2 f_s.
+
+### `bullroarer(sr=44100, orbit=1.5, radius=1.5, width=0.05, twist=1.6, distance=3.0, dur=6.0, seed=0)`
+
+
+
+### `humming_top_hz(radius=0.06, slots=1, slot=(0.005, 0.03), wall=0.0005)`
+
+Helmholtz resonance of the top's body (a sphere of `radius` m) through `slots` slots of slot = (w, h) m in a wall:
+f = c / 2 pi sqrt(A / (V L)), A the open area, L = wall + 1.7 sqrt(a / pi) (end corrections) for each slot of area a.
+
+### `humming_top(sr=44100, radius=0.06, slots=2, spin=14.0, dur=8.0, seed=0)`
+
+
+
+### `body_events(steps, bpm)`
+
+[(time s, stroke, accent)] of a steps string (one 16th per letter, '-' rest, upper case accented) or a pattern name.
+
+### `body_percussion(sr=44100, vel=1.0, stroke='thigh', steps='', bpm=100.0, seed=0)`
+
+
 
 ## `genny.ordnance`
 
@@ -12501,6 +13672,22 @@ Returns (a1, a2, d0, d1, b).
 
 Soundboard filter; ``fit`` = (a1, a2, d0, d1, b) from ``fit_parallel_filter`` on a measured response.
 
+### `modal_board(sr: 'int', modes, eta: 'float', spacing: 'float', plate_hz: 'float', seed: 'int' = 0, n_poles: 'int' = 100, f_lo: 'float' = 30.0)`
+
+(a1, a2, d0, d1) of a soundboard given by its low modes: the listed mode frequencies, then one mode every
+``spacing`` Hz (the plate's modal density) up to ``plate_hz``, all with loss factor ``eta`` (sigma = pi eta f);
+above ``plate_hz`` the poles and damping of ``soundboard_filter``. Numerators as there (unit peak, random sign).
+
+### `board_conductance(board: 'dict') -> 'float'`
+
+Mean bridge conductance (s/kg) of a plate of mass M with one mode every `spacing` Hz: n / (4 M), n = 1 / spacing.
+
+### `string_B(freq: 'float', string: 'dict | None' = None)`
+
+(B, T) of the key at ``freq``: the Steinway string's, or with ``string`` = {"d": m, "rho": kg/m3, "E": Pa} a
+plain wire of that gauge and metal on the same speaking length, its tension set by the pitch, T = 4 L^2 f^2 mu,
+and B = pi^3 E d^4 / (64 T L^2).
+
 ### `air_rate(f, d, rho_s)`
 
 Amplitude decay rate (1/s) of a string of diameter d, density rho_s, at frequency f, from air viscosity alone.
@@ -12525,7 +13712,7 @@ only the keys without damper. The struck key itself is left out.
 
 Lid open (unchanged), half-stick or closed: a high shelf above LID_HZ.
 
-### `note(freq: 'float', dur: 'float', sr: 'int' = 48000, vel: 'float' = 0.8, *, tail: 'float' = 1.0, loss: 'float' = 1.0, hardness: 'float' = 1.0, max_modes: 'int' = 140, seed: 'int' = 0, una_corda: 'bool' = False, hammer: 'str' = 'chabassier', action: 'float' = 0.0, long_full: 'bool' = False, soundboard_ir=None, tuning_factor: 'float | None' = None, soundboard: 'str' = 'filter', polarisations: 'int' = 1, bidirectional: 'bool' = False, bridge_res: 'float' = 0.0, bridge_angle: 'float | None' = None, weighting: 'tuple | None' = None, long_place: 'bool' = False, pedal: 'bool' = False, sympathetic_strings: 'bool' = False, lid_state: 'str' = 'open', ribs: 'bool' = False, action_kind: 'str' = 'tones', air: 'str' = 'stokes', bridge_profile: 'bool' = False, orth_profile: 'bool' = False, horiz_y: 'float | None' = None, horiz_cents: 'float | None' = None) -> 'np.ndarray'`
+### `note(freq: 'float', dur: 'float', sr: 'int' = 48000, vel: 'float' = 0.8, *, tail: 'float' = 1.0, loss: 'float' = 1.0, hardness: 'float' = 1.0, max_modes: 'int' = 140, seed: 'int' = 0, una_corda: 'bool' = False, hammer: 'str' = 'chabassier', action: 'float' = 0.0, long_full: 'bool' = False, soundboard_ir=None, tuning_factor: 'float | None' = None, soundboard: 'str' = 'filter', polarisations: 'int' = 1, bidirectional: 'bool' = False, bridge_res: 'float' = 0.0, bridge_angle: 'float | None' = None, weighting: 'tuple | None' = None, long_place: 'bool' = False, pedal: 'bool' = False, sympathetic_strings: 'bool' = False, lid_state: 'str' = 'open', ribs: 'bool' = False, action_kind: 'str' = 'tones', air: 'str' = 'stokes', bridge_profile: 'bool' = False, orth_profile: 'bool' = False, horiz_y: 'float | None' = None, horiz_cents: 'float | None' = None, board: 'dict | None' = None, string: 'dict | None' = None) -> 'np.ndarray'`
 
 One piano key: ``vel`` 0..1 maps to a hammer speed of 0.5..4.5 m/s; ``loss`` scales every string decay rate,
 ``hardness`` the felt stiffness K.
@@ -12555,6 +13742,10 @@ couple less to the board (a smaller bridge share of the decay, a weaker two-stag
 ``horiz_y``: with ``polarisations`` 2, the share of the vertical-plane loss the horizontal plane keeps (default 0.1;
 0.2 to 0.5 couples it more to the board: faster second decay); ``horiz_cents``: its detuning, held within +-1 cent
 (default 0.1) so the two planes never beat as a mistuned pair.
+``board``: a soundboard given by its modes, {"modes": Hz, "eta", "spacing": Hz, "mass": kg, "plate_hz"} (see
+``modal_board``); the bridge conductance becomes the plate's mean n / (4 M). ``string``: a plain-wire stringing
+{"d", "rho", "E"} whose stiffness B replaces the Steinway's (see ``string_B``); hammer, impedance and longitudinal
+modes stay the Steinway's.
 
 ## `genny.physical.bow`
 
@@ -14019,6 +15210,11 @@ Decode B-format to loudspeakers at (azimuth, elevation) degrees: g_i = 1/2 [G1 s
 ### `vbap_gains(azimuth: 'float', speakers=(-30.0, 30.0)) -> 'np.ndarray'`
 
 2-D vector-base amplitude panning between two loudspeakers: g = p^T L^-1, normalised to unit power.
+
+### `vbap3_gains(azimuth: 'float', elevation: 'float', triplet) -> 'np.ndarray'`
+
+3-D vector-base amplitude panning in one loudspeaker triplet ((azimuth, elevation) of each, degrees): g = p^T L^-1,
+normalised to unit power. A negative gain means the direction lies outside the triplet.
 
 ### `transaural_gain(theta: 'float', D: 'float' = 2.0, delta: 'float' = 0.18, c: 'float' = None) -> 'dict'`
 
@@ -15619,6 +16815,14 @@ a full 2-D waveguide mesh, but preserves the excitation/resonator separation.
 
 - `.strike(self, dur: 'float' = 0.8, *, velocity: 'float' = 0.8, position: 'float' = 0.25, stroke: 'str' = 'tone', sr: 'int' = 44100, seed: 'int' = 0) -> 'np.ndarray'`
 
+### `cymbal_wash(y, rate, pre, velocity=1.0, scale=1.0, rng=None, top=None)`
+
+Add the energy cascade of a struck cymbal to its body `y` (at `rate` Hz): the large-amplitude modes pump energy
+into the dense high-frequency continuum, octave bands of noise from 1 kHz up to `top` (default CYMBAL_TOP_HZ, at most
+0.45 x rate) that build up over pre["rise"] (two stages: low -> mid -> high), grow with velocity squared and decay
+each with the preset's T60 / scale. Returns the body plus the wash, whose RMS over the first 0.2 s is pre["wash"] x
+the body's at full velocity.
+
 ### `CymbalPlate(fundamental: 'float' = 210.0, size: 'float' = 1.0, damping: 'float' = 1.0, profile: 'str' = 'crash', modes_hz: 'tuple' = ()) -> None`
 
 Reduced nonlinear thin-plate/cymbal model.
@@ -16286,7 +17490,7 @@ Inappropriate argument value (of correct type).
 Base class for warnings generated by user code.
 
 
-### `F(type: Any = <class 'float'>, lo: float | None = None, hi: float | None = None, unit: str = '', required: bool | None = None, default: Any = <object object at 0x000001EEA2E169C0>, choices: Any = None, ref: str | None = None, items: Any = None, of: Any = None, max_len: int = 64)`
+### `F(type: Any = <class 'float'>, lo: float | None = None, hi: float | None = None, unit: str = '', required: bool | None = None, default: Any = <object object at 0x000001E063ADF700>, choices: Any = None, ref: str | None = None, items: Any = None, of: Any = None, max_len: int = 64)`
 
 
 
@@ -18074,6 +19278,10 @@ phase, closure E = 27 AV / (4 Oq T0); here AV = T0 = 1.
 Inverse of Fant's H1-H2 = -6 + 0.27 exp(5.5 Oq) dB (Doval et al. 2006, eq. 19), bounded to Oq <= 0.74: above
 that KLGLOTT88 has two Oq for one H1-H2 (p. 1041).
 
+### `cmu_lookup(word: 'str') -> 'str | None'`
+
+Pronunciation from the bundled CMU Pronouncing Dictionary (126k words, first variant).
+
 ### `number_words_en(n: 'int') -> 'list[str]'`
 
 
@@ -18082,7 +19290,7 @@ that KLGLOTT88 has two Oq for one H1-H2 (p. 1041).
 
 
 
-### `text_to_phrases(text: 'str', lang: 'str' = 'en') -> 'list[dict]'`
+### `text_to_phrases(text: 'str', lang: 'str' = 'en', link: 'bool' = True) -> 'list[dict]'`
 
 Returns [{"words": [{"ph": [(ph, stress)], "letter": bool} | {"pause": s}], "punct": "."}, ...].
 
@@ -18097,6 +19305,311 @@ Closed-glottis bandwidth (Hz) of a formant at ``f`` Hz, widened by S = 1 + 0.25 
 ### `render_speech(text: 'str | None' = None, sr: 'int' = 44100, phonemes: 'str | None' = None, **params) -> 'np.ndarray'`
 
 
+
+## `genny.speech_ar`
+
+Arabic text front-end for the speech synthesizer (lang="ar"), Modern Standard Arabic read word by word.
+
+Input, either:
+  * romanised, ALA-LC style: b t th j ḥ kh d dh r z s sh ṣ ḍ ṭ ẓ ʿ gh f q k l m n h w y ʾ, vowels a i u, long ā ī ū
+    (or aa ii uu). ASCII alternatives: capital S D T Z H for ṣ ḍ ṭ ẓ ḥ (so write everything else in lower case),
+    ` for ʿ and ' for ʾ. e / o are read a / u;
+  * Arabic script WITH its vowel marks (harakat, shadda, sukun, tanwin; long vowels from alif / waw / ya after the
+    matching short vowel). A word written without any vowel mark raises a ValueError: there is no lexicon to guess
+    its vowels.
+Rules: stress on a final superheavy syllable (CVVC, CVCC), else on a heavy penult (CVV, CVC), else the antepenult;
+geminates are the consonant twice (rr = trill); the article al- assimilates to a following sun letter (ash-shams);
+emphasis: a vowel after an emphatic (ṣ ḍ ṭ ẓ) or before one later in the word, or next to q ḥ ʿ kh gh, is the
+pharyngealised variant (F1 up, F2 down). ʾ inside a word is a short glottal break; ʿ is a voiced pharyngeal
+approximant (AIN), ḥ a pharyngeal aspirate (HQ), q a uvular stop (Q).
+
+### `prepare(text: 'str') -> 'str'`
+
+
+
+### `units_latin(w: 'str') -> 'list[str]'`
+
+
+
+### `units_arabic(w: 'str') -> 'list[str]'`
+
+Vocalised Arabic script -> units (consonants, a i u ā ī ū).
+
+### `stressed_vowel(u: 'list[str]') -> 'int'`
+
+Unit index of the stressed vowel (-1 if none).
+
+### `units_to_phonemes(u: 'list[str]', stress: 'bool' = True) -> 'list[list[tuple[str, int]]]'`
+
+-> phoneme runs separated by glottal breaks (one run when the word has no inner ʾ).
+
+### `to_units(tok: 'str') -> 'list[str]'`
+
+
+
+### `word_ar(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `connect_ar(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+al + sun letter: the l becomes the next word's first consonant, doubled (al shams -> ash shams).
+
+### `number_words_ar(n: 'int') -> 'list[str]'`
+
+Cardinals in romanised MSA (masculine, pausal), joined with wa: 25 -> khamsa wa ʿishrūn.
+
+## `genny.speech_de`
+
+German text front-end for the speech synthesizer (lang="de").
+
+Text -> (phoneme, stress) lists, the same shape the other front-ends produce:
+  * DICT_DE: function words, short / long exceptions, foreign words; numbers are compounds of NUM_DE atoms;
+  * g2p_de: spelling rules: final devoicing, ich- / ach-Laut (CC / X), umlauts, vowel length from the consonants
+    that follow, -er -> AQ, -en -> AX N, initial sp / st -> SH P / SH T, sch, tsch, z / tz = TS, w = V, v = F,
+    ie / ei / eu / au, coda r -> AQ; stress on the stem (first syllable, after the unstressed prefixes be- ge- ver-
+    zer- ent- emp- er-, on -ieren / -ion / -tät / -ei / -ik).
+Phonemes: the shared inventory plus CC (ç), YH (ʏ), AQ (ɐ), TS (ts); long a = AA, short a = A; tense / lax pairs
+I IH, E EH, O AO, U UH, YY YH, EU OE.
+
+### `number_words_de(n: 'int') -> 'list[str]'`
+
+German number words: one compound token per group (einundzwanzig; eintausend, zweihundertvierunddreißig).
+
+### `g2p_de(word: 'str') -> 'list[tuple[str, int]]'`
+
+
+
+### `pref_cons_index(u, pref)`
+
+Index of the unit starting right after an unstressed prefix (sp / st there is also [ʃp] / [ʃt]).
+
+### `word_de(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `connect_de(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+A function word stranded at the end of a phrase keeps its accent.
+
+## `genny.speech_fr`
+
+French text front-end for the speech synthesizer (lang="fr").
+
+Text -> (phoneme, stress) lists, the same shape the English and Spanish front-ends produce:
+  * DICT_FR: words the spelling rules get wrong (irregular words, pronounced final consonants, numbers);
+  * g2p_fr: spelling rules (nasal vowels, silent final letters and -ent / -es, eau / ou / oi / eu, ill, gn,
+    c / g before e i y, s between vowels, -tion, schwa), the accent on the last full vowel of the word;
+  * FUNC_FR: unstressed function words; LIAISON_FR: words whose silent final consonant is said before a vowel
+    (les amis = L E Z A M I, c'est un = S EH T IN, on a = ON N A).
+Phonemes: the shared inventory plus the French vowels YY (u of "lune"), EU (deux), OE (peur), the nasal
+vowels AN (an/en), ON (on), IN (in/un), the glide UY (huit) and RH (uvular r).
+
+### `is_h_aspire(w: 'str') -> 'bool'`
+
+h aspiré or another word that blocks liaison and elision, also in its plural / feminine / suffixed forms.
+
+### `number_words_fr(n: 'int') -> 'list[str]'`
+
+French number words, one token per word ('vingt+' = vingt with its t said: vingt-deux).
+
+### `g2p_fr(word: 'str') -> 'list[tuple[str, int]]'`
+
+
+
+### `word_fr(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `is_wh_question(toks: 'list[str]') -> 'bool'`
+
+A question opened by a wh-word (after at most one preposition): it falls. Otherwise (est-ce que, inversion,
+plain statement order) it is a yes/no question and rises.
+
+### `connect_fr(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+Running-speech French: liaison before a vowel (never before an aspirated h, onze, oui, after et, adjectives away from
+their noun), neuf -> V before ans / heures, bon ami denasalised; a function word stranded at the end keeps its accent.
+
+## `genny.speech_it`
+
+Italian text front-end for the speech synthesizer (lang="it").
+
+Spelling rules in the style of the Spanish ones: penultimate stress unless an accent or the dictionary says otherwise,
+accented final vowels, doubled consonants said twice (longer), c / g before e i (CH / JH), ch / gh, gl(i) = LY, gn = NY,
+sc before e i = SH, qu, z = TS (DZ for a few words), s between vowels = Z, h silent, unstressed i / u next to a vowel are
+glides, r = tap (DX) or trill after a pause / doubled (RR).
+Vowels: A E I O U, open e / o (accent è ò) = EH / AO.
+
+### `number_words_it(n: 'int') -> 'list[str]'`
+
+Italian number words, one token per group (ventuno, centoventitré; duemila, trecentoventi).
+
+### `g2p_it(word: 'str') -> 'list[tuple[str, int]]'`
+
+
+
+### `word_it(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `connect_it(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+A function word stranded at the end of a phrase keeps its accent.
+
+## `genny.speech_ja`
+
+Japanese text front-end for the speech synthesizer (lang="ja").
+
+Input: hiragana, katakana or Hepburn romaji (macrons ā ī ū ē ō or doubled vowels for long vowels, n' before a vowel
+for the moraic n, an acute on a vowel marks the accented mora: "káta"). Kanji are not read (ValueError).
+
+Mora timing: every mora is its own nucleus at the same weight: long vowels are two vowels, the moraic n is a doubled
+nasal (M before p b m, NG before k g, N elsewhere) and a geminate is the consonant twice. Vowels A I UU (unrounded u)
+E O; shi chi tsu fu hi = SH I, CH I, TS UU, F UU, CC I; r = tap; ni = NY I.
+Devoicing: i / u between voiceless consonants or after one at the end of a word become voiceless: after a stop or an
+affricate the vowel is aspiration (HH), after a fricative the fricative lasts the mora (S S).
+Pitch accent (Tokyo): a dictionary of accent positions, an acute mark, katakana loanwords on the third mora from the
+end, everything else flat (heiban): first mora low, the rest high, the accented mora high and everything after it low;
+particles continue the word before them.
+
+### `prepare(text: 'str') -> 'str'`
+
+
+
+### `kana_to_romaji(s: 'str') -> 'str'`
+
+Hiragana / katakana -> romaji: small ya yu yo and small vowels merge, っ doubles, ー repeats, ん = n'.
+
+### `accent_of(romaji: 'str', morae, mark: 'int | None', loan: 'bool') -> 'int'`
+
+
+
+### `g2p_ja(tok: 'str') -> 'tuple[list[tuple[str, int]], list[int], int, int]'`
+
+-> (phonemes, mora index per phoneme (-1 = carries no pitch), accented mora (0 = heiban), number of morae).
+
+### `levels_for(acc: 'int', nm: 'int') -> 'list[str]'`
+
+Tokyo melody: heiban L H H ..; accent on mora a: H on 1..a (the first low unless a = 1), L after.
+
+### `word_ja(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `connect_ja(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+Particles continue the word before them (high after a flat word, low after an accented one); each accented
+word lowers the register of the words after it (downstep).
+
+### `number_words_ja(n: 'int') -> 'list[str]'`
+
+Japanese number words in romaji, one token per power of ten group: 2025 -> nisen nijuugo.
+
+## `genny.speech_pt`
+
+Portuguese text front-end for the speech synthesizer (lang="pt" Brazilian, lang="pt-pt" European).
+
+Spelling rules: stress from accents and the ending (oxytone before -r -l -z -x -i -u -im -um -ão), nasal vowels
+(vowel + m / n before a consonant or at the end, tilde vowels, -ão -ões -ãe -em), lh / nh / ch, c / g before e i, qu / gu,
+s between vowels = Z, x, r (X word-initial / rr, DX otherwise), final l = W, unstressed final -o -a -e reduced
+(u, ɐ, i; European: schwa), Brazilian t / d before i or a final e = CH / JH (European: kept), final s = S
+(European SH).
+Vowels: tonic IP EP EHP AP AOP OP UP, nasal IPN EPN APN OPN UPN, reduced AQ (ɐ), AX (European ɨ), and the pure A E I O U
+are not used.
+
+### `number_words_pt(n: 'int', variant: 'str' = 'br') -> 'list[str]'`
+
+Portuguese number words, one token per word (21 -> vinte e um; 1500 -> mil e quinhentos).
+
+### `g2p_pt(word: 'str', variant: 'str' = 'br') -> 'list[tuple[str, int]]'`
+
+
+
+### `word_pt(tok: 'str', single: 'bool', variant: 'str' = 'br') -> 'list[dict]'`
+
+
+
+### `connect_pt(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+A function word stranded at the end of a phrase keeps its accent.
+
+## `genny.speech_ru`
+
+Russian text front-end for the speech synthesizer (lang="ru").
+
+Input: Cyrillic. Stress: a combining acute after the vowel (приве́т), ё, the built-in dictionary, else the
+penultimate vowel. Vowel reduction: unstressed о / а = AQ (ɐ) in the syllable before the stress and at the start of the
+word, AX (ə) elsewhere; after a soft consonant unstressed е я а = IH (ikanye; word-final я = AX); е и after ж ш ц = YI.
+Palatalisation: a soft consonant (before ь е ё и ю я, and ч щ й) is followed by a Y glide before a back vowel;
+soft л н are LY NY. Final devoicing and regressive voicing assimilation inside the word and onto a vowelless
+preposition (в, к, с); в does not voice what comes before it. A few spelling irregularities: -ого / -его = -ово / -ево,
+сегодня, silent letters in вств, стн, здн, лнц, сч = щ.
+Phonemes: the shared inventory plus YI (ɨ); р = tap between vowels, trill elsewhere; х = X, ц = TS, щ = SH SH.
+
+### `assimilate(ph: 'list[tuple[str, int]]', final: 'bool' = True) -> 'list[tuple[str, int]]'`
+
+Final devoicing, then right-to-left voicing assimilation in obstruent clusters (в / sonorants do not trigger).
+
+### `g2p_ru(word: 'str', final: 'bool' = True) -> 'list[tuple[str, int]]'`
+
+
+
+### `word_ru(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `connect_ru(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+A vowelless preposition (в к с) joins the next word, voicing assimilated across; a stranded clitic keeps its
+stress.
+
+### `number_words_ru(n: 'int') -> 'list[str]'`
+
+Russian cardinals (masculine; feminine одна / две before тысяча), 0 .. 999 999 999.
+
+## `genny.speech_zh`
+
+Mandarin text front-end for the speech synthesizer (lang="zh").
+
+Input is pinyin, with tone numbers (ni3 hao3, ni3hao3, lv4) or tone marks (nǐ hǎo, lǜ); a syllable without a tone is
+neutral (tone 5). Hanzi are read from a tiny built-in table (digits, a few dozen common characters, one reading each);
+any other hanzi raises a ValueError asking for pinyin.
+
+Each syllable carries its tone as an F0 contour on the five-level scale (1 low .. 5 high): T1 55, T2 35, T3 214
+(half third 21 before another syllable), T4 51, neutral = a short level set by the tone before it. Tone sandhi:
+3-3 -> 2-3, yi1 -> yi2 before T4 and yi4 before T1-T3 (not inside a number), bu4 -> bu2 before T4.
+Initials: b d g unaspirated (short lag), p t k aspirated, j zh = CH, z = TS, q ch c = the same + aspiration (HH),
+x = CC, sh = SH, h = X, r = R; the apical vowel after z c s is YI, after zh ch sh r it is ER; e = UH, ü = YY.
+
+### `prepare(text: 'str') -> 'str'`
+
+
+
+### `parse_pinyin(tok: 'str') -> 'list[tuple[str, int]]'`
+
+'ni3hao3' / 'nǐhǎo' / '你好' -> [('ni', 3), ('hao', 3)]; no tone = neutral (5).
+
+### `sandhi(sylls: 'list[str]', tones: 'list[int]') -> 'list[int]'`
+
+3-3 -> 2-3, yi and bu before other syllables.
+
+### `number_words_zh(n: 'int') -> 'list[str]'`
+
+Mandarin number words in pinyin (tone numbers), one token per unit: 2025 -> liang3 qian1 ling2 er4 shi2 wu3.
+
+### `word_zh(tok: 'str', single: 'bool') -> 'list[dict]'`
+
+
+
+### `connect_zh(words: 'list[dict]', link: 'bool' = True) -> 'None'`
+
+Tone sandhi over the phrase, then each syllable's contour (half third unless phrase-final).
+
+### `contour_pitch(segs, phrases, vs, intonation, emphasis)`
+
+F0 breakpoints from per-syllable level contours (words carrying 'syl' / 'contours'), on a declining register.
+Words without contours (raw phonemes) are bridged by interpolation; with none at all, the stress-based melody.
 
 ## `genny.sports`
 
@@ -18780,7 +20293,8 @@ Self-oscillating free reed (harmonica, accordion, harmonium, sho): a clamped-fre
 driven by the pressure between a supplied volume V1 -> short pipe -> reed -> open air; flow under the reed
 alpha Su(hn) vj with Bernoulli vj, plus the flow the reed pumps. The radiated sound is d(u)/dt. kind "+-"
 (blow-open, plays above the reed's frequency) or "-+" (blow-closed, plays below); freq rescales the reed's
-natural frequency (0 = the measured reed); v0 m/s of supply velocity, L1 m of upstream volume length (0 = the
+natural frequency, within FREE_REED_TRACK x fr (ValueError outside: the geometry is not rescaled, so the pitch
+jumps or the reed falls silent; 0 = the measured reed); v0 m/s of supply velocity, L1 m of upstream volume length (0 = the
 defaults that let each kind speak). reed="harmonium" swaps in the harmonium reed and its chamber (play it
 kind="-+"); a dict overrides FREE_REED keys. full=True returns (sound, tip opening hn in m) at the internal rate.
 
@@ -19079,6 +20593,648 @@ Model `mud`, higher frequencies, strands (spec): bubbles of 2-8 mm against mud's
 
 `_fry` for `sizzle` + slow bubbles (spec). Chosen: their radii 3-10 mm, viscosity, the balance.
 
+## `genny.vocal_styles`
+
+Vocal styles built on genny.speech and genny.choir.
+
+* ``shouted_speech`` (sfx): speech at shouting effort - stadium announcer, drill sergeant, plain shout. The
+  conversational voice is driven past "loud": F0 about an octave up, F1 up with the effort, a flatter source
+  spectrum (less tilt, effort shelf), pressed phonation (small open quotient, low H1-H2), slower syllables and an
+  exclamatory contour.
+* ``opera_singer`` (instrument): a trained solo voice - coloratura / lyric soprano, mezzo, tenor, baritone, bass -
+  singing a vowel or a syllable in Italian, French, German, Latin, English or Spanish (speech G2P per language),
+  operatic vibrato, F1 tuned to F0 at high pitch, the singer's formant on the male voices.
+
+### `shout_speech(text: 'str', sr: 'int' = 44100, kind: 'str' = 'shout', voice: 'str' = 'male', lang: 'str' = 'en', seed: 'int' = 0, **params) -> 'np.ndarray'`
+
+``text`` shouted (see SHOUTS); extra keywords go to ``speech.render_speech``.
+
+### `shouted_speech(sr=44100, text='everybody up', kind='shout', voice='male', lang='en', seed=0)`
+
+
+
+### `opera_kind(kind: 'str', midi: 'float') -> 'str'`
+
+
+
+### `opera_singer(freq, dur, sr=44100, vel=1.0, kind='auto', vowel='ah', lang='it', vibrato=-1.0, vib_rate=-1.0, seed=0)`
+
+
+
+## `genny.wild_misc`
+
+Reptiles, the sky and space, and the odd weapons.
+
+Lizards (scurry, hiss), the tokay gecko's "to-kay", the iguana's hiss and tail, the alligator's bellow and its water dance;
+a meteor (electrophonic crackle heard with the light, the boom long after), a meteorite impact sized by its energy, with
+the crater's ejecta; VLF radio (whistlers on the t = D / sqrt(f) law, chorus, sferics and tweeks); designed beds for space
+(solar wind, Saturn, Jupiter; Mars and Venus as heard by landers' microphones; Uranus and Neptune as plasma-wave radio); blowgun, boomerang, nunchaku, bolas, harpoon and a ship's black-powder broadside.
+
+What no ear hears directly (a meteor's hiss, radio, the solar wind, planets) is designed, and each description says so.
+Kernels at 48 kHz (`foley.P`), finished by `melee._fin`. Sources: ``research/SOURCES.md``. Nothing has been listened to:
+see tests/test_wild_misc.py for what was measured.
+
+### `heard(x, pos, c=343.0)`
+
+A source moving along ``pos`` (n, 2) m, the listener at the origin: what is emitted at t is heard at t + r / c, at 1 / r
+(r held at 1 m or more). Output time 0 = emission of the first sample.
+
+### `scurry_plan(dur, stride, rng)`
+
+Footfall times: dashes of 0.25-0.7 s, two footfalls per stride (diagonal pairs), pauses of 0.4-1.2 s.
+
+### `tokay_plan(calls)`
+
+Onsets of the syllables after the rattle: to, kay, to, kay ...
+
+### `lizard(sr=44100, kind='scurry', ground='leaves', stride=12.0, calls=6, dur=3.0, target='flesh', seed=0)`
+
+
+
+### `dance_plan(n_drops, t0, dur, rng)`
+
+(launch, landing) of drops thrown off the back on the crests of the INFRA_HZ vibration, 0.2-0.6 m/s up.
+
+### `alligator(sr=44100, bellows=3, gap=3.0, size=1.0, dance=1.0, seed=0)`
+
+
+
+### `meteor_boom_period(diameter, speed, altitude, c=343.0)`
+
+Period in s of the boom of a meteor's line blast at the ground, weak-shock theory: blast radius R0 = M d,
+tau = 2.81 R0 / c x 0.562 (altitude / R0)^(1/4).
+
+### `boom_relevant(diameter, altitude)`
+
+A boom reaches the ground only from a body that survives deep: 5 cm or more, below 60 km.
+
+### `meteor(sr=44100, kind='bolide', diameter=0.3, speed=20000.0, altitude=30000.0, flight=3.0, gap=2.0, seed=0)`
+
+
+
+### `crater_diameter(energy_j)`
+
+Rim diameter in m of a simple crater from the impact energy in J: 0.019 E^0.29 (about 1.2 km for 4e16 J).
+
+### `ejecta_span(diameter)`
+
+Seconds over which the ejecta land: launched at up to sqrt(g D), at 45 degrees.
+
+### `meteorite_impact(sr=44100, mass=100.0, speed=3000.0, distance=500.0, seed=0)`
+
+
+
+### `whistler_freq(tau, D=40.0)`
+
+Frequency arriving tau s after the lightning: t = D / sqrt(f).
+
+### `chorus_plan(dur, rate, rng)`
+
+Rising elements: (start, f1, f2, length), f1 1.2-2.5 kHz, rising 4-12 kHz/s for 0.1-0.35 s, kept below 5 kHz.
+
+### `vlf_radio(sr=44100, kind='whistler', dispersion=40.0, echoes=2, rate=6.0, dur=4.0, seed=0)`
+
+
+
+### `kolmogorov_noise(n, rng, slope=-1.6666666666666667, f0=40.0)`
+
+Noise whose power falls as f^slope above f0 (flat below).
+
+### `mars_gain(f, r)`
+
+Amplitude factor of a sound of frequency f (Hz) heard r m away on Mars (1 at 1 m without absorption):
+r^-0.698 e^(-alpha(f) r), alpha by band from 3 kHz (none measured below: 0).
+
+### `mars_propagate(x, r)`
+
+A sound sent r m across the Martian surface: frequency-dependent absorption (`mars_gain`) and the two
+speeds of sound (lows under the relaxation frequency at MARS_C_LOW, highs at MARS_C_HIGH: they arrive first).
+
+### `pws_chain(y)`
+
+The plasma-wave receiver's audio: band limited to its Nyquist, automatic gain (0.5 s), 4-bit samples held at
+28 800/s, and the packet gaps (128 of every 1728 samples silent, a 16.7 Hz flutter).
+
+### `space_bed(sr=44100, kind='solar_wind', dur=10.0, shock=0.0, ingenuity=False, laser=False, distance=2.0, seed=0)`
+
+
+
+### `mars_wind(n, rng)`
+
+Martian wind at the microphone: power ~ f^-5/3 from 20 Hz to the break, MARS_WIND_HIGH above it.
+
+### `mars_spark(rng)`
+
+One laser-induced spark: a ~300 us pulse of noise in 3-15 kHz with dips at 6 and 12 kHz.
+
+### `blowgun(sr=44100, length=1.8, speed=60.0, distance=10.0, target='wood', seed=0)`
+
+
+
+### `boomerang_path(dur, radius, speed)`
+
+A circle of ``radius`` through the thrower, flown at ``speed``: out and back in 2 pi R / v.
+
+### `boomerang_radial(t, radius, speed)`
+
+dr/dt seen by the thrower: v cos(v t / 2R), +v going out, -v coming back.
+
+### `boomerang(sr=44100, radius=12.0, speed=25.0, spin=10.0, catch=1, seed=0)`
+
+
+
+### `nunchaku(sr=44100, spin=5.0, dur=2.0, clacks=2, seed=0)`
+
+
+
+### `bolas_wrap_times(cord=1.0, leg=0.04, spin=3.0)`
+
+Turn times of one weight winding round a post of radius ``leg``: each turn shortens the free cord by 2 pi leg, and the
+angular momentum m w r^2 is kept, so a turn at radius r takes (r / cord)^2 of the first (1 / spin).
+
+### `bolas(sr=44100, whirl_s=1.5, spin=3.0, speed=20.0, distance=15.0, seed=0)`
+
+
+
+### `harpoon_plan(kind, speed, line, distance)`
+
+Times in s: the line taut (it stops the shaft short) or the hit, whichever first.
+
+### `harpoon(sr=44100, kind='gun', speed=0.0, line=12.0, distance=8.0, target='water', seed=0)`
+
+
+
+### `broadside_plan(guns, interval, length, distance, seed=0)`
+
+Guns from bow to stern along ``length`` m, fired one after another; the listener ``distance`` m abeam of the middle.
+Returns (arrival s, range m) of each gun, the first arrival at 0. Each lock adds 6 % of the interval of jitter.
+
+### `broadside(sr=44100, guns=16, interval=0.4, length=50.0, distance=300.0, echo=0.1, seed=0)`
+
+
+
+## `genny.wildlife`
+
+Wildlife beyond the everyday set: exotic named birds, night choruses, more mammals, marine life, insects,
+animal bells for the farm scenes, and animal movement (wingbeats by mass, paws, claws, swimming, diving).
+
+Reuses the creatures kernels (syllable grammar on the FM syrinx, glottal mammal call, wing pulse, insect buzz,
+footstep GRF) and the everyday helpers. Kernels run at 48 kHz and are resampled by ``creatures._fin``.
+
+### `bird_plan(species, seed=0, repeats=1, tempo=1.0)`
+
+Syllable list (onset t, dur, contour f) of a syrinx species.
+
+### `flap_hz(mass)`
+
+Wingbeat frequency (Hz) of a flapping bird of `mass` kg: 4.8 M^(-1/3).
+
+### `exotic_bird(sr=44100, species='kookaburra', repeats=1, tempo=1.0, pitch=1.0, text='hello', seed=0)`
+
+
+
+### `toad_pulse_rate(temp)`
+
+Pulses per second of a toad trill at `temp` degC: 2 T.
+
+### `night_chorus(sr=44100, kind='tropical', frogs=6, temp=20.0, dur=8.0, seed=0)`
+
+
+
+### `mammal_species(sr=44100, species='giraffe', calls=0, seed=0)`
+
+
+
+### `sperm_ipi_ms(length_m)`
+
+Inter-pulse interval (ms) inside a click of a sperm whale `length_m` long: root of L = 4.833 + 1.453 IPI - 0.001 IPI^2.
+
+### `urchin_hz(diameter_m)`
+
+Resonance (Hz) of a sea urchin test of `diameter_m`: 50 / d.
+
+### `marine(sr=44100, kind='sperm_whale', length=12.0, rate=0.0, muscle=150.0, diameter=0.06, count=20, dur=4.0, seed=0)`
+
+
+
+### `insect_species(sr=44100, kind='bumblebee', species='green_grocer', count=1, proximity=0.7, dur=3.0, seed=0)`
+
+
+
+### `bell_strike_rate(mass)`
+
+Clapper strikes per second of a bell on a walking animal of `mass` kg: two per walking stride.
+
+### `animal_bell(sr=44100, kind='sheep', animals=4, walk=0.5, dur=8.0, seed=0)`
+
+
+
+### `paddle_hz(mass)`
+
+Paddling strokes per second of a swimming quadruped of `mass` kg: its trot stride rate.
+
+### `animal_motion(sr=44100, kind='wingbeat', mass=0.0, dur=2.0, seed=0)`
+
+
+
+## `genny.world_percussion`
+
+World, samba, marching and wooden percussion, registered into the drum REGISTRY, plus a `rudiment` layer
+type that plays named snare rudiments (paradiddle, flam, drag, rolls...) on any drum.
+
+Heads are a few membrane modes with a pitch drop and a shaped-noise slap, jingles are clouds of small
+metal partials, wooden idiophones are a few fixed modes with a knock.
+
+### `mridangam(sr=44100, vel=1.0, tune=220, stroke='din')`
+
+
+
+### `pakhawaj(sr=44100, vel=1.0, tune=160, stroke='dha')`
+
+
+
+### `ghatam(sr=44100, vel=1.0, tune=260, stroke='tha')`
+
+
+
+### `kanjira(sr=44100, vel=1.0, tune=420, bend=0.0, stroke='open')`
+
+
+
+### `dholak(sr=44100, vel=1.0, tune=190, bend=4.0, stroke='ge')`
+
+
+
+### `dhol(sr=44100, vel=1.0, tune=85, stroke='both')`
+
+
+
+### `pandeiro(sr=44100, vel=1.0, tune=300, pairs=5, stroke='open')`
+
+
+
+### `repinique(sr=44100, vel=1.0, tune=330, stroke='head')`
+
+
+
+### `caixa(sr=44100, vel=1.0, tune=260, wires=0.8)`
+
+
+
+### `tamborim(sr=44100, vel=1.0, tune=900)`
+
+
+
+### `atabaque(sr=44100, vel=1.0, tune=120, slap=0.0)`
+
+
+
+### `timbal_brasileiro(sr=44100, vel=1.0, tune=160, slap=0.0)`
+
+
+
+### `rack_tom(sr=44100, vel=1.0, size=12.0, decay=0.25)`
+
+
+
+### `floor_tom(sr=44100, vel=1.0, size=16.0, decay=0.4)`
+
+
+
+### `piccolo_snare(sr=44100, vel=1.0, tune=420, wires=0.8)`
+
+
+
+### `brush_snare(sr=44100, vel=1.0, stroke='swish', dur=0.5, rate=4.0)`
+
+
+
+### `rimclick(sr=44100, vel=1.0, tune=1250)`
+
+
+
+### `jazz_kick(sr=44100, vel=1.0, tune=75, decay=0.4)`
+
+
+
+### `marching_snare(sr=44100, vel=1.0, tune=520, wires=1.0)`
+
+
+
+### `tenor_drums(sr=44100, vel=1.0, tune=230, drum=1)`
+
+
+
+### `marching_bass(sr=44100, vel=1.0, size=26.0, decay=0.22)`
+
+
+
+### `rudiment_events(name, bpm=120.0, reps=1, accent=1.0, buzz_rate=40.0)`
+
+Strokes of a named rudiment as [(time s, velocity)], graces included, at 16th-note spacing of `bpm`; the first sounding stroke is at 0.
+
+### `render_rudiment(layer, sr, q)`
+
+
+
+### `temple_block(sr=44100, vel=1.0, block=1.0, decay=0.12)`
+
+
+
+### `mokugyo(sr=44100, vel=1.0, tune=480, decay=0.15)`
+
+
+
+### `teponaztli(sr=44100, vel=1.0, tune=300, interval=3.0, tongue='both', decay=0.5)`
+
+
+
+### `tuned_wood_block(sr=44100, vel=1.0, size=10.0, decay=0.06)`
+
+
+
+### `washboard(sr=44100, vel=1.0, stroke='scrape', dur=0.3, speed=0.45)`
+
+
+
+### `frottoir(sr=44100, vel=1.0, dur=0.3, speed=0.6)`
+
+
+
+### `spoons(sr=44100, vel=1.0, count=5, rate=14.0)`
+
+
+
+### `bones(sr=44100, vel=1.0, count=5, rate=16.0)`
+
+
+
+### `cajun_triangle(sr=44100, vel=1.0, stroke='open', tune=1500)`
+
+
+
+## `genny.world_percussion2`
+
+World percussion, second lot: two-headed Cuban, Indonesian, Japanese and Korean drums, goblet and frame drums
+with their stroke techniques, ocean and spring drums, lamellophones, tuned bars and bamboo, kettle gongs, cowbells and
+animal bells, clashed and riveted cymbals, a hi-hat foot splash and tap / flamenco shoes.
+
+Heads are `physics.MembraneDrum` strikes (two heads = two strikes), metal and wood bodies are modal banks struck by a
+contact pulse (`friction._struck`), loose parts (snare strings, rivets, bottle caps) chatter while the motion under them
+exceeds their gap, and the spring drum rings the modes of a helical spring taken from its dispersion curve.
+
+### `bata(sr=44100, vel=1.0, kind='iya', head='enu', stroke='open')`
+
+
+
+### `tumbadora(sr=44100, vel=1.0, kind='conga', stroke='open')`
+
+
+
+### `bongo_del_monte(sr=44100, vel=1.0, head='macho', stroke='open')`
+
+
+
+### `kendang(sr=44100, vel=1.0, kind='ciblon', stroke='dang', bend=3.0)`
+
+
+
+### `rebana(sr=44100, vel=1.0, size=35.0, stroke='dung', jingles=0)`
+
+
+
+### `kulintang(freq, dur, sr=44100, vel=1.0, decay=1.0, hardness=0.5)`
+
+
+
+### `agung(sr=44100, vel=1.0, tune=95.0, beat=1.2, stroke='open', dur=4.0)`
+
+
+
+### `wadaiko(sr=44100, vel=1.0, kind='nagado', stroke='don')`
+
+
+
+### `bounce_times(bounce, first=0.09, shortest=0.012)`
+
+Impacts of a stick bouncing on a head: each flight is `bounce` (the restitution) times the one before.
+
+### `janggu(sr=44100, vel=1.0, stroke='deong', bounce=0.78)`
+
+
+
+### `buk(sr=44100, vel=1.0, tune=95.0, stroke='head')`
+
+
+
+### `helmholtz_hz(neck_r, neck_len, volume)`
+
+Air resonance of a body of `volume` m3 behind a neck of radius `neck_r` and length `neck_len` m (end corrections 1.45 r).
+
+### `goblet_drum(sr=44100, vel=1.0, kind='doumbek', stroke='dum')`
+
+
+
+### `bendir(sr=44100, vel=1.0, stroke='dum', snare=0.8)`
+
+
+
+### `tar_drum(sr=44100, vel=1.0, stroke='dum', size=45.0)`
+
+
+
+### `riq(sr=44100, vel=1.0, stroke='dum', pairs=10)`
+
+
+
+### `ocean_beads(dur, tilt, beads, sr, seed)`
+
+Bead contacts of an ocean drum tilted back and forth `tilt` times per second: the beads roll fastest mid-swing,
+so the contact rate is beads x BEAD_CONTACTS x |sin(2 pi tilt t)|. Returns impulse amplitudes per sample.
+
+### `ocean_drum(sr=44100, vel=1.0, dur=4.0, tilt=0.25, beads=300, size=40.0, seed=0)`
+
+
+
+### `spring_modes(turns, wire_mm, coil_mm)`
+
+Modes of a helical spring fixed at the drum head and free at the other end: beta_n = (n - 1/2) pi / L along the
+wire, f_n from the dispersion curve of the audio branch (below its cutoff). Returns (f Hz, wire length m, r, R).
+
+### `spring_drum(sr=44100, vel=1.0, excite='shake', dur=3.0, turns=400, wire=0.25, coil=4.5, head=140.0, decay=2.5, seed=0)`
+
+
+
+### `mbira(freq, dur, sr=44100, vel=1.0, kind='dzavadzimu', buzz=-1.0, gourd=-1.0)`
+
+
+
+### `marimbula_box_hz(width=0.5, depth=0.35, height=0.3, hole_r=0.05, wall=0.01)`
+
+Helmholtz resonance of the marimbula's box (volume w x d x h behind a round sound hole in a wall `wall` thick).
+
+### `marimbula(freq, dur, sr=44100, vel=1.0, box=1.0)`
+
+
+
+### `tank_drum(freq, dur, sr=44100, vel=1.0, kind='tank', mallet='hand')`
+
+
+
+### `rayleigh_t60(material, f)`
+
+T60 of a mode at f Hz under Rayleigh damping alpha + beta w^2 of a material of physics.MATERIALS.
+
+### `mineral_bar(freq, dur, sr=44100, vel=1.0, kind='lithophone', decay=1.0)`
+
+
+
+### `gambang(freq, dur, sr=44100, vel=1.0, octave=0.7)`
+
+
+
+### `bamboo_tube_length(freq, radius=0.04)`
+
+Length of a bamboo tube closed at the node that sounds `freq` Hz (quarter wave, open-end correction 0.6 r).
+
+### `jegog(freq, dur, sr=44100, vel=1.0, mallet=1.0)`
+
+
+
+### `angklung(freq, dur, sr=44100, vel=1.0, rate=8.0, seed=0)`
+
+
+
+### `tuned_cowbell(freq, dur, sr=44100, vel=1.0, decay=1.0)`
+
+
+
+### `cencerro(sr=44100, vel=1.0, size=18.0, stroke='open')`
+
+
+
+### `herd_events(bells, dur, activity, walking, seed)`
+
+Clapper strikes of a grazing herd, [(time s, bell index, strength)]. A grazing animal moves its head at random
+(Poisson, `activity` movements per second): each movement swings the clapper 1-3 times; a walking animal rings on every
+step (two a stride, a stride per 0.9 s).
+
+### `herd_bells(sr=44100, bells=12, dur=10.0, activity=0.4, walking=0.2, spread=60.0, seed=0)`
+
+
+
+### `horse_bells(sr=44100, gait='trot', pace=0.0, steps=16, bells=12, hooves=0.5, ground='cobblestone', seed=0)`
+
+
+
+### `clash_cymbals(sr=44100, vel=1.0, kind='turkish', stroke='crash', flam=4.0, dur=2.0)`
+
+
+
+### `sizzle_cymbal(sr=44100, vel=1.0, rivets=6, gap=0.25, dur=3.0, seed=0)`
+
+
+
+### `hat_foot_splash(sr=44100, vel=1.0, open=0.35, splash=0.8)`
+
+
+
+### `tap_events(steps, bpm)`
+
+[(time s, letter, accent)] of a steps string (one 16th per character, '-' rest, upper case accented) or a named pattern.
+
+### `tap_dance(sr=44100, vel=1.0, steps='t', bpm=120.0, style='tap', floor='wood', seed=0)`
+
+
+
+## `genny.world_strings`
+
+World chordophones: Chinese, Russian, Andean and Latin plucked lutes, West African harps, Indian and Central Asian strings, and guitar variants.
+
+One data table (`PL`, a modal-string spec per voice: scale length, open strings, tension, courses, contact, body bank) feeds the modal
+string engine of `world_t`; bowed voices (sarangi, esraj) feed its bowed engine. `_sympathetic` is the shared resonator bank for the
+drone and sympathetic strings of the Indian instruments.
+
+### `rasgueado(freq, dur, sr=44100, vel=1.0, chord='none', fan=4, rate=14.0, strum=0.006)`
+
+
+
+## `genny.world_strings2`
+
+World chordophones, second lot: hammered dulcimers with a damper, bowed spike and pear fiddles, viols, East Asian zithers and lutes,
+baroque lutes with diapasons, folk zithers with drones and chord bars, harps with pedals and levers, and historical keyboards.
+
+Plucked and struck voices are rows of modal-string data fed to the `world_t` string engine (through `world_strings._make` when the
+voice needs nothing more); bowed voices feed its bowed engine, a wooden body being a bank of plate modes over the air mode instead of
+a skin. Keyboards drive the grand-piano bank and the harpsichord with the parameters that differ on the smaller instruments.
+
+### `hammered_spec(name, freq)`
+
+
+
+### `wood_body(L)`
+
+Plate modes and air mode of a wooden bowed body whose strings are L long: the treble viol's, scaled as 1 / size.
+
+### `bau_harmonic(freq, open_hz)`
+
+Harmonic of the open string the player touches for `freq` and the lever offset (cents) that closes the gap to it.
+
+### `lute_spec(name, freq)`
+
+Spec of the string that sounds `freq`: a stopped course, or below the lowest course a long open diapason on the extended neck.
+
+### `autoharp_strings(freq, chord, width)`
+
+(frequency, open?) of every chromatic string strummed from the root up `width` octaves under the bar of `chord`.
+
+### `drone_freqs(tonic)`
+
+The open drone strings: the tonic and the fifth above it.
+
+### `harp_set(spec)`
+
+Pitch classes (semitones from C, may repeat for enharmonics) of the seven string letters set by pedals or levers,
+from a spec of seven notes like "C D Eb F G Ab Bb" (each letter once; b or # after it).
+
+### `harp_strings(freq, pcs, n)`
+
+The `n` strings of a glissando from `freq` (up if n > 0, down if n < 0) on a harp whose letters sound `pcs`: absolute 12-TET
+pitches, one string per letter per octave (enharmonic settings repeat a pitch).
+
+### `upright_board()`
+
+The upright's measured soundboard for the piano bank (`bank_piano.note(board=...)`).
+
+### `forte_string(freq)`
+
+Viennese stringing of the key at `freq`: the gauge log-interpolated from the bass to the treble wire, brass in
+the bass and iron above: {"d", "rho", "E"} for the piano bank (its tension follows from the pitch).
+
+### `unison_factor(cents)`
+
+Trichord tension factor e_p that spreads the outer strings by about +-`cents`.
+
+### `upright_piano(freq, dur, sr=44100, vel=1.0, bright=1.0, pedal=0, soft=0)`
+
+
+
+### `honky_tonk(freq, dur, sr=44100, vel=1.0, detune=12.0, bright=1.8)`
+
+
+
+### `fortepiano(freq, dur, sr=44100, vel=1.0, moderator=0, a1=440.0)`
+
+
+
+### `virginal(freq, dur, sr=44100, vel=1.0, kind='muselar')`
+
+
+
+### `spinet(freq, dur, sr=44100, vel=1.0)`
+
+
+
 ## `genny.world_t`
 
 World instruments (lot T): guzheng, erhu and morin khuur, oud, qanun, santur, shakuhachi, ney, bansuri, duduk, bonang, balafon.
@@ -19166,6 +21322,275 @@ Frequencies (Hz) and bridge coupling of the circular skin: f = alpha / (2 pi a) 
 
 
 ### `balafon(freq, dur, sr=44100, vel=1.0, buzz=0.5, gourd=1.0, mallet=0.5)`
+
+
+
+## `genny.world_voices`
+
+World vocal styles, voice qualities and the supporter chant, built on genny.choir (sung phrases) and genny.speech.
+
+* ``world_vocal`` (sfx) kind=
+  - ``qawwali``: a lead singer's melismatic call (one vowel over a run of sixteenths in a Kafi-like scale), the
+    chorus answering with a syllabic refrain, hand claps on every beat, a harmonium drone and a tabla kaherva.
+  - ``call``: a solo call to prayer in style (no text, vowels and syllables): long held notes, melismatic turns, long
+    final notes and breaths between phrases on a maqam in true cents (neutral seconds and thirds), rising through the
+    phrases, with an echo.
+  - ``joik``: a Sami joik: a short anhemitonic pentatonic motif with leaps, repeated with variation; every note
+    pulsed by glottal re-articulations at a few per second on vocables (lo, voi, na).
+  - ``pygmy``: Aka / BaAka polyphony: three parts on a 12-pulse cycle whose onsets interlock (each sings on its own
+    third of the pulses), the women and the men's upper part yodelling (chest on "o", head voice on "i").
+  - ``kecak``: Balinese kecak: three groups of men shouting "cak" on interlocking 3+3+2 rotations of an 8-pulse
+    cycle, together on every pulse, and a sung "pung" on the strong pulses.
+* ``voice_quality`` (instrument): a sung note as a child, an elderly singer (5 Hz tremor, rough, breathy), a hoarse
+  (smoker's) voice (rough, breathy, period doubling) or a singer with a cold (nasals sung as oral stops, dull).
+  The speaking voices are ``speech`` presets: voice=elderly_male|elderly_female|hoarse|cold.
+* ``supporter_chant`` (sfx): stadium supporters: unison (the crowd sings a tune in French, loosely together, over the
+  ultras' drums), call_response (a leader shouts a line through a megaphone, the crowd answers), clap (the crowd
+  claps x.x.xxx. and shouts on the next bar).
+
+### `qawwali_plan(tonic='A3', bpm=96.0, cycles=1, seed=0) -> 'dict'`
+
+Lead call (2 bars: a held note, a melisma of 16 sixteenths, a landing note), chorus answer (2 bars).
+
+### `qawwali_parts(sr=44100, tonic='A3', bpm=96.0, cycles=1, seed=0) -> 'dict'`
+
+
+
+### `call_plan(tonic='C4', maqam='maqam_rast', phrases=4, seed=0) -> 'dict'`
+
+Phrases of held note + melismatic turn + long final note, centred on a rising degree, breaths between.
+
+### `joik_plan(tonic='D3', pulse=4.5, cycles=3, seed=0) -> 'dict'`
+
+A 5-note motif (2 or 3 pulses a note, leaps of up to 3 degrees), repeated with one note varied each time;
+every pulse is a re-articulated note.
+
+### `pygmy_plan(tonic='C3', pulse=0.2, cycles=3, seed=0) -> 'dict'`
+
+
+
+### `pygmy_parts(sr=44100, tonic='C3', pulse=0.2, cycles=3, seed=0) -> 'dict'`
+
+
+
+### `kecak_parts(sr=44100, pulse=0.15, cycles=4, men=8, pung=True, seed=0) -> 'dict'`
+
+
+
+### `world_vocal(sr=44100, kind='qawwali', tonic='', tempo=0.0, cycles=0, maqam='maqam_rast', echo=0.3, instruments=True, men=8, seed=0)`
+
+
+
+### `denasal_syllable(vowel: 'str', lang: 'str') -> 'str'`
+
+A syllable as raw phonemes with its nasals turned into oral stops (a hum becomes "uh").
+
+### `voice_quality(freq, dur, sr=44100, vel=1.0, quality='elderly', voice='auto', vowel='ah', lang='la', seed=0)`
+
+
+
+### `supporter_plan(kind='unison', bpm=120.0, bars=4) -> 'dict'`
+
+Crowd notes, leader calls (call_response) and clap times (clap) in seconds.
+
+### `supporter_parts(sr=44100, kind='unison', bpm=120.0, bars=4, crowd=12, tonic='A2', call='allez les bleus', drums=True, seed=0) -> 'dict'`
+
+
+
+### `supporter_chant(sr=44100, kind='unison', bpm=120.0, bars=4, crowd=12, tonic='A2', call='allez les bleus', drums=True, seed=0)`
+
+
+
+## `genny.world_winds`
+
+World aerophones: folk conical oboes, saxophones by size, brass-band horns, basset horn, flutes (dizi, xiao, fife,
+tin whistle, alto and bass flute, traverso), free-reed boxes (bandoneon, concertina, melodeon, bayan) and the uilleann chanter.
+Additive voices on the library's wind kernels (`_blown`, `_wind`, `_brass_hybrid`) and the free-reed oscillator.
+
+### `zurna(freq, dur, sr=44100, vel=1.0, pirouette=1.0, breath=0.05, drone=1.0, tonic=261.63)`
+
+
+
+### `shehnai(freq, dur, sr=44100, vel=1.0, pirouette=1.0, breath=0.05, drone=1.0, tonic=261.63)`
+
+
+
+### `suona(freq, dur, sr=44100, vel=1.0, pirouette=1.0, breath=0.05, drone=1.0, tonic=261.63)`
+
+
+
+### `nadaswaram(freq, dur, sr=44100, vel=1.0, pirouette=1.0, breath=0.05, drone=1.0, tonic=261.63)`
+
+
+
+### `gaita(freq, dur, sr=44100, vel=1.0, pirouette=1.0, breath=0.05, drone=1.0, tonic=261.63)`
+
+
+
+### `soprano_sax(freq, dur, sr=44100, vel=1.0, breath=0.1, growl=0.0)`
+
+
+
+### `alto_sax(freq, dur, sr=44100, vel=1.0, breath=0.1, growl=0.0)`
+
+
+
+### `tenor_sax(freq, dur, sr=44100, vel=1.0, breath=0.1, growl=0.0)`
+
+
+
+### `baritone_sax(freq, dur, sr=44100, vel=1.0, breath=0.1, growl=0.0)`
+
+
+
+### `cornet(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `baritone_horn(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `euphonium(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `sousaphone(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `basset_horn(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `dizi(freq, dur, sr=44100, vel=1.0, breath=0.15, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `xiao(freq, dur, sr=44100, vel=1.0, breath=0.5, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `fife(freq, dur, sr=44100, vel=1.0, breath=0.12, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `tin_whistle(freq, dur, sr=44100, vel=1.0, breath=0.1, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `alto_flute(freq, dur, sr=44100, vel=1.0, breath=0.35, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `bass_flute(freq, dur, sr=44100, vel=1.0, breath=0.45, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `traverso(freq, dur, sr=44100, vel=1.0, breath=0.2, dimo=0.6, ornament='', uneven=1.0)`
+
+
+
+### `bandoneon(freq, dur, sr=44100, vel=1.0, bellows='push', octave=0.45)`
+
+
+
+### `concertina(freq, dur, sr=44100, vel=1.0, kind='anglo', bellows='push')`
+
+
+
+### `melodeon(freq, dur, sr=44100, vel=1.0, musette=14.0, bellows='push')`
+
+
+
+### `bayan(freq, dur, sr=44100, vel=1.0, musette=0.0, bass=0.35)`
+
+
+
+### `uilleann_pipes(freq, dur, sr=44100, vel=1.0, drones=0.0, chanter_d=293.66)`
+
+
+
+## `genny.world_winds2`
+
+World aerophones, second set: natural signal horns (bugle, clairon, trompe de chasse, lur, carnyx) and the calls they
+play on their harmonic series; bagpipes of Italy, the Balkans and Brittany (zampogna, gaida, biniou); free reeds (sheng,
+hulusi, chromatic harmonica, bass melodica); edge-blown flutes (multi-chamber ocarina, nose flute, siku, quena) and the
+siku's hocket between two players.
+
+### `natural_harmonic(freq, f0)`
+
+Number n (2 or more) of the tube's natural harmonic n*f0 nearest `freq`, and its frequency.
+
+### `signal_horn(freq, dur, sr=44100, vel=1.0, kind='bugle', snap=0, pitch=0.0)`
+
+
+
+### `call_events(call, f0, q)`
+
+(start s, frequency Hz, length s) of each note of `call` on a tube of fundamental `f0`, q seconds per beat.
+
+### `render_bugle_call(layer, sr, q)`
+
+
+
+### `zampogna(freq, dur, sr=44100, vel=1.0, left=0.0, left_level=0.35, drone=0.6, tonic=392.0)`
+
+
+
+### `gaida(freq, dur, sr=44100, vel=1.0, drone=1.0, tonic=293.66, bag=0.3)`
+
+
+
+### `biniou(freq, dur, sr=44100, vel=1.0, drone=0.8, tonic=932.33, bombarde=0.0)`
+
+
+
+### `sheng(freq, dur, sr=44100, vel=1.0, chord='octave')`
+
+
+
+### `hulusi(freq, dur, sr=44100, vel=1.0, drone=0.3, drone_hz=392.0)`
+
+
+
+### `chromatic_harmonica(freq, dur, sr=44100, vel=1.0, slide_at=-1.0, slide_ms=12.0)`
+
+
+
+### `bass_melodica(freq, dur, sr=44100, vel=1.0)`
+
+
+
+### `jet_tilt(pressure)`
+
+Spectral slope of an edge tone: a slower jet (lower pressure, u = sqrt(2 p / rho)) drives the upper harmonics less.
+
+### `siku(freq, dur, sr=44100, vel=1.0, soplo=1.0, breath=0.4, seed=0)`
+
+
+
+### `quena(freq, dur, sr=44100, vel=1.0, breath=0.3, vibrato=1.0)`
+
+
+
+### `nose_flute(freq, dur, sr=44100, vel=1.0, breath=0.7)`
+
+
+
+### `ocarina_chamber(freq, chambers)`
+
+Index (0 = largest) of the chamber of a multi-chamber ocarina that plays `freq`.
+
+### `multi_ocarina(freq, dur, sr=44100, vel=1.0, chambers=2, harmony=0.0)`
+
+
+
+### `hocket_rows(pitches)`
+
+Row (0 = ira, 1 = arca) of each pitch: the scale alternates between the two rows of a siku.
+
+### `render_siku_hocket(layer, sr, q)`
 
 
 

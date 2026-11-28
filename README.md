@@ -4,8 +4,8 @@ Offline sound and music synthesis in Python: physical models of instruments, obj
 and rooms, rendered to WAV from JSON specs, a command line or Python. Built to be driven by AI agents
 (see `AGENTS.md`), and deterministic: the same spec always gives the same file.
 
-Version 1.2.0: **144 instruments, 50 drums, 242 sound effects, 98 effects, 14 generative and vocal layer
-types**, plus a speech synthesiser (English, Spanish). Python only (numpy, scipy, numba).
+Version 1.4.0: **391 instruments, 196 drums, 658 sound effects, 203 effects,
+21 generative and vocal layer types**, plus a speech synthesiser (English, Spanish, French, German, Italian, Portuguese, Japanese, Mandarin, Arabic, Russian). Python only (numpy, scipy, numba).
 
 On PyPI: [pypi.org/project/genny](https://pypi.org/project/genny/). `pip install genny` gives the library and
 the `genny` command.
@@ -22,6 +22,7 @@ genny render examples/library/instrument_tunes.json    # a short tune for each o
 genny render examples/library/style_pieces.json        # a generated piece for each of the 35 styles
 genny render examples/library/cyber.json               # 47 machines, vehicles, interface cues and damaged voices (new in 1.0.1)
 genny list                                             # every name and parameter (--json for agents)
+genny catalog                                          # every name by family, compact; `genny manual [topic]`, `genny styles [name]`
 genny info tune.wav                                    # loudness, sharpness, energy above 5 kHz
 ```
 

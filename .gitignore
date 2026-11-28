@@ -12,3 +12,6 @@ build/
 out_code/
 /*.wav
 genny/out/
+research/*/
+examples/exemples_armes_v3/
+err.txt

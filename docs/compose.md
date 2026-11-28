@@ -372,3 +372,17 @@ A steel-string riff on `ks_string` with a sympathetic string:
   `offset_ms`, a dict, and `bar:N`; `genre_styles`; `INTENSITY_FLOOR` (an intensity under 0.01 mutes all parts); 36 `STYLES`
   with `atari_vcs`; stinger `comma`; `seq` takes `pedal` and `articulation`.
 - `humanize=1` is 6 ms at 96 bpm, the just noticeable timing difference (orders of magnitude of detection, B64).
+
+## P1 additions (2026-11-27)
+
+**Concert pitch.** `a4` on a `compose` / `arp` / `euclid` / `stinger` / `figure` / `arrangement` layer sets the frequency of A4 (default 440; 415 baroque, 432, 442). All notes are written in Hz, so `a4: 432` lowers every pitch by the same ratio; without it nothing changes. Raw `seq` / `synth` layers still read note names at 440 (use `A4+-31c` style cents or Hz there).
+
+**Tunings and maqams.** `tuning: "pelog_gamelan"` (also `pelog_9edo`, `pelog_solo`, `slendro_gamelan`, `slendro_5edo`, `slendro_solo`) puts the pelog or slendro degrees of the `pelog` / `slendro` scale on gamelan-style cents; gamelans differ, so pick a variant. `scale: "maqam_rast"` (bayati, saba, sikah, hijaz, nahawand) uses quarter tones (24-EDO nominal; the rast third is a neutral 350 c), `rast_aeu` the Turkish 53-comma rast. Any `CENTS_SCALES` name works as `scale`.
+
+**Altered chords.** Progressions take a quality after the numeral: `V7b9`, `V7#9`, `V7#11`, `V13`, `iim7b5` or `iiø`, `viidim7`, `I6`, `ivm6`, `I6/9`, `V7sus4`, plus a `b` or `#` before the numeral (`bVII`). Intervals are fixed (7b9 = 0 4 7 10 13 ...), not taken from the scale. `C4:7b9` also works in note lists.
+
+**MIDI import.** `{"type": "midi", "file": "song.mid"}` plays a .mid file (format 0 or 1; tempo changes honoured). `channels` maps channel number (1-16) to an instrument name or `{"inst", "params"}`; unmapped channels use the General MIDI program family. Channel 10 (`drum_channel`) uses the GM percussion map. `transpose`, `speed`, `a4`, `max_seconds` available. SMPTE time division is not supported.
+
+**FLAC / OGG output.** `-o out.flac` (or `.ogg`, `.opus`, `.mp3`, and `"out": "x.flac"` in specs) writes through python-soundfile; `.wav` stays dependency-free. Needs `soundfile` (extra `audio`); OGG/Opus/MP3 need a libsndfile built with them.
+
+**New styles.** musette (3/4 valse, accordion), flamenco (bulería, 12 counts, Andalusian cadence), samba (2/4, surdo, caixa, agogo), country (two-step, steel guitar), boom_bap (80-95 bpm swing), dubstep (~140, half-time snare, wobble), trance (135-145, supersaw, offbeat bass), afrobeat (12/8 bell), military_march (2/4, snare rudiments, brass). `arrangement` style names, `genny manual styles`.

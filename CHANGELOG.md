@@ -1,5 +1,182 @@
 # Changelog
 
+## 1.4.0 (2026-11-28)
+
+Port of the upstream genny 0.2.0 additions, and French speech.
+
+- New instruments (`genny/more_instruments.py`): `bouzouki`, `lute`, `lap_steel`, `hammered_dulcimer`, `flugelhorn`, `melodica`,
+  `kazoo`, `steel_tongue`, `fm_epiano`, `moog_bass`, `hoover`, `sync_lead`, `talkbox`, `house_organ` (levels in `_levels.py`).
+- New drums (`genny/more_drums.py`): `kick909`, `rimshot`, `pedal_hat`, `ride_bell`, `china`, `splash`, `finger_cymbals`, `windchimes`,
+  `castanets`, `maracas`, `rainstick`, `slapstick`, `vibraslap`, `cuica`, `darbuka`, `frame_drum`, `log_drum`, `surdo`, `talking_drum`,
+  `udu`, `stomp`.
+- New sfx (`genny/more_foley.py`, `genny/more_nature.py`): `camera`, `card`, `cash_register`, `chips`, `clock_tick`, `doorbell`,
+  `footfall`, `glass_break`, `keyboard`, `phone_ring`, `wood_crack`, `airplane`, `birds`, `caw`, `charge`, `computer`, `crickets`,
+  `forcefield`, `insect`, `owl`, `quack`, `ufo`, `water_drip`, `waves`, `wind_howl` (levels in `_sfx_levels.py`).
+- CLI: `genny catalog`, `genny manual [topic]` (generated `genny/data/MANUAL.md`, `examples/sync_manual.py`), `genny styles [name]`
+  (`genny/data/styles.json`), and a filter argument for `genny list` (`genny list sfx water`).
+- Speech: English words missing from the built-in dictionary are looked up in the bundled CMU Pronouncing Dictionary
+  (`genny/data/cmudict.txt.gz`); unstressed function words, flaps and word linking in running English; Spanish linking and soft
+  b/d/g between vowels. **Default sound changed** for English and Spanish phrases (durations of unstressed and function words).
+- Speech: French (`lang=fr`, `genny/speech_fr.py`): spelling rules, exception dictionary, numbers, elision and liaison; new phonemes
+  `YY EU OE AN ON IN UY RH` (nasal vowels open the velum for their whole length).
+
+Missing P1 sounds and music features (report `Manques genny 2026-11-27`). **Default sound changed** for French speech (YY, EU, OE formants; h aspiré; liaison rules).
+
+- Drum machines: 909 snare, three toms, rimshot, clap, closed / open hat, crash and ride (6-bit 30 kHz sampled-cymbal character, accent); LinnDrum-, CR-78-, 707-, 727- and 606-style voices (57 drums in all).
+- Named drum kits (`drum_kit` preset family: 909, linn, cr78, 707, 606, rock, acoustic_jazz, brush_jazz); `drum` and `pattern` layers accept `"kit"` and read `kind` as a role.
+- New module world_percussion: Indian drums (mridangam, pakhawaj, ghatam, kanjira, dholak, dhol), samba (pandeiro, repinique, caixa, tamborim, atabaque, timbal_brasileiro), kit and marching (rack_tom, floor_tom, piccolo_snare, brush_snare, rimclick, jazz_kick, marching_snare, tenor_drums, marching_bass), wooden and scraped idiophones (temple_block, mokugyo, teponaztli, tuned_wood_block, washboard, frottoir, spoons, bones, cajun_triangle).
+- New layer type `rudiment`: named snare rudiments (rolls, paradiddle, flam, flam tap, drag, buzz roll) with accents and grace notes on any drum.
+- world_strings: 32 chordophones: pipa ruan liuqin yueqin balalaika domra charango cuatro tres cavaquinho timple kora ngoni valiha veena sarod sarangi esraj saz setar tar dutar dombra komuz guitar_12 archtop flamenco_guitar manouche_guitar rasgueado (a shared sympathetic-string resonator bank backs veena, sarod, sarangi, esraj).
+- New instruments (`world_winds`): zurna, shehnai, suona, nadaswaram, gaita (folk conical oboes with pirouette, gaita with drones); soprano_sax, alto_sax, tenor_sax, baritone_sax (tone-hole cutoff by size); cornet, baritone_horn, euphonium, sousaphone (bore-profile brightness); basset_horn; dizi (dimo membrane buzz), xiao, fife, tin_whistle (cut and roll ornaments), alto_flute, bass_flute, traverso; bandoneon (push/pull reed sets, octave reed), concertina (anglo/english), melodeon (wet musette), bayan (dry, deep bass); uilleann_pipes chanter with optional drones.
+- New module `everyday`: sfx `bird_species` (10 European game birds), `wild_mammal` (goat, coyote, wild boar, red deer roar with formant spacing from vocal tract length, squirrel chatter), `dog` (barks by context, growl, whine, howl, panting, lapping), `cat_voice` (spit, kitten, fight), `stomach`, `stadium` (chant, wave, whistles, ultras drums), `phone_vibration` (LRA and ERM on a table), `phone_chime`, `touch_tap`, `gaming` (button, trigger, rumble, cartridge, power-on, disc spin-up, tray, floppy seek/read).
+- speech: German (`lang=de`), Italian (`lang=it`) and Portuguese (`lang=pt` Brazilian, `lang=pt-pt` European) front-ends, with number words, letter names and rules; new phonemes YH AQ CC TS DZ NY LY and the Brazilian vowel set.
+- speech (French): h aspiré (no liaison / elision before `héros`, `hamac`, `onze`, `huit`, `oui`, yacht...), liaison blocked after `et` and for adjectives away from their noun, `neuf ans` = V, `bon ami`, -emment adverbs, -tiel/-tial, -ience, ~450 more exceptions; YY, EU, OE recalibrated to measured male formants (YY 300/1800/2425, EU 400/1450/2405, OE 500/1450/2440).
+- compose: concert pitch `a4` on compose/arrangement layers (default 440 unchanged).
+- compose: measured-style pelog / slendro tunings (`tuning="pelog_gamelan"` ...) and cents scales for maqam rast, bayati, saba, sikah, hijaz, nahawand and Turkish AEU rast.
+- compose: altered / extended chords in progressions (7b9, 7#9, 7#11, 13, m7b5, dim7, 6, m6, 6/9, 7sus4) and b/# degrees (bVII ...); named chords for note lists.
+- New layer type `midi` and `genny.midi_in.read_midi`: Standard MIDI File import (format 0/1, tempo map, running status, GM drums).
+- Export: FLAC / OGG / Opus / MP3 output by file extension (`genny.export.write_audio`, CLI `-o x.flac`); WAV path unchanged.
+- Nine styles: musette, flamenco, samba, country, boom_bap, dubstep, trance, afrobeat, military_march (STYLES and examples/library/styles.json, copy in genny/data).
+
+Missing P2 sounds and music features (report `Manques genny 2026-11-27`). **Default sound changed** for French speech intonation (rhythmic groups, continuation rises, question contours).
+
+- New `signal_horn` instrument: bugle, clairon, trompe de chasse, lur and carnyx on the lip-reed waveguide; `snap=1` plays the tube's natural harmonics.
+- New `bugle_call` layer: taps, charge, reveille and a hunting call played only on the natural harmonic series.
+- New bagpipes `zampogna` (two chanters), `gaida` (goat bag, one drone) and `biniou` (with optional bombarde an octave below).
+- New free reeds `sheng` (chords), `hulusi` (drone pipe), `chromatic_harmonica` (slide button), `bass_melodica`.
+- New flutes `siku` (stopped pipes, breathy attack), `quena`, `nose_flute`, `multi_ocarina` (double / triple, harmony); `siku_hocket` layer splits a melody between the two siku players.
+- New instruments `yangqin` and `cimbalom` (hammered dulcimers; cimbalom with a damper pedal `pedal` and wound bass courses of three).
+- New bowed fiddles `rebab`, `kamancheh`, `kemenche`, `gadulka` (sympathetic strings) and `gusle` (single horsehair string).
+- New viols `viola_da_gamba` (treble/tenor/bass, gut frets that let stopped notes ring), `violone`, `viola_d_amore` (seven sympathetic strings).
+- New East Asian strings `biwa` (sawari buzz, bachi slap), `sanshin`, `gayageum`, `geomungo` (bamboo-stick knock), `dan_bau` (harmonics of one string plus the pitch lever), `dan_tranh`.
+- New baroque plucked `theorbo` and `archlute` (long diapasons below the stopped courses) and `baroque_guitar` (re-entrant double courses).
+- New folk zithers `autoharp` (chord bars mute the non-chord strings of a strum), `appalachian_dulcimer`, `epinette_vosges` (melody plus tonic/fifth drones), `psaltery`.
+- New harps `celtic_harp` (lever or wire), `paraguayan_harp`, `pedal_harp` (seven pedals set the scale of a glissando, `gliss`).
+- New keyboards `upright_piano` (half-blow soft pedal), `honky_tonk` (detuned unisons), `fortepiano` (leather hammers, moderator), `virginal` (muselar / spinett pluck point), `spinet`.
+- Added Afro-Cuban drums: `bata` (three sizes, enú/chachá heads), `tumbadora` (requinto to supertumba), `bongo_del_monte`.
+- Added Southeast-Asian drums and gongs: `kendang` (pitch press), `rebana`, `agung` (beating bossed gong), instrument `kulintang`.
+- Added Japanese and Korean drums: `wadaiko` (shime/okedo/nagado/ōdaiko), `janggu` (with bounce roll), `buk`.
+- Added Middle-Eastern and North-African hand drums with `stroke=dum|tek|ka|snap|roll`: `goblet_drum` (doumbek/tombak with neck Helmholtz resonance), `bendir` (snare strings), `tar_drum`, `riq`.
+- Added `ocean_drum` (rolling beads) and `spring_drum` (thunder drum built on the dispersive spring model).
+- Added lamellophones and bars: `mbira` (incl. array mbira), `marimbula`, `tank_drum`, `mineral_bar` (lithophone, glass marimba, cristallophone), `gambang`, `jegog`, `angklung`.
+- Added bells: `tuned_cowbell`, `cencerro`, sfx `herd_bells` and `horse_bells`.
+- Added cymbals: `clash_cymbals` (Turkish pair, bo, nao, xiaobo; flam and choke), `sizzle_cymbal` (rivets), `hat_foot_splash`.
+- Added `tap_dance` (tap and flamenco zapateado) usable as a pattern-layer voice.
+- `vintage_synth` instrument: twelve classic analog synths by name (Minimoog, Moog modular, Prophet-5 rev 1-2 and 3, Juno-60/106 with BBD chorus I/II, Jupiter-8, CS-80 with swell, OB-Xa, ARP 2600, MS-20, EMS VCS3); new preset family `vintage_synth`.
+- `combo_organ` instrument: Farfisa, Vox Continental, Wurlitzer theatre organ (tibias, tremulant).
+- `omnichord`, `stylophone`, `casio_vl1` instruments; `vl1_rhythm` sfx (the VL-1 rhythm box).
+- `lpc_speech` sfx: Speak & Spell-style LPC talking toy built on the speech synthesizer.
+- Guitar effects `fuzz_face`, `tube_screamer`, `big_muff` and `guitar_amp` (Marshall, AC30, Mesa, with cabinets); tone stacks marshall, mesa, ac30 (also for `electric_guitar amp=`).
+- `slide808` layer: 808 bass line that glides between consecutive notes.
+- `growl_bass` (dubstep FM growl) and `neuro_bass` (reese through a moving comb and formant) instruments.
+- New `exotic_bird`: 21 named birds (parrot with imitated words, cockatoo, toucan, hummingbird with wing hum, peacock, flamingo, penguin bray on two syrinx sources, albatross, pelican, crane bugle, pheasant, partridge, quail, turtle dove, eagle, kookaburra laugh, loon wail and tremolo, stork bill clattering, vulture, lyrebird mimicry medley).
+- New `night_chorus`: tropical frog chorus, coqui, tree frog, toad trill (pulse rate follows temperature), nightjar churring.
+- New `mammal_species`: camel, llama, zebra, giraffe hum, rhinoceros, hippo wheeze-honk, kangaroo, koala bellow, panda, cheetah chirp, leopard sawing, jackal, fox scream, bison, moose, elk bugle, marmot whistle, rabbit scream and thumps, hedgehog.
+- New `marine`: seal, sea lion, walrus, orca, sperm whale click trains (inter-pulse interval from body length), snapping shrimp reef crackle, fish grunts and drumming, sea urchin grazing, fish school.
+- New `insect_species`: wasp, hornet, bumblebee, locust flight, dragonfly, beetle, termites, ant colony, cicadas by species, beehive hum.
+- New `animal_bell` (sheep / goat / cow bells, strike rate from the animal's stride) and `animal_motion` (wingbeats by bird mass, dog paws on wood, claws, swimming, diving).
+- New scenes `barnyard`, `cowshed`, `sheep_flock`, `beehive` (`scene kind=`).
+- `footwear`: slippers, flip-flops (sole slap at heel rise), roller skates (joint click pairs), crutches, wheelchair (caster tick once a turn, rim pushes), stilts.
+- `sport_hit`: ping-pong bounces closing by the ITTF restitution, badminton swish under quadratic drag, punch bag, boxing pads, fencing (cantilever blade modes + scrape), football kick (9 ms half-sine contact), trampoline (flight + bed period).
+- `kitchen`: washing-machine spin-up to 1200 rpm, fridge door, espresso (vibratory pump at the mains + steam wand), toaster, fryer (sizzle dying with tau 4 s), pressure cooker (rocking valve).
+- `city_machine`: parking meter, vending machine (can lands after sqrt(2h/g)), turnstile (12 ratchet clicks), concrete mixer (2 surges a drum turn), tower-crane hoist (rope strand hum), garbage truck, street sweeper.
+- `chime_clock`: Westminster quarters (the five changes, quarter rule, hour), cuckoo clock (two stopped pipes a minor third apart), grandfather (seconds pendulum, rods, coiled gong).
+- `weather`: sleet, blizzard (grain flux ~ wind^3), gutter and downpipe (open-pipe modes), rain on a tent and on a car roof (drop by drop).
+- `water_place`: spring, well (splash after fall + sound travel, shaft echoes), canal (wall flutter echo), harbour (moorings creaking each swell), water under ice (mass law).
+- `biome`: savanna, amazon, mangrove, coral_reef, pack_ice, boreal_forest, rice_paddy, oasis, high_mountain scenes (also `scene kind=`); optional `wildlife` voices.
+- `transport`: hovercraft, rowing, gondola, kayak, horse carriage, combine harvester, cable car, chairlift, monorail, maglev, shuttle re-entry, lunar rover.
+- speech: French intonation for lang=fr — rhythmic groups accented on their last full syllable (rise + lengthening), continuation rise before commas, falling statements, rising yes/no questions (also with "est-ce que"), falling wh-questions with a high wh-word.
+- speech: `*word*` emphasis markup in any language (higher, longer accent; post-focus compression; French accent d'insistance on the first syllable).
+- New sfx `shouted_speech` (shout, stadium announcer, drill sergeant).
+- New instrument `opera_singer` (coloratura / lyric soprano, mezzo, tenor, baritone, bass) with operatic vibrato, F1 tuning and singer's formant.
+- choir: sung lyrics in French, German and Italian (`lang=fr|de|it`), voice type `coloratura`, style `opera`.
+- speech: Japanese (`lang="ja"`): kana or romaji, mora timing, Tokyo pitch accent, vowel devoicing, moraic n and geminates, numbers.
+- speech: Mandarin (`lang="zh"`): pinyin (tone numbers or marks, tiny hanzi table), the four tones + neutral as F0 contours, tone sandhi (3-3, yi, bu), numbers.
+- speech: Arabic (`lang="ar"`): romanised MSA or vocalised script, weight-based stress, emphatic vowel colouring, ʕ ħ q, geminates, long vowels, numbers.
+- speech: Russian (`lang="ru"`): Cyrillic, stress (mark / ё / dictionary / penult), vowel reduction, palatalisation, voicing assimilation and final devoicing, numbers.
+- speech: new phonemes UU, YI, Arabic vowels (plain + pharyngealised), AIN, HQ, Q; per-language tokenizer / pitch hooks.
+- Multichannel output: spec `layout` 5.1 / 7.1 (WAVE_FORMAT_EXTENSIBLE with channel mask 0x3F / 0x63F), first- to third-order AmbiX (ACN/SN3D), binaural; per-layer `azimuth` / `elevation` / `lfe`; `genny render --layout`.
+- Measured default HRTF: MIT KEMAR (unrestricted licence) shipped; effect `binaural_hrtf`; `layout: binaural` uses it.
+- Effect `place_reverb`: convolution with OpenAIR impulse responses of real places (York Minster, St Albans Lady Chapel, Hamilton Mausoleum, Maes Howe, Newgrange, caves, a mine...); files downloaded by the user (CC BY 4.0), mono / stereo / B-format IRs.
+- Layer `ornament`: trill, mordent, appoggiatura, turn, harp glissando, Irish cut and roll, gamaka, blues bend, layer-wide or per note (`A4:1~trill`).
+- compose tunings: historical temperaments (quarter-comma meantone, Werckmeister III, Vallotti, Kirnberger III, Young) relative to the key, EDO 19/24/31/53 (any edoN), 22-shruti table and raga scales.
+- compose meters: time signatures "7/8", "5/4", "11/8", aksak 9/8, lesnoto, kopanitsa, `groups`, Indian talas (tintal, rupak, jhaptal) with tabla theka, 12/8 bell polyrhythm; group starts drive accents, chord tones and the default kit.
+
+- German speech: a vowel before a doubled consonant (tt, ff, nn, mm...) is now short (Götter, Butter, Sonne, Zimmer).
+
+Missing P3 sounds, composition tools and mixing effects (report `Manques genny 2026-11-27`).
+
+- Renaissance and baroque winds: `crumhorn` (capped reed on a cylinder, same timbre at every dynamic), `shawm` (conical double reed, flared bell), `sackbut` (narrow-bore trombone), `cornett`, `serpent` (veiled forked notes), `ophicleide` (keyed notes duller than the bell notes).
+- Tibetan horns: `dungchen` (3 m telescopic horn, natural tones with `snap`, lip `growl` subharmonic) and `dungkar` (conch pair that beats).
+- `nyckelharpa`, `hardingfele`, `crwth`: bowed with sympathetic strings and/or drone strings bowed across a flat bridge; crwth octave pairs and thumb-plucked G strings.
+- `electric_bass`: 4 / 5 / 6 strings, fretted or fretless (fingertip stop, mwah bloom, continuous slides; fretted slides step by frets).
+- `upright_slap`: rockabilly / jazz slap bass with the fingerboard snap and `slaps` hand slaps per note.
+- `musical_bow` (mouth bow selecting harmonics; braced gourd bow with two fundamentals) and `monochord` (movable bridge, far segment ringing in sympathy).
+- `mouth_harp`: jaw harps by kind (morsing, khomus, kubing): a slot-pulse lamella source, replucks, mouth-selected overtones.
+- Electric keys: `pianet` (pad-plucked reeds, electrostatic N or electromagnetic T pickup), `electric_grand` (CP-70-style piezo-picked strings), `rhodes_bass` (Rhodes Piano Bass through a bass cabinet).
+- New drum `water_drum`: half calabash floating on trapped air; the note follows the air volume (`air`), hand or stick.
+- New drum `friction_drum` (`kind` zambomba | rommelpot): stick-slip on a rod at the skin's centre, one growl per hand stroke.
+- New drum `roto_tom`: tom tuned by turning its frame (`turn`, an octave in two turns), `turn_end` glides while it rings.
+- New drum `body_percussion`: thigh slap, chest pat, flat/cupped clap, snap, stomp, one `stroke` or a `steps` pattern (stomp_clap, hambone, body_roll).
+- New instrument `tabla_tarang`: tuned tablas played as a melody (na / tin / tun strokes).
+- New sfx `bullroarer`: whirled slat, tone at twice its spin, twist reversals, orbit Doppler.
+- New sfx `humming_top`: spinning tin top, Helmholtz hum that swells, drifts down and stops as it slows.
+- `world_vocal` sfx: qawwali (melismatic lead, chorus answer, claps, harmonium, tabla), adhan-style melismatic call on a maqam in true cents, Sami joik (pentatonic, glottal pulses), Aka pygmy polyphony (three interlocking yodelled parts), Balinese kecak (interlocking "cak" groups).
+- `voice_quality` instrument: sung child, elderly (5 Hz tremor, rough, breathy), hoarse (period doubling) and blocked-nose voices.
+- speech voices `elderly_male`, `elderly_female`, `hoarse`, `cold` (nasals spoken as oral stops); choir styles `elderly`, `hoarse`.
+- `supporter_chant` sfx: stadium unison chant over ultras' drums, megaphone call and crowd answer, x.x.xxx. clapping with a shout.
+- French interjections aïe, oups, chut, miam now read right with `lang=fr` (exception list).
+- New `industry` sfx: foundry pour, band and circular sawmills, platen and rotary printing presses, shuttle loom, watermill, windmill, hand pump.
+- New `medical_device` sfx: MRI by pulse sequence (spin echo, gradient echo, EPI, diffusion), CT scanner, ultrasound with Doppler audio, defibrillator (charge whine, "stand clear", shock).
+- New `toy_motion` sfx: spinning top (spin-down and precession wobble), yo-yo, baby rattle.
+- New `combustion` sfx: embers, gas explosion (deflagration whump), wood stove (draught on the flue resonance, cast-iron door, ticking metal).
+- New `rubber_metro` sfx: Paris-style metro on rubber tyres (guide wheels, traction inverter, safety wheels at a switch, no squeal).
+- `lizard`: lizard scurry (two footfalls per stride, dashes and pauses, on leaves/sand/rock), small-lizard hiss, the tokay gecko's rattle + "to-kay" calls, iguana hiss and tail whip.
+- `alligator`: alligator bellow bout (~30 Hz glottal pulses, long tract) with the water dance driven by its ~10 Hz infrasound (the infrasound itself not rendered).
+- `meteor`: electrophonic crackle with the light, a DESIGNED entry hiss, the boom (period from size, speed, altitude) only when the body is big and deep enough; real light-to-boom delay on request.
+- `meteorite_impact`: thud or explosion-equivalent by mass and speed, crater ejecta pattering down over sqrt(2D/g).
+- `vlf_radio`: natural VLF radio: whistlers on t = D/sqrt(f) with echoes, chorus, sferics and tweeks, mix.
+- `space_bed`: DESIGNED sonification beds: solar wind (-5/3 turbulence, optional shock), Saturn, Jupiter.
+- `blowgun`, `boomerang` (Doppler round a circle through the thrower), `nunchaku`, `bolas` (wrap speeding up as r^2), `harpoon` (gun / hand, line running out or snapping taut), `broadside` (rippled black-powder cannon salvo along a ship, heard abeam).
+- New `jfxr` sfx: the jfxr engine in physical units with its seeded preset generators (pickup, laser, explosion, powerup, hit, jump, blip) and mutation.
+- New effects `ott` (3-band upward/downward compression), `transient_shaper`, `ms_eq` (mid/side EQ), `dereverb` (late-reverb suppression), `denoise` (Wiener spectral denoiser).
+- compose: `voicing: "lead"` on chords/pad parts voices the progression in four parts with voice-leading rules (no parallel fifths/octaves, common tones held, leading tone resolved, smallest motion).
+- compose melody modes `dice` (musical dice game over generated bars), `ddm` (stochastic binary subdivision) and `fract` (fractal melody interpolation); library helpers `kpa` (key-phrase in-betweening), `divvy`, `ddm`, `fract`, `dice_game`, `lead_voicing` in `genny.mix_tools`.
+
+- **Default sound changed**: `binaural_move` and `binaural_room` now use the measured MIT KEMAR HRTF (`hrtf=kemar`); `hrtf=parametric` gives the former spherical-head model.
+- German speech: an unstressed -er before a consonant is one vowel ɐ (Götterfunken, Fensterbank, Eltern); gestern, besser, bessere stressed on the stem.
+- The biome scenes moved to `genny/presets/biome_scene.toml`: `scene kind=savanna|amazon|...` lists them in its help.
+- README: counts brought up to date.
+
+Measured data from the web replace general-knowledge values (reports `Mesures web 2026-11-28`, `Mesures web qualite 2026-11-28`, `downloads/REPORT_downloads.md`). **Default sound changed** where marked.
+
+- speech lang=ru: voiceless stops unaspirated (18-38 ms VOT) and voiced stops prevoiced by default (70-78 ms). **Default sound changed**
+- speech lang=ar: measured VOT by following vowel, prevoiced b d ḍ, emphatic ṭ ḍ as own phonemes TQ/DQ with shorter VOT, glottal-stop release delay. **Default sound changed**
+- speech: `prevoice` default is now unset (language default); prevoice=False turns ru/ar prevoicing off.
+- upright_piano, honky_tonk: soundboard from measurements of an upright (modes from 81 Hz, Q 50, 9 kg plate) instead of the grand's log-spaced board. **Default sound changed**.
+- fortepiano: span F1-F6 (was A1-F6); inharmonicity from Viennese brass/iron wire (much less stiff treble); new `a1` pitch option (435). **Default sound changed**.
+- honky_tonk: `detune` help documents 2-4 cents as "just out of tune".
+- rhodes_bass: fewer tine overtones (strike line at 0.37 of the bass tine). **Default sound changed**.
+- banjo: duplicate dead definitions removed; measured open-G strings (gauge, length, drone 5th string), 500-800 Hz bridge formant, three head modes at the pluck, `head_tension`, `tuning`; span D3-C7. **Default sound changed**.
+- compose: `forward_roll` arp mode (banjo 3-2-5 roll); bluegrass arrangements play it on the banjo. **Default sound changed** (bluegrass arp part).
+- bank_piano.note: `board` and `string` options.
+- vintage_synth: portamento (`glide`, `glide_shape` rc | ota, `glide_from`), per-model shapes (Prophet-5 OTA slew, Minimoog falling glide 1.6x slower), new `tb303` model (22 ms RC slide), new `vintage_line` layer (legato line, one gate, gliding pitch).
+- ornament layer: grace-note duration follows tempo, 62 ms in a 2 s bar + 18 ms per s of bar (`bar`); new `grace` ornament; `grace_mode` steal_prev | steal_main. **Default sound changed** (tiny): mordent/turn grace notes 60 -> 62 ms.
+- multichannel: layouts 5.1.2, 5.1.4, 7.1.4 (BS.2051) with height channels and 3-D VBAP; WAVE masks for the top channels. **Default sound changed**: 7.1 back speakers at ±135 (were ±150).
+- multichannel: a stereo layer is no longer folded to mono: it is placed as two objects `width` degrees apart (default 60, `width: 0` restores the fold). **Default sound changed** for layers whose two channels differ (identical channels still fold to mono, unchanged).
+- compose melody mode `dice` with `table: "mozart"`: the real Mozart dice minuet (K. 516f, 11 x 16 table, 176 measures, both hands); `mix_tools.mozart_dice_spec()` gives the piece as a ready-to-render piano group (C major, 3/8, quarter = 80).
+- `place_reverb`: two real-room IRs ship with genny (`jack_lyons_hall`, `st_patricks_church`, OpenAIR, CC BY 4.0): no download needed.
+- `velvet_reverb` presets for five OpenAIR places from their measured octave T30 (York Minster, St Albans Lady Chapel, Innocent Railway Tunnel, St Andrew's Lyddington, Central Hall York).
+- `space_bed`: new kinds mars (wind, helicopter, laser sparks with the measured Martian propagation), venus (lander wind), uranus / neptune (plasma-wave radio through the Voyager receiver's chain).
+- Duduk: its own measured reed (480 Hz, Q 3.3, 0.3 mm) instead of the clarinet reed: dark, almost only the fundamental when played soft, H2 about 15-20 dB down even loud. Range E3..A4 (the note always sounds below the reed resonance); in tune within 3 cents across the range at vel 0.5-1. **Default sound changed**.
+- Free reeds (harmonica_reed, accordion_reed, melodica_reed, sho_reed, khaen_reed and the instruments built on `free_reed_voice`): Western reeds now sit below their blade and go flat as they are blown harder (about -1.5 % per kPa: +15 cents at vel 0, -5 cents at vel 1); every preset is pilot-tuned. **Default sound changed**.
+- accordion_reed: real three-reed musette, flat and sharp reeds beating 3.7 and 4.1 Hz at A4, the beat in Hz growing with pitch, parameters in Hz (`musette`, `musette_low`). **Default sound changed**.
+- Free-reed instruments: the pitch-following lowpass (1800 Hz on low notes) replaced by a flat 3200 Hz one, keeping the high harmonics of the low notes. **Default sound changed**.
+- `tubes.free_reed(freq=...)`: ValueError outside the range where the fixed-geometry reed keeps its pitch (blow-open 330-480 Hz, blow-closed 330-840 Hz, harmonium 440-1760 Hz) instead of silently playing tens of semitones off.
+- Cymbals: crash, ride, hihat, openhat, hat_foot_splash (physics.CymbalPlate), china, splash and ride_bell now reach 20 kHz (bounded by Nyquist) with measured per-octave decay times and a high-frequency wash that builds up after the strike and grows with velocity squared; centroid and share above 5 kHz match recorded hits (crash 3.6 kHz at 50-200 ms, 23 % > 5 kHz; ride ping 4.9 kHz; hats 10-12 kHz). **Default sound changed.**
+- fdstring.sitar_fd (acoustic.sitar model="fd"): the bridge is now an energy-conserving one-sided obstacle under a triangle-plucked string (velocity output); it buzzes (late share above 8 f0 at D3: 11 % vs 1 % free) and the formant falls through the note, instead of damping (30 % vs 43 %). **Default sound changed** (for model="fd").
+- New preset family `cymbal` (genny/presets/cymbal.toml).
+
 ## 1.3.1 (2026-11-17)
 
 V-C verification round (each uncertain value looked up in open sources; lines tagged `web` with URL in `research/SOURCES.md`, section

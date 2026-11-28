@@ -35,3 +35,48 @@ def fmod_send(script: str, host: str = "127.0.0.1", port: int = FMOD_PORT, timeo
             return s.recv(65536).decode("utf-8", "replace")
         except socket.timeout:
             return ""
+
+
+AUDIO_FORMATS = {".flac": ("FLAC", {16: "PCM_16", 24: "PCM_24"}), ".ogg": ("OGG", "VORBIS"), ".oga": ("OGG", "VORBIS"),
+                 ".opus": ("OGG", "OPUS"), ".mp3": ("MP3", "MPEG_LAYER_III")}
+
+
+def write_audio(path, y, sr: int, bits: int = 16, **wav_kw) -> Path:
+    """Write `y` to `path`, the format chosen by the extension: .wav (the dependency-free writer, `core.write_wav`,
+    `wav_kw` passed on) or .flac / .ogg / .opus / .mp3 through python-soundfile (`pip install soundfile`, extra `audio`;
+    ogg/opus/mp3 also need a libsndfile that supports them: `soundfile.available_formats()`)."""
+    import numpy as np
+    path = Path(path)
+    ext = path.suffix.lower()
+    if ext in ("", ".wav", ".wave"):
+        from .core import write_wav
+        return write_wav(path, y, sr, bits=bits, **wav_kw)
+    if ext not in AUDIO_FORMATS:
+        raise ValueError(f"unknown audio extension {ext!r}: use .wav or one of {sorted(AUDIO_FORMATS)}")
+    try:
+        import soundfile as sf
+    except ImportError as e:
+        raise RuntimeError(f"writing {ext} needs python-soundfile: pip install soundfile (or pip install genny[audio])") from e
+    fmt, sub = AUDIO_FORMATS[ext]
+    sub = sub[24 if bits == 24 else 16] if isinstance(sub, dict) else sub
+    if fmt not in sf.available_formats():
+        raise RuntimeError(f"this libsndfile cannot write {fmt}; update python-soundfile")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    sf.write(str(path), np.clip(y, -1.0, 1.0), int(sr), format=fmt, subtype=sub)
+    return path
+
+
+def render_to_file(spec: dict, out=None, out_dir=None, sr=None) -> Path:
+    """`spec.render_to_file` that also writes .flac / .ogg / .opus / .mp3 (see `write_audio`)."""
+    from . import spec as SP
+    path = Path(out or spec.get("out") or "out.wav")
+    if path.suffix.lower() in ("", ".wav", ".wave"):
+        return SP.render_to_file(spec, out, out_dir, sr)
+    if spec.get("layout") not in (None, "stereo"):          # multichannel / ambisonic / binaural (genny.multichannel)
+        from .multichannel import render_multichannel
+        y, sr = render_multichannel(spec, sr)
+    else:
+        y, sr = SP.render_spec(spec, sr)
+    if out_dir and not path.is_absolute():
+        path = Path(out_dir) / path
+    return write_audio(path, y, sr, bits=int(spec.get("bits", 16)))

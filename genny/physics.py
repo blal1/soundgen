@@ -14,6 +14,7 @@ from .strings import StringPhysicalProperties, WoundStringPhysicalProperties, Di
 
 from .core import DEFAULT_SR, resample, normalize
 from .physical import modal as _modal
+from . import presets
 from .physical import particles as _particles
 from .physical import waveguides as _wg
 from .physical import voice as _voice
@@ -778,6 +779,46 @@ class MembraneDrum:
         return _to_sr(y, sr)
 
 
+CYMBAL_TOP_HZ = 20000.0   # highest cymbal mode and wash band (bounded by 0.45 x the output rate)
+CYMBAL_PRESETS = presets.schema("cymbal", {
+    "t60_1k": presets.F(float, lo=0.01, hi=60.0, unit="s"), "t60_4k": presets.F(float, lo=0.01, hi=60.0, unit="s"),
+    "t60_8k": presets.F(float, lo=0.01, hi=60.0, unit="s"), "t60_16k": presets.F(float, lo=0.01, hi=60.0, unit="s"),
+    "damping": presets.F(float, lo=0.05, hi=20.0), "wash": presets.F(float, lo=0.0, hi=20.0),
+    "rise": presets.F(float, lo=0.0, hi=0.5, unit="s"), "tilt": presets.F(float, lo=-4.0, hi=4.0)})
+
+
+def _cym_t60(p, f):
+    """T60 (s) at `f` Hz, log-log between the preset's 1 / 4 / 8 / 16 kHz values (held outside)."""
+    return np.exp(np.interp(np.log(np.maximum(f, 1.0)), np.log([1e3, 4e3, 8e3, 16e3]),
+                            np.log([p["t60_1k"], p["t60_4k"], p["t60_8k"], p["t60_16k"]])))
+
+
+def cymbal_wash(y, rate, pre, velocity=1.0, scale=1.0, rng=None, top=None):
+    """Add the energy cascade of a struck cymbal to its body `y` (at `rate` Hz): the large-amplitude modes pump energy
+    into the dense high-frequency continuum, octave bands of noise from 1 kHz up to `top` (default CYMBAL_TOP_HZ, at most
+    0.45 x rate) that build up over pre["rise"] (two stages: low -> mid -> high), grow with velocity squared and decay
+    each with the preset's T60 / scale. Returns the body plus the wash, whose RMS over the first 0.2 s is pre["wash"] x
+    the body's at full velocity."""
+    y = np.asarray(y, float)
+    if pre["wash"] <= 0 or y.size == 0:
+        return y
+    from scipy.signal import butter, sosfilt
+    rng = np.random.default_rng(0) if rng is None else rng
+    top = min(CYMBAL_TOP_HZ if top is None else top, 0.45 * rate)
+    n = y.size; t = np.arange(n) / rate
+    noise = rng.standard_normal(n); w = np.zeros(n)
+    for fc in (1000.0, 2000.0, 4000.0, 8000.0, 16000.0):
+        lo, hi = fc / np.sqrt(2), min(fc * np.sqrt(2), top)
+        if lo >= 0.95 * hi:
+            break
+        b = sosfilt(butter(2, [lo, hi], btype="band", fs=rate, output="sos"), noise)
+        w += b * (fc / 1000.0) ** (0.5 * pre["tilt"]) * np.exp(-6.91 * scale * t / _cym_t60(pre, fc))
+    if pre["rise"] > 0:
+        w *= 1.0 - (1.0 + t / pre["rise"]) * np.exp(-t / pre["rise"])
+    m = max(16, min(n, int(0.2 * rate)))
+    return y + pre["wash"] * max(0.0, float(velocity)) ** 2 * w * np.std(y[:m]) / (np.std(w[:m]) + 1e-12)
+
+
 @dataclass
 class CymbalPlate:
     """Reduced nonlinear thin-plate/cymbal model.
@@ -802,7 +843,15 @@ class CymbalPlate:
         if self.modes_hz:
             ratios = np.asarray(self.modes_hz, float) / 205.0
         f = self.fundamental * ratios / max(self.size, 0.2)
-        keep = f < 0.44 * _PHYS_SR; f=f[keep]; ratios=ratios[keep]
+        top = min(CYMBAL_TOP_HZ, 0.45 * min(int(sr), _PHYS_SR))
+        f = f[f < top]
+        if len(f) > 8:                       # the listed series stops low: continue it at its top spacing up to `top`
+            step = float(np.mean(np.diff(f[-8:])))
+            m = max(0, int((top - f[-1]) // step))
+            ext = f[-1] + step * (np.arange(1, m + 1) + rng.uniform(-0.3, 0.3, m))
+            f = np.concatenate([f, ext[ext < top]])
+        pre = CYMBAL_PRESETS[self.profile if self.profile in ("ride", "hihat") else "crash"]
+        scale = max(self.damping, 0.05) / pre["damping"]
         k = np.arange(len(f), dtype=float)
         if self.profile == "ride":
             gains = 0.55/(1+0.11*k) + bell*np.exp(-0.24*k)
@@ -818,6 +867,8 @@ class CymbalPlate:
             contact_ms = 0.16
         if self.modes_hz:
             gains = gains * np.minimum(1.0, f / 700.0)
+        slow = np.where(f > 1000.0, np.minimum(decay, 6.91 * scale / _cym_t60(pre, f)), decay)   # high modes ring as measured,
+        gains = gains * np.sqrt(slow / decay); decay = slow                                       # with the energy each is struck with
         modes = _modal.Modes(f, decay, gains, "plate")
         force=np.zeros(n)
         p=_modal.bang(_modal.contact_time(contact_ms, max(velocity,.05)), velocity)
@@ -836,6 +887,7 @@ class CymbalPlate:
             phase=2*np.pi*fj*t + (0.0025*nl*fj)*np.sin(2*np.pi*fm*t)/(fm+1e-9)
             shimmer += np.sin(phase)*np.exp(-t/(0.18+0.05*j))*gains[j]
         y += shimmer * (0.028 + 0.06*nl)
+        y = cymbal_wash(y, _PHYS_SR, pre, velocity, scale, rng, top)
         peak=np.max(np.abs(y))+1e-12
         return _to_sr(np.tanh(y/peak*1.35)*(0.45+0.45*velocity), sr)
 
