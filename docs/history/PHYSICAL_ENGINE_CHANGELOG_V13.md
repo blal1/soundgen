@@ -1,4 +1,4 @@
-# Genny 0.13.0 — Multi-hole winds, coupled strings and cavities
+# Soundsynth 0.13.0 — Multi-hole winds, coupled strings and cavities
 
 ## Added
 

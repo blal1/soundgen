@@ -3,7 +3,7 @@ import math
 import numpy as np
 import scipy.optimize as so
 
-from genny import family_v as V, geo_u as G, psychoacoustics_p2 as P
+from soundsynth import family_v as V, geo_u as G, psychoacoustics_p2 as P
 
 SR = 48000
 
@@ -43,7 +43,7 @@ def test_violin_modes_in_published_bands():
 
 
 def test_elephant_trumpet_within_one_sd():
-    from genny import fauna
+    from soundsynth import fauna
     assert abs(np.mean(fauna.TRUMPET_HZ) - 474.0) < 70.0
 
 

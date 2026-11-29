@@ -9,7 +9,7 @@ def _hz(seg, sr=SR):
 
 
 def test_tr808_bd_loop_rings_at_49_5_with_stock_parts():
-    from genny import drums as D
+    from soundsynth import drums as D
     assert D.TR808_BD_HZ == 49.5
     p = dict(D.TR808_BD_FEEDBACK)
     p["VR6"] = 0.5 * p["VR6"]
@@ -22,7 +22,7 @@ def test_tr808_bd_loop_rings_at_49_5_with_stock_parts():
 
 
 def test_tr808_pitch_sigh_q43_fit_and_settling():
-    from genny import drums as D
+    from soundsynth import drums as D
     assert abs(D.sigh_current(-1.5) + 1.394e-5) < 0.01e-5
     assert abs(D.sigh_current(1.0)) < 1e-9
     on = D.kick808(SR, 1.0, model="circuit", sigh=1)
@@ -34,7 +34,7 @@ def test_tr808_pitch_sigh_q43_fit_and_settling():
 
 def test_keefe_closed_hole_inner_term_scavone_closhole():
     import math
-    from genny.physical import winds as W
+    from soundsynth.physical import winds as W
     a, b, t, f = 0.00945, 0.00476, 0.0034, 300.0
     plain = W.keefe_hole(a, b, t, f, open_=False)
     inner = W.keefe_hole(a, b, t, f, open_=False, inner=True)

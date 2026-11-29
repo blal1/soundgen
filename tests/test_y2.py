@@ -7,10 +7,10 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ["GENNY_PRESETS_USER"] = ""
-os.environ.pop("GENNY_PRESETS", None)
+os.environ["SOUNDSYNTH_PRESETS_USER"] = ""
+os.environ.pop("SOUNDSYNTH_PRESETS", None)
 
-from genny import arms, ballistics as B, brass, presets  # noqa: E402
+from soundsynth import arms, ballistics as B, brass, presets  # noqa: E402
 
 TOML = Path(presets.__file__).with_name("presets")
 
@@ -50,7 +50,7 @@ def test_unknown_weapon_and_bad_field():
 def test_user_toml_weapon_and_cartridge():
     with tempfile.TemporaryDirectory() as d:
         d = Path(d)
-        (d / "w.toml").write_text('schema = "genny.preset/1"\nfamily = "weapon"\n\n[ma_carabine]\nextends = "ar15"\nbarrel = 0.3\nbody = 1.2\n', encoding="utf-8")
+        (d / "w.toml").write_text('schema = "soundsynth.preset/1"\nfamily = "weapon"\n\n[ma_carabine]\nextends = "ar15"\nbarrel = 0.3\nbody = 1.2\n', encoding="utf-8")
         presets.register(d / "w.toml")
         try:
             assert "ma_carabine" in arms.PRESETS
@@ -60,8 +60,8 @@ def test_user_toml_weapon_and_cartridge():
         finally:
             presets.reload(clear=True)
         assert "ma_carabine" not in arms.PRESETS
-        (d / "c.toml").write_text('schema = "genny.preset/1"\nfamily = "cartridge"\n\n[ma_balle]\nextends = "556"\nv_ref = 900.0\n', encoding="utf-8")
-        (d / "w2.toml").write_text('schema = "genny.preset/1"\nfamily = "weapon"\n\n[carabine_x]\nextends = "ar15"\ncart = "ma_balle"\n', encoding="utf-8")
+        (d / "c.toml").write_text('schema = "soundsynth.preset/1"\nfamily = "cartridge"\n\n[ma_balle]\nextends = "556"\nv_ref = 900.0\n', encoding="utf-8")
+        (d / "w2.toml").write_text('schema = "soundsynth.preset/1"\nfamily = "weapon"\n\n[carabine_x]\nextends = "ar15"\ncart = "ma_balle"\n', encoding="utf-8")
         presets.register(d / "c.toml")
         presets.register(d / "w2.toml")
         try:
@@ -74,13 +74,13 @@ def test_user_toml_weapon_and_cartridge():
 
 def test_env_var_weapon_renders():
     with tempfile.TemporaryDirectory() as d:
-        (Path(d) / "w.toml").write_text('schema = "genny.preset/1"\nfamily = "weapon"\n\n[env_gun]\nextends = "revolver_38"\nbody = 1.5\n', encoding="utf-8")
-        os.environ["GENNY_PRESETS"] = d
+        (Path(d) / "w.toml").write_text('schema = "soundsynth.preset/1"\nfamily = "weapon"\n\n[env_gun]\nextends = "revolver_38"\nbody = 1.5\n', encoding="utf-8")
+        os.environ["SOUNDSYNTH_PRESETS"] = d
         try:
             presets.reload()
             assert arms.firearm(weapon="env_gun").size > 0
         finally:
-            os.environ.pop("GENNY_PRESETS")
+            os.environ.pop("SOUNDSYNTH_PRESETS")
             presets.reload(clear=True)
 
 

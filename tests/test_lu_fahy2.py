@@ -1,7 +1,7 @@
 import math
 
-from genny import cyber
-from genny import plates as PL
+from soundsynth import cyber
+from soundsynth import plates as PL
 
 STEEL = (7850.0, 2.1e11, 0.3)
 

@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import friction as FR
+from soundsynth import friction as FR
 
 
 def test_thoret_singing_glass_beat_is_v_over_pi_d():

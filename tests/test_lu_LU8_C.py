@@ -2,8 +2,8 @@ import math
 
 import numpy as np
 
-from genny import contact as C
-from genny import foley as Fo
+from soundsynth import contact as C
+from soundsynth import foley as Fo
 
 
 def test_layer_k_sphere_is_quadratic_and_cubic():

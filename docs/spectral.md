@@ -1,10 +1,10 @@
-# Spectral effects and analysis → resynthesis (`genny/spectral.py`)
+# Spectral effects and analysis → resynthesis (`soundsynth/spectral.py`)
 
 STFT-domain processing after J. O. Smith, *Spectral Audio Signal Processing* (findings:
 `out/research/g12-jos-sasp.md`). Everything works on mono or stereo and at any sample rate
 (window lengths are given in milliseconds and rounded to a power of two).
 
-- 14 effects, usable in any `"fx"` chain or as `genny fx in.wav --fx NAME:k=v,...`
+- 14 effects, usable in any `"fx"` chain or as `soundsynth fx in.wav --fx NAME:k=v,...`
 - 1 layer type, `resynth`: analyse a WAV file into sines + noise and render it transformed
 - a Python API (`stft`, `istft`, `stretch`, `shift_pitch`, `analyze`, `resynth`, envelopes)
 
@@ -271,7 +271,7 @@ Re-render a recording: twice as long, a fifth up with the timbre kept, breath re
 ## Python API
 
 ```python
-from genny import spectral as S
+from soundsynth import spectral as S
 
 X = S.stft(x, M=2048)                 # mono -> (frames, M/2+1); root-Hann, hop M/4, zero-phase frames
 y = S.istft(X, len(x), M=2048)        # identity to 1e-15

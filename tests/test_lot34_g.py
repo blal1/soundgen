@@ -3,9 +3,9 @@ import math
 
 import numpy as np
 
-from genny import cyber, foley, friction, physics, reverbs, tubes
-from genny.physical import modal
-from genny.physical import space
+from soundsynth import cyber, foley, friction, physics, reverbs, tubes
+from soundsynth.physical import modal
+from soundsynth.physical import space
 
 SR = 44100
 

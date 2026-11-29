@@ -1,4 +1,4 @@
-# Genny 0.19.0 — Shared String Migration and Wound Strings
+# Soundsynth 0.19.0 — Shared String Migration and Wound Strings
 
 ## New physical construction model
 - `WoundStringPhysicalProperties` models a load-bearing core plus helical winding.

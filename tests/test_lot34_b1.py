@@ -2,8 +2,8 @@ import math
 
 import numpy as np
 
-from genny import calibrate, dsp, filters, matter, spectral
-from genny.physical import impedance, particles
+from soundsynth import calibrate, dsp, filters, matter, spectral
+from soundsynth.physical import impedance, particles
 
 SR = 44100
 
@@ -62,7 +62,7 @@ def test_blowhole_constants():
 
 
 def networks_blowhole():
-    from genny import networks
+    from soundsynth import networks
     return networks.blowhole_coefficients(22050)
 
 
@@ -90,7 +90,7 @@ def test_delta_th_value():
 
 
 def test_rain_options():
-    from genny.physical import ambience
+    from soundsynth.physical import ambience
     base = ambience.rain(1.0, np.random.default_rng(0))
     again = ambience.rain(1.0, np.random.default_rng(0))
     assert np.array_equal(base, again)
@@ -102,19 +102,19 @@ def test_rain_options():
 
 
 def test_sword_swing_natural_flag():
-    from genny.physical import modal
+    from soundsynth.physical import modal
     a = modal.sword_swing("SWD1", np.random.default_rng(0))
     b = modal.sword_swing("SWD1", np.random.default_rng(0), natural=False)
     assert np.all(np.isfinite(b)) and len(a) == len(b)
 
 
 def test_ui_gesture_kinds():
-    from genny import designed
+    from soundsynth import designed
     for k in ("haptic", "liquid"):
         y = designed.ui_gesture(SR, kind=k)
         assert np.all(np.isfinite(y)) and np.abs(y).max() > 0
 
 
 def test_loop_form_option():
-    from genny import compose
+    from soundsynth import compose
     assert "loop_form" in compose._SHARED

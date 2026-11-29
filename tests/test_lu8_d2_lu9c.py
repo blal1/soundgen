@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import designed, road
+from soundsynth import designed, road
 
 
 def test_morse_accented_e_and_multiplication_sign():

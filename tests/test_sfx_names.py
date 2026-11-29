@@ -3,13 +3,13 @@ import collections
 import pathlib
 import re
 
-import genny
+import soundsynth
 
 # Later models that replace a core sound on purpose, keeping its old parameters.
 REPLACED = {"door", "engine", "explosion", "fire", "footstep", "heartbeat", "hit", "pour", "roll", "scrape", "swoosh", "thunder", "wind"}
 
 
 def test_no_accidental_duplicate_sfx_names():
-    root = pathlib.Path(genny.__file__).parent
+    root = pathlib.Path(soundsynth.__file__).parent
     names = collections.Counter(n for f in root.rglob("*.py") for n in re.findall(r'@sfx\("([a-z_0-9]+)"', f.read_text(encoding="utf-8")))
     assert {n for n, c in names.items() if c > 1} <= REPLACED

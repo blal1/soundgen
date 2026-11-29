@@ -1,7 +1,7 @@
 import numpy as np
 
-from genny import drums, foley, percussion
-from genny.physics import MembraneDrum
+from soundsynth import drums, foley, percussion
+from soundsynth.physics import MembraneDrum
 
 
 def test_bass_drum_series_follows_rossing_table_4_4():

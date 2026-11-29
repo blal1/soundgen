@@ -1,10 +1,10 @@
-"""Steel plates calibrated on Bilbao et al., "Real-time gong synthesis", DAFx-23 (genny.plates steel_cymbal, steel_gong).
+"""Steel plates calibrated on Bilbao et al., "Real-time gong synthesis", DAFx-23 (soundsynth.plates steel_cymbal, steel_gong).
 
 Run:  uv run --with pytest pytest tests/test_dafx23_plates.py -q
 """
 import numpy as np
 
-from genny.plates import STEEL, nl_plate
+from soundsynth.plates import STEEL, nl_plate
 
 SR = 44100
 

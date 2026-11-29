@@ -3,13 +3,13 @@ from types import SimpleNamespace as NS
 
 import numpy as np
 
-from genny import compose as C
-from genny import fdstring as FD
-from genny import matter as MT
-from genny import nature as NA
-from genny import percussion as PC
-from genny.physical import voice as VO
-from genny.piano import (PianoHammerAction, critical_compliance, hard_hammer_contact_time,
+from soundsynth import compose as C
+from soundsynth import fdstring as FD
+from soundsynth import matter as MT
+from soundsynth import nature as NA
+from soundsynth import percussion as PC
+from soundsynth.physical import voice as VO
+from soundsynth.piano import (PianoHammerAction, critical_compliance, hard_hammer_contact_time,
                          heavy_hammer_energy_transfer, soft_hammer_critical_mode)
 
 

@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from genny import arms
-from genny.analysis import detect_clicks
-from genny.spec import render_spec
+from soundsynth import arms
+from soundsynth.analysis import detect_clicks
+from soundsynth.spec import render_spec
 
 SR = 48000
 

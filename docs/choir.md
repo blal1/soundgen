@@ -1,4 +1,4 @@
-# Sung voice and choir (`genny/choir.py`)
+# Sung voice and choir (`soundsynth/choir.py`)
 
 People singing, not a pad. Every singer is rendered on his or her own: one glottal source and one
 moving vocal tract, continuously across the whole phrase, with its own tract length, pitch, vibrato,
@@ -91,11 +91,11 @@ of its consonants.
 - One syllable for many notes (`"lyrics": "ah"`) is sung on every note; with `legato` it is one
   unbroken vowel.
 - Fewer syllables than notes: the rest is a melisma on the last one.
-- `/T AA/` is one syllable of raw phonemes (`genny list phonemes`).
+- `/T AA/` is one syllable of raw phonemes (`soundsynth list phonemes`).
 - `lang: "la"` is ecclesiastical Latin: a e i o u pure, `ae`/`oe` = e, `c`/`g` soft before e and i
   (pa-cem = "pa-chem"), `gn` = ny, `ti` + vowel = tsi, `h` silent, `qu` = kw, `x` = ks, `xc` = ksh.
-  Use it for any text you want sung with pure vowels. `en` uses genny's speech dictionary and
-  letter-to-sound rules (check odd words with `genny say --show`); `es` uses the Spanish rules.
+  Use it for any text you want sung with pure vowels. `en` uses soundsynth's speech dictionary and
+  letter-to-sound rules (check odd words with `soundsynth say --show`); `es` uses the Spanish rules.
 
 ## `satb` layer
 
@@ -241,20 +241,20 @@ Give the layer `lead` and `tail` so breaths, first consonants and the release ha
 
 | element | source |
 |---|---|
-| Glottal pulse: Liljencrants-Fant flow derivative, one parameter Rd | Fant, Liljencrants & Lin 1985; Fant 1995; coefficients `genny.physical.voice._lf_coefs` (Pink Trombone, research 08 §5.4) |
+| Glottal pulse: Liljencrants-Fant flow derivative, one parameter Rd | Fant, Liljencrants & Lin 1985; Fant 1995; coefficients `soundsynth.physical.voice._lf_coefs` (Pink Trombone, research 08 §5.4) |
 | Band-limited pulse tables normalised on the first harmonic; kernel layout | ported from the sibling `procedural/choir.py` (Klang Open Licence) |
 | Spectral tilt with effort (TL, dB down at 3 kHz) | Klatt 1980; Klatt & Klatt 1990 |
 | Breath noise through the tract, gated by the glottal flow | Cook, *Real Sound Synthesis* p.67-69 (research 04 §9.1); Klatt & Klatt 1990 |
 | Jitter, shimmer; flutter 12.7 + 7.1 + 4.7 Hz | Baken & Orlikoff 2000; Klatt & Klatt 1990 |
 | Vibrato delayed and faded in, 5-6.5 Hz | research 12 §8; Prame 1994, 1997; STK SingWave / Modulate (research 07 §8) |
 | Tract: cascade of two-pole resonators, unity gain at DC | Klatt 1980; Cook Fig 8.4; JOS (research g14 item 4: the tract is all-pole in series) |
-| F1-F5 and bandwidths per vowel and voice type | Csound manual table = Faust `physmodels.lib formantValues` = `genny.physical.voice.formant_table` (research 08, 11 C8) |
+| F1-F5 and bandwidths per vowel and voice type | Csound manual table = Faust `physmodels.lib formantValues` = `soundsynth.physical.voice.formant_table` (research 08, 11 C8) |
 | Poles above F5: the neutral tube's (2k-1)c/4L | Fant 1960 |
 | Low formants broadened by the yielding wall | Bilbao, *Numerical Sound Synthesis* §9.2 (research g02 §16) |
-| Formant tuning (F1 follows f0, F2 bent) | Faust `autobendFreq` = `genny.physical.voice._autobend`; Sundberg 1987; Joliveau, Smith & Wolfe 2004 |
+| Formant tuning (F1 follows f0, F2 bent) | Faust `autobendFreq` = `soundsynth.physical.voice._autobend`; Sundberg 1987; Joliveau, Smith & Wolfe 2004 |
 | Singer's formant, weaker in choirs | Sundberg 1974; Rossing, Sundberg & Ternstrom 1986 |
-| Nasals: pole-zero pair mixed in by a nasality weight; hum formants | Klatt 1980 via `genny.speech`; STK `Phonemes.cpp` mmm / nnn (research 07 §8) |
-| Phonemes, loci, coarticulation, frication and burst spectra and levels; English and Spanish text | `genny.speech` (reused, not rewritten) |
+| Nasals: pole-zero pair mixed in by a nasality weight; hum formants | Klatt 1980 via `soundsynth.speech`; STK `Phonemes.cpp` mmm / nnn (research 07 §8) |
+| Phonemes, loci, coarticulation, frication and burst spectra and levels; English and Spanish text | `soundsynth.speech` (reused, not rewritten) |
 | Latin pronunciation | Liber Usualis rules (small rule set in `choir.py`) |
 | Ensemble: tract length, pitch scatter, sqrt(N) sum | Fitch & Giedd 1999; Ternstrom & Sundberg 1988; Farnell (research 01 §7.5) |
 
@@ -275,7 +275,7 @@ Three things differ from the sibling project's choir, each because the measureme
 ## Limits
 
 - It is a formant synthesizer. Vowels, hums and legato lines are its strength; fast consonant-heavy
-  English is its weakness, as in `genny say`. Latin, Italian and Spanish text works best.
+  English is its weakness, as in `soundsynth say`. Latin, Italian and Spanish text works best.
 - A soloist is clearly a synthetic singer; a section of six or more hides most of that.
 - `satb` chord voicing is a nearest-tone search, not counterpoint: write the four lines yourself
   when the voice leading matters.
@@ -285,7 +285,7 @@ Three things differ from the sibling project's choir, each because the measureme
 
 - `end_boost`: the vibrato speeds up along the measured tail at the end of a held note (Prame's curve). `satb`
   voicing avoids parallel fifths and octaves.
-- Speech (`speech` layer, `genny say`): `diplophonia` and `effort` (F1 + 3.5 Hz per dB of effort, spectral slope 0.31
+- Speech (`speech` layer, `soundsynth say`): `diplophonia` and `effort` (F1 + 3.5 Hz per dB of effort, spectral slope 0.31
   dB per dB, conversation spans about 9 dB; `EFFORT_F1`). Gesture time constants stay on Birkholz 2011.
 ## Effort, Rd and the singing options (1.3.0)
 

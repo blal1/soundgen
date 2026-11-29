@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from genny import contact as C
+from soundsynth import contact as C
 
 
 def test_wave_restitution_glass_and_steel():

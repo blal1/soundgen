@@ -2,9 +2,9 @@ import inspect
 
 import numpy as np
 
-from genny import analysis as A
-from genny import creatures as C
-from genny import rail as R
+from soundsynth import analysis as A
+from soundsynth import creatures as C
+from soundsynth import rail as R
 
 
 def test_yin_sine_subsample():

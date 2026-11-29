@@ -3,8 +3,8 @@ import math
 
 import numpy as np
 
-from genny import acoustic, analysis as A, contact, cyber, dsp, filters, machines, matter, sports
-from genny.physical import nonverbal
+from soundsynth import acoustic, analysis as A, contact, cyber, dsp, filters, machines, matter, sports
+from soundsynth.physical import nonverbal
 
 SR = 44100
 

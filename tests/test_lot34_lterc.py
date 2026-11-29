@@ -1,6 +1,6 @@
 import math
 import pytest
-from genny import dsp, foley, creatures, reverbs
+from soundsynth import dsp, foley, creatures, reverbs
 import inspect
 
 

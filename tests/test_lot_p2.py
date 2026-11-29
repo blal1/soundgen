@@ -1,7 +1,7 @@
 import numpy as np
 
-from genny import chiptune_r as R
-from genny import instruments, psychoacoustics_p2 as P
+from soundsynth import chiptune_r as R
+from soundsynth import instruments, psychoacoustics_p2 as P
 
 SR = 48000
 

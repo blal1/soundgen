@@ -1,7 +1,7 @@
 import numpy as np
 
-from genny import arms as A
-from genny import dsp as D
+from soundsynth import arms as A
+from soundsynth import dsp as D
 
 
 def test_rifle_crack_spectrum_in_measured_band():

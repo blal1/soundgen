@@ -5,8 +5,8 @@ import tempfile
 import numpy as np
 import scipy.optimize as so
 
-from genny import engines as E, fauna as FA, family_v as V, geo_u as G, world_t as W
-from genny.notes import to_freq
+from soundsynth import engines as E, fauna as FA, family_v as V, geo_u as G, world_t as W
+from soundsynth.notes import to_freq
 
 
 def test_oud_open_strings_are_the_arabic_standard_course():
@@ -21,7 +21,7 @@ def test_morin_khuur_bridge_distance_is_about_60_cm():
 
 
 def test_qanun_range_and_courses():
-    from genny.instruments import REGISTRY
+    from soundsynth.instruments import REGISTRY
     assert W.STRINGS["qanun"]["courses"] == 3 and W.STRINGS["santur"]["courses"] == 4
     assert REGISTRY["qanun"]["range"] == "A2-E6"
     L_low = W.STRINGS["qanun"]["L_ref"] * (W.STRINGS["qanun"]["f_ref"] / to_freq("A2")) ** W.STRINGS["qanun"]["L_exp"]
@@ -49,7 +49,7 @@ def test_changed_sounds_render_finite():
 
 
 def test_two_stroke_port_timing_in_open_ranges():
-    from genny import presets
+    from soundsynth import presets
     p = presets.resolve("two_stroke", "mx125")["ports"].split(",")
     eo, to = float(p[0]), float(p[1])
     dur_e, dur_t = 2 * (180 - eo), 2 * (180 - to)

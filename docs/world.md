@@ -1,8 +1,8 @@
-# World instruments (`genny/world.py`)
+# World instruments (`soundsynth/world.py`)
 
 Plucked, bowed, blown and struck instruments of Chinese, Arab, Persian, Mongolian, Japanese, Indian, Turkish,
 Javanese and West African traditions, built from the physical strings, bows, tubes and bars of the other modules.
-`genny list instruments` has the parameters.
+`soundsynth list instruments` has the parameters.
 
 | Name | What it is | Notable parameters |
 |---|---|---|

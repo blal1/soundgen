@@ -4,9 +4,9 @@ import numpy as np
 import pytest
 from scipy.signal import fftconvolve, find_peaks, welch
 
-from genny import creatures, fx, physics, plates, tubes
-from genny.physical import bank_piano, modal, winds
-from genny.physical.waveguides import measure_f0
+from soundsynth import creatures, fx, physics, plates, tubes
+from soundsynth.physical import bank_piano, modal, winds
+from soundsynth.physical.waveguides import measure_f0
 
 
 def test_lipping_both_ways_on_the_rendered_lip():
@@ -130,7 +130,7 @@ def test_chirped_impact_atom_follows_its_law():
 
 
 def test_roar_onset_starts_eleven_semitones_down_and_lands_in_a_tenth_of_a_second():
-    from genny import choir
+    from soundsynth import choir
     sr, f0 = 16000, 523.25
 
     def cents(style):
@@ -150,7 +150,7 @@ def test_roar_onset_starts_eleven_semitones_down_and_lands_in_a_tenth_of_a_secon
 
 
 def test_erb_noise_bank_is_on_above_the_edge_and_off_below():
-    from genny import vehicle
+    from soundsynth import vehicle
     sr, n = 44100, 1 << 17
     for high, edge in ((True, 1000.0), (False, 2000.0)):
         x = vehicle._erb_noise(np.random.default_rng(0), n, sr, edge, high)
@@ -162,7 +162,7 @@ def test_erb_noise_bank_is_on_above_the_edge_and_off_below():
 
 
 def test_scream_is_amplitude_modulated_inside_the_roughness_window():
-    from genny.physical import nonverbal as nv
+    from soundsynth.physical import nonverbal as nv
     assert nv.PRESETS[("scream", "female")]["amFreq"] == 100 and nv.PRESETS[("scream", "female")]["amDep"] == 40
     y = nv.vocalize("scream", "female", np.random.default_rng(0))
     x = y[int(0.3 * nv.SR):int(1.0 * nv.SR)]
@@ -175,7 +175,7 @@ def test_scream_is_amplitude_modulated_inside_the_roughness_window():
 
 
 def test_clav_knock_adds_a_burst_under_1200_hz_in_the_first_30_ms():
-    from genny import instruments as I
+    from soundsynth import instruments as I
     a = I.render_note("clav", 220.0, 0.5, 44100, 1.0)
     b = I.render_note("clav", 220.0, 0.5, 44100, 1.0, knock=1.0)
     sr, k = 44100, int(0.03 * 44100)
@@ -188,8 +188,8 @@ def test_clav_knock_adds_a_burst_under_1200_hz_in_the_first_30_ms():
 
 
 def test_danger_sits_where_a_minor_second_beats_in_the_roughness_window():
-    from genny import compose as C
-    from genny.notes import midi_to_freq
+    from soundsynth import compose as C
+    from soundsynth.notes import midi_to_freq
     g = sorted(C.generate({"type": "stinger", "mood": "danger", "length": 4, "seed": 0}), key=lambda e: e["t"])
     p0 = [e["pitch"] for e in g if e["t"] == g[0]["t"]][0]
     p1 = [e["pitch"] for e in g if e["t"] > g[0]["t"]][0]
@@ -198,7 +198,7 @@ def test_danger_sits_where_a_minor_second_beats_in_the_roughness_window():
 
 
 def test_strum_var_spreads_onsets_and_t60_and_is_off_by_default(monkeypatch):
-    from genny import instruments as I
+    from soundsynth import instruments as I
     seen = []
     orig = I.render_note
 
@@ -217,7 +217,7 @@ def test_strum_var_spreads_onsets_and_t60_and_is_off_by_default(monkeypatch):
 
 
 def test_broadleaf_sway_q_narrows_the_band():
-    from genny.physical import ambience as amb
+    from soundsynth.physical import ambience as amb
     n = 120 * amb.SR
     w = np.full(n, 0.5)
     share = []
@@ -229,7 +229,7 @@ def test_broadleaf_sway_q_narrows_the_band():
 
 
 def test_salient_event_in_a_bed_is_found_and_stationary_noise_has_none():
-    from genny.physical import ambience as amb
+    from soundsynth.physical import ambience as amb
     rng = np.random.default_rng(0)
     x = 0.1 * rng.standard_normal(20 * amb.SR)
     assert amb.salient_events(x).size == 0
@@ -245,7 +245,7 @@ def test_creature_durations_against_the_measured_ranges():
 
 
 def test_pyin_follows_a_glide_and_calls_noise_unvoiced():
-    from genny import analysis
+    from soundsynth import analysis
     sr = 16000
     rng = np.random.default_rng(0)
     t = np.arange(int(1.6 * sr)) / sr
@@ -263,8 +263,8 @@ def test_pyin_follows_a_glide_and_calls_noise_unvoiced():
 
 
 def test_webmushra_one_page_per_reference(tmp_path):
-    from genny import calibrate
-    from genny.core import write_wav
+    from soundsynth import calibrate
+    from soundsynth.core import write_wav
     for n in ("r1", "r2", "a", "b"):
         write_wav(tmp_path / f"{n}.wav", np.zeros(100), 22050)
     cfg = calibrate.webmushra({"bell": str(tmp_path / "r1.wav"), "gong": str(tmp_path / "r2.wav")},
@@ -274,7 +274,7 @@ def test_webmushra_one_page_per_reference(tmp_path):
 
 
 def test_equalized_noise_levels_follow_the_requested_rate():
-    from genny import cyber
+    from soundsynth import cyber
     lv = np.zeros(32)
     lv[10] = 15.0
     x = cyber.equalized_noise(1 << 17, np.random.default_rng(0), lv, sr=24000)

@@ -1,4 +1,4 @@
-# genny.dsp — classical DSP toolbox
+# soundsynth.dsp — classical DSP toolbox
 
 Band-limited resampling, FIR and steep IIR filters, convolution with generated impulse responses,
 companding and lo-fi codecs, dither, alias-free waveshaping, noise models and metering.
@@ -155,7 +155,7 @@ Parameters: `catalog.md`.
   `reverb freeze=true` (Freeverb freeze: the sound hangs for the whole tail); `width`: the Haas copy is at most
   12 ms late (the precedence holds for 1-30 ms, beyond it the copy splits off). Python: `fx.envelope_follower`,
   `echo_threshold_db`, `haas_delay_ms`, `echo_criterion`. Clean low end: `highpass cutoff=30 order=2`.
-- Filters (`genny.filters`, Python): `svf` modes lowshelf, highshelf, tilt; `matched_shelf` (first-order shelf
+- Filters (`soundsynth.filters`, Python): `svf` modes lowshelf, highshelf, tilt; `matched_shelf` (first-order shelf
   matched to its analog prototype); `svf_antisat`; `onepole_atanh` (output kept inside ±1); `ladder(solver=, q=)`
   with `faust_q_to_k` (Faust's Q to loop-gain mapping) and kind huovilainen; `stretched_eq`; `prewarp_bounded`
   (bounded cutoff prewarping); `random_allpass`; `sallen_key(x, kind, cutoff, sr, k)` (linear MS-20-type low-pass or
@@ -168,7 +168,7 @@ Parameters: `catalog.md`.
   `LADDER_MIX` (lp1, lp2, lp4, hp1, hp2, hp4, bp2, bp4, notch, ap3) or 5 weights; `tbvcf(x, cutoff=500, res=0.8,
   dist=2, asym=0.5)`: Pinkston's TB-303 VCF (Csound tbvcf), fixed step so it does not depend on sr; `onepole4(x,
   cutoff, sr)`: four one-pole low-passes as one recursion, −3 dB at the cutoff.
-- Effect `va_ladder` (`genny.synths`): virtual-analog filters as exact linear models (prewarped bilinear transform).
+- Effect `va_ladder` (`soundsynth.synths`): virtual-analog filters as exact linear models (prewarped bilinear transform).
   `kind` lp | hp | bp (LP-HP stages, positive feedback; bp 8 with k < 0 = two peaks) | korg35 (MS-20 low-pass) |
   ellip (steep elliptic low-pass); `poles` 4 | 8 (lp, hp, bp); `cutoff` 1000 Hz; `k` feedback (lp 0..4, 8 poles
   0..1.88; hp > −1; bp 0..2^N, 8 poles also down to −64; korg35 0..2; ignored by ellip).

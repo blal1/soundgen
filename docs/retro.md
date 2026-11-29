@@ -1,4 +1,4 @@
-# Retro generators (`genny/retro.py`)
+# Retro generators (`soundsynth/retro.py`)
 
 | type | name | what it is |
 |---|---|---|
@@ -180,7 +180,7 @@ Cells, separated by spaces (`|` is ignored):
 
 | cell | meaning |
 |---|---|
-| `C-4`, `C#4`, `Bb3` | note (tracker or genny spelling). It sounds until the next note or note-off on that channel |
+| `C-4`, `C#4`, `Bb3` | note (tracker or soundsynth spelling). It sounds until the next note or note-off on that channel |
 | `.` | nothing: the current note keeps ringing |
 | `^^` | note off |
 | `C-4@0.6` | per-cell volume 0..1 |
@@ -226,7 +226,7 @@ A ZzFXM channel is `[instrument, pan, note, note, ...]`. Note `N.A`: pitch = the
 ProTracker import (`"format": "mod"`) follows the ZzFXM converter's rules: the note comes from the period
 (`mod_note`), the volume becomes an attenuation, Axy is approximated row by row, even channels go left and odd
 channels right, Dxx ends the pattern. Speed and tempo are read on the first row only and position jumps are
-ignored. `"instruments": {"1": <instrument>}` maps a sample to a genny instrument; otherwise a ZzFXM instrument is
+ignored. `"instruments": {"1": <instrument>}` maps a sample to a soundsynth instrument; otherwise a ZzFXM instrument is
 chosen if its name is in the sample's name, and failing that the note plays a plain ZzFX sound.
 
 ## Differences from the originals
@@ -244,7 +244,7 @@ chosen if its name is in the sample's name, and failing that the note plays a pl
   variant (unless `"engine": "zzfxg"`). The two generators differ in the attack, and in the modulation for 6
   instruments out of 35. Volume-only cells (`0.A`) are ignored.
 - `sfxr repeat`: the repeat period always follows jsfxr, ((1 − r)² × 20000 + 32) samples. Bfxr interpolates
-  between the envelope length and sr/10 and resets period, slide, flanger, bitcrush, duty and filters; genny does
+  between the envelope length and sr/10 and resets period, slide, flanger, bitcrush, duty and filters; soundsynth does
   not take that law.
 - Python: `retro.beeper(freq, dur, sr)` and `beeper_hz(f)`: the ZX Spectrum ROM 1-bit BEEP, pitch quantised by
   HL = round(437500 / f − 30.125); `bfxr_strict`, `mod_note`, `FRAME_HZ`.

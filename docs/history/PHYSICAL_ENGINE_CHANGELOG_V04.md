@@ -1,4 +1,4 @@
-# Genny 0.4 physical-engine continuation
+# Soundsynth 0.4 physical-engine continuation
 
 This pass continues the v0.3 integration without breaking the legacy module APIs.
 

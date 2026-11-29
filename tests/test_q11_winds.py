@@ -4,11 +4,11 @@ import math
 import numpy as np
 import pytest
 
-from genny import family_v as V
-from genny import tubes as T
-from genny import world_t as W
-from genny.friction import _spectral_peak
-from genny.instruments import REGISTRY as INST
+from soundsynth import family_v as V
+from soundsynth import tubes as T
+from soundsynth import world_t as W
+from soundsynth.friction import _spectral_peak
+from soundsynth.instruments import REGISTRY as INST
 
 SR = 44100
 

@@ -1,4 +1,4 @@
-"""genny.tubes: the Webster tube, the reed, the vocal tract and everything registered from them.
+"""soundsynth.tubes: the Webster tube, the reed, the vocal tract and everything registered from them.
 
 Run:  uv run --with pytest pytest tests/test_tubes.py -q     (or: uv run python tests/test_tubes.py)
 """
@@ -9,12 +9,12 @@ import numpy as np
 import pytest
 from scipy.optimize import brentq
 
-from genny import fx as FX
-from genny import instruments as I
-from genny import sfx as SFX
-from genny import tubes as T
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+from soundsynth import fx as FX
+from soundsynth import instruments as I
+from soundsynth import sfx as SFX
+from soundsynth import tubes as T
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = T.FS
 C = T.C_AIR

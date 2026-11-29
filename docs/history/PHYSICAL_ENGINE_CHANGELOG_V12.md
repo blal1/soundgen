@@ -1,4 +1,4 @@
-# Genny 0.12.0 — Passive multiport waveguide networks
+# Soundsynth 0.12.0 — Passive multiport waveguide networks
 
 ## New common waveguide network
 - `WaveguideBranch`: passive branch with fractional propagation and frequency-dependent loss.

@@ -1,11 +1,11 @@
-# Genny 0.9.0 — Unified Interaction Ports
+# Soundsynth 0.9.0 — Unified Interaction Ports
 
-Version 0.9 introduces a common physical interaction interface above Genny's
+Version 0.9 introduces a common physical interaction interface above Soundsynth's
 specialized nonlinear waveguide solvers.
 
 ## New interaction layer
 
-`genny.interactions` adds:
+`soundsynth.interactions` adds:
 
 - `InteractionResult`
 - `HammerStringInteraction`

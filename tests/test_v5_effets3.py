@@ -3,9 +3,9 @@ import wave
 
 import numpy as np
 
-from genny import spectral as SP
-from genny.analysis import yin
-from genny.core import write_wav
+from soundsynth import spectral as SP
+from soundsynth.analysis import yin
+from soundsynth.core import write_wav
 
 SR = 16000
 
@@ -78,7 +78,7 @@ def test_psola_mask_follows_sharpness_with_hysteresis():
 
 
 def test_timestretch_and_pitch_shift_modes_default_unchanged():
-    from genny.fx import REGISTRY
+    from soundsynth.fx import REGISTRY
     assert REGISTRY["timestretch"]["params"]["mode"][0] == "vocoder"
     assert REGISTRY["pitch_shift"]["params"]["mode"][0] == "vocoder"
     x = _pulses(200, 0.4)
@@ -132,7 +132,7 @@ def test_granulate_draws_grains_near_current_time():
 
 
 def test_feedback_guitar_declares_aperture():
-    import genny.reverbs  # noqa: F401
-    from genny.instruments import REGISTRY
+    import soundsynth.reverbs  # noqa: F401
+    from soundsynth.instruments import REGISTRY
     p = REGISTRY["feedback_guitar"]["params"]["aperture"]
     assert p[0] == 0.0

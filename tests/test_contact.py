@@ -1,4 +1,4 @@
-"""Physical checks for genny.contact: analytic mode frequencies, strike-position gains, the
+"""Physical checks for soundsynth.contact: analytic mode frequencies, strike-position gains, the
 internal-friction decay law, Hunt-Crossley contact (rebound, contact time, restitution, hardness and
 velocity -> brightness), bounce / crumple statistics, fractal noise slope, rolling filter, cavity
 modes, and a smoke loop over every registered name.
@@ -12,9 +12,9 @@ import numpy as np
 from scipy.optimize import brentq, minimize_scalar
 from scipy.signal import hilbert, welch
 
-from genny import contact as C
-from genny.fx import REGISTRY as FX
-from genny.sfx import REGISTRY as SFX
+from soundsynth import contact as C
+from soundsynth.fx import REGISTRY as FX
+from soundsynth.sfx import REGISTRY as SFX
 
 SR = 44100
 SFX_NAMES = ("impact", "bounce", "drop", "smash", "crumple", "roll", "scrape", "rumble", "avalanche", "modal_engine")
@@ -515,10 +515,10 @@ def sane(y, name):
 
 def test_registered_and_documented():
     for n in SFX_NAMES:
-        assert n in SFX and SFX[n]["fn"].__module__ == "genny.contact", n
+        assert n in SFX and SFX[n]["fn"].__module__ == "soundsynth.contact", n
         assert all(isinstance(p, tuple) and len(p) == 2 and p[1] for p in SFX[n]["params"].values()), n
     for n in FX_NAMES:
-        assert n in FX and FX[n]["fn"].__module__ == "genny.contact", n
+        assert n in FX and FX[n]["fn"].__module__ == "soundsynth.contact", n
 
 
 def test_smoke_every_name_at_three_rates():
@@ -584,7 +584,7 @@ def test_smoke_parameter_ranges():
 
 
 def test_defaults_are_not_piercing_and_fast():
-    from genny.analysis import brightness
+    from soundsynth.analysis import brightness
     for n in SFX_NAMES:
         SFX[n]["fn"](SR)                                                       # JIT warm-up
         t = time.perf_counter()

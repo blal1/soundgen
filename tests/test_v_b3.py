@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import psychoacoustics_p2 as P
+from soundsynth import psychoacoustics_p2 as P
 
 SR = 48000
 
@@ -29,7 +29,7 @@ def test_mg_tables_published_values():
 
 
 def test_two_stroke_chamber_diffuser_area_ratio():
-    from genny import cyber as c
+    from soundsynth import cyber as c
     d, r, g = c.tuned_chamber(11500, 196.0, 0.038)
     area = np.concatenate([[1.0], np.cumprod((1.0 - r) / (1.0 + r))])
     assert abs(area.max() - 6.25) < 0.05

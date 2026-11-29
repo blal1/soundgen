@@ -1,4 +1,4 @@
-"""genny.daily_life: model predictions (bounce ratio, slap delay, joint spacing, spin-up whine, pump at the mains, chime order,
+"""soundsynth.daily_life: model predictions (bounce ratio, slap delay, joint spacing, spin-up whine, pump at the mains, chime order,
 pipe ratio, strike count, downpipe modes, mass law, echo delay, strand hum, re-entry peak, hub motor whine) and a render-all smoke test.
 
 Run:  uv run --with pytest pytest tests/test_daily_life.py -q
@@ -9,8 +9,8 @@ import numpy as np
 import pytest
 from scipy import signal
 
-import genny.daily_life as D
-from genny import sfx as X
+import soundsynth.daily_life as D
+from soundsynth import sfx as X
 
 SR = 48000
 
@@ -294,7 +294,7 @@ def test_ice_mass_law_minus_6db_per_octave():
 
 # ------------------------------------------------------------------ biomes
 def test_biomes_registered_as_scenes():
-    from genny import scenes
+    from soundsynth import scenes
     for k in D.BIOMES:
         assert k in scenes.SCENES
         assert all(L["opt"] or L["sfx"] in X.REGISTRY for L in scenes.SCENES[k]["layers"])

@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-import genny  # noqa: F401
-from genny import compose as C
-from genny import multichannel as MC
-from genny import spec as SP
+import soundsynth  # noqa: F401
+from soundsynth import compose as C
+from soundsynth import multichannel as MC
+from soundsynth import spec as SP
 
 # reference temperament tables, cents of C C# D Eb E F F# G G# A Bb B
 TABLES = {

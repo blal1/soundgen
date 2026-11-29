@@ -1,6 +1,6 @@
 import numpy as np
-import genny
-from genny.strings import StringPhysicalProperties, WoundStringPhysicalProperties, DispersiveString, StringExciter, FretboardGeometry
+import soundsynth
+from soundsynth.strings import StringPhysicalProperties, WoundStringPhysicalProperties, DispersiveString, StringExciter, FretboardGeometry
 
 
 def finite_audio(y,n=None):
@@ -53,10 +53,10 @@ def test_harmonic_and_slap_wound_string():
 
 
 def test_high_level_local_api_and_wrappers():
-    pl=genny.PluckedString('guitar')
+    pl=soundsynth.PluckedString('guitar')
     for y in (pl.local_note(220,.08,technique='pick',sr=44100),
               pl.local_note(220,.08,technique='fret_buzz',fret=3,buzz=.7,sr=44100),
               pl.local_note(220,.08,technique='harmonic',harmonic=2,sr=44100),
               pl.glissando(220,330,.08,sr=44100),
-              genny.BowedString('violin').glissando(220,330,.08,sr=44100)):
+              soundsynth.BowedString('violin').glissando(220,330,.08,sr=44100)):
         finite_audio(y)

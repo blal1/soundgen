@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import synths as S
+from soundsynth import synths as S
 
 
 def test_fat_pulse_mex_ratio_of_cosines():
@@ -19,7 +19,7 @@ def test_fat_pulse_mex_ratio_of_cosines():
 
 def test_farnell_hat_mex_fm_lengths_and_spectrum():
     import numpy as np
-    from genny import drums
+    from soundsynth import drums
     sr = 48000
     h = drums.hihat(sr=sr, model="farnell")
     o = drums.openhat(sr=sr, model="farnell")

@@ -3,13 +3,13 @@ import math
 import numpy as np
 import pytest
 
-from genny import acoustic as A
-from genny import strings as S
-from genny import fdstring
-from genny import piano as P
-from genny.physical import piano_data as PD
-from genny.physical import sbp
-from genny.physical import winds as W
+from soundsynth import acoustic as A
+from soundsynth import strings as S
+from soundsynth import fdstring
+from soundsynth import piano as P
+from soundsynth.physical import piano_data as PD
+from soundsynth.physical import sbp
+from soundsynth.physical import winds as W
 
 SR = 22050
 
@@ -194,7 +194,7 @@ def test_mode_window():
 
 
 def test_bow_width_and_hair_change_output():
-    from genny.physical import bow
+    from soundsynth.physical import bow
     a = bow.bowed(196.0, 0.3, 22050)
     b = bow.bowed(196.0, 0.3, 22050, width=0.01, hair=True)
     assert not np.allclose(np.asarray(a, float)[:2000], np.asarray(b, float)[:2000])

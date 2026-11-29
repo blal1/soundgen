@@ -1,13 +1,13 @@
-# genny.klang — the Klang `procedural` library in genny
+# soundsynth.klang — the Klang `procedural` library in soundsynth
 
-`genny/klang.py` holds the ports of the `procedural` project (`synthgen/procedural`: C++ sounds
+`soundsynth/klang.py` holds the ports of the `procedural` project (`synthgen/procedural`: C++ sounds
 written for the Klang framework, and the Python families built on the same kernels), the parts of
-it no other genny module covers, and a QA harness for the whole catalog.
+it no other soundsynth module covers, and a QA harness for the whole catalog.
 
 **Licence.** The `procedural` code is Copyright (c) 2025 Chris Nash, **Klang Open License 1.0**
 (Apache-2.0 plus one condition: an interactive product such as a game that ships these sounds must
 show the Klang logo and "Powered by Klang" in its credits or about page; artwork at
-https://nash.audio/art/). Full text: `genny/physical/KLANG_LICENSE.txt`. Every name below marked
+https://nash.audio/art/). Full text: `soundsynth/physical/KLANG_LICENSE.txt`. Every name below marked
 *port* is a derivative work under that licence.
 
 ## Catalog
@@ -58,7 +58,7 @@ header ends on a band-pass at 11 kHz): put a `lowpass` on the layer for a distan
 
 **`klang_rain`** — `intensity` 0..1 (2 + 600 × intensity² audible drops per second, and the bed
 level), `hiss` (level of the bed, 0 = drops only), `tone` 0.5 soft ground .. 2 hard surface,
-`dur`, `seed`. For a physically sourced rain use genny's `rain`.
+`dur`, `seed`. For a physically sourced rain use soundsynth's `rain`.
 
 **`ui_tick`** — `kind`: `focus` (soft wooden tick, 65 ms), `back` (double tick), `activate` (iron
 click with a faint ring), `refuse` (dull thud, felt), `toggle` (four-click panel switch), `page`
@@ -107,8 +107,8 @@ nominal comes from `foley.bell_nominal` and overrides `size` when > 0).
 | `hand_chime` | G3–C7 | `decay` | port of `charter.hand_chime`: modes 1, 3, 5.404 + clapper click |
 
 These are the orchestral voices listed in `procedural/instrument_map.py` (the sampler's map of
-CC0 recordings) that genny had no instrument for. The map itself only names recordings, so the
-voices are built on genny's pitch-exact helpers (`_blown`, `_modes`); the formant centres are
+CC0 recordings) that soundsynth had no instrument for. The map itself only names recordings, so the
+voices are built on soundsynth's pitch-exact helpers (`_blown`, `_modes`); the formant centres are
 typical textbook values, justified in `research/SOURCES.md`.
 
 ### Layer types
@@ -227,11 +227,11 @@ loud and bright over the shingle.
 ## QA harness
 
 ```
-uv run python -m genny.klang --qa                       # every sfx, instrument, drum and effect
-uv run python -m genny.klang --qa --only "klang_*" harrier --kind sfx --deep --json qa.json
+uv run python -m soundsynth.klang --qa                       # every sfx, instrument, drum and effect
+uv run python -m soundsynth.klang --qa --only "klang_*" harrier --kind sfx --deep --json qa.json
 ```
 ```python
-from genny.klang import coverage, report
+from soundsynth.klang import coverage, report
 print(report(coverage(only="plate_*", kinds=("drum",))))
 ```
 Each entry is rendered with its defaults (instruments: the middle of their range, 0.5 s, vel 0.9;
@@ -252,13 +252,13 @@ instrument `muted_guitar` (1.54). `ends-on-step`: the loop-style sfx `ball_roll`
 `trumpet`, `tuba` and sfx `glitch`. No errors, no NaN, nothing silent.
 
 This is the idea of `procedural/catalogue.py`, `coverage.py` and `qa_catalogue.py` (render every
-id, log a record per id, measure loudness / peaks / NaN / near-duplicate takes) applied to genny's
+id, log a record per id, measure loudness / peaks / NaN / near-duplicate takes) applied to soundsynth's
 registries instead of one game's manifest.
 
 ## Inventory of the `procedural` project
 
-Status: **same** = `genny/physical/<file>` is that module (see the diff at the end);
-**klang** = ported in `genny/klang.py` under the name given; other module names = where genny
+Status: **same** = `soundsynth/physical/<file>` is that module (see the diff at the end);
+**klang** = ported in `soundsynth/klang.py` under the name given; other module names = where soundsynth
 has it; **no** = not ported, with the reason.
 
 ### C++ (`klang.h` framework)
@@ -339,7 +339,7 @@ has it; **no** = not ported, with the reason.
 | `score.py` | `Key`, `parse_chord`, `parse_prog`, `parse_theme`, `op_var`, `voice_lead`, `counter_line`, `Score`, `perform`, `write_midi`, `render_stems`, `gentle_limit`, `file_metrics`, `build_*`, `export_*` | notated composition engine on the sampler, one game's themes | compose (`voice_lead`, harmony, arrangement); the rest no: tied to the sampler and one game |
 | `choir.py` | `Singer`, `roster`, `play`, `phrase`, `syllabify`, `parse_syllable`, `lead_time` | choir of individual singers, sung syllables | choir (`voice`, `vocal_choir`, `sing`, `satb`) |
 | `creatures.py` | `Profile`, `growl`, `frog_clicks`, `chitin`, `almost_speech`, `impact`, `footfall`, `gait`, `wings`, `tear`, `scrape`, `debris`, `collapse`, `presence`, `hit`, `death`, `intent` ... | creature voices and bodies | creatures, contact, foley |
-| `catalogue.py` | `render_id`, `planned_files`, `rng_for`, `_master`, `_write`, `main` | parallel resumable rendering of a game manifest, WAV/OGG | klang `coverage` (the "never stop on one id, log a record" idea); the rest no: genny `render` batches specs |
+| `catalogue.py` | `render_id`, `planned_files`, `rng_for`, `_master`, `_write`, `main` | parallel resumable rendering of a game manifest, WAV/OGG | klang `coverage` (the "never stop on one id, log a record" idea); the rest no: soundsynth `render` batches specs |
 | `coverage.py` | `audio_rows`, `claims`, `owner`, `main` | which family claims each manifest id | klang `coverage` (per registry instead of per manifest) |
 
 ### Driver scripts and notes
@@ -350,14 +350,14 @@ has it; **no** = not ported, with the reason.
 | `render_variants.py`, `run_*.sh` | manifest variants and memory-safe batch drivers | no: tied to one machine and manifest |
 | `render_hybrid_pilot.py`, `render_charter_pilot.py` | A/B pilots: recordings on/off, charter on/off | no: need the recordings |
 | `render_sampler_check.py` | per-note checks of the sampler: NaN, clipping, silent edges, click detector | idea in klang `coverage` (non-finite, hot, ends-on-step) |
-| `qa_catalogue.py`, `qa_beds.py` | loudness vs class target, clipping, loop seams, near-duplicate takes | klang `coverage` (`--deep`: seed-ignored = duplicate takes); loop-seam metrics not ported (genny loops are made by `"loop"`) |
+| `qa_catalogue.py`, `qa_beds.py` | loudness vs class target, clipping, loop seams, near-duplicate takes | klang `coverage` (`--deep`: seed-ignored = duplicate takes); loop-seam metrics not ported (soundsynth loops are made by `"loop"`) |
 | `listen.py` | spectrogram and loudness plots (matplotlib) | no: new dependency |
 | `AUDIO_CHARTER.md`, `proposed_manifest_ids.md` | one game's sound grammar and ids | no: game-specific |
-| `PLAN.md`, `WAVE2.md` | the rules the Python modules were written under (port, cite, 48 kHz, numba, no-source tagging) | same rules as genny's contract |
+| `PLAN.md`, `WAVE2.md` | the rules the Python modules were written under (port, cite, 48 kHz, numba, no-source tagging) | same rules as soundsynth's contract |
 | `SFX_HYBRID.md` | recordings resynthesised by LPC; later switched off by the author | no: no outside material |
 | `MUSIC_V3.md` | sampler + convolution rooms + notated scores | klang `sampler` layer (generic folder); the rest no |
 
-### `genny/physical` against `procedural` (diff)
+### `soundsynth/physical` against `procedural` (diff)
 
 The ten shared modules are identical to `procedural/` apart from a three-line header and a
 relative import, with one difference:
@@ -368,11 +368,11 @@ relative import, with one difference:
 # every family renders its pure-synthesis version.
 HYBRID = os.environ.get("SYNTHGEN_HYBRID", "0") != "0"
 ```
-`genny/physical/analysis.py` line 66 still has the old default:
+`soundsynth/physical/analysis.py` line 66 still has the old default:
 ```python
 HYBRID = os.environ.get("SYNTHGEN_HYBRID", "1") != "0"
 ```
-genny should take the `"0"` default with its comment. No function exists in one copy and not
+soundsynth should take the `"0"` default with its comment. No function exists in one copy and not
 the other.
 ## Newer options (1.3.0)
 

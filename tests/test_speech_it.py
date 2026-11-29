@@ -1,8 +1,8 @@
 """Italian speech front-end (lang="it"): rules, stress, geminates, numbers, clean render."""
 import numpy as np
 
-from genny import speech as S
-from genny.speech_it import number_words_it
+from soundsynth import speech as S
+from soundsynth.speech_it import number_words_it
 
 
 def ph(text):

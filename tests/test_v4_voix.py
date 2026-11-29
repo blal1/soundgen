@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from genny.physical import story as ST
+from soundsynth.physical import story as ST
 
 SP = 44100
 
@@ -162,7 +162,7 @@ def test_female_validation_formants_within_story_errors():
 
 
 # ---------------------------------------------------------------- analysis
-from genny import analysis as AN  # noqa: E402
+from soundsynth import analysis as AN  # noqa: E402
 
 
 def test_jitter_measures_definitions():
@@ -210,7 +210,7 @@ def test_threshold_and_partial_masking():
 
 
 def test_estimate_rd_recovers_lf():
-    from genny.physical.voice import lf_waveform
+    from soundsynth.physical.voice import lf_waveform
     y = np.tile(lf_waveform(1.2, 400), 20)
     assert abs(AN.estimate_rd(y, 40000, 100.0) - 1.2) < 0.3
 
@@ -251,7 +251,7 @@ def test_particle_count_grows_with_grains():
 
 
 def test_hot_master_true_peak():
-    from genny.spec import HOT_TRUE_PEAK, LOUDNESS_PRESETS
+    from soundsynth.spec import HOT_TRUE_PEAK, LOUDNESS_PRESETS
     assert HOT_TRUE_PEAK == -2.0 and LOUDNESS_PRESETS["apple_tv"] == -24.0 and LOUDNESS_PRESETS["kids"] == -28.0
 
 
@@ -262,7 +262,7 @@ def test_impact_level_allowance():
 
 # ---------------------------------------------------------------- speech: place-indexed loci
 def test_speech_locus_place_labial_and_velar():
-    from genny import speech as SPc
+    from soundsynth import speech as SPc
     v = "IY" if "IY" in SPc.PH else "IY1"
     u = "UW" if "UW" in SPc.PH else "UW1"
     f2v = SPc._targets([{"ph": v}])[0][0][1]
@@ -276,7 +276,7 @@ def test_speech_locus_place_labial_and_velar():
 
 # ---------------------------------------------------------------- voice / chiptune2 / choir / creatures
 def test_lf_variant2_rk_offset():
-    from genny.physical import voice as Vv
+    from soundsynth.physical import voice as Vv
     a = Vv._lf_coefs(3.0)
     b = Vv._lf_coefs(3.0, 2)
     assert abs(a[3] - b[3]) > 1e-3          # Te moves with Rk = 2 Rg OQupp - 0.9572
@@ -284,7 +284,7 @@ def test_lf_variant2_rk_offset():
 
 
 def test_octave_doubler_removes_fundamental():
-    from genny.physical import voice as Vv
+    from soundsynth.physical import voice as Vv
     sr, f0 = Vv.SR, 200.0
     t = np.arange(sr // 2) / sr
     x = np.sin(2 * np.pi * f0 * t) + 0.5 * np.sin(2 * np.pi * 2 * f0 * t)
@@ -295,7 +295,7 @@ def test_octave_doubler_removes_fundamental():
 
 
 def test_beak_filter_open_adds_10db_band():
-    from genny.physical import voice as Vv
+    from soundsynth.physical import voice as Vv
     rng = np.random.default_rng(0)
     x = rng.normal(size=Vv.SR)
     def band(y):
@@ -308,7 +308,7 @@ def test_beak_filter_open_adds_10db_band():
 
 
 def test_soprano_second_carrier_near_2100():
-    from genny import chiptune2 as C2
+    from soundsynth import chiptune2 as C2
     y = C2.chowning(300.0, 1.0, voice="soprano")
     sp = np.abs(np.fft.rfft(y))
     fr = np.fft.rfftfreq(len(y), 1 / 48000)
@@ -317,7 +317,7 @@ def test_soprano_second_carrier_near_2100():
 
 
 def test_stk_fmvoice_formant_carriers():
-    from genny import chiptune2 as C2
+    from soundsynth import chiptune2 as C2
     y = C2.stk_fmvoice(110.0, 0.6, vowel="ee")
     sp = np.abs(np.fft.rfft(y))
     fr = np.fft.rfftfreq(len(y), 1 / 48000)
@@ -326,12 +326,12 @@ def test_stk_fmvoice_formant_carriers():
 
 
 def test_choir_vib_am_key():
-    from genny import choir as Ch
+    from soundsynth import choir as Ch
     assert "vib_am" in Ch._SING_KEYS
 
 
 def test_bark_dominant_and_profiles():
-    from genny import creatures as Cr
+    from soundsynth import creatures as Cr
     assert abs(Cr.dominant_hz(0.0) - 1267) < 1 and abs(Cr.dominant_hz(1.0) - 626) < 1
     assert abs(Cr.stride_hz("horse", 10.0) - (1.81 + 0.19)) < 1e-9
     assert abs(Cr.stride_hz("mouse", 1.0) - 7.64) < 1e-9

@@ -1,4 +1,4 @@
-"""genny.compose: generators are deterministic, stay in key and range, share harmony across parts,
+"""soundsynth.compose: generators are deterministic, stay in key and range, share harmony across parts,
 export to ordinary layers sample for sample; the Karplus-Strong voices obey their decay and tuning laws.
 
 Run:  uv run --with pytest pytest tests/test_compose.py -q     (or: uv run python tests/test_compose.py)
@@ -11,13 +11,13 @@ from pathlib import Path
 
 import numpy as np
 
-from genny import compose as C
-from genny import drums as D
-from genny import filters as F
-from genny import instruments as I
-from genny import spec as SP
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+from soundsynth import compose as C
+from soundsynth import drums as D
+from soundsynth import filters as F
+from soundsynth import instruments as I
+from soundsynth import spec as SP
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 ROLES = ("melody", "bass", "chords", "arp", "drums", "pad", "counter")
@@ -443,7 +443,7 @@ def test_adaptive_stems():
         files = sorted(p.name for p in Path(d).iterdir())
         graph = json.loads((Path(d) / "graph.json").read_text())
         assert set(graph["states"]) == {"explore", "combat"} and graph["transitions"][0]["stinger"] == "stinger_explore_to_combat.wav"
-        from genny.core import read_wav
+        from soundsynth.core import read_wav
         ex, cb = read_wav(Path(d) / "explore.wav")[0], read_wav(Path(d) / "combat.wav")[0]
         assert ex.shape[0] == cb.shape[0] == n                                           # synchronised loops of equal length
         rms = lambda x: float(np.sqrt(np.mean(x ** 2)))                                  # noqa: E731
@@ -586,7 +586,7 @@ def test_ks_drum():
 # ------------------------------------------------------------------ smoke: every registered name
 def test_smoke_everything_registered():
     assert {"compose", "arrangement", "euclid", "scatter", "arp", "stinger", "adaptive"} <= set(SP.LAYER_TYPES)
-    assert "song" not in C.__dict__ and "automix_pan" not in __import__("genny.fx", fromlist=["REGISTRY"]).REGISTRY
+    assert "song" not in C.__dict__ and "automix_pan" not in __import__("soundsynth.fx", fromlist=["REGISTRY"]).REGISTRY
     layers = [dict(BASE, role=r, bars=2, style="synthwave", inst=None if r == "drums" else "synth_pluck") for r in ROLES]
     layers += [{"type": "arrangement", "style": "chiptune", "bars": 2, "seed": 1},
                {"type": "arrangement", "style": "celtic_jig", "bars": 2, "seed": 1, "parts": {"chords": {"inst": "pluck"}, "lead": {"inst": "whistle"}, "counter": False}, "fold": True},

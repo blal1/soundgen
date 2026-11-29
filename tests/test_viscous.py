@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from genny import viscous as V
-from genny.analysis import detect_clicks
-from genny.sfx import REGISTRY
+from soundsynth import viscous as V
+from soundsynth.analysis import detect_clicks
+from soundsynth.sfx import REGISTRY
 
 SR = 48000
 VARIANTS = [(V.bone, dict(kind=k)) for k in ("craquement", "fracture", "os casse humide")] + [(V.slime, {})] \
@@ -245,7 +245,7 @@ def test_acid_dies_and_reaction_gathers():
 
 def test_burn_flesh_is_sizzle_with_slow_bubbles():
     y = V.burn_flesh(sr=SR, seed=1)
-    from genny.matter import sizzle
+    from soundsynth.matter import sizzle
     assert _share(y, 200, 1500) > 2 * _share(sizzle(sr=SR, dur=3.0, intensity=0.7, spit=4.0, hiss=0.5, seed=1), 200, 1500)
     assert _share(y, 2500, 16000) > 0.2
 

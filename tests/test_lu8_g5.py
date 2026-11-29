@@ -2,8 +2,8 @@ import math
 
 import numpy as np
 
-from genny import cyber as C
-from genny import road as R
+from soundsynth import cyber as C
+from soundsynth import road as R
 
 
 def test_wet_road_law():
@@ -23,7 +23,7 @@ def test_tyre_wet_louder_than_dry():
 
 
 def test_rocket_directivity_follows_sp8072_fig10():
-    from genny import aero as A
+    from soundsynth import aero as A
     assert A.rocket_directivity_db(50.0) == 0.0
     assert -22.0 < A.rocket_directivity_db(180.0) < -18.0
     assert -14.0 < A.rocket_directivity_db(120.0) < -11.0
@@ -31,7 +31,7 @@ def test_rocket_directivity_follows_sp8072_fig10():
 
 
 def test_chowning_wind_index_holds_in_the_release():
-    from genny.chiptune2 import chowning
+    from soundsynth.chiptune2 import chowning
     sr, f, dur = 48000, 200.0, 0.5
     y = np.asarray(chowning(f, dur, sr, voice="woodwind"), float).ravel()
     seg = y[int((dur + 0.05) * sr):int((dur + 0.09) * sr)]

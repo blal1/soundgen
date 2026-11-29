@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from genny import contact as C
+from soundsynth import contact as C
 
 SR = 44100
 
@@ -240,7 +240,7 @@ def test_masked_modes_spreading_and_pruned_masking():
 
 
 def test_cristal_bend_glides_while_singing():
-    from genny import friction as X
+    from soundsynth import friction as X
     y = X.cristal(277.2, 1.0, SR, bend=1.0, radiator="none")
     early = X._spectral_peak(y[int(0.05 * SR):int(0.2 * SR)], 277.2, fs=SR, span=0.1)
     late = X._spectral_peak(y[int(0.85 * SR):int(1.0 * SR)], 277.2 * 2 ** (1 / 12), fs=SR, span=0.1)
@@ -250,8 +250,8 @@ def test_cristal_bend_glides_while_singing():
 
 
 def test_coil_spring_round_trip_from_geometry():
-    from genny import friction as X
-    from genny.fdstring import spring_geometry
+    from soundsynth import friction as X
+    from soundsynth.fdstring import spring_geometry
     td = spring_geometry(1e-4, 2.5e-3, 112)["td"]
     c = math.sqrt(2.11e11 / 7800.0)   # steel constants of the published spring tables (was 2.0e11 / 7850: +3 % in c on purpose)
     assert 0.025 < td < 0.045 and math.isclose(td, 4 * (2 * math.pi * 2.5e-3 * 112) * 2.5e-3 / (1e-4 * c), rel_tol=0.02)
@@ -261,7 +261,7 @@ def test_coil_spring_round_trip_from_geometry():
 
 
 def test_baschet_tables_from_the_thesis():
-    from genny import friction as X
+    from soundsynth import friction as X
     assert X.ALU_BLADE_B == (1.0, 4.32, 5.45, 9.05, 13.53)
     assert X.IRON_BLADE == (1.0, 2.83, 6.35, 7.55) and math.isclose(X.IRON_BLADE[1], 1661.2 / 587.33, rel_tol=2e-3)
     assert X.SQUARE_TUBE == (1.0, 2.67, 5.04, 8.0)
@@ -272,7 +272,7 @@ def test_baschet_tables_from_the_thesis():
 
 
 def test_rod_bank_new_sets_strike_and_pair():
-    from genny import friction as X
+    from soundsynth import friction as X
     f = 220.0
     sq = X.rod_bank(f, 0.6, SR, rod="square", sympathetic=0.0, radiator="none")
     assert _band_power(sq, SR, 2.67 * f) > 30 * _band_power(sq, SR, 2.756 * f + 40)
@@ -285,7 +285,7 @@ def test_rod_bank_new_sets_strike_and_pair():
 
 
 def test_sheet_metal_raises_the_mode_ceiling():
-    from genny import friction as X
+    from soundsynth import friction as X
     x = np.random.default_rng(2).standard_normal(SR // 2) * 0.1
     hi = lambda y: float(np.sum(np.abs(np.fft.rfft(y))[np.fft.rfftfreq(len(y), 1 / SR) > 8000] ** 2))
     a = X.sheet_radiator(x, SR, mix=1.0)
@@ -294,7 +294,7 @@ def test_sheet_metal_raises_the_mode_ceiling():
 
 
 def test_cristal_harmonics_grow_with_pressure():
-    from genny import friction as X
+    from soundsynth import friction as X
     def h2(p):
         y = X.cristal(277.2, 0.8, SR, pressure=p, radiator="none")[int(0.4 * SR):int(0.8 * SR)]
         return _band_power(y, SR, 2 * 277.2, 20) / _band_power(y, SR, 277.2, 20)
@@ -302,7 +302,7 @@ def test_cristal_harmonics_grow_with_pressure():
 
 
 def test_bowed_sheet_glide_and_musical_saw_settle_on_the_note():
-    from genny import friction as X
+    from soundsynth import friction as X
     y = X.bowed_sheet(220.0, 1.0, SR, glide=-5.0, glide_time=0.4, ring=0.0)
     early = X._spectral_peak(y[int(0.03 * SR):int(0.13 * SR)], 220.0 * 2 ** (-4 / 12), fs=SR, span=0.2)
     late = X._spectral_peak(y[int(0.6 * SR):int(0.95 * SR)], 220.0, fs=SR, span=0.05)
@@ -314,7 +314,7 @@ def test_bowed_sheet_glide_and_musical_saw_settle_on_the_note():
 
 
 def test_struck_rod_sustained_partials_separate_from_attack():
-    from genny import friction as X
+    from soundsynth import friction as X
     f1 = X.rod_frequency(0.3)
     y = X.struck_rod(0.3, 1.5, SR, sustain="c7")
     late = y[int(0.8 * SR):]
@@ -324,7 +324,7 @@ def test_struck_rod_sustained_partials_separate_from_attack():
 
 
 def test_collector_mass_and_sheet_mute():
-    from genny import friction as X
+    from soundsynth import friction as X
     assert X.collector_loss(4.0) == 1.0 and X.collector_loss(3.0) == 1.0
     assert math.isclose(X.collector_loss(1.5), 0.25)
     a = X.rod_bank(220.0, 1.0, SR, sympathetic=0.0, radiator="none")
@@ -339,7 +339,7 @@ def test_collector_mass_and_sheet_mute():
 
 
 def test_friction_helpers_b48():
-    from genny import friction as X
+    from soundsynth import friction as X
     assert math.isclose(X.wineglass_f0(1.5e-3, 0.035, 0.08), 770.0, rel_tol=0.01)
     mu = X.akay_friction(np.array([-1.0, 0.0, 1e-6, 1.0]), 0.4, 0.25)
     assert mu[1] == 0.0 and abs(mu[2]) < 0.01 and math.isclose(mu[3], 0.25, rel_tol=1e-6) and mu[0] == -mu[3]
@@ -377,7 +377,7 @@ def test_impact_rough_adds_sidebands_at_a_quarter_critical_band():
 
 
 def test_cristal_resonator_modes_and_fe_materials():
-    from genny import friction as X
+    from soundsynth import friction as X
     assert math.isclose(X.CRISTAL_MODES[3], 293.3 / 277.7) and math.isclose(X.CRISTAL_MODES[0], 0.072, rel_tol=0.01)
     assert X.GLASS_FE == (7.0e10, 2300.0, 0.25) and X.ALUMINIUM_FE == (5.5e10, 2500.0, 0.25)
     y = X.cristal(277.2, 0.8, SR, modes=4, radiator="none")[int(0.3 * SR):]
@@ -385,7 +385,7 @@ def test_cristal_resonator_modes_and_fe_materials():
 
 
 def test_fracture_energy_budget_and_ellipsoid_proxy():
-    from genny.physical import modal as M
+    from soundsynth.physical import modal as M
     n, dek = M.fracture_budget(0.3, 6.0, 0.1, 80.0)
     es = 0.5 * 0.5 * 0.3 * 36.0
     af = 0.8 * es / 80.0
@@ -451,7 +451,7 @@ def test_addendum_contact_helpers():
 
 
 def test_hollow_bar_and_brass():
-    from genny import physics as P
+    from soundsynth import physics as P
     solid = P.BarBody(radius_m=0.01).modes().freqs[0]
     tube = P.BarBody(radius_m=0.01, inner_radius_m=0.009).modes().freqs[0]
     assert math.isclose(tube / solid, math.sqrt(0.01 ** 2 + 0.009 ** 2) / 0.01, rel_tol=1e-6)
@@ -468,7 +468,7 @@ def test_johnson_damage_number_regimes():
 
 
 def test_swing_measured_sources_and_new_presets():
-    from genny.physical import modal as pm
+    from soundsynth.physical import modal as pm
     for name in ("BROOM", "WOODSWD"):
         y = pm.sword_swing(name)
         assert y.ndim == 2 and np.all(np.isfinite(y)) and np.max(np.abs(y)) > 0
@@ -478,7 +478,7 @@ def test_swing_measured_sources_and_new_presets():
 
 
 def test_avalanche_rise_is_a_fifth_of_the_length():
-    from genny import contact
+    from soundsynth import contact
     y = contact.avalanche(dur=5.0)
     env = np.abs(y)
     k = len(env) // 20

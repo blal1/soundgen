@@ -6,8 +6,8 @@ import math
 
 import numpy as np
 
-from genny import acoustics, machines, matter, nature, rail, sports
-from genny.physical import space
+from soundsynth import acoustics, machines, matter, nature, rail, sports
+from soundsynth.physical import space
 
 SR = 44100
 
@@ -86,7 +86,7 @@ def test_room_absorbers_shorten_t60():
 
 
 def test_recorder_regime():
-    from genny.physical import winds
+    from soundsynth.physical import winds
     a = winds.auvray_recorder(440.0, 0.1, sr=22050)
     assert np.array_equal(a, winds.auvray_recorder(440.0, 0.1, sr=22050, regime=0))
     b = winds.auvray_recorder(440.0, 0.1, sr=22050, regime=2)
@@ -97,8 +97,8 @@ def test_recorder_regime():
 
 
 def test_locked_files_utilities_exist():
-    from genny import creatures, cyber, engines, heavy_vehicles, tubes
-    from genny.physical import voice
+    from soundsynth import creatures, cyber, engines, heavy_vehicles, tubes
+    from soundsynth.physical import voice
     for mod, names in ((engines, ["cold_idle"]), (cyber, ["side_branch_freq", "helmholtz_neck", "expansion_chamber_ir"]),
                         (creatures, ["stride_hz", "formant_spacing", "bird_range"]), (heavy_vehicles, ["pump_rate", "GRAVEL_HZ"]),
                         (tubes, ["bend_length_correction", "causse_zr"]), (voice, ["hybrid_voice", "farnell_syrinx"])):
@@ -108,7 +108,7 @@ def test_locked_files_utilities_exist():
 
 
 def test_public_utilities_import_and_call():
-    from genny import marine
+    from soundsynth import marine
     assert abs(matter.minnaert(1e-3) - 3280.0) < 30.0
     assert abs(matter.plume_frequency(0.75) - marine.plume_f0(0.75)) < 1e-6
     assert 5.0 < sports.strain_freq(10.0, 0.005) < 3000.0

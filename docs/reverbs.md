@@ -1,4 +1,4 @@
-# Reverbs, rooms, propagation and delay-modulation effects (`genny/reverbs.py`)
+# Reverbs, rooms, propagation and delay-modulation effects (`soundsynth/reverbs.py`)
 
 Everything here is an effect for an `"fx"` chain (`{"type": "<name>", ...}` or `--fx name:k=v,k=v`), plus one
 instrument. All of them take mono or stereo input, run at any sample rate and are deterministic.
@@ -39,7 +39,7 @@ same thing whatever the decay time (a steady sound is as loud wet as dry).
 
 The old `flanger`, `phaser` and `chorus` parameter names (`rate`, `depth`, `feedback`, `mix`, `stages`, `voices`)
 keep their meaning. `vibrato` (interpolated-delay pitch vibrato) is available as the library function
-`genny.reverbs.vibrato`; the registered `vibrato` effect in `fx.py` is unchanged.
+`soundsynth.reverbs.vibrato`; the registered `vibrato` effect in `fx.py` is unchanged.
 
 Added since 1.2.1 (parameters: `catalog.md`):
 
@@ -192,7 +192,7 @@ Direct sound + early reflections from a shoebox image-source model + late reverb
 
 | param | default | meaning |
 |---|---|---|
-| `preset` | `hall` | `closet` `studio` `bedroom` `bathroom` `hall` `church` `cave` `forest` `street` `canyon` `priory` (stone nave 95 m long) ... (`genny list` has them all) |
+| `preset` | `hall` | `closet` `studio` `bedroom` `bathroom` `hall` `church` `cave` `forest` `street` `canyon` `priory` (stone nave 95 m long) ... (`soundsynth list` has them all) |
 | `lx`, `ly`, `lz` | preset | width, length (the direction you look in), height in metres |
 | `walls`, `floor`, `ceiling` | preset | `carpet concrete marble wood brick glass plaster fabric metal people water tile rock foliage soil open` |
 | `furnish` | none | m2 of soft absorbers. Presets bring their own; a room with explicit dimensions or materials is bare unless this is set |

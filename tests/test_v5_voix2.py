@@ -3,9 +3,9 @@ import math
 import numpy as np
 import pytest
 
-from genny import chiptune as CH
-from genny import creatures as C
-from genny import retro as R
+from soundsynth import chiptune as CH
+from soundsynth import creatures as C
+from soundsynth import retro as R
 
 SR = 48000
 

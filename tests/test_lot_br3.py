@@ -6,8 +6,8 @@ import math
 
 import numpy as np
 
-from genny import acoustics, creatures, cyber, engines, heavy_vehicles, tubes
-from genny.physical import voice, winds
+from soundsynth import acoustics, creatures, cyber, engines, heavy_vehicles, tubes
+from soundsynth.physical import voice, winds
 
 SR = 44100
 
@@ -146,7 +146,7 @@ def test_hybrid_voice_segment_entry():
     m = int(0.5 * voice.SR)
     y = voice.hybrid_voice(m, np.random.default_rng(0), family="none", queries=(), pick=0.0, f0=np.full(m, 200.0), segment=seg)
     assert y.shape == (m,) and np.all(np.isfinite(y)) and abs(np.max(np.abs(y)) - 1.0) < 1e-9
-    from genny.physical import analysis
+    from soundsynth.physical import analysis
     pair = analysis.analyse(seg)
     y2 = voice.hybrid_voice(m, np.random.default_rng(0), family="none", queries=(), pick=0.0, f0=np.full(m, 200.0), segment=pair)
     assert np.allclose(y, y2)
@@ -283,7 +283,7 @@ def test_winds_exposed_utilities():
 
 
 def test_room_absorber_specs():
-    from genny.acoustics import Room, absorber
+    from soundsynth.acoustics import Room, absorber
     r0 = Room(volume=200.0).t60_bands()
     for spec in (absorber("layer", 30.0, sigma=20000.0, thickness=0.05), absorber("helmholtz", f0=200.0, n=20),
                  absorber("panel", 20.0, mass=5.0, depth_cm=10.0)):

@@ -2,9 +2,9 @@ import math
 
 import numpy as np
 
-from genny import compose as C
-from genny.physical import story as ST
-from genny.piano import PianoHammerAction
+from soundsynth import compose as C
+from soundsynth.physical import story as ST
+from soundsynth.piano import PianoHammerAction
 
 
 def test_hammer_hysteresis_default_unchanged_and_loses_energy():

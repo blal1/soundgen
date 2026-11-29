@@ -5,9 +5,9 @@ import sys
 
 import numpy as np
 
-from genny import chiptune_r as R
-from genny import synth_s as S
-from genny.spec import SpecError
+from soundsynth import chiptune_r as R
+from soundsynth import synth_s as S
+from soundsynth.spec import SpecError
 
 SR = 44100
 HERE = os.path.dirname(os.path.abspath(__file__))

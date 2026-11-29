@@ -4,8 +4,8 @@ Run:  uv run --with pytest pytest tests/test_divers.py -q
 """
 import numpy as np
 
-from genny import filters as F
-from genny import fx as FX
+from soundsynth import filters as F
+from soundsynth import fx as FX
 
 SR = 48000
 
@@ -55,7 +55,7 @@ def test_width_ms_mode():
 
 
 def test_acid_phase_sync_resonance_at_cutoff_harmonic():
-    from genny import instruments as I
+    from soundsynth import instruments as I
     f = 110.0
 
     def harm(res):
@@ -70,7 +70,7 @@ def test_acid_phase_sync_resonance_at_cutoff_harmonic():
 
 
 def test_osc_classic_jumps_and_corners():
-    from genny import osc as O
+    from soundsynth import osc as O
     n, f = SR, 100.0                                       # 100 Hz at 48 kHz: 480 samples a cycle, whole cycles in 1 s
 
     def amps(y):

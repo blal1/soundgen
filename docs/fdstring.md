@@ -1,8 +1,8 @@
-# Finite-difference strings and bars (`genny/fdstring.py`)
+# Finite-difference strings and bars (`soundsynth/fdstring.py`)
 
 Grid models from Bilbao, *Numerical Sound Synthesis* (2009), ch. 6-8: the string or bar is a row of points
 advanced sample by sample, so things can touch it at a point (hammer, bow, rattle, rubber, mallet) and react
-to what it is doing at that instant. That is what these voices add over genny's waveguide and modal ones:
+to what it is doing at that instant. That is what these voices add over soundsynth's waveguide and modal ones:
 tone that changes with velocity, buzzes that start only when the string moves far enough, pitch that sags
 after a hard pluck.
 
@@ -171,7 +171,7 @@ Recipe, spring as a sustainer: `{"type": "spring_reverb", "decay": 8, "mix": 0.5
 ## Python
 
 ```python
-from genny.fdstring import StiffString, Bar
+from soundsynth.fdstring import StiffString, Bar
 s = StiffString(110.0, 44100, B=1e-3, t60=(110, 8.0, 4000, 2.0), n_strings=3, detune=5.0)
 s.hammer(pos=0.12, mass=0.25, w=3000.0, alpha=2.5, v=2.0).rattle(0.3, w=8000.0, eps=1e-3, mass_ratio=100.0)
 stereo = s.render(2.0, pickups=(0.3, 0.73))      # (n, 2): one pickup per channel

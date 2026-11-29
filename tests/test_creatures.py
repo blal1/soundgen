@@ -1,4 +1,4 @@
-"""genny.creatures: measurable predictions of each model, plus a smoke loop over everything it registers.
+"""soundsynth.creatures: measurable predictions of each model, plus a smoke loop over everything it registers.
 
 Run:  uv run --with pytest pytest tests/test_creatures.py -q      (or: uv run python tests/test_creatures.py)
 """
@@ -6,15 +6,15 @@ import math
 
 import numpy as np
 
-import genny.creatures as C
-from genny import instruments as I
-from genny import sfx as X
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+import soundsynth.creatures as C
+from soundsynth import instruments as I
+from soundsynth import sfx as X
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
-SFX = [k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "genny.creatures"]
-INST = [k for k, v in I.REGISTRY.items() if v["fn"].__module__ == "genny.creatures"]
+SFX = [k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundsynth.creatures"]
+INST = [k for k, v in I.REGISTRY.items() if v["fn"].__module__ == "soundsynth.creatures"]
 REPORT: dict[str, object] = {}
 
 

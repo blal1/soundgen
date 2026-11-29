@@ -1,8 +1,8 @@
 """French speech front-end (lang="fr"): spelling rules, exceptions, numbers, elision, liaison, h aspire, and a clean render."""
 import numpy as np
 
-from genny import speech as S
-from genny.speech_fr import DICT_FR, is_h_aspire, number_words_fr
+from soundsynth import speech as S
+from soundsynth.speech_fr import DICT_FR, is_h_aspire, number_words_fr
 
 
 def ph(text):

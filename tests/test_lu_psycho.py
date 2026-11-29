@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import analysis as A
+from soundsynth import analysis as A
 
 SR = 48000
 T = np.arange(2 * SR) / SR
@@ -76,7 +76,7 @@ def test_percentiles_from_time_varying():
 
 
 def test_air_absorption_iso_9613_1_table_1_20_and_25_c():
-    from genny.physical.space import air_db_per_m
+    from soundsynth.physical.space import air_db_per_m
     fm = lambda k: 1000 * 10 ** (k / 10)  # noqa: E731
     for t, rh, k, ref in ((20, 50, 0, 4.66), (20, 50, 6, 29.4), (20, 10, 10, 193.0), (20, 70, -12, 0.0897),
                           (20, 20, 3, 21.5), (20, 100, 3, 9.21), (25, 80, 9, 59.6), (25, 10, -13, 0.262)):

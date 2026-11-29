@@ -3,7 +3,7 @@ import xml.etree.ElementTree as ET
 
 import numpy as np
 
-from genny import multichannel as MC
+from soundsynth import multichannel as MC
 
 NS = {"a": "urn:ebu:metadata-schema:ebuCore_2014"}
 

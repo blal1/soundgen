@@ -6,15 +6,15 @@ import math
 
 import numpy as np
 
-from genny import acoustic as A
-from genny import chiptune2 as C2
-from genny import fdstring as fd
-from genny import klang as K
-from genny import plates as PL
-from genny import synths as S
-from genny.physical import bank_piano as bp
-from genny.physical import bow as BW
-from genny.physical import waveguides as W
+from soundsynth import acoustic as A
+from soundsynth import chiptune2 as C2
+from soundsynth import fdstring as fd
+from soundsynth import klang as K
+from soundsynth import plates as PL
+from soundsynth import synths as S
+from soundsynth.physical import bank_piano as bp
+from soundsynth.physical import bow as BW
+from soundsynth.physical import waveguides as W
 
 SR = 44100
 
@@ -155,8 +155,8 @@ def test_bassoon_meyer_and_bell_diameter():
 
 
 def test_harp_low_end_in_tune():
-    from genny import instruments as I
-    from genny.notes import midi_to_freq, note_to_midi
+    from soundsynth import instruments as I
+    from soundsynth.notes import midi_to_freq, note_to_midi
     for m in (note_to_midi("Cb1"), note_to_midi("E1"), note_to_midi("A1")):
         f = midi_to_freq(m)
         assert abs(pitch_cents(I.render_note("harp", f, 0.6, SR, 0.9), f)) < 10.0, m

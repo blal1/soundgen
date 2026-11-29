@@ -1,8 +1,8 @@
 # compose — music from a seed
 
-`genny/compose.py` generates notes instead of asking you to type them. Every generator is deterministic:
+`soundsynth/compose.py` generates notes instead of asking you to type them. Every generator is deterministic:
 the same layer (same `seed`) gives the same notes and the same samples; another seed gives another take.
-With a tempo in effect (`"bpm"`), all musical times are beats, as everywhere else in genny.
+With a tempo in effect (`"bpm"`), all musical times are beats, as everywhere else in soundsynth.
 
 | name | type | what it is |
 |---|---|---|
@@ -113,7 +113,7 @@ is marked `"approach": true` in the events.
 ### Events and export
 
 ```python
-from genny import compose
+from soundsynth import compose
 events = compose.generate(layer, bpm=104)   # [{"t": beats, "dur": beats, "pitch": MIDI, "vel": 0..1}, ...]
 editable = compose.to_spec(layer, bpm=104)  # {"type": "group", "layers": [{"type": "seq", ...}, {"type": "pattern", ...}]}
 ```
@@ -253,7 +253,7 @@ are chromatic clusters (rising, falling). A transition's `level` (dB, or `[from,
 
 ## Scales and tunings
 
-Added to `genny list scales`: `harmonic_minor`, `melodic_minor`, `locrian`, `hijaz`, `in`, `hirajoshi`,
+Added to `soundsynth list scales`: `harmonic_minor`, `melodic_minor`, `locrian`, `hijaz`, `in`, `hirajoshi`,
 `pelog`, `slendro` (12-TET approximations), `octatonic`, `octatonic_hw`, `bebop`, `bebop_major`.
 Ratio scales (usable in `scale` here, not 12-TET): `ptolemy` (syntonic diatonic 1, 9/8, 5/4, 4/3, 3/2, 5/3,
 15/8), `seven_eleven` or `"7-11"` (harmonics 6:7:8:9:11), `slendro_equal` (five equal steps), `ikeda_18`
@@ -385,4 +385,4 @@ A steel-string riff on `ks_string` with a sympathetic string:
 
 **FLAC / OGG output.** `-o out.flac` (or `.ogg`, `.opus`, `.mp3`, and `"out": "x.flac"` in specs) writes through python-soundfile; `.wav` stays dependency-free. Needs `soundfile` (extra `audio`); OGG/Opus/MP3 need a libsndfile built with them.
 
-**New styles.** musette (3/4 valse, accordion), flamenco (bulería, 12 counts, Andalusian cadence), samba (2/4, surdo, caixa, agogo), country (two-step, steel guitar), boom_bap (80-95 bpm swing), dubstep (~140, half-time snare, wobble), trance (135-145, supersaw, offbeat bass), afrobeat (12/8 bell), military_march (2/4, snare rudiments, brass). `arrangement` style names, `genny manual styles`.
+**New styles.** musette (3/4 valse, accordion), flamenco (bulería, 12 counts, Andalusian cadence), samba (2/4, surdo, caixa, agogo), country (two-step, steel guitar), boom_bap (80-95 bpm swing), dubstep (~140, half-time snare, wobble), trance (135-145, supersaw, offbeat bass), afrobeat (12/8 bell), military_march (2/4, snare rudiments, brass). `arrangement` style names, `soundsynth manual styles`.

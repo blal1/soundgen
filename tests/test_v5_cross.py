@@ -3,7 +3,7 @@ import math
 import numpy as np
 import pytest
 
-from genny import env
+from soundsynth import env
 
 
 def test_power_adsr_stage_curves():
@@ -37,7 +37,7 @@ def test_win_env_half_windows(window, a, x, want):
 
 
 def test_tube_mesh_grid_and_distance_cues():
-    from genny.tubes import mesh_grid, tube_mesh
+    from soundsynth.tubes import mesh_grid, tube_mesh
     nx, ny, dw = mesh_grid(9.5, 0.45)
     assert (nx, ny) == (127, 5)
     assert dw == pytest.approx(0.0743, abs=1e-4)
@@ -57,8 +57,8 @@ def test_tube_mesh_grid_and_distance_cues():
 
 
 def test_bank_piano_soundboard_fdn(monkeypatch):
-    from genny import reverbs
-    from genny.physical import bank_piano as bp
+    from soundsynth import reverbs
+    from soundsynth.physical import bank_piano as bp
     calls = []
     real = reverbs.soundboard_fdn
 

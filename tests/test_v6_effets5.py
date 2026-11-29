@@ -19,7 +19,7 @@ def _band_energy(y, lo, hi, sr=SR):
 
 
 def test_syrinx_raven_set():
-    from genny.physical import voice as V
+    from soundsynth.physical import voice as V
     r = V.SYRINX_SETS["raven"]
     assert r["kappa"] == 300.0 and r["eps"] == 10.0 and r["vol"] == 1e-6 and r["x0"] == 0.0
     assert abs(r["mass"] - math.pi / 4) < 1e-12 and r["thickness"] == 1e-4
@@ -30,7 +30,7 @@ def test_syrinx_raven_set():
 
 
 def test_syrinx_fletcher_radiation():
-    from genny.physical import voice as V
+    from soundsynth.physical import voice as V
     ps = np.full(int(0.4 * SR), 3000.0)
     a = V.syrinx(ps, (500.0, 505.0), radiation="piston")
     b = V.syrinx(ps, (500.0, 505.0), radiation="fletcher")
@@ -41,7 +41,7 @@ def test_syrinx_fletcher_radiation():
 
 
 def test_f0_track_public():
-    from genny.physical import voice as V
+    from soundsynth.physical import voice as V
     assert V.f0_track is V._f0_track
     t = np.arange(SR) / SR
     _, f = V.f0_track(np.sin(2 * np.pi * 220.0 * t), 60, 400)
@@ -49,7 +49,7 @@ def test_f0_track_public():
 
 
 def test_stk_moog():
-    from genny.physical import voice as V
+    from soundsynth.physical import voice as V
     y = V.stk_moog(220.0, 1.0, 0.8)
     assert len(y) == int(1.0 * SR) + int(0.25 * SR)
     _, f = V.f0_track(y[: SR], 60, 400)
@@ -63,7 +63,7 @@ def test_stk_moog():
 
 
 def test_handclap_exp_rise():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     assert C.CLAP_EXP_RISE == 0.0032 and C.CLAP_EXP_Q == 5.5
     fast = C.handclap(cup=0.3, seed=1)
     exp = C.handclap(cup=0.3, rise="exp", seed=1)
@@ -74,7 +74,7 @@ def test_handclap_exp_rise():
 
 
 def test_clap_rj_bursts():
-    from genny import drums as D
+    from soundsynth import drums as D
     e = D.vline(((0.0, 1, 0.0), (0.0, 0, 34.0)), SR, SR)
     assert abs(e[int(0.017 * SR)] - 0.5) < 1e-3
     env = D.vline(D.CLAP_RJ_EVENTS, int(0.6 * SR), SR)
@@ -87,7 +87,7 @@ def test_clap_rj_bursts():
 
 
 def test_bird_call_raven():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     y = C.bird_call(freq=200.0, pressure=0.3, membrane="raven", radiation="fletcher", dur=0.3)
     assert np.all(np.isfinite(y))
 
@@ -96,7 +96,7 @@ def test_bird_call_raven():
 
 
 def test_fm_bass_feedback():
-    from genny import synths as S
+    from soundsynth import synths as S
     a = S.fm_bass(110.0, 0.3, SR)
     b = S.fm_bass(110.0, 0.3, SR, fb=1.0)
     assert len(a) == len(b) and not np.allclose(a, b)
@@ -107,7 +107,7 @@ def test_fm_bass_feedback():
 
 def test_va_ladder_resonances():
     from scipy import signal as sg
-    from genny import synths as S
+    from soundsynth import synths as S
     fc = 1000.0
 
     def mag(sos, f):
@@ -135,7 +135,7 @@ def test_va_ladder_resonances():
 
 
 def test_packet_pad_gains():
-    from genny import synths as S
+    from soundsynth import synths as S
     assert np.allclose(S.packet_gains(0.5), S.PACKET_GAINS)
     g = S.packet_gains(0.25)
     assert np.allclose(g, [0.5, 0.333 * 0.5, 0.25 * 0.25, 0.2 * 0.5 ** 4, 0.1666 * 0.5 ** 8])
@@ -144,7 +144,7 @@ def test_packet_pad_gains():
 
 
 def test_analog_drift_rms():
-    from genny import synths as S
+    from soundsynth import synths as S
     m = S.analog_drift(4 * SR, SR, 5.0, 3)
     c = 1200 * np.log2(m)
     assert abs(np.sqrt(np.mean(c * c)) - 5.0) < 0.05
@@ -156,7 +156,7 @@ def test_analog_drift_rms():
 
 
 def test_pinch_eps():
-    from genny import matter as M
+    from soundsynth import matter as M
     assert abs(float(M.pinch_eps(1e-3, 0.1)) - 0.1) < 1e-12
     assert float(M.pinch_eps(1e-4, 0.1)) == M.PINCH_EPS_MAX == 0.5
     assert float(M.pinch_eps(20e-3, 0.1)) == 0.01
@@ -165,7 +165,7 @@ def test_pinch_eps():
 
 
 def test_impact_energy_franz():
-    from genny import matter as M
+    from soundsynth import matter as M
     e1 = float(M.impact_energy(1e-3, 4.0))
     assert abs(float(M.impact_energy(2e-3, 4.0)) / e1 - 8.0) < 1e-9
     assert abs(float(M.impact_energy(1e-3, 8.0)) / e1 - 32.0) < 1e-9
@@ -182,7 +182,7 @@ def test_impact_energy_franz():
 
 
 def test_true_envelope_accel():
-    from genny import spectral as S
+    from soundsynth import spectral as S
     f0, sr, nfft = 150.0, SR, 4096
     t = np.arange(nfft) / sr
     x = sum(np.sin(2 * np.pi * k * f0 * t) / k for k in range(1, 40) if k * f0 < 8000)
@@ -200,7 +200,7 @@ def test_true_envelope_accel():
 
 
 def test_fog_grains():
-    from genny import spectral as S
+    from soundsynth import spectral as S
     env = S.fof_envelope(4800, SR, 50.0, 0.01, 0.07)
     assert env[0] == 0.0 and abs(env[480] - math.exp(-math.pi * 50.0 * 0.01)) < 1e-9 and env[-1] < 1e-3
     tab = np.sin(2 * np.pi * 440.0 * np.arange(SR) / SR)
@@ -213,7 +213,7 @@ def test_fog_grains():
 
 
 def test_tf_pad_shift():
-    from genny import spectral as S
+    from soundsynth import spectral as S
     x = np.sin(2 * np.pi * 1000.0 * np.arange(SR) / SR)
     y = S.tf_pad(x, SR, "0:300,1:300", density=40.0, size=0.08)
     s = np.abs(np.fft.rfft(y[SR // 4: 3 * SR // 4]))
@@ -225,7 +225,7 @@ def test_tf_pad_shift():
 
 
 def test_vector_allpass_and_weights():
-    from genny import reverbs as R
+    from soundsynth import reverbs as R
     A = R.weighted_matrix([1.0, 2.0, 3.0, 4.0])
     assert np.allclose(A @ A.T, np.eye(4))
     assert np.allclose(R.feedback_matrix("weighted", 4, "1,1"), R.weighted_matrix(np.ones(4)))
@@ -241,7 +241,7 @@ def test_vector_allpass_and_weights():
 
 
 def test_lucier_converges():
-    from genny import reverbs as R
+    from soundsynth import reverbs as R
     x = np.random.default_rng(0).standard_normal(SR // 2)
     y1 = R.lucier(x, SR, 1)
     y8 = R.lucier(x, SR, 8)
@@ -254,7 +254,7 @@ def test_lucier_converges():
 
 
 def test_lap_plume():
-    from genny import marine as Mr
+    from soundsynth import marine as Mr
     f0 = Mr.plume_f0(0.1)
     ring = Mr.plume_tone(SR, [0.0], 0.1)
     s = np.abs(np.fft.rfft(ring))
@@ -264,7 +264,7 @@ def test_lap_plume():
 
 
 def test_launch_curve():
-    from genny import engines as E
+    from soundsynth import engines as E
     r, g = E.launch_curve(3.0)
     tail = r[int(1.5 * SR):]
     assert tail.max() < E.LAUNCH_RPM + 50 and tail.min() > E.LAUNCH_RPM - E.LAUNCH_HYST - 50
@@ -278,7 +278,7 @@ def test_launch_curve():
 
 
 def test_regalia_mitra_peak_and_clav_beat():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     x = np.random.default_rng(0).standard_normal(SR)
     y = A.regalia_mitra(x, SR, 1000.0, 10 ** (12 / 20), 100.0)
     f = np.fft.rfftfreq(SR, 1 / SR)
@@ -292,7 +292,7 @@ def test_regalia_mitra_peak_and_clav_beat():
 
 
 def test_ripple_rrate_and_harpsichord_partial():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert A.ripple_rrate(6, -0.0015) == 1.0 / 12.0 and A.ripple_rrate(6, 0.001) == 1.0 / 6.0
     h0 = A.harpsichord(196.0, 0.5, SR, 0.8)
     assert np.array_equal(h0, A.harpsichord(196.0, 0.5, SR, 0.8, ripple_partial=6))
@@ -300,7 +300,7 @@ def test_ripple_rrate_and_harpsichord_partial():
 
 
 def test_dist_guitar_loop():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     y = A.dist_loop(110.0, SR, SR, 6.0)
     assert np.isfinite(y).all() and np.std(y[-2000:]) < 0.2 * np.max(np.abs(y))
     s = np.abs(np.fft.rfft(y[: SR // 2]))
@@ -313,7 +313,7 @@ def test_dist_guitar_loop():
 
 
 def test_loss_onepole_closed_form():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     f0, tau0, fh = 220.0, 4.0, 3000.0
     g, a1 = A.loss_onepole(f0, SR, tau0, fh)
     for f, tau in ((f0, tau0), (fh, tau0 / 2)):
@@ -322,7 +322,7 @@ def test_loss_onepole_closed_form():
 
 
 def test_dispersion_allpass_from_partials():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     for f0, B, tol in ((220.0, 2e-5, 1.0), (110.0, 1e-4, 16.0)):
         k = np.arange(1, 31 if B > 5e-5 else 16)
         fk = k * f0 * np.sqrt(1 + B * k * k)
@@ -334,14 +334,14 @@ def test_dispersion_allpass_from_partials():
 
 
 def test_tension_glide_cents():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert abs(A.tension_glide_cents(2e-3, 1 / 3, 0.65) - 7.0) < 0.2
     assert abs(A.tension_glide_cents(4e-3, 1 / 3, 0.65) - 28.0) < 0.5
     assert np.array_equal(A.guitar(147.0, 0.4, SR, 1.0), A.guitar(147.0, 0.4, SR, 1.0, glide_mm=0.0))
 
 
 def test_flute_novice_and_body_am():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert A.novice_reynolds(261.63) == 3000.0 and A.novice_reynolds(2093.0) == 7000.0
     assert A.flute_noise_factor(2000.0) == 1.0 and abs(A.flute_noise_factor(5000.0) - 2.0) < 1e-12
     c0 = A.cello(220.0, 0.6, SR, 0.8)
@@ -353,7 +353,7 @@ def test_flute_novice_and_body_am():
 
 
 def test_rattle_gravity():
-    from genny import fdstring as FD
+    from soundsynth import fdstring as FD
     quiet = FD.StiffString(110.0, SR).rattle(0.4, eps=1e-4, mass_ratio=10.0).run(4000)
     assert np.max(np.abs(quiet)) == 0.0
     fall = FD.StiffString(110.0, SR).rattle(0.4, eps=1e-4, mass_ratio=10.0, gravity=9.81 / 0.65).run(4000)
@@ -361,7 +361,7 @@ def test_rattle_gravity():
 
 
 def test_apnl_lossless_and_wgr_quadrature():
-    from genny import plates as Pl
+    from soundsynth import plates as Pl
     x = np.random.default_rng(1).standard_normal(4000)
     xx = np.concatenate([x, np.zeros(4000)])
     assert abs(np.sum(Pl.apnl(xx, 0.6, 0.6) ** 2) / np.sum(x ** 2) - 1.0) < 1e-6
@@ -373,7 +373,7 @@ def test_apnl_lossless_and_wgr_quadrature():
 
 
 def test_cauchy_waveshaper():
-    from genny import klang as K
+    from soundsynth import klang as K
     G, H = K.cauchy_gh(1.0)
     assert abs(20 * math.log10(H) + 15.31) < 0.01 and abs(G - 2 / math.sqrt(2)) < 1e-12
     assert abs(20 * math.log10(K.cauchy_gh(4.0)[1]) + 4.30) < 0.01
@@ -385,7 +385,7 @@ def test_cauchy_waveshaper():
 
 
 def test_bank_piano_air_vc_and_guard():
-    from genny.physical import bank_piano as BP
+    from soundsynth.physical import bank_piano as BP
     s = BP.air_rate_vc(np.array([100.0, 1000.0]), 1e-3, 7850.0)
     assert np.all(s > 0) and s[1] > s[0]
     assert BP.BANK_COND_MAX == 1e6

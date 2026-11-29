@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import analysis, choir, designed, foley, heavy_vehicles, ordnance, percussion, spectral
+from soundsynth import analysis, choir, designed, foley, heavy_vehicles, ordnance, percussion, spectral
 
 
 def _ok(y):

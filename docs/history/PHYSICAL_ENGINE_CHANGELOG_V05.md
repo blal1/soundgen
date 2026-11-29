@@ -1,4 +1,4 @@
-# Genny 0.5.0 — unified high-level physical wrappers
+# Soundsynth 0.5.0 — unified high-level physical wrappers
 
 This pass starts routing the long-standing public instrument/SFX names through the physical engine while preserving their established call signatures.
 
@@ -23,7 +23,7 @@ Historical controls such as `bright`, `decay`, `attack`, `vibrato`, `breath`, an
 
 ## Robustness fixes
 
-- Short thunder renders no longer fail when the underlying research patch's one-second fade is longer than the requested buffer. Genny renders a valid causal minimum window then crops/pads.
+- Short thunder renders no longer fail when the underlying research patch's one-second fade is longer than the requested buffer. Soundsynth renders a valid causal minimum window then crops/pads.
 - Short wind and cave-drip safeguards from v0.4 remain in place.
 - New regression tests exercise migrated wrappers at 22.05, 44.1 and 48 kHz.
 
@@ -33,4 +33,4 @@ The older synthesis recipes remain in source as documented fallbacks/reference i
 
 ## Pitch-stable compatibility layer
 
-Nonlinear lip/jet/bow waveguides can legitimately settle into neighbouring oscillation regimes at the extremes of a legacy instrument's advertised register. For the established `render_note(...)` names, v0.5 therefore blends the physical model with a quiet deterministic acoustic anchor at the requested fundamental. This keeps legacy tuning predictable while preserving the physical transient/noise/nonlinear texture. The direct `genny.Brass`, `genny.Flute`, and `genny.BowedString` APIs remain unanchored physical models.
+Nonlinear lip/jet/bow waveguides can legitimately settle into neighbouring oscillation regimes at the extremes of a legacy instrument's advertised register. For the established `render_note(...)` names, v0.5 therefore blends the physical model with a quiet deterministic acoustic anchor at the requested fundamental. This keeps legacy tuning predictable while preserving the physical transient/noise/nonlinear texture. The direct `soundsynth.Brass`, `soundsynth.Flute`, and `soundsynth.BowedString` APIs remain unanchored physical models.

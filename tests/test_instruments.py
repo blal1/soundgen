@@ -4,10 +4,10 @@ Run:  uv run python tests/test_instruments.py     (plain asserts, no test framew
 """
 import numpy as np
 
-from genny import drums as D
-from genny import instruments as I
-from genny.analysis import brightness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+from soundsynth import drums as D
+from soundsynth import instruments as I
+from soundsynth.analysis import brightness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 
@@ -91,7 +91,7 @@ def test_tuning():
             if name in DIVIDER_CHIPS:      # integer divider: the chip plays the nearest clock / (k (N + 1)), up to 14.5 cents off at C7
                 import importlib
                 mod, fn = DIVIDER_CHIPS[name].split(".")
-                f = getattr(importlib.import_module("genny." + mod), fn)(f) or f
+                f = getattr(importlib.import_module("soundsynth." + mod), fn)(f) or f
             c = cents_off(I.render_note(name, midi_to_freq(m), 0.6, SR, 0.9), f)
             assert abs(c) < (25 if name in loose else 10), (name, m, round(float(c), 1))
 
@@ -114,7 +114,7 @@ def test_not_piercing():
 
 def test_level_matched():
     import math
-    from genny.analysis import loudness
+    from soundsynth.analysis import loudness
     for name, e in I.REGISTRY.items():
         lo, hi = (note_to_midi(n) for n in e["range"].split("-"))
         levels = [loudness(I.render_note(name, midi_to_freq(m), 0.5, SR, 0.9), SR, window=0.15)
@@ -130,7 +130,7 @@ if __name__ == "__main__":
 
 
 def test_vibrato_speeds_up_at_the_end_of_a_held_note():
-    from genny.instruments import _vibrato
+    from soundsynth.instruments import _vibrato
     sr, n = 8000, 8000 * 3
     semis = 12 * np.log2(_vibrato(440.0, n, sr, rate=5.8, depth=0.25, delay=0.1, end_boost=2.0) / 440.0)
     def rate(seg):          # from the last full period: upward zero crossings, interpolated
@@ -144,8 +144,8 @@ def test_vibrato_speeds_up_at_the_end_of_a_held_note():
 
 
 def test_generic_bright_and_warmth_variants():
-    from genny import instruments as I
-    from genny.analysis import brightness
+    from soundsynth import instruments as I
+    from soundsynth.analysis import brightness
     sr = 44100
     own = [n for n, e in I.REGISTRY.items() if "bright" not in e["generic"]]
     assert "piano" in own and "bell" in own                        # their own bright control wins
@@ -159,8 +159,8 @@ def test_generic_bright_and_warmth_variants():
 
 
 def test_onset_lag_delays_only_the_upper_partials():
-    from genny import instruments as I
-    from genny.analysis import brightness
+    from soundsynth import instruments as I
+    from soundsynth.analysis import brightness
     sr = 44100
     a, b = I.render_note("organ", 261.63, 0.5, sr, 0.8), I.render_note("organ", 261.63, 0.5, sr, 0.8, onset_lag=20.0)
     head, k = slice(0, int(0.008 * sr)), int(0.03 * sr)
@@ -169,7 +169,7 @@ def test_onset_lag_delays_only_the_upper_partials():
 
 
 def test_rhodes_pickup_voicing_and_bark():
-    from genny import instruments as I
+    from soundsynth import instruments as I
     sr = 44100
 
     def harm(y, f0):
@@ -191,7 +191,7 @@ def test_rhodes_pickup_voicing_and_bark():
     assert drop(hi) > drop(lo) + 3, (drop(lo), drop(hi))
 
 def test_physical_brass_holds_the_written_pitch():
-    from genny.physical import waveguides as wg
+    from soundsynth.physical import waveguides as wg
     sr = wg.SR                                                         # measure_f0 assumes the kernel rate
     for name, f in (("trumpet", 233.1), ("trumpet", 698.5), ("french_horn", 130.8), ("trombone", 98.0), ("tuba", 55.0)):
         y = I.render_note(name, f, 1.5, sr, 0.8, model="physical")
@@ -216,7 +216,7 @@ def test_wurli_capacitive_pickup_gets_richer_with_velocity():
 
 
 def test_magnetic_pickup_adds_harmonics_that_grow_with_the_swing():
-    from genny import acoustic as AC
+    from soundsynth import acoustic as AC
     sr, f = 44100, 110.0
     x = np.sin(2 * np.pi * f * np.arange(sr) / sr)
     def thd(y):
@@ -232,9 +232,9 @@ def test_magnetic_pickup_adds_harmonics_that_grow_with_the_swing():
 def test_harpsichord_ripple_loss_filter_and_tuning():
     # Valimaki et al. 2004 Fig. 8: g 0.996, a -0.0296, r -0.0015, rrate 1/12 at 197 Hz -> partial 6 rings
     # longest, partials 1 and 12 shortest
-    from genny import acoustic as A
-    from genny import filters as F
-    from genny.instruments import render_note
+    from soundsynth import acoustic as A
+    from soundsynth import filters as F
+    from soundsynth.instruments import render_note
     sr, f = 44100, 197.0
     exc = np.zeros(64)
     exc[0] = 1.0
@@ -254,7 +254,7 @@ def test_harpsichord_ripple_loss_filter_and_tuning():
 
 
 def test_guitar_body_modes_spread_and_size():
-    from genny.acoustic import guitar_body_modes
+    from soundsynth.acoustic import guitar_body_modes
     f0, q0, _ = guitar_body_modes(0)
     assert 75 <= f0[0] <= 100 and 150 <= f0[1] <= 250                     # Woodhouse's two bands
     shifts = np.array([guitar_body_modes(s)[0][:2] / f0[:2] for s in range(1, 200)])

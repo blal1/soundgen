@@ -4,10 +4,10 @@ import math
 import numpy as np
 import pytest
 
-from genny import foley as FO
-from genny import machines as M
-from genny.analysis import detect_clicks
-from genny.sfx import REGISTRY
+from soundsynth import foley as FO
+from soundsynth import machines as M
+from soundsynth.analysis import detect_clicks
+from soundsynth.sfx import REGISTRY
 
 SR = 22050
 HI = 48000

@@ -1,12 +1,12 @@
-# genny documentation
+# soundsynth documentation
 
 | If you want to… | Read |
 |---|---|
 | Make sounds from JSON specs or the command line | [`../AGENTS.md`](../AGENTS.md): spec format, notation, tempo and loops, recipes |
-| Look up a name and its parameters | [`catalog.md`](catalog.md) (generated; same data as `genny list --json`) |
+| Look up a name and its parameters | [`catalog.md`](catalog.md) (generated; same data as `soundsynth list --json`) |
 | Know which physical model is behind a sound, and its source | [`physics.md`](physics.md); every constant's source: [`../research/SOURCES.md`](../research/SOURCES.md) |
-| Call genny from Python | [`api.md`](api.md) (generated: every public class and function) |
-| Add an instrument, sound, effect or layer type | "Extending genny" below |
+| Call soundsynth from Python | [`api.md`](api.md) (generated: every public class and function) |
+| Add an instrument, sound, effect or layer type | "Extending soundsynth" below |
 | Add a weapon, engine, vehicle, scene or other table of values | [`presets.md`](presets.md): a TOML file, no code |
 
 ## Module pages
@@ -38,7 +38,7 @@ numbers its tests measure and the constants that have no source.
 | [`household.md`](household.md) | Locks, doors, windows, tools, appliances, alarms, plumbing, games, furniture (models of the less obvious entries) |
 | [`sports.md`](sports.md) | Balls, whistles, skates, swimming (models of the less obvious entries) |
 | [`arms.md`](arms.md) | Firearms and heavy weapons: `firearm`, `minigun`, `gun_mech`, impacts, ricochets, blasts, launchers, shells, underwater charges; weapon and cartridge presets, recorder, cases |
-| [`presets.md`](presets.md) | TOML presets: format, user folder, `genny presets`, families (weapons, engines, vehicles, scenes...), patches |
+| [`presets.md`](presets.md) | TOML presets: format, user folder, `soundsynth presets`, families (weapons, engines, vehicles, scenes...), patches |
 | [`world.md`](world.md) | Guzheng, oud, qanun, santur, erhu, morin khuur, shakuhachi, ney, bansuri, duduk, bonang, balafon |
 | [`drum_machines.md`](drum_machines.md) | 909, LinnDrum-, CR-78-, 707/727- and 606-style voices; `drum_kit` presets |
 | [`world_percussion.md`](world_percussion.md) | Indian and samba drums, kit and marching drums, `rudiment` layer, wooden and scraped idiophones |
@@ -82,13 +82,13 @@ Modules without a page of their own (names and parameters in [`catalog.md`](cata
 | `designed` | Cartoon, UI and magic cues, braams, Morse, modems, alert tones, rotary dials, toys, microphones, Geiger counter |
 | `scenes` | Ambience beds by category (`scene kind=`), room tones |
 | `instruments_extra` | `ukulele`, `zither`, `shamisen`, `bagpipes`, `shofar`, `mellotron`, `calliope`, `waterphone`, `berimbau`, `talking_drum`, `gendyn`, `risset_arpeggio`... |
-## Using genny from Python
+## Using soundsynth from Python
 
 ```python
 import numpy as np
-import genny
-from genny import spec, instruments, drums, sfx, fx
-from genny.core import write_wav
+import soundsynth
+from soundsynth import spec, instruments, drums, sfx, fx
+from soundsynth.core import write_wav
 
 # 1. Anything a JSON spec can do
 y, sr = spec.render_spec({"bpm": 100, "layers": [
@@ -103,19 +103,19 @@ drop = sfx.render_sfx("impact", 44100, material="glass", size=0.2)
 wet = fx.apply_chain(note, [{"type": "plate_reverb", "mix": 0.3}], 44100)
 
 # 3. The physical models themselves
-from genny.contact import ShapeBody
-from genny.strings import DispersiveString, StringPhysicalProperties
+from soundsynth.contact import ShapeBody
+from soundsynth.strings import DispersiveString, StringPhysicalProperties
 string = DispersiveString(StringPhysicalProperties.from_frequency(196.0, material="steel", t60_s=4.0), sr=48000)
 audio = string.render_pluck(3.0, velocity=0.8, position=0.15)
 ```
 
-`genny.instruments.REGISTRY`, `genny.drums.REGISTRY`, `genny.sfx.REGISTRY`, `genny.fx.REGISTRY` and
-`genny.spec.LAYER_TYPES` hold every catalog entry: `{"fn", "desc", "params"}` (instruments also `"family"`
+`soundsynth.instruments.REGISTRY`, `soundsynth.drums.REGISTRY`, `soundsynth.sfx.REGISTRY`, `soundsynth.fx.REGISTRY` and
+`soundsynth.spec.LAYER_TYPES` hold every catalog entry: `{"fn", "desc", "params"}` (instruments also `"family"`
 and `"range"`).
 
-## Extending genny
+## Extending soundsynth
 
-A sound exists for users only once it is registered: JSON specs, the CLI and `genny list` read the
+A sound exists for users only once it is registered: JSON specs, the CLI and `soundsynth list` read the
 registries.
 
 ```python
@@ -140,24 +140,24 @@ from .spec import layer_type          # a new "type" for JSON layers
 def render(layer: dict, sr: int, q: float): ...            # q = seconds per time unit (60 / bpm, else 1)
 ```
 
-Put the code in a module of `genny/` and add the module's name to the list at the end of
-`genny/__init__.py`. Every parameter is declared as `name=(default, "help")`; undeclared parameters are
+Put the code in a module of `soundsynth/` and add the module's name to the list at the end of
+`soundsynth/__init__.py`. Every parameter is declared as `name=(default, "help")`; undeclared parameters are
 rejected at render time.
 
-An sfx also needs an entry in the level table `genny/_sfx_levels.py` (the gain behind `out_level="match"`): regenerate it with
+An sfx also needs an entry in the level table `soundsynth/_sfx_levels.py` (the gain behind `out_level="match"`): regenerate it with
 `uv run python examples/sfx_level_match.py` (`--part K/N --out f.json` for parallel batches, then `--from f1.json ...`;
 `--check` compares with the table). The complete-table test fails otherwise.
 
 What every entry must satisfy (the tests enforce it):
 
 1. Works at 22050, 44100 and 48000 Hz. Run a kernel at its own rate and resample at the boundary if the
-   scheme needs it (`genny.core.resample` is band-limited).
+   scheme needs it (`soundsynth.core.resample` is band-limited).
 2. Finite, bounded (peak below about 1.5), no DC, starts and ends at zero.
 3. Deterministic: randomness comes from a `seed` parameter through `np.random.default_rng(seed)`.
 4. Per-sample loops are compiled with `@numba.njit(cache=True)`.
 5. Instruments are within 10 cents of the requested pitch at the bottom, middle and top of their `span`,
    measure about -12 dB K-weighted at velocity 0.9 (`uv run python examples/level_match.py` rewrites the
-   trims in `genny/_levels.py`) and do not carry much energy above 5 kHz by default
+   trims in `soundsynth/_levels.py`) and do not carry much energy above 5 kHz by default
    (`tests/test_instruments.py` iterates over every registered instrument).
 6. A test checks a prediction of the model, not only that it runs: a mode frequency against its formula, a
    decay time against the request, an event rate, energy conservation of a lossless scheme.
@@ -165,7 +165,7 @@ What every entry must satisfy (the tests enforce it):
    each constant, or its `connaissance` status, is a line of `research/SOURCES.md` under its module.
 
 8. A table of values (a weapon, cartridge, engine, vehicle, scene, door, horn, ship...) goes in a preset family, a TOML file in
-   `genny/presets/` (see [`presets.md`](presets.md)), not in a Python dict; `examples/preset_freeze.py` checks that a migrated
+   `soundsynth/presets/` (see [`presets.md`](presets.md)), not in a Python dict; `examples/preset_freeze.py` checks that a migrated
    table renders bit for bit as before.
 
 After adding or changing entries:
@@ -174,5 +174,5 @@ After adding or changing entries:
 uv run python examples/level_match.py       # instrument level trims
 uv run python examples/build_docs.py        # docs/catalog.md and docs/api.md
 uv run --with pytest pytest -q              # whole suite
-uv run python -m genny.klang --qa           # renders every catalog entry and flags level, DC, clicks
+uv run python -m soundsynth.klang --qa           # renders every catalog entry and flags level, DC, clicks
 ```

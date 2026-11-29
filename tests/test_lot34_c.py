@@ -3,8 +3,8 @@ import math
 
 import numpy as np
 
-from genny import acoustic, analysis, dsp, fdstring, networks, spec
-from genny.physical import modal, modal_data as md, piano_data
+from soundsynth import acoustic, analysis, dsp, fdstring, networks, spec
+from soundsynth.physical import modal, modal_data as md, piano_data
 
 SR = 22050
 
@@ -101,7 +101,7 @@ def test_koto_and_sitar_air_loss():
 def test_piano_action_noise_decays_in_the_attack():
     base = []
     for lvl in (0.0, 1.0):
-        p = __import__("genny.piano", fromlist=["x"]).PolyphonicPiano(sr=SR, action_level=lvl)
+        p = __import__("soundsynth.piano", fromlist=["x"]).PolyphonicPiano(sr=SR, action_level=lvl)
         p.note_on(60, 0.9)
         base.append(p.render(0.2))
     d = base[1] - base[0]

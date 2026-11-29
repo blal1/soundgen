@@ -1,8 +1,8 @@
-# Genny 0.8.0 — Physical graph, drums, machines and blast
+# Soundsynth 0.8.0 — Physical graph, drums, machines and blast
 
 ## Physical ports and graph
 
-Added `genny.ports` with SI-unit aware conjugate ports:
+Added `soundsynth.ports` with SI-unit aware conjugate ports:
 
 - mechanical: force [N] / velocity [m/s]
 - acoustic: pressure [Pa] / volume flow [m^3/s]

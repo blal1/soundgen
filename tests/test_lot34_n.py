@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import arms, cyber
+from soundsynth import arms, cyber
 
 
 def _band(x, sr, lo, hi):

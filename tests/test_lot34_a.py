@@ -1,9 +1,9 @@
 import numpy as np
 
-from genny import contact as C
-from genny import fdstring, foley, friction, geo
-from genny.physical import analysis as A
-from genny.physical import footsteps as FS
+from soundsynth import contact as C
+from soundsynth import fdstring, foley, friction, geo
+from soundsynth.physical import analysis as A
+from soundsynth.physical import footsteps as FS
 
 SR = 44100
 

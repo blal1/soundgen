@@ -1,11 +1,11 @@
-"""PTR exhausts learned by Doerfler & Wyse (genny.vehicle.PTR_EXHAUST) in the `car_engine` sfx.
+"""PTR exhausts learned by Doerfler & Wyse (soundsynth.vehicle.PTR_EXHAUST) in the `car_engine` sfx.
 
 Run:  uv run --with pytest pytest tests/test_ptr_exhaust.py -q
 """
 import numpy as np
 
-from genny import vehicle as V
-from genny.sfx import render_sfx
+from soundsynth import vehicle as V
+from soundsynth.sfx import render_sfx
 
 
 def test_learned_loops_are_stable_and_the_exhausts_differ():

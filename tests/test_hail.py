@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from genny.contact import hail, hail_impulses
+from soundsynth.contact import hail, hail_impulses
 
 
 def test_hail_impulse_and_sizes():

@@ -1,4 +1,4 @@
-"""genny.retro: sfxr / ZzFX parity with the reference JavaScript, presets, PSG divider, tracker song.
+"""soundsynth.retro: sfxr / ZzFX parity with the reference JavaScript, presets, PSG divider, tracker song.
 
 Run:  uv run --with pytest pytest tests/test_retro.py -q     (or: uv run python tests/test_retro.py)
 
@@ -10,12 +10,12 @@ import time
 
 import numpy as np
 
-import genny.spec as SP
-from genny import instruments as I
-from genny import retro as R
-from genny import sfx as S
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+import soundsynth.spec as SP
+from soundsynth import instruments as I
+from soundsynth import retro as R
+from soundsynth import sfx as S
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 VOICES = ("sfxr_voice", "zzfx_voice", "psg")

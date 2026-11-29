@@ -16,9 +16,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from genny import drums as D  # noqa: E402
-from genny import instruments as I  # noqa: E402
-from genny import spec as SP  # noqa: E402
+from soundsynth import drums as D  # noqa: E402
+from soundsynth import instruments as I  # noqa: E402
+from soundsynth import spec as SP  # noqa: E402
 
 # register -> (run of notes, final chord / long note)
 RUNS = {

@@ -1,4 +1,4 @@
-"""Regenerate genny/data/MANUAL.md (printed by `genny manual`) from AGENTS.md. Run after editing AGENTS.md.
+"""Regenerate soundsynth/data/MANUAL.md (printed by `soundsynth manual`) from AGENTS.md. Run after editing AGENTS.md.
 
     python examples/sync_manual.py
 """
@@ -7,7 +7,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
-from genny.docs import DATA, build_manual  # noqa: E402
+from soundsynth.docs import DATA, build_manual  # noqa: E402
 
 text = build_manual((ROOT / "AGENTS.md").read_text(encoding="utf-8"))
 (DATA / "MANUAL.md").write_text(text, encoding="utf-8")

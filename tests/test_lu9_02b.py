@@ -4,7 +4,7 @@ import math
 import numpy as np
 import pytest
 
-from genny import acoustic, analysis as A, calibrate, dsp, friction, household, physics, tubes
+from soundsynth import acoustic, analysis as A, calibrate, dsp, friction, household, physics, tubes
 
 SR = 44100
 

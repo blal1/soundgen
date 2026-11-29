@@ -1,4 +1,4 @@
-# Signal horns, bagpipes, free reeds, Andean flutes (`genny/world_winds2.py`)
+# Signal horns, bagpipes, free reeds, Andean flutes (`soundsynth/world_winds2.py`)
 
 (proposed `docs/world_winds.md` section "Second set", or a new `docs/world_winds2.md`)
 

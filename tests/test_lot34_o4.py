@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from genny import analysis as AN, compose, designed, dsp, export, fdstring, fx, nature, plates, reverbs
-from genny.core import read_wav, write_wav
+from soundsynth import analysis as AN, compose, designed, dsp, export, fdstring, fx, nature, plates, reverbs
+from soundsynth.core import read_wav, write_wav
 
 SR = 44100
 

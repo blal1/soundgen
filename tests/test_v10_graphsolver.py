@@ -1,6 +1,6 @@
 import numpy as np
-import genny
-from genny.graphsolver import hammer_string, bow_string, reed_bore
+import soundsynth
+from soundsynth.graphsolver import hammer_string, bow_string, reed_bore
 
 
 def _ok(r, n):
@@ -28,20 +28,20 @@ def test_common_reed_bore():
 
 
 def test_public_exports():
-    assert genny.CommonPhysicalSolver is not None
+    assert soundsynth.CommonPhysicalSolver is not None
 
 def test_common_lip_and_syrinx():
-    from genny.graphsolver import lip_bore, syrinx_trachea
+    from soundsynth.graphsolver import lip_bore, syrinx_trachea
     _ok(lip_bore(220,.1,sr=24000),2400)
     _ok(syrinx_trachea((700,710),.1,sr=24000),2400)
 
 def test_hybrid_interactions_report_common_solver():
     for obj, args in [
-        (genny.HammerStringInteraction(), (440,.08)),
-        (genny.BowStringInteraction(), (220,.08)),
-        (genny.ReedBoreInteraction(), (220,.08)),
-        (genny.LipBoreInteraction(), (220,.08)),
-        (genny.SyrinxTracheaInteraction(), ((700,710),.08)),
+        (soundsynth.HammerStringInteraction(), (440,.08)),
+        (soundsynth.BowStringInteraction(), (220,.08)),
+        (soundsynth.ReedBoreInteraction(), (220,.08)),
+        (soundsynth.LipBoreInteraction(), (220,.08)),
+        (soundsynth.SyrinxTracheaInteraction(), ((700,710),.08)),
     ]:
         r=obj.solve(*args,sr=24000)
         assert 'hybrid-common' in r.metadata['solver']

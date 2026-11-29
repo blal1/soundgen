@@ -1,4 +1,4 @@
-# Water, friction and spinning percussion, body music (`genny/odd_percussion.py`)
+# Water, friction and spinning percussion, body music (`soundsynth/odd_percussion.py`)
 
 **water_drum** — West African water drum: a half calabash floating upside down in a basin. The note is the calabash bobbing on the spring of the air trapped under it (`water_drum_hz(size, air, shell)`); `air` 0.1..1 is the share of the dome still full of air (push it down, water comes in, the note rises: a quarter of the air doubles it). `size` rim radius m, `shell` kg, `stroke` hand (soft thump) or stick (more shell knock), `decay` s.
 

@@ -1,7 +1,7 @@
 import numpy as np
 
-from genny import choir, creatures, foley, fx, reverbs, sfx, spec
-from genny.core import DEFAULT_SR
+from soundsynth import choir, creatures, foley, fx, reverbs, sfx, spec
+from soundsynth.core import DEFAULT_SR
 
 
 def _peak_hz(y, sr, lo=100.0):
@@ -93,7 +93,7 @@ def test_choir_rd_slope_is_the_measured_oq_against_level():
 
 
 def test_partial_wander_walks_the_upper_two_thirds_by_15_and_30_hz_and_is_bounded():
-    from genny import spectral
+    from soundsynth import spectral
     sr = 44100
     t = np.arange(int(1.5 * sr)) / sr
     x = sum(np.sin(2 * np.pi * 440 * k * t) / k for k in range(1, 21))

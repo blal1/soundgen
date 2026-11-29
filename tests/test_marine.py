@@ -3,9 +3,9 @@ import numpy as np
 import pytest
 from scipy.signal import welch
 
-from genny import marine as M
-from genny.analysis import detect_clicks
-from genny.sfx import REGISTRY
+from soundsynth import marine as M
+from soundsynth.analysis import detect_clicks
+from soundsynth.sfx import REGISTRY
 
 SR = 48000
 
@@ -242,7 +242,7 @@ def test_outboard_275_hz(strokes):
 
 
 def test_outboard_exhaust_is_low_passed_by_the_water():
-    from genny.cyber import pipe_engine
+    from soundsynth.cyber import pipe_engine
     y = M.outboard(sr=SR, speed=1.0)
     z = pipe_engine(sr=SR, dur=4.0, rpm=np.full(4 * SR, 5500.0), cylinders=6, load=0.7, cycle=4, unequal=0.0)
     hi = lambda x: np.std(M._band(x, 3000.0, 12000.0)) / np.std(x)

@@ -1,4 +1,4 @@
-# Genny 0.20 — Local string interactions
+# Soundsynth 0.20 — Local string interactions
 
 ## New shared string-contact primitives
 
@@ -29,4 +29,4 @@ These remain realtime reduced-order contact models, not geometric FEM/contact so
 
 Targeted compatibility/physical suite: **83 passed**.
 
-The package compiles cleanly for `genny/`, `tests/`, and `examples/`.
+The package compiles cleanly for `soundsynth/`, `tests/`, and `examples/`.

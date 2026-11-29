@@ -1,4 +1,4 @@
-# Foley: objects, weapons, machines, signals, sci-fi (`genny/foley.py`)
+# Foley: objects, weapons, machines, signals, sci-fi (`soundsynth/foley.py`)
 
 Struck, shaken, rubbed and fired things, built from physical models: measured modal objects, particle (PhISEM) shakers, stick-slip friction, Farnell's click and gun layers, finite-element bells, banded waveguides. Every sound is mono, deterministic (`seed` gives another take) and renders at any sample rate.
 

@@ -4,7 +4,7 @@ Run:  uv run --with pytest pytest tests/test_v5_effets4.py -q
 """
 import numpy as np
 
-from genny import compose as C
+from soundsynth import compose as C
 
 SR = 48000
 BASE = {"type": "compose", "key": "D", "scale": "dorian", "progression": "i VII VI VII", "bars": 4, "seed": 7}
@@ -33,7 +33,7 @@ def test_feel_soloist_bass_ride():
 
 
 def test_drums_kick_tom_are_physical():
-    from genny import drums as D
+    from soundsynth import drums as D
     assert D.REGISTRY["kick"]["fn"] is D.kick and "model" in D.REGISTRY["kick"]["params"]
     assert D.REGISTRY["tom"]["fn"] is D.tom and "under" in D.REGISTRY["tom"]["params"]
     assert sum(1 for ln in open(D.__file__, encoding="utf-8") if ln.startswith("def kick(")) == 1
@@ -42,8 +42,8 @@ def test_drums_kick_tom_are_physical():
 
 def test_cli_info_json_overs(tmp_path, capsys):
     import json
-    from genny.cli import main
-    from genny.core import write_wav
+    from soundsynth.cli import main
+    from soundsynth.core import write_wav
     y = np.zeros(1000)
     y[100:105] = 1.0
     y[500:502] = -1.0
@@ -57,7 +57,7 @@ def test_cli_info_json_overs(tmp_path, capsys):
 
 
 def test_cymbal_taper_and_zone_drive():
-    from genny import percussion as P
+    from soundsynth import percussion as P
     assert P.cymbal_thickness(0.1) == 1.0 and abs(P.cymbal_thickness(1.0) - 0.7) < 1e-12
     assert abs(P.cymbal_thickness(0.625) - 0.85) < 1e-12
     assert P.zone_drive(0.12) == 1.0 and abs(P.zone_drive(1.0) - 0.7 ** -3) < 1e-9
@@ -65,7 +65,7 @@ def test_cymbal_taper_and_zone_drive():
 
 
 def test_glide_couple_refills_plucked_out_harmonic():
-    from genny.strings import DispersiveString, StringPhysicalProperties, GLIDE_COUPLE_POLE
+    from soundsynth.strings import DispersiveString, StringPhysicalProperties, GLIDE_COUPLE_POLE
     assert GLIDE_COUPLE_POLE == 0.97
     sr = 48000
     p = StringPhysicalProperties.from_frequency(110.0, material="steel")
@@ -83,7 +83,7 @@ def test_glide_couple_refills_plucked_out_harmonic():
 
 
 def test_damped_calls_rhythm():
-    from genny.physical import nonverbal as NV
+    from soundsynth.physical import nonverbal as NV
     st, ln, g = NV.damped_calls(5)
     assert st[0] == 0.0 and abs(ln[1] - 1000 / 4.6 / 2) < 15.0
     assert np.all(np.diff(st) > 0) and np.all(np.diff(g) < 0)
@@ -96,7 +96,7 @@ def test_damped_calls_rhythm():
 
 
 def test_moan_sova_preset_and_vibrato():
-    from genny.physical import nonverbal as NV
+    from soundsynth.physical import nonverbal as NV
     p = NV.preset("moan_sova")
     assert p["nSyl"] == 3 and p["sylLen"] == 520 and p["pauseLen"] == 400 and p["vibratoDep"] == 0.5
     assert p["formants"][0] == (900,) and p["noise"][1][1] == -40
@@ -107,7 +107,7 @@ def test_moan_sova_preset_and_vibrato():
 
 def test_tx81z_dac_matches_source_coefficients_at_44k1():
     from scipy.signal import butter
-    from genny import chiptune2 as C2
+    from soundsynth import chiptune2 as C2
     b, a = butter(1, C2.TX81Z_DAC_LP, "low", fs=44100)
     assert abs(a[1] + 0.51005) < 2e-3 and abs(b[0] - 0.24498) < 2e-3
     b, a = butter(1, C2.TX81Z_DAC_HP, "high", fs=44100)
@@ -118,8 +118,8 @@ def test_tx81z_dac_matches_source_coefficients_at_44k1():
 
 
 def test_minblep_is_causal_and_cleaner_than_naive():
-    from genny import osc as O
-    from genny.analysis import alias_snr
+    from soundsynth import osc as O
+    from soundsynth.analysis import alias_snr
     t = O.minblep_table()
     assert abs(t[0] + 1.0) < 0.05 and abs(t[-1]) < 1e-9
     assert np.argmax(t > -0.5) < 3 * 64                           # the step is half done within 3 samples
@@ -170,7 +170,7 @@ def test_accent_dip_drums():
 
 def test_hole_corrections_and_jet_receptivity():
     import math
-    from genny import tubes as T
+    from soundsynth import tubes as T
     tm, ti, tr, tot = T.hole_length_corrections(0.003, 0.006, "unflanged")
     assert abs(tm - 0.003 * 0.5 * (1 + 0.207 * 0.125) / 8) < 1e-12 and abs(ti - 0.003 * 0.565375) < 1e-9
     assert abs(tr - 0.6133 * 0.003) < 1e-12 and abs(tot - tm - ti - tr) < 1e-15
@@ -187,7 +187,7 @@ def test_hole_corrections_and_jet_receptivity():
 
 
 def test_vowel_tube_minjerk_and_kl():
-    from genny import tubes as T
+    from soundsynth import tubes as T
     a = T.vowel_tube(220.0, 0.3, vowel="a", vowel2="i")
     b = T.vowel_tube(220.0, 0.3, vowel="a", vowel2="i", glide="minjerk")
     assert a.shape == b.shape and not np.allclose(a, b)
@@ -197,18 +197,18 @@ def test_vowel_tube_minjerk_and_kl():
 
 
 def test_perceptual_alias_limits():
-    from genny import osc as O
+    from soundsynth import osc as O
     assert O.DPW_ALIAS_FREE[44100] == (600.0, 2037.0, 4593.0, 7851.0, 12221.0)
     assert O.dpw_order_for(500) == 2 and O.dpw_order_for(2000) == 3 and O.dpw_order_for(5000) == 5
     assert O.dpw_order_for(13000) == 0 and O.dpw_order_for(1000, 88200) == 2 and O.dpw_order_for(1100, 88200) == 3
     assert O.SAW_ALIAS_FREE["blep"] == 5135.0 and O.FRAC_DELAY_ALIAS_FREE["lagrange3"] == 4143.0
-    # the measured order 3 limit holds for genny's DPW: cleaner than order 2 at 2 kHz
-    from genny.analysis import alias_snr
+    # the measured order 3 limit holds for soundsynth's DPW: cleaner than order 2 at 2 kHz
+    from soundsynth.analysis import alias_snr
     assert alias_snr(O.dpw(2000.0, 44100, 44100, order=3), 44100, 2000.0) > alias_snr(O.dpw(2000.0, 44100, 44100, order=2), 44100, 2000.0)
 
 
 def test_wavetable_from_spectrum():
-    from genny import osc as O
+    from soundsynth import osc as O
     t = O.wavetable_from_spectrum([1.0, 0.5])
     x = np.arange(O.WAVETABLE_N) / O.WAVETABLE_N
     assert np.allclose(t, np.cos(2 * np.pi * x) + 0.5 * np.cos(4 * np.pi * x), atol=1e-9)
@@ -218,7 +218,7 @@ def test_wavetable_from_spectrum():
 
 
 def test_choir_vibrato_options():
-    from genny import choir as CH
+    from soundsynth import choir as CH
     assert CH.VIB_DYN[2:4] == (0.37, 0.48) and CH.STYLES["amateur"]["rate"] == 5.3 and CH.STYLES["amateur"]["vib"] == 45.0
     notes = [(0.0, 60.0, 0.6, 1.0), (0.6, 67.0, 0.6, 1.0)]
     ref = CH.sing_phrase(notes, 22050, stereo=False, voice="tenor", singers=1, dynamics="ff")
@@ -228,7 +228,7 @@ def test_choir_vibrato_options():
 
 
 def test_nonlinear_onepoles_and_ladder_mix():
-    from genny.filters import ladder_mix, onepole_nl, onepole4, tbvcf
+    from soundsynth.filters import ladder_mix, onepole_nl, onepole4, tbvcf
     sr = 44100
     x = np.random.default_rng(0).normal(0, 0.3, sr // 4)
     for k in ("transistor", "ota", "diode"):
@@ -247,7 +247,7 @@ def test_nonlinear_onepoles_and_ladder_mix():
 
 
 def test_velvet_fit_roundtrip():
-    from genny.identify import velvet_fit, velvet_render
+    from soundsynth.identify import velvet_fit, velvet_render
     sr = 44100
     t = np.arange(sr) / sr
     rir = np.random.default_rng(1).normal(0, 1, sr) * np.exp(-6.9 * t / 0.8)
@@ -259,7 +259,7 @@ def test_velvet_fit_roundtrip():
 
 
 def test_dsp_v5_effets4_helpers():
-    from genny import dsp
+    from soundsynth import dsp
     sr = 44100
     assert dsp.is_unilossless([[0, 1], [1, 0]]) and not dsp.is_unilossless([[3, 2], [-4, -3]])
     assert dsp.fdn_allpass_matrix(np.eye(2), 0.5).shape == (4, 4)
@@ -284,7 +284,7 @@ def test_dsp_v5_effets4_helpers():
 
 
 def test_plume_and_cold_idle():
-    from genny.engines import cold_idle
-    from genny.marine import plume_f0
+    from soundsynth.engines import cold_idle
+    from soundsynth.marine import plume_f0
     assert abs(plume_f0(0.75) - 6.3) < 0.1 and abs(plume_f0(0.1) - 47) < 1
     assert cold_idle(800, 400)[0] == 800 and abs(cold_idle(800, 285)[0] - 1240) < 1e-6

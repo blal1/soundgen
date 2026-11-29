@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import compose, contact, reverbs
+from soundsynth import compose, contact, reverbs
 
 
 def test_moorer_table_2_and_3():

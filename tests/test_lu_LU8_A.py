@@ -1,7 +1,7 @@
 import numpy as np
 
-from genny import instruments as I
-from genny import tubes as T
+from soundsynth import instruments as I
+from soundsynth import tubes as T
 
 
 def test_organ_wheel_click_is_sixth_harmonic_gone_in_70ms():
@@ -49,7 +49,7 @@ def test_free_reed_blow_open_plays_above_blow_closed_below():
 
 
 def test_pipe_end_correction_matches_levine_schwinger():
-    from genny.physical import space as S
+    from soundsynth.physical import space as S
     for ka, r_exact, la_exact in ((1.0, 0.6951, 0.5274), (2.5, 0.2332, 0.3636), (3.82, 0.0764, 0.1581)):
         r = S.pipe_reflection(ka)
         assert abs(abs(r) - r_exact) < 0.005
@@ -58,7 +58,7 @@ def test_pipe_end_correction_matches_levine_schwinger():
 
 
 def test_loaded_membrane_groups_nine_modes_on_five_tones():
-    from genny.physics import MembraneDrum
+    from soundsynth.physics import MembraneDrum
     m = MembraneDrum(200.0, harmonic_loading=1.0)._modes(0.5, "tone")
     assert np.allclose(np.asarray(m.freqs) / 200.0, [1, 2, 3, 3, 4, 4, 5, 5, 5])
 
@@ -77,7 +77,7 @@ def test_pea_whistle_trills_at_the_spin_rate_and_dips_in_pitch():
 
 
 def test_clarinet_bend_follows_almeida_2013_fig3():
-    from genny.physical import winds as W
+    from soundsynth.physical import winds as W
     ref = 337.25
     for force, p, hz in ((0.3, 5.0, 331.3), (1.0, 6.5, 340.5), (2.0, 4.5, 344.2)):
         assert abs(W.clarinet_bend_cents(p, force) - 1200 * np.log2(hz / ref)) < 6.0

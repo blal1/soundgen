@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import analysis, fx, friction
+from soundsynth import analysis, fx, friction
 
 SR = 16000
 

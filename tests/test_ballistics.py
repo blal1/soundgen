@@ -3,7 +3,7 @@ import math
 
 import numpy as np
 
-from genny import ballistics as B
+from soundsynth import ballistics as B
 
 R = B.RATE
 BECK_T0 = {"9x19": 0.29e-3, "556": 0.42e-3, "308": 0.47e-3}

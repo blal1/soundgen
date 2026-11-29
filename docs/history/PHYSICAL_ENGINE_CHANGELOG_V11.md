@@ -1,4 +1,4 @@
-# Genny 0.11.0 — waveguide core upgrade
+# Soundsynth 0.11.0 — waveguide core upgrade
 
 ## New shared waveguide primitives
 
@@ -21,7 +21,7 @@
 - `lip_bore` now uses a Thiran delay, frequency-dependent losses and bell radiation.
 - `syrinx_trachea` now uses a Thiran delay and frequency-dependent tracheal losses.
 - Added `jet_bore`, a shared flute/edge-tone loop using a physical hydrodynamic jet delay.
-- `genny.Flute` now blends the common jet/bore solver into the mature specialized renderer during migration.
+- `soundsynth.Flute` now blends the common jet/bore solver into the mature specialized renderer during migration.
 
 ## Legacy wrapper cleanup found by stricter tests
 

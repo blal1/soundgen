@@ -1,13 +1,13 @@
-"""genny.engines: the firing tables and their signature on the rendered signal, and every variant of the lot renders."""
+"""soundsynth.engines: the firing tables and their signature on the rendered signal, and every variant of the lot renders."""
 import numpy as np
 import pytest
 from scipy.signal import hilbert
 
-import genny.cyber as c
-import genny.engines as e
-import genny.vehicle as v
-from genny.analysis import detect_clicks
-from genny.sfx import REGISTRY
+import soundsynth.cyber as c
+import soundsynth.engines as e
+import soundsynth.vehicle as v
+from soundsynth.analysis import detect_clicks
+from soundsynth.sfx import REGISTRY
 
 SR = c.SR
 KINDS = [k for k in e.LAYOUTS if not k.startswith("diesel")]

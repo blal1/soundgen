@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from genny import brass as B
+from soundsynth import brass as B
 
 RATE = B.RATE
 TABLE_F2 = {"9x19": (5665, 6279), "556": (6086, 6208), "762x51": (4602, 4710), "50bmg": (2685, 2734)}

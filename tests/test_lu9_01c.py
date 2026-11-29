@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import compose, nature, speech
+from soundsynth import compose, nature, speech
 
 
 def test_prevoice_lengthens_spanish_initial_voiced_stop_only():
@@ -44,7 +44,7 @@ def test_double_pulse_measured_cadence():
 
 
 def test_miller_pursey_directivity_integrals():
-    from genny import contact
+    from soundsynth import contact
     t = np.linspace(0, np.pi / 2, 2001)
     p, s = contact.surface_source_directivity(t, 0.25)
     assert abs(np.trapezoid(p ** 2 * np.sin(t), t) - 0.333) < 0.002

@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import cyber, friction, spectral
+from soundsynth import cyber, friction, spectral
 
 
 def test_grid_tau():
@@ -21,7 +21,7 @@ def test_onsets_bands():
 def test_guns_and_blast_angle():
     import math
 
-    from genny import foley
+    from soundsynth import foley
 
     assert foley.GUNS["smg_compact"][3] == 374.9 and "smg_sd" in foley.SUPPRESSED
     r = lambda g: float(np.abs(foley._gunshot("pistol", np.random.default_rng(1), 0.6, 0.0, 3.0, 0.0, angle=g)).max())

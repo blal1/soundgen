@@ -1,4 +1,4 @@
-# Shouted speech, opera, sung lyrics, French intonation (`genny/vocal_styles.py`)
+# Shouted speech, opera, sung lyrics, French intonation (`soundsynth/vocal_styles.py`)
 
 **French intonation (`say` with `lang: "fr"`).** The sentence is cut into rhythmic groups (clitic words + the content
 word they lean on; a pre-nominal adjective such as *petit* joins its noun). Each group ends on its last full
@@ -15,7 +15,7 @@ falls on the word's first syllable (accent d'insistance) and its first consonant
 parameter is `kind=shout|announcer|sergeant`, with `text`, `voice` (male|female|child), `lang`, `seed`. The voice
 is driven past loud: F0 about an octave up (x2 shout, x1.8 announcer, x1.7 sergeant), F1 raised with the effort,
 a flatter spectrum, pressed phonation (sergeant most), slower syllables (announcer most), exclamatory contour.
-Python: `genny.vocal_styles.shout_speech(text, sr, kind, voice, lang, **speech_params)`.
+Python: `soundsynth.vocal_styles.shout_speech(text, sr, kind, voice, lang, **speech_params)`.
 
 **`opera_singer`** (instrument, E2-F6). `kind` auto (by pitch) | bass | baritone | tenor | mezzo | lyric_soprano |
 coloratura; `vowel` a vowel or a syllable read in `lang` (it, fr, de, la, en, es); `vibrato` +-cents and

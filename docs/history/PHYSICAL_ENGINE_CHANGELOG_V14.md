@@ -1,4 +1,4 @@
-# Genny 0.14.0 — Sympathetic Piano Network
+# Soundsynth 0.14.0 — Sympathetic Piano Network
 
 ## Added
 

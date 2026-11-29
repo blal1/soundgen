@@ -1,6 +1,6 @@
 ﻿import numpy as np
-from genny import fdstring, contact, geo, analysis, matter, heavy_vehicles
-from genny.physical import piano_data
+from soundsynth import fdstring, contact, geo, analysis, matter, heavy_vehicles
+from soundsynth.physical import piano_data
 
 def test_marimba_tuning():
     assert fdstring._TUNING["marimba"][1] == 9.8

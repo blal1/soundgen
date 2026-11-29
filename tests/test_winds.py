@@ -1,19 +1,19 @@
-"""Wind acoustics of `genny.physical.winds` and the options it feeds (waveguides, impedance, tubes, networks,
+"""Wind acoustics of `soundsynth.physical.winds` and the options it feeds (waveguides, impedance, tubes, networks,
 klang, instruments, interactions, voice). Values are the sourced ones of research/SOURCES.md (V4_VENTS)."""
 import math
 
 import numpy as np
 import pytest
 
-from genny import instruments as I
-from genny import klang as K
-from genny import networks as N
-from genny import tubes as T
-from genny.interactions import LipBoreInteraction
-from genny.physical import impedance as Z
-from genny.physical import voice as V
-from genny.physical import waveguides as wg
-from genny.physical import winds as W
+from soundsynth import instruments as I
+from soundsynth import klang as K
+from soundsynth import networks as N
+from soundsynth import tubes as T
+from soundsynth.interactions import LipBoreInteraction
+from soundsynth.physical import impedance as Z
+from soundsynth.physical import voice as V
+from soundsynth.physical import waveguides as wg
+from soundsynth.physical import winds as W
 
 SR = 48000
 
@@ -294,7 +294,7 @@ def test_bass_clarinet_low_even_under_30_db():
 
 
 def test_a_clarinet_darker_at_1k():
-    from genny.klang import _clarinet_body
+    from soundsynth.klang import _clarinet_body
     a = K.a_clarinet(220.0, 0.5, SR)
     b = _clarinet_body(220.0, 0.5, SR, 1.0, 1.0)
     n = min(a.size, b.size)

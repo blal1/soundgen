@@ -1,15 +1,15 @@
-"""Finite-difference strings and bars (genny/fdstring.py): physical checks and a smoke loop.
+"""Finite-difference strings and bars (soundsynth/fdstring.py): physical checks and a smoke loop.
 
 Run:  uv run --with pytest pytest tests/test_fdstring.py -q      (or: uv run python tests/test_fdstring.py)
 """
 import numpy as np
 
-from genny import fdstring as M
-from genny import fx as FX
-from genny import instruments as I
-from genny import sfx as S
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+from soundsynth import fdstring as M
+from soundsynth import fx as FX
+from soundsynth import instruments as I
+from soundsynth import sfx as S
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 NAMES = ("fd_string", "fd_piano", "prepared_piano", "slack_string", "fd_bar", "bowed_string_fd")

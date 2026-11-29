@@ -1,6 +1,6 @@
 import math
 
-from genny import arms
+from soundsynth import arms
 
 
 def _omega(n, r_mm=20.0, h_mm=1.0, nu=0.3):

@@ -1,4 +1,4 @@
-"""genny.industry_misc: model predictions (saw tooth passing and droop, loom pick-to-box flight, mill bucket / sail / cog rates,
+"""soundsynth.industry_misc: model predictions (saw tooth passing and droop, loom pick-to-box flight, mill bucket / sail / cog rates,
 pump priming, pour window, MRI repetition and EPI line, CT turn rate and anode, Doppler shift, defibrillator sqrt charge,
 top spin-down and precession, yo-yo fall, rattle reversals, ember cooling, deflagration rise, flue quarter wave, guide-bar
 joints) and a render-all smoke test.
@@ -11,8 +11,8 @@ import numpy as np
 import pytest
 from scipy import signal
 
-import genny.industry_misc as M
-from genny import sfx as X
+import soundsynth.industry_misc as M
+from soundsynth import sfx as X
 
 SR = 48000
 

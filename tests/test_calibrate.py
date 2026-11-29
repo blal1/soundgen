@@ -1,4 +1,4 @@
-"""Offline calibration tools (genny.calibrate).
+"""Offline calibration tools (soundsynth.calibrate).
 
 Run:  uv run --with pytest pytest tests/test_calibrate.py -q
 """
@@ -7,7 +7,7 @@ import math
 import numpy as np
 import pytest
 
-from genny import calibrate as C
+from soundsynth import calibrate as C
 
 SR = 44100
 
@@ -55,7 +55,7 @@ def test_texture_snr_prefers_the_same_texture():
 
 
 def test_webmushra_config(tmp_path):
-    from genny.core import write_wav
+    from soundsynth.core import write_wav
     for n in ("ref", "a", "b"):
         write_wav(tmp_path / f"{n}.wav", np.zeros(100), SR)
     cfg = C.webmushra(str(tmp_path / "ref.wav"), {"model A": str(tmp_path / "a.wav"), "B": str(tmp_path / "b.wav")},
@@ -74,7 +74,7 @@ def test_roughness_of_the_calibration_tone():
 
 
 def test_texture_snr_sees_c2_phase():
-    from genny import cyber
+    from soundsynth import cyber
     x = np.random.default_rng(1).standard_normal(4 * 48000)
     x = np.cumsum(x) * 0.01 + x * np.exp(-((np.arange(x.size) % 4800) / 500.0))   # one-sided events: C2 has a phase
     s = cyber.texture_stats(x, 48000)
@@ -83,7 +83,7 @@ def test_texture_snr_sees_c2_phase():
 
 
 def test_target_snr_stops_early():
-    from genny import cyber
+    from soundsynth import cyber
     s = cyber.texture_stats(np.random.default_rng(2).standard_normal(48000 * 2), 48000)
     calls = []
     real = cyber.stats_snr

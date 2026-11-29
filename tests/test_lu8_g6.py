@@ -1,4 +1,4 @@
-from genny.physical import winds as W
+from soundsynth.physical import winds as W
 
 
 def test_trumpet_optimal_blowing_pressure_adachi_sato_p10():

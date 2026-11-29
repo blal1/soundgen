@@ -1,4 +1,4 @@
-# Acoustic tubes (`genny/tubes.py`)
+# Acoustic tubes (`soundsynth/tubes.py`)
 
 Air columns solved as physics: one finite-difference kernel for Webster's horn equation (any bore shape,
 optionally changing in time), a passive radiating end, wall and boundary-layer loss, side holes that open
@@ -216,7 +216,7 @@ resonator length L = c/(4f) − 0.6 r) and `bar_resonator` (struck bar and reson
 ## For code: `WebsterTube`
 
 ```python
-from genny.tubes import WebsterTube, reed_params
+from soundsynth.tubes import WebsterTube, reed_params
 t = WebsterTube(0.664, area=1.0, radius_m=0.0074, left="reed", right="unflanged", loss=1.0,
                 holes=[(0.8, 0.003, 0.005)])            # (position 0..1, hole radius m, chimney height m)
 out = t.run(pm=mouth_pressure, reed=reed_params(), hole_state=[openness])   # p_out, u_out, p_in, y, p_pick
@@ -226,7 +226,7 @@ t.resonances(2000)                                       # impedance peaks of th
 `area` is a function of x in [0, 1], a list of [x, S] pairs, samples, or a number; `area2` plus
 `run(morph=...)` moves the bore in time. Ends: `closed` (driven by `u_in`), `open` (ideal), `flanged`,
 `unflanged`, `reed`. `loss` = boundary-layer loss (1 = smooth pipe), `wall` = yielding vocal-tract walls.
-Stable for any bore. `python -m genny.tubes` re-measures the reed tuning and level tables.
+Stable for any bore. `python -m soundsynth.tubes` re-measures the reed tuning and level tables.
 `end_wall` (outer / inner radius of an unflanged end, >= 1) sets that end's mass correction; `causse_zr(ka)` is the
 radiation impedance of that end and `bessel_bore(x0, nu)` a Bessel-horn area; no instrument uses them yet.
 `WebsterTube(hole_loss=True)` adds the series resistance of each open hole (viscous and radiation loss,

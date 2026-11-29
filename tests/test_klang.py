@@ -1,4 +1,4 @@
-"""genny.klang: the C++ ports against the formulas of their headers, the Python ports, the sampler
+"""soundsynth.klang: the C++ ports against the formulas of their headers, the Python ports, the sampler
 and articulation layers, the new instruments and the QA harness.
 
 Run:  uv run --with pytest pytest tests/test_klang.py -q      (or: uv run python tests/test_klang.py)
@@ -9,12 +9,12 @@ from pathlib import Path
 
 import numpy as np
 
-import genny.klang as K
-from genny import instruments as I
-from genny import sfx as SX
-from genny.analysis import brightness, loudness, sharpness
-from genny.core import write_wav
-from genny.notes import midi_to_freq, note_to_midi
+import soundsynth.klang as K
+from soundsynth import instruments as I
+from soundsynth import sfx as SX
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.core import write_wav
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 SFX = ("toy_boat", "klang_car", "harrier", "bicycle", "klang_rain", "ui_tick", "ui_chime", "damage",
@@ -326,7 +326,7 @@ def test_sampler_layer():
         s = np.abs(np.fft.rfft(y48 * np.hanning(len(y48)), 1 << 18))
         assert near(np.fft.rfftfreq(1 << 18, 1 / 48000)[int(np.argmax(s))], 293.66, 0.005)
         # through the spec renderer; stereo files give a stereo layer; unpitched files sit on `root`
-        from genny.spec import render_spec
+        from soundsynth.spec import render_spec
         out, _ = render_spec({"layers": [{"type": "sampler", "dir": str(d), "steps": "C4:0.3 E4:0.3"}]}, SR)
         assert np.all(np.isfinite(out)) and np.max(np.abs(out)) > 0.1
     with tempfile.TemporaryDirectory() as d:

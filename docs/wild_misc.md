@@ -1,4 +1,4 @@
-# Reptiles, meteors, VLF radio, space beds, old weapons (`genny/wild_misc.py`)
+# Reptiles, meteors, VLF radio, space beds, old weapons (`soundsynth/wild_misc.py`)
 
 **lizard** — small reptiles. `kind=scurry`: a sprint in dashes of 0.25-0.7 s and pauses, two footfalls per stride (`stride`
 strides/s, 12 by default) on `ground` = leaves (dry crackle), sand (soft) or rock (claw ticks). `hiss`: a small lizard's sharp

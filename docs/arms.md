@@ -1,7 +1,7 @@
-# Arms: firearms and heavy weapons (`genny/arms.py`, `genny/ordnance.py`)
+# Arms: firearms and heavy weapons (`soundsynth/arms.py`, `soundsynth/ordnance.py`)
 
 `gunshot` stays the quick stylised shot. `firearm` is a named weapon in physical units: distance, direction and the
-bullet's own crack change what you hear. Parameters: `genny list sfx`.
+bullet's own crack change what you hear. Parameters: `soundsynth list sfx`.
 
 ## Recipes
 
@@ -54,7 +54,7 @@ A shot indoors: dry weapon, then the room.
   case modes include the finite-length (Love) shell modes; off-axis muzzle levels follow the measured AR15 shape
   (-11 dB at 90 degrees, -27 dB at 165 degrees for A = 30); a passing bullet slows with range by its drag length
   2m / (rho Cd A), Cd 0.3; the minigun's motor is about 100 dB and its bolts 120 dB peak at 1 m.
-- Aircraft (`genny.aero`): `jet_afterburner` and `flyby_jet` are shaped by Tam's two similarity spectra (large scale
+- Aircraft (`soundsynth.aero`): `jet_afterburner` and `flyby_jet` are shaped by Tam's two similarity spectra (large scale
   downstream, fine scale to the side), with the peak Strouhal per angle from Tam et al. 2008; `space_rocket`'s low band
   follows the SP-8072 normalised rocket spectrum (peak Strouhal 0.02).
 - None of it has been compared by ear with recordings. Sources: `reports/sons/armes_feu.md`, `rechargement_douilles.md`,
@@ -115,19 +115,19 @@ v4 shot had none, so every weapon was a click (E50 1-8 ms, crest about 25 dB, wh
   +20 dB in peak; the differences between weapons are unchanged); `bullet_impact` with its field is capped at 0.89.
 - Suppressors: gas hiss leaving the suppressor (`_can_hiss`, 1.5 kHz band, 12 ms); the MP5SD goes from a 4 ms dull thump to a
   "pfft", and the dry render of suppressed weapons changes too.
-- Reference ranges (B&G and Zenodo recordings, otherwise `connaissance`): see `genny/research/ref_armes/`. `forest`,
+- Reference ranges (B&G and Zenodo recordings, otherwise `connaissance`): see `soundsynth/research/ref_armes/`. `forest`,
   `urban`, `range` and `indoor` are set by knowledge, without a recording.
 - `level` stays a `firearm` / `minigun` / `bullet_impact` / `bullet_pass` parameter of its own. To mix weapons with the other
-  sfx use the generic `out_level` (`level` as a layer key, `genny sfx --level`): `"match"` puts a weapon at the level of the
+  sfx use the generic `out_level` (`level` as a layer key, `soundsynth sfx --level`): `"match"` puts a weapon at the level of the
   family table `_sfx_levels.py`; the default keeps the absolute pressure.
 
 ## Adding a weapon or a cartridge
 
-A weapon is a TOML table, not code. Put `weapon.toml` (family `weapon`) in the user folder (`genny presets path`) and
+A weapon is a TOML table, not code. Put `weapon.toml` (family `weapon`) in the user folder (`soundsynth presets path`) and
 write:
 
 ```toml
-schema = "genny.preset/1"
+schema = "soundsynth.preset/1"
 family = "weapon"
 
 [my_carbine]
@@ -140,7 +140,7 @@ Fields: `cart` (the cartridge), `barrel` (m), `rate` (shots/s), `action`, `body`
 `lock`, `suppressed`. A cartridge (family `cartridge`) has `d_mm` and the powder and ballistics fields; `legacy_*`
 fields are optional. A cartridge you add works in `bullet_pass caliber=`, `bullet_impact caliber=`, `firearm` and
 `casing`. A case is three tables: `case` (geometry), `case_dim` (length, diameter, wall in mm) and `case_of`
-(`case = "<case>"`, which case a cartridge uses). `genny presets list weapon|cartridge|case|case_dim|case_extra|case_of|gun_legacy`
+(`case = "<case>"`, which case a cartridge uses). `soundsynth presets list weapon|cartridge|case|case_dim|case_extra|case_of|gun_legacy`
 shows what is shipped; see `docs/presets.md`.
 
 Other changes: `physics.blast_wave(source="tnt"|"point")` (Table XI A or B of Kinney; `altitude` through `pressure_kpa`

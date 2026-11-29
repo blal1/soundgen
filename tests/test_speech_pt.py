@@ -1,8 +1,8 @@
 """Portuguese speech front-end (lang="pt" Brazilian, "pt-pt" European): rules, nasals, numbers, formants, render."""
 import numpy as np
 
-from genny import speech as S
-from genny.speech_pt import number_words_pt
+from soundsynth import speech as S
+from soundsynth.speech_pt import number_words_pt
 
 
 def ph(text, lang="pt"):

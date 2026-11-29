@@ -1,4 +1,4 @@
-"""genny.reverbs: measurable predictions of every model + a smoke loop over every registered name.
+"""soundsynth.reverbs: measurable predictions of every model + a smoke loop over every registered name.
 
 Run:  uv run --with pytest pytest tests/test_reverbs.py -q     (or: uv run python tests/test_reverbs.py)
 """
@@ -8,11 +8,11 @@ import time
 import numpy as np
 from scipy.signal import butter, find_peaks, hilbert, sosfiltfilt
 
-from genny import fx as FX
-from genny import instruments as I
-from genny import reverbs as R
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
+from soundsynth import fx as FX
+from soundsynth import instruments as I
+from soundsynth import reverbs as R
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 FX_NAMES = ["jcrev", "satrev", "fdn_reverb", "room", "zita", "early_reflections", "distance", "doppler", "occlude",
@@ -305,7 +305,7 @@ def test_old_parameter_names_still_work():
     assert y.shape == (len(x), 2)
     for name, old in (("flanger", ("rate", "depth", "feedback", "mix")), ("phaser", ("rate", "depth", "stages", "mix")),
                       ("chorus", ("rate", "depth", "mix", "voices"))):
-        assert FX.REGISTRY[name]["fn"].__module__ == "genny.reverbs"
+        assert FX.REGISTRY[name]["fn"].__module__ == "soundsynth.reverbs"
         assert all(k in FX.REGISTRY[name]["params"] for k in old)
     # chorus voices are interpolated delays: a sine comes out frequency-modulated by 2 pi rate x swing
     s = np.sin(2 * np.pi * 1000 * np.arange(SR) / SR)
@@ -474,7 +474,7 @@ def test_smoke_every_effect():
     assert set(FX_NAMES) <= set(FX.REGISTRY) and set(VARIANTS) == set(FX_NAMES)
     for name in FX_NAMES:
         entry = FX.REGISTRY[name]
-        assert entry["fn"].__module__ == "genny.reverbs", name
+        assert entry["fn"].__module__ == "soundsynth.reverbs", name
         assert all(len(v) == 2 and v[1] for v in entry["params"].values()), name
         for sr in (44100, 22050, 48000):
             x = _test_signal(sr)
@@ -532,7 +532,7 @@ def test_ground_effect_over_grass():
 
 def test_read_wav_falls_back_on_float_and_aiff(tmp_path):
     import soundfile as sf
-    from genny.core import read_wav
+    from soundsynth.core import read_wav
     x = np.sin(np.arange(4000) * 0.05) * 0.5
     for name, sub in (("f.wav", "FLOAT"), ("a.aiff", "PCM_24")):
         sf.write(tmp_path / name, x, 44100, subtype=sub)
@@ -541,6 +541,6 @@ def test_read_wav_falls_back_on_float_and_aiff(tmp_path):
 
 
 def test_doppler_speed_of_sound_under_water():
-    from genny.reverbs import flyby_path
+    from soundsynth.reverbs import flyby_path
     tau, *_ = flyby_path(48000, 48000, 20.0, 5.0, 0.5, c=1500.0)
     assert abs(np.median(np.diff(tau)) * 48000 - 1.0) < 0.02       # 20 m/s is barely a shift in water

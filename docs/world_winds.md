@@ -1,4 +1,4 @@
-# World winds, saxophones, brass band, free reeds (`genny/world_winds.py`)
+# World winds, saxophones, brass band, free reeds (`soundsynth/world_winds.py`)
 
 Folk oboes (`zurna`, `shehnai`, `suona`, `nadaswaram`, `gaita`): conical double-reed voices, loud and steady, with every harmonic present (no odd dominance). The first body resonance follows the bore length (3c/2L), so the long nadaswaram is darker than the short gaita. `pirouette` (1 = reed on a lip disc, no lip damping, brighter and steadier; 0 = reed between the lips, softer with a vibrato), `breath` (reed hiss). `gaita` adds `drone` (level) and `tonic` (Hz) for the ronco and ronquillo.
 

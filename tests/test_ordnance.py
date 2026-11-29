@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from genny import analysis
-from genny import ordnance as O
-from genny.physics import blast_wave
+from soundsynth import analysis
+from soundsynth import ordnance as O
+from soundsynth.physics import blast_wave
 
 SR = 48000
 RENDERS = [
@@ -362,7 +362,7 @@ def test_blast_kinds_differ_as_farnell_says():
 
 
 def test_earplug_curve():
-    from genny.ordnance import earplug
+    from soundsynth.ordnance import earplug
     t = np.arange(SR) / SR
     for hz, db in ((125, -5.0), (1000, -10.0), (4000, -20.0)):
         y = earplug(np.sin(2 * np.pi * hz * t), SR)

@@ -2,9 +2,9 @@ import math
 
 import numpy as np
 
-from genny import contact, friction, vehicle
-from genny.physical import modal
-from genny.physical.core import SR
+from soundsynth import contact, friction, vehicle
+from soundsynth.physical import modal
+from soundsynth.physical.core import SR
 
 
 def _band(y, sr, lo, hi):
@@ -81,7 +81,7 @@ def test_uneven_decay_kills_the_highs_sooner():
     assert _band(z[late], sr, 4000, 10000) < 0.1 * _band(y[late], sr, 4000, 10000)
 
 
-from genny import cyber  # noqa: E402
+from soundsynth import cyber  # noqa: E402
 
 
 def _line_db(y, sr, f, half=8.0):
@@ -253,7 +253,7 @@ def test_profile_plasticity_scales_with_sigma():
     assert math.isclose(p2 / p1, 4.0, rel_tol=0.05)
 
 
-from genny import designed, foley, machines, physics, road  # noqa: E402
+from soundsynth import designed, foley, machines, physics, road  # noqa: E402
 
 
 def test_jackhammer_rod_and_box_fan():

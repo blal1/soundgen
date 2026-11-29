@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 from scipy import signal
 
-import genny.mix_tools as MT
-import genny.wild_misc as W
-from genny import compose as CO
-from genny import reverbs as RV
-from genny.foley import P
+import soundsynth.mix_tools as MT
+import soundsynth.wild_misc as W
+from soundsynth import compose as CO
+from soundsynth import reverbs as RV
+from soundsynth.foley import P
 
 
 # ------------------------------------------------------------------ dice minuet
@@ -69,7 +69,7 @@ def test_compose_dice_mozart():
 
 
 def test_spec_renders():
-    from genny.spec import render_layer
+    from soundsynth.spec import render_layer
     sp = MT.mozart_dice_spec(seed=2, bars=2)
     assert sp["bpm"] == 80.0 and len(sp["layers"]) == 2
     y, _ = render_layer(sp, 22050)
@@ -80,7 +80,7 @@ def test_spec_renders():
 @pytest.mark.parametrize("place", ["jack_lyons_hall", "st_patricks_church"])
 @pytest.mark.parametrize("sr", [22050, 44100, 48000])
 def test_shipped_place_reverb(place, sr):
-    from genny.multichannel import place_reverb, shipped_ir
+    from soundsynth.multichannel import place_reverb, shipped_ir
     h = shipped_ir(place, sr)
     assert h.ndim == 2 and h.shape[1] == 2 and np.all(np.isfinite(h))
     # broadband decay: T30 from the Schroeder curve near the measured ~1.7-1.9 s mid-band reverberation
@@ -117,7 +117,7 @@ def band_frac(y, lo, hi, sr=48000):
 
 
 def R(**kw):
-    from genny import sfx as X
+    from soundsynth import sfx as X
     return X.REGISTRY["space_bed"]["fn"](sr=48000, **kw)
 
 

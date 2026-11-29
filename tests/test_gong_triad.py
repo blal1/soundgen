@@ -1,11 +1,11 @@
-"""Chaigne & Touze 1:1:2 internal-resonance triad behind `gong cascade=` (genny.percussion.triad).
+"""Chaigne & Touze 1:1:2 internal-resonance triad behind `gong cascade=` (soundsynth.percussion.triad).
 
 Run:  uv run --with pytest pytest tests/test_gong_triad.py -q
 """
 import numpy as np
 
-from genny.percussion import triad
-from genny.drums import render_drum
+from soundsynth.percussion import triad
+from soundsynth.drums import render_drum
 
 SR = 48000
 

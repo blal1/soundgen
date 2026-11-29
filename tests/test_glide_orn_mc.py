@@ -6,12 +6,12 @@ import struct
 import numpy as np
 import pytest
 
-import genny  # noqa: F401
-from genny import electro as E
-from genny import instruments as I
-from genny import multichannel as MC
-from genny import presets
-from genny import spec as SP
+import soundsynth  # noqa: F401
+from soundsynth import electro as E
+from soundsynth import instruments as I
+from soundsynth import multichannel as MC
+from soundsynth import presets
+from soundsynth import spec as SP
 
 SR = 44100
 

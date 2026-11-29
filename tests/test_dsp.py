@@ -1,4 +1,4 @@
-"""genny.dsp: measurable predictions of the classical DSP toolbox.
+"""soundsynth.dsp: measurable predictions of the classical DSP toolbox.
 
 Run:  uv run --with pytest pytest tests/test_dsp.py -q      (or: uv run python tests/test_dsp.py)
 """
@@ -8,10 +8,10 @@ import tempfile
 import numpy as np
 from scipy import signal as sg
 
-from genny import dsp as D
-from genny import fx as FX
-from genny import sfx as SFX
-from genny.core import write_wav
+from soundsynth import dsp as D
+from soundsynth import fx as FX
+from soundsynth import sfx as SFX
+from soundsynth.core import write_wav
 
 SR = 44100
 MEASURED = {}

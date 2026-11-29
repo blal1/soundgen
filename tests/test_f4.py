@@ -1,12 +1,12 @@
-"""The shared sfx level mechanism: `out_level` in render_sfx, `level` on an sfx layer, `--level` on `genny sfx`."""
+"""The shared sfx level mechanism: `out_level` in render_sfx, `level` on an sfx layer, `--level` on `soundsynth sfx`."""
 import inspect
 
 import numpy as np
 
-from genny import _sfx_levels as L
-from genny import sfx as S
-from genny import spec as SP
-from genny.cli import build_parser
+from soundsynth import _sfx_levels as L
+from soundsynth import sfx as S
+from soundsynth import spec as SP
+from soundsynth.cli import build_parser
 
 SR = 44100
 SAMPLE = ("beep blip click pop coin powerup powerdown laser zap hit punch jump whoosh alarm siren error bubble static footstep "
@@ -37,7 +37,7 @@ def test_rms_level_reached():
 
 
 def test_lufs_level_reached():
-    from genny.analysis import loudness
+    from soundsynth.analysis import loudness
     y = S.render_sfx("whoosh", SR, out_level="-23lufs")
     assert abs(loudness(y, SR, window=0.4) + 23.0) < 0.3
 

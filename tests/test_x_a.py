@@ -3,7 +3,7 @@ steepening, and the ignition-cut sequences. Four-stroke defaults stay as they we
 import numpy as np
 import pytest
 
-import genny.cyber as c
+import soundsynth.cyber as c
 
 SR = c.SR
 P125 = (82, 113, 37.8, 30, 54.5, 110, 54)

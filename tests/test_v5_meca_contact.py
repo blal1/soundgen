@@ -2,9 +2,9 @@ import math
 
 import numpy as np
 
-from genny.piano import PianoHammerAction, PianoStringCourse, nonrigid_end_ratio
-from genny.physical import footsteps as fs
-from genny.physical.bow import bowed, mu_curve_table
+from soundsynth.piano import PianoHammerAction, PianoStringCourse, nonrigid_end_ratio
+from soundsynth.physical import footsteps as fs
+from soundsynth.physical.bow import bowed, mu_curve_table
 
 
 def _vel(speed):

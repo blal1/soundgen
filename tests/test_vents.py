@@ -6,13 +6,13 @@ import math
 
 import numpy as np
 
-from genny import acoustic as A
-from genny import filters as F
-from genny import instruments as I
-from genny import tubes as T
-from genny.analysis import detect_clicks
-from genny.physical import impedance as Z
-from genny.physical import waveguides as wg
+from soundsynth import acoustic as A
+from soundsynth import filters as F
+from soundsynth import instruments as I
+from soundsynth import tubes as T
+from soundsynth.analysis import detect_clicks
+from soundsynth.physical import impedance as Z
+from soundsynth.physical import waveguides as wg
 
 SR = 44100
 

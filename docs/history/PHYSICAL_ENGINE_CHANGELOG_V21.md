@@ -1,4 +1,4 @@
-# Genny 0.21 — Expressive string gestures
+# Soundsynth 0.21 — Expressive string gestures
 
 ## Shared-string interaction layer
 

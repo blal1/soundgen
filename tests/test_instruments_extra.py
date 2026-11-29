@@ -3,10 +3,10 @@ semitone of each `span`, and each voice's sourced or stated behaviour measured o
 import numpy as np
 import pytest
 
-from genny import instruments as I
-from genny import instruments_extra as X
-from genny.analysis import brightness, detect_clicks, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi, to_freq
+from soundsynth import instruments as I
+from soundsynth import instruments_extra as X
+from soundsynth.analysis import brightness, detect_clicks, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi, to_freq
 
 SR = 44100
 NAMES = ["ukulele", "bagpipes", "mellotron", "zither", "shofar", "traditional_horn", "slide_whistle", "waterphone",
@@ -68,7 +68,7 @@ def test_all_registered_with_their_own_span():
     assert sorted(NAMES) == sorted(X._LEVEL)
     for n in NAMES:
         e = I.REGISTRY[n]
-        assert e["fn"].__module__ == "genny.instruments_extra" and e["range"] and e["family"], n
+        assert e["fn"].__module__ == "soundsynth.instruments_extra" and e["range"] and e["family"], n
         assert span(n)[1] > span(n)[0]
 
 
@@ -148,7 +148,7 @@ def test_mellotron_flutter_and_tape_end():
 
 
 def test_slide_whistle_follows_the_stopped_pipe_law():
-    from genny.tubes import _pipe
+    from soundsynth.tubes import _pipe
     f = 880.0
     L = float(X.slide_length(f))
     assert abs(_pipe(f, X.SLIDE_RADIUS_M, 1.0).L / L - 1) < 0.06    # the Webster pipe of the same note, grid included
@@ -179,7 +179,7 @@ def test_squeeze_law(name, k):
 
 
 def test_talking_drum_membrane_partials():
-    from genny.physics import MembraneDrum
+    from soundsynth.physics import MembraneDrum
     f = midi_to_freq(55)
     y = I.render_note("talking_drum", f, 0.8, SR, 0.9)[int(0.01 * SR):int(0.3 * SR)]
     r = MembraneDrum._RATIOS[1]
@@ -290,7 +290,7 @@ def test_calliope_steam():
 
 
 def test_gendyn_walks_stay_inside_their_walls():
-    from genny import osc as O
+    from soundsynth import osc as O
     assert np.allclose(O.reflect(np.array([1.3, -1.25, 0.2, 3.5]), -1.0, 1.0), [0.7, -0.75, 0.2, -0.5])
     x = O.gendyn(220.0, SR * 2, SR, dur_spread=0.1, seed=3)
     assert x.max() <= 1.0 and x.min() >= -1.0 and np.ptp(x) > 1.5

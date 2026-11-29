@@ -6,10 +6,10 @@ import math
 
 import numpy as np
 
-from genny import acoustic as A
-from genny import friction, instruments as I, klang, percussion
-from genny.physical import bank_piano
-from genny.physical import winds as W
+from soundsynth import acoustic as A
+from soundsynth import friction, instruments as I, klang, percussion
+from soundsynth.physical import bank_piano
+from soundsynth.physical import winds as W
 
 SR = 44100
 

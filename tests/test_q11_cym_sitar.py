@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 from scipy.signal import butter, sosfiltfilt
 
-from genny.drums import render_drum
+from soundsynth.drums import render_drum
 
 
 def _onset(y, sr):
@@ -84,7 +84,7 @@ def test_cymbals_sane_at_22050_and_soft_hits_darker():
 
 
 def test_sitar_bridge_buzzes_and_the_formant_falls():
-    from genny.fdstring import sitar_fd
+    from soundsynth.fdstring import sitar_fd
     sr, f0 = 48000, 146.8
     hf, cen = {}, {}
     for buzz in (0.0, 0.45):
@@ -121,7 +121,7 @@ def test_vk_ride_and_china_brightness():
 def test_sitar_taraf_rings_for_the_raga_notes(model):
     # the sympathy check players use: a note the taraf is tuned to blooms after the main string stops; retuned for a
     # raga without that note (shuddha Ma -> Yaman's tivra Ma) it stays quiet
-    from genny.instruments import REGISTRY
+    from soundsynth.instruments import REGISTRY
     sitar, sr, sa, dur = REGISTRY["sitar"]["fn"], 22050, 138.59, 0.4
     ma = sa * 4 / 3 * 2                                     # Ma of the next octave: the 11th taraf string in bilaval
 
@@ -134,7 +134,7 @@ def test_sitar_taraf_rings_for_the_raga_notes(model):
         sitar(ma, 0.1, sr, raga="nope")
 
 
-from genny import instruments as I
+from soundsynth import instruments as I
 
 
 def _taraf_desc(y, f0, sr):

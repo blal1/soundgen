@@ -14,7 +14,7 @@ def _peak(y, lo, hi, sr=SR):
 
 
 def test_cricket_falls_over_the_whole_chirp():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     y = C._cricket(C.KSR, 2.0, np.random.default_rng(0), "field", 0.0)
     w = int(0.006 * C.KSR)
 
@@ -30,7 +30,7 @@ def test_cricket_falls_over_the_whole_chirp():
 
 
 def test_fly_second_wing_wanders():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     a = C.fly(sr=SR, dur=1.0, seed=3)
     orig = C._slow
     C._slow = lambda n, rng, hz: np.zeros(n) if hz == 5.0 else orig(n, rng, hz)
@@ -42,7 +42,7 @@ def test_fly_second_wing_wanders():
 
 
 def test_bird_call_farnell_source_follows_freq():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     lo = C.bird_call(SR, freq=300.0, dur=0.6, source="farnell")
     hi = C.bird_call(SR, freq=700.0, dur=0.6, source="farnell")
     assert np.all(np.isfinite(lo)) and len(lo) > 1000
@@ -57,7 +57,7 @@ def test_bird_call_farnell_source_follows_freq():
 
 
 def test_cossack_choir_is_looser_than_classical():
-    from genny import choir
+    from soundsynth import choir
     st = choir.STYLES
     assert abs(2.2 * st["cossack"]["scatter"] - 60.0) < 1.0 and st["cossack"]["fscat"] == 0.06
     rc = choir._roster(("bass",), 60, st["cossack"], 1, False, 0.5)
@@ -70,7 +70,7 @@ def test_cossack_choir_is_looser_than_classical():
 
 
 def test_roughness_numpy_model_peaks_at_70_hz_and_grows_with_depth():
-    from genny import calibrate
+    from soundsynth import calibrate
     t = np.arange(SR) / SR
     am = lambda fm, d=1.0: np.sin(2 * np.pi * 1000 * t) * (1 + d * np.sin(2 * np.pi * fm * t))      # noqa: E731
     r = {fm: calibrate.roughness(am(fm), SR) for fm in (4, 30, 70, 150, 400)}
@@ -80,8 +80,8 @@ def test_roughness_numpy_model_peaks_at_70_hz_and_grows_with_depth():
 
 
 def test_scream_roughness_rose_with_the_new_preset():
-    from genny import calibrate
-    from genny.physical import nonverbal as nv
+    from soundsynth import calibrate
+    from soundsynth.physical import nonverbal as nv
     key = ("scream", "female")
     new = nv.vocalize("scream", "female", np.random.default_rng(0))
     old = dict(nv.PRESETS[key])
@@ -94,7 +94,7 @@ def test_scream_roughness_rose_with_the_new_preset():
 
 
 def test_limiter_holes_hold_the_note_numbers_at_the_rpm_where_they_agree():
-    from genny import cyber
+    from soundsynth import cyber
     per, frac, skip = cyber.limiter_skips(12500.0)
     assert 0.030 <= per <= 0.060 and 0.2 <= frac <= 0.6 and abs(skip - 5.2) < 0.1
     assert 1.0 <= cyber.limiter_skips(6000.0)[2] <= 3.0
@@ -104,7 +104,7 @@ def test_limiter_holes_hold_the_note_numbers_at_the_rpm_where_they_agree():
 
 
 def test_exhaust_level_peaks_between_tuned_speed_and_1_2_times_it():
-    from genny import cyber
+    from soundsynth import cyber
     eng = dict(cycle=2, cylinders=1, header=0.3, pipe=0.5, unequal=0.0, ports=(82, 113, 37.8, 30, 54.5, 110, 54),
                tuned_rpm=11500, raw=1, seed=1, dur=1.0, mic=0.0, block=0.0, load=0.9)
     rpms = np.arange(0.6, 1.301, 0.05) * 11500.0
@@ -113,7 +113,7 @@ def test_exhaust_level_peaks_between_tuned_speed_and_1_2_times_it():
 
 
 def test_calliope_jumps_to_the_third_harmonic_when_overblown():
-    from genny import instruments_extra as X
+    from soundsynth import instruments_extra as X
     sr = 44100
     f = 261.63
     base = X.calliope(f, 0.8, sr, 1.0, pressure=1.6)
@@ -126,12 +126,12 @@ def test_calliope_jumps_to_the_third_harmonic_when_overblown():
 
 
 def test_scooter_keeps_the_cvt_until_the_belt_slips_and_idles_at_1900():
-    from genny import engines, heavy_vehicles as H
+    from soundsynth import engines, heavy_vehicles as H
     assert engines.TWO_STROKE_KINDS["scooter"]["idle"] == 1900.0 and engines.TWO_STROKE_KINDS["chainsaw"]["idle"] == 2800.0
     a = H.scooter(SR, limiter=1, dur=3.0, seed=1)
     b = H.scooter(SR, limiter=1, dur=3.0, seed=1, slip=2.0)
     assert not np.array_equal(a, b)
-    from genny import cyber
+    from soundsynth import cyber
     r0, s0 = cyber._limiter_run(3 * SR, 7000.0, 9000.0, 8000.0, 6000.0, 150.0, False)
     y = engines.two_stroke(SR, rpm=np.full(3 * SR, 7070.0), kind="scooter", cut="machine", cut_at=2.0, dur=3.0, seed=1)
     assert np.all(np.isfinite(y)) and len(y) > SR
@@ -141,7 +141,7 @@ def test_scooter_keeps_the_cvt_until_the_belt_slips_and_idles_at_1900():
 
 
 def test_engine_bank_autopitch_ratio_and_crossfade():
-    from genny import vehicle
+    from soundsynth import vehicle
     r, st = vehicle.bank_ratio(20.0, 26.0)
     assert abs(float(r) - 0.769) < 0.001 and abs(float(st) + 4.54) < 0.01
     y = vehicle.engine_bank(np.full(2 * SR, 2600.0), (2000.0, 3000.0), SR, loop=2.0, cylinders=4, load=0.5)
@@ -149,7 +149,7 @@ def test_engine_bank_autopitch_ratio_and_crossfade():
 
 
 def test_moving_source_doppler_at_100_m_s_is_1411_hz():
-    from genny.acoustics import MovingPropagation
+    from soundsynth.acoustics import MovingPropagation
     t = np.arange(SR) / SR
     x = np.sin(2 * np.pi * 1000.0 * t)
     d = 120.0 - 100.0 * t
@@ -160,7 +160,7 @@ def test_moving_source_doppler_at_100_m_s_is_1411_hz():
 
 
 def test_values_checked_against_the_books():
-    from genny import acoustic, tubes, machines, nature, reverbs
+    from soundsynth import acoustic, tubes, machines, nature, reverbs
     assert tubes.END_REFLECTION["flanged"] == (0.182, 1.825, 0.649) and tubes.END_REFLECTION["unflanged"] == (0.167, 1.393, 0.457)
     for end, d in (("flanged", 0.8216), ("unflanged", 0.6133)):
         n1, d1, d2 = tubes.END_REFLECTION[end]
@@ -171,13 +171,13 @@ def test_values_checked_against_the_books():
     prem = {(m, n): (f, t) for m, n, f, t in acoustic._PREMIER_2500}
     assert [prem[(m, 1)] for m in (1, 2, 3, 4, 5)] == [(147.0, 2.8), (245.0, 4.2), (288.0, 8.4), (355.0, 4.6), (419.0, 5.2)]
     assert [prem[(0, n)][1] for n in (1, 2, 3)] == [0.4, 0.5, 1.0]
-    from genny import creatures
+    from soundsynth import creatures
     assert abs(creatures.stride_pace("trot", 500.0) - 358.0) < 1.0 and abs(creatures.stride_pace("gallop", 500.0) - 403.0) < 1.5
     assert reverbs.huggins.__defaults__ is not None
 
 
 def test_footsteps_incline_shifts_the_weight():
-    from genny import creatures
+    from soundsynth import creatures
     up = creatures.footsteps(SR, ground="concrete", incline=0.15, steps=6, seed=2)
     down = creatures.footsteps(SR, ground="concrete", incline=-0.15, steps=6, seed=2)
     flat = creatures.footsteps(SR, ground="concrete", steps=6, seed=2)
@@ -189,7 +189,7 @@ def test_footsteps_incline_shifts_the_weight():
 def test_plate_cascade_with_the_articles_loss_law():
     import math as m
     from scipy.signal import spectrogram
-    from genny import plates
+    from soundsynth import plates
     size = m.sqrt(0.4 * 0.6) / 0.886
     y = plates.nl_plate(SR, 1.0, size, 1.2, 300.0, 14.0, (0.31, 0.43), model="vk", eps=1.5, material=(7860.0, 2e11, 0.3), bright=1.0,
                         quality=1.5, dur=1.5, drive=lambda n, fs: plates.pulse(n, fs, 300.0, 14.0), loss=(173.0, 2000.0, 2.86), accel=False, hp=20.0)

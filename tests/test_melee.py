@@ -4,11 +4,11 @@ import math
 import numpy as np
 import pytest
 
-from genny import melee as M
-from genny.analysis import detect_clicks
-from genny.foley import whip
-from genny.physical import modal
-from genny.sfx import REGISTRY
+from soundsynth import melee as M
+from soundsynth.analysis import detect_clicks
+from soundsynth.foley import whip
+from soundsynth.physical import modal
+from soundsynth.sfx import REGISTRY
 
 SR = 48000
 C = 343.0
@@ -91,7 +91,7 @@ def test_names_are_registered_and_unknown_kinds_refused():
 
 
 def test_foleys_blade_table_is_left_alone():
-    from genny import foley
+    from soundsynth import foley
     assert foley.BLADES == {"sword": "SWD1", "sword2": "SWD2", "golf_club": "PGA", "bat": "MLB", "broom": "BROOM",
                             "wood_sword": "WOODSWD"}
 

@@ -1,7 +1,7 @@
 ﻿import numpy as np
-from genny import tubes
-from genny.physical import space
-from genny import creatures
+from soundsynth import tubes
+from soundsynth.physical import space
+from soundsynth import creatures
 
 
 def test_mesh2d_wall_mullen():

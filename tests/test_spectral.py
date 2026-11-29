@@ -1,4 +1,4 @@
-"""genny.spectral: STFT kernel, time/pitch, sines+noise model, envelopes and the registered effects.
+"""soundsynth.spectral: STFT kernel, time/pitch, sines+noise model, envelopes and the registered effects.
 
 Run:  uv run --with pytest pytest tests/test_spectral.py -q     (or: uv run python tests/test_spectral.py)
 Every check is a measurable prediction of the source (JOS, SASP; out/research/g12-jos-sasp.md).
@@ -11,10 +11,10 @@ import time
 import numpy as np
 from scipy.signal import hilbert, lfilter
 
-from genny import fx as FX
-from genny import spec as SP
-from genny import spectral as S
-from genny.core import write_wav
+from soundsynth import fx as FX
+from soundsynth import spec as SP
+from soundsynth import spectral as S
+from soundsynth.core import write_wav
 
 SR = 44100
 NAMES = ["timestretch", "pitch_shift", "harmonizer", "vocoder", "cross_synth", "spectral_gate", "sines_only", "noise_only",

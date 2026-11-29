@@ -1,7 +1,7 @@
 import math
 import numpy as np
-import genny
-from genny.graphsolver import (
+import soundsynth
+from soundsynth.graphsolver import (
     FractionalDelay, ThiranDelay, FrequencyDependentLoss, StiffStringDispersion,
     StickSlipHysteresis, MultiportScatteringJunction, ToneHole, BellRadiation,
     JetDelay, jet_bore,
@@ -66,17 +66,17 @@ def test_jet_delay_and_common_flute():
     assert jd.samples(20.0)>1
     r=jet_bore(440,.08,jet_velocity=20,sr=24000)
     assert len(r.audio)==1920 and np.isfinite(r.audio).all()
-    f=genny.Flute().note(440,.08,sr=24000)
+    f=soundsynth.Flute().note(440,.08,sr=24000)
     assert len(f)==1920 and np.isfinite(f).all()
 
 
 def test_existing_common_solvers_remain_finite():
     for fn,args in [
-        (genny.CommonPhysicalSolver.hammer_string,(440,.05)),
-        (genny.CommonPhysicalSolver.bow_string,(220,.05)),
-        (genny.CommonPhysicalSolver.reed_bore,(220,.05)),
-        (genny.CommonPhysicalSolver.lip_bore,(220,.05)),
-        (genny.CommonPhysicalSolver.syrinx_trachea,((700,710),.05)),
+        (soundsynth.CommonPhysicalSolver.hammer_string,(440,.05)),
+        (soundsynth.CommonPhysicalSolver.bow_string,(220,.05)),
+        (soundsynth.CommonPhysicalSolver.reed_bore,(220,.05)),
+        (soundsynth.CommonPhysicalSolver.lip_bore,(220,.05)),
+        (soundsynth.CommonPhysicalSolver.syrinx_trachea,((700,710),.05)),
     ]:
         r=fn(*args,sr=24000)
         assert np.isfinite(r.audio).all()

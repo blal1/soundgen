@@ -1,4 +1,4 @@
-# Genny 0.17 — Piano String Coupling
+# Soundsynth 0.17 — Piano String Coupling
 
 ## Added
 

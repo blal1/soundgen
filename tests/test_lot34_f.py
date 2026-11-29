@@ -1,9 +1,9 @@
 import numpy as np
 
-from genny import cyber, fx, matter, osc, sfx
-from genny import foley
-from genny.core import DEFAULT_SR
-from genny.physical import modal
+from soundsynth import cyber, fx, matter, osc, sfx
+from soundsynth import foley
+from soundsynth.core import DEFAULT_SR
+from soundsynth.physical import modal
 
 SR = DEFAULT_SR
 
@@ -83,7 +83,7 @@ def test_dark_drone_mood_adds_a_third_and_a_swell():
 
 
 def test_choir_mech_rd_holds_the_ranges():
-    from genny import choir
+    from soundsynth import choir
     assert choir.MECH_RD == ((0.3, 1.0), (1.0, 2.3))
     y = choir.voice(220.0, 0.4, SR, mech_rd=True)
     assert np.all(np.isfinite(y)) and np.max(np.abs(y)) > 0

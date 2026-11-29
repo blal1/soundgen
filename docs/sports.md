@@ -1,4 +1,4 @@
-# sports — balls, whistles, skates, swimming (`genny/sports.py`)
+# sports — balls, whistles, skates, swimming (`soundsynth/sports.py`)
 
 Every name and parameter is in [`catalog.md`](catalog.md) ("Index by module"); this page gives the physics behind
 the entries whose model is not obvious from their parameters.

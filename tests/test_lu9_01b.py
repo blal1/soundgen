@@ -1,8 +1,8 @@
 import numpy as np
 
-from genny import contact, creatures, nature, speech
-from genny.physical import ambience as amb
-from genny.physical import story
+from soundsynth import contact, creatures, nature, speech
+from soundsynth.physical import ambience as amb
+from soundsynth.physical import story
 
 
 def test_drm_tables_follow_closed_tube_physics():

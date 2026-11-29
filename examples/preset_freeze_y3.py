@@ -15,7 +15,7 @@ from preset_freeze import main, register_family  # noqa: E402
 def _tab(mod, name):
     def f():
         import importlib
-        return dict(getattr(importlib.import_module(f"genny.{mod}"), name))
+        return dict(getattr(importlib.import_module(f"soundsynth.{mod}"), name))
     return f
 
 
@@ -51,7 +51,7 @@ def _tracks_dict(k, v):
 
 # ---- engines
 def _two_stroke_cases():
-    from genny import engines as E, heavy_vehicles as H
+    from soundsynth import engines as E, heavy_vehicles as H
     out = {}
     for k in E.TWO_STROKE_KINDS:
         out[f"two_stroke.{k}"] = lambda k=k: E.two_stroke(kind=k, dur=0.5)
@@ -68,7 +68,7 @@ def _two_stroke_cases():
 
 
 def _layout_cases():
-    from genny import engines as E
+    from soundsynth import engines as E
     out = {}
     for k in E.LAYOUTS:
         if not k.startswith("diesel"):
@@ -79,7 +79,7 @@ def _layout_cases():
 
 
 def _layout_extras():
-    from genny import engines as E
+    from soundsynth import engines as E
     out = {}
     for k in E.LAYOUTS:
         out[f"offsets.{k}"] = E.firing_offsets(k)
@@ -91,7 +91,7 @@ def _layout_extras():
 
 
 def _diesel_cases():
-    from genny import engines as E, heavy_vehicles as H
+    from soundsynth import engines as E, heavy_vehicles as H
     out = {}
     for k in E._DIESEL:
         out[f"diesel.{k}"] = lambda k=k: E.diesel_engine(kind=k, dur=0.5)
@@ -103,7 +103,7 @@ def _diesel_cases():
 
 # ---- heavy vehicles
 def _tracks_cases():
-    from genny import heavy_vehicles as H
+    from soundsynth import heavy_vehicles as H
     out = {}
     for k in H.TRACK_KINDS:
         out[f"tracks.{k}"] = lambda k=k: H.tracks(kind=k, dur=0.5)
@@ -115,7 +115,7 @@ def _tracks_cases():
 
 
 def _moto_cases():
-    from genny import heavy_vehicles as H
+    from soundsynth import heavy_vehicles as H
     out = {}
     for k in H.MOTO_KINDS:
         out[f"moto.{k}"] = lambda k=k: H.motorcycle(kind=k, dur=0.5)
@@ -127,12 +127,12 @@ def _moto_cases():
 
 
 def _moto_extras():
-    from genny import heavy_vehicles as H
+    from soundsynth import heavy_vehicles as H
     return {"MOTO_KINDS": H.MOTO_KINDS}
 
 
 def _scooter_cases():
-    from genny import heavy_vehicles as H
+    from soundsynth import heavy_vehicles as H
     out = {}
     for k in H.SCOOTER:
         out[f"scooter.{k}"] = lambda k=k: H.scooter(kind=k, dur=0.5)
@@ -142,7 +142,7 @@ def _scooter_cases():
 
 
 def _garden_cases():
-    from genny import heavy_vehicles as H
+    from soundsynth import heavy_vehicles as H
     out = {}
     for k in H.GARDEN:
         out[f"garden.{k}"] = lambda k=k: H.garden_machine(kind=k, dur=0.5)
@@ -152,7 +152,7 @@ def _garden_cases():
 
 # ---- road
 def _ev_cases():
-    from genny import road as R
+    from soundsynth import road as R
     out = {}
     for k in R.EV:
         out[f"ev.{k}"] = lambda k=k: R.ev(kind=k, dur=0.5)
@@ -161,7 +161,7 @@ def _ev_cases():
 
 
 def _avas_cases():
-    from genny import road as R
+    from soundsynth import road as R
     out = {}
     for k in R.AVAS_STYLES:
         out[f"avas.{k}"] = lambda k=k: R.avas(style=k, dur=0.5)
@@ -170,7 +170,7 @@ def _avas_cases():
 
 
 def _interior_cases():
-    from genny import road as R
+    from soundsynth import road as R
     out = {}
     for k in R.INTERIORS:
         out[f"interior.{k}"] = lambda k=k: R.interior(kind=k, dur=0.5)
@@ -179,7 +179,7 @@ def _interior_cases():
 
 
 def _air_cases():
-    from genny import road as R, heavy_vehicles as H
+    from soundsynth import road as R, heavy_vehicles as H
     out = {f"air_system.{k}": (lambda k=k: R.air_system(kind=k)) for k in R.AIR_KINDS}
     out["bus"] = lambda: H.bus(dur=0.5)
     out["bus_doors"] = lambda: H.bus(doors=2, brake=1, dur=1.0)
@@ -187,24 +187,24 @@ def _air_cases():
 
 
 def _air_extras():
-    from genny import road as R
+    from soundsynth import road as R
     return {"AIR_KINDS": R.AIR_KINDS}
 
 
 def _door_cases():
-    from genny import road as R
+    from soundsynth import road as R
     out = {f"car_door.{k}": (lambda k=k: R.car_door(kind=k)) for k in R.DOOR_KINDS}
     out["car_door_quality"] = lambda: R.car_door(kind="car_door_cheap", quality=0.9)
     return out
 
 
 def _door_extras():
-    from genny import road as R
+    from soundsynth import road as R
     return {"DOOR_KINDS": R.DOOR_KINDS}
 
 
 def _horn_cases():
-    from genny import road as R
+    from soundsynth import road as R
     out = {f"air_horn.{k}": (lambda k=k: R.air_horn(kind=k, dur=0.4)) for k in R.HORN_KINDS}
     out["air_horn_freqs"] = lambda: R.air_horn(kind="truck_air_horn", freqs="285/330", dur=0.4)
     out["klaxon"] = lambda: R.klaxon(dur=0.4)
@@ -212,38 +212,38 @@ def _horn_cases():
 
 
 def _horn_extras():
-    from genny import road as R
+    from soundsynth import road as R
     return {"HORN_KINDS": R.HORN_KINDS}
 
 
 def _tyre_cases():
-    from genny import road as R
+    from soundsynth import road as R
     out = {f"tyre_roll.{k}": (lambda k=k: R.tyre_roll(kind=k, dur=0.5)) for k in R.TYRE_KINDS}
     out["tyre_roll_fast"] = lambda: R.tyre_roll(kind="tyre_gravel", speed=100.0, tread=1.0, dur=0.5)
     return out
 
 
 def _tyre_extras():
-    from genny import road as R
+    from soundsynth import road as R
     return {"TYRE_KINDS": R.TYRE_KINDS}
 
 
 # ---- rail
 def _rail_cases():
-    from genny import rail as R
+    from soundsynth import rail as R
     out = {f"rail.{k}": (lambda k=k: R.rail(kind=k, dur=0.8)) for k in R.RAIL_KINDS}
     out["rail_speed"] = lambda: R.rail(kind="train_welded", speed=120.0, dur=0.5)
     return out
 
 
 def _rail_extras():
-    from genny import rail as R
+    from soundsynth import rail as R
     return {"RAIL_KINDS": R.RAIL_KINDS}
 
 
 # ---- marine
 def _ship_cases():
-    from genny import marine as M
+    from soundsynth import marine as M
     out = {}
     for k in M.SHIPS:
         out[f"ship_under.{k}"] = lambda k=k: M.ship(kind=k, dur=0.8)
@@ -253,7 +253,7 @@ def _ship_cases():
 
 
 def _lap_cases():
-    from genny import marine as M
+    from soundsynth import marine as M
     out = {}
     for k in M.LAPS:
         out[f"lap.{k}"] = lambda k=k: M.lap(kind=k, dur=2.0)

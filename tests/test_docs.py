@@ -1,16 +1,16 @@
-"""`genny manual` / `catalog` / `styles` / `list <filter>`: the skill relies on these instead of a hard-coded catalog."""
+"""`soundsynth manual` / `catalog` / `styles` / `list <filter>`: the skill relies on these instead of a hard-coded catalog."""
 import json
 import subprocess
 import sys
 from pathlib import Path
 
-from genny.docs import DATA, build_manual, manual, styles
+from soundsynth.docs import DATA, build_manual, manual, styles
 
 ROOT = Path(__file__).resolve().parent.parent
 
 
 def run(*args):
-    r = subprocess.run([sys.executable, "-m", "genny.cli", *args], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
+    r = subprocess.run([sys.executable, "-m", "soundsynth.cli", *args], capture_output=True, text=True, encoding="utf-8", cwd=ROOT)
     assert r.returncode == 0, r.stderr
     return r.stdout
 
@@ -30,7 +30,7 @@ def test_manual_has_no_catalog_and_has_topics():
 
 
 def test_catalog_lists_every_registry_entry():
-    from genny import drums as D, fx as FX, instruments as I, sfx as S
+    from soundsynth import drums as D, fx as FX, instruments as I, sfx as S
     cat = json.loads(run("catalog", "--json"))
     inst = {n for names in next(v for k, v in cat.items() if k.startswith("instruments")).values() for n in names}
     assert inst == set(I.REGISTRY)

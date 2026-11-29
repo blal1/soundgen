@@ -4,9 +4,9 @@ import os
 import numpy as np
 import pytest
 
-from genny import family_v as V
-from genny.fx import REGISTRY as FX
-from genny.instruments import REGISTRY as INST
+from soundsynth import family_v as V
+from soundsynth.fx import REGISTRY as FX
+from soundsynth.instruments import REGISTRY as INST
 
 SR = 44100
 SOFA = os.path.join(os.path.dirname(__file__), "..", "..", "telech_20261107", "data", "hrtf", "mit_kemar_normal_pinna.sofa")
@@ -107,7 +107,7 @@ def test_binaural_room_ir():
 
 
 def test_free_reed_pitch_tracks_the_blade():
-    from genny.physical.winds import FREE_REED_F
+    from soundsynth.physical.winds import FREE_REED_F
     assert FREE_REED_F == (0.254, 0.593, 0.777)
     for preset in V.FREE_REED_PRESETS:
         for f in (196.0, 440.0, 1000.0):

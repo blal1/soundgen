@@ -1,4 +1,4 @@
-# Speech in Japanese, Mandarin, Arabic, Russian (`genny/speech_ja.py`, `speech_zh.py`, `speech_ar.py`, `speech_ru.py`)
+# Speech in Japanese, Mandarin, Arabic, Russian (`soundsynth/speech_ja.py`, `speech_zh.py`, `speech_ar.py`, `speech_ru.py`)
 
 **Japanese (`lang="ja"`)** — write kana (ひらがな, カタカナ) or Hepburn romaji; kanji are not read. Long vowels: ā ō,
 aa oo or ou; n' separates the moraic n from a vowel; an acute on a vowel marks the accented mora (káta). Every mora is

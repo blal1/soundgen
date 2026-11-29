@@ -1,7 +1,7 @@
 import numpy as np
 
-from genny import aero, compose
-from genny.physical import waveguides as wg
+from soundsynth import aero, compose
+from soundsynth.physical import waveguides as wg
 
 
 def test_a0b0_split_at_unit_ratio():

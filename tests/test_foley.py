@@ -1,4 +1,4 @@
-"""genny.foley: physical checks and a smoke loop over every name it registers.
+"""soundsynth.foley: physical checks and a smoke loop over every name it registers.
 
 Run:  uv run --with pytest pytest tests/test_foley.py -q     (or: uv run python tests/test_foley.py)
 """
@@ -7,19 +7,19 @@ import math
 import numpy as np
 import pytest
 
-from genny import drums as D
-from genny import foley as fo
-from genny import instruments as I
-from genny import sfx as S
-from genny.analysis import brightness, loudness, sharpness
-from genny.notes import midi_to_freq, note_to_midi
-from genny.physical import modal_data as md
+from soundsynth import drums as D
+from soundsynth import foley as fo
+from soundsynth import instruments as I
+from soundsynth import sfx as S
+from soundsynth.analysis import brightness, loudness, sharpness
+from soundsynth.notes import midi_to_freq, note_to_midi
+from soundsynth.physical import modal_data as md
 
 SR = 44100
 
 
 def MINE(reg):
-    return [k for k, e in reg.items() if e["fn"].__module__ == "genny.foley"]
+    return [k for k, e in reg.items() if e["fn"].__module__ == "soundsynth.foley"]
 
 
 def _ok(y, name):
@@ -85,7 +85,7 @@ def test_variants_render():
 
 def test_hit_legacy_params_unchanged():
     """`hit` with only its v0.22 params is the v0.22 sound (same modal body, contact and re-contacts)."""
-    from genny.physics import ModalBody
+    from soundsynth.physics import ModalBody
     for tone, crunch in ((200, 0.5), (320, 0.9)):
         ref = ModalBody("sy_stick", frequency_scale=tone / 200.0, decay_scale=1.35 - 0.65 * crunch).strike(
             duration=0.25, contact_ms=1.8 - 1.5 * crunch, velocity=0.55 + 0.75 * crunch, sr=48000,
@@ -222,7 +222,7 @@ def test_hammering_pitch_rises():
 
 def _kw_bands(y, sr):
     """K-weighted energy in octave bands 30 Hz - 7.7 kHz (dB): each band always holds exactly one Shepard voice."""
-    from genny.analysis import _k_weight
+    from soundsynth.analysis import _k_weight
     X = np.abs(np.fft.rfft(_k_weight(y, sr) * np.hanning(len(y)))) ** 2
     f = np.fft.rfftfreq(len(y), 1 / sr)
     edges = 30.0 * 2.0 ** np.arange(0, 9)
@@ -332,7 +332,7 @@ def test_cork_pop_is_the_helmholtz_resonance():
 
 
 def test_creak_slips_faster_with_force_and_train_rhythm():
-    from genny.physical import ambience as amb
+    from soundsynth.physical import ambience as amb
     def slips(level):                                              # the stick-slip source behind `creak`, 4 s of constant force
         return len(amb.stickslip_pulses(np.full(4 * 48000, level), np.random.default_rng(2), return_times=True)[1]) / 4.0
     def centroid(level):
@@ -418,7 +418,7 @@ def _aero_peak_hz(y, sr=48000):
 
 
 def test_cavity_frequencies_match_selfridge_table_3():
-    from genny.physical import modal as m
+    from soundsynth.physical import modal as m
     for u, L, b, d, want in ((3.43, 0.03, 0.03, 0.015, (49, 113, 178, 243)), (89.2, 0.0191, 0.1016, 0.0127, (1739, 4057, 6376, 8695)),
                              (308.7, 0.0191, 0.1016, 0.0127, (4680, 10919, 17159, 23398))):
         fd, fm = m.cavity_frequencies(u, L, d, b)
@@ -432,7 +432,7 @@ def test_cavity_frequencies_match_selfridge_table_3():
 
 
 def test_aeolian_harp_locks_in_to_the_string():
-    from genny.physical import modal as m
+    from soundsynth.physical import modal as m
     harp = lambda f1: _aero_peak_hz(m.aeolian_harp(6.0, [f1], 2.0, np.random.default_rng(0)))
     # at 6 m/s a 0.5 mm string sheds at ~2200 Hz: strings near it pull the tone to their own harmonic
     assert abs(harp(2000) - 2000) < 5 and abs(harp(1700) - 1700) < 5 and abs(harp(900) - 1800) < 5
@@ -440,7 +440,7 @@ def test_aeolian_harp_locks_in_to_the_string():
 
 
 def test_propeller_loading_harmonics_and_presets():
-    from genny.physical import modal as m
+    from soundsynth.physical import modal as m
     y = m.propeller_tone(2100, 3, 1.0, 200.0, 2.0, np.random.default_rng(0))
     bpf = 3 * 2100 / 60
     P, f = np.abs(np.fft.rfft(y)) ** 2, np.fft.rfftfreq(len(y), 1 / 48000)
@@ -451,7 +451,7 @@ def test_propeller_loading_harmonics_and_presets():
 
 
 def test_edge_tone_modes_and_hysteresis():
-    from genny.physical import modal as m
+    from soundsynth.physical import modal as m
     # Powell's geometry of Selfridge 2018 Fig. 5 (d 1.04 mm, h 10 mm): airspeed swept 2 -> 60 -> 2 m/s
     t = np.arange(20 * 48000) / 48000
     u = np.where(t < 10, 2 + 5.8 * t, 60 - 5.8 * (t - 10))
@@ -475,7 +475,7 @@ def test_aero_sfx_render():
 
 
 def test_gun_crack_is_whithams_n_wave():
-    from genny.arms import CALIBERS, n_wave_pa
+    from soundsynth.arms import CALIBERS, n_wave_pa
     d, l = CALIBERS["762x51"][:2]
     assert abs(fo.crack_ms("rifle") - n_wave_pa(850.0, d, l, fo.CRACK_MISS)[1] * 1e3) < 1e-9
     assert 0.1 < fo.crack_ms("rifle") < 0.3 and fo.crack_ms("silenced") == 0.0
@@ -485,7 +485,7 @@ def test_gun_crack_is_whithams_n_wave():
 
 
 def test_aeolian_strouhal_against_published_table():
-    from genny.physical import modal as m
+    from soundsynth.physical import modal as m
     for u, d, f in ((20, 4, 1038), (40, 4, 1988), (15, 6, 515), (69, 19, 674), (68.58, 12.7, 1008), (42.67, 12.7, 635),
                     (16.6, 25.4, 125), (26.7, 25.4, 197), (32.3, 25.4, 238)):
         re = m.RHO_AIR * u * d * 1e-3 / m.MU_AIR
@@ -526,7 +526,7 @@ def test_weapon_bodies_and_targets():
 
 
 def test_casing_ricochet_option():
-    from genny.arms import casing_ricochet
+    from soundsynth.arms import casing_ricochet
     a = S.render_sfx("casing", SR, ricochet=True, seed=3)
     b = casing_ricochet(SR, "556", "concrete", 1.2, 1, 0.25, seed=3)
     assert len(a) == len(b) and np.allclose(a, b)

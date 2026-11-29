@@ -1,6 +1,6 @@
-import genny
+import soundsynth
 
-p = genny.PolyphonicPiano(sr=48000)
+p = soundsynth.PolyphonicPiano(sr=48000)
 events = [
     {"time": 0.00, "type": "note_on", "note": 60, "velocity": .85},
     {"time": 0.00, "type": "note_on", "note": 64, "velocity": .75},

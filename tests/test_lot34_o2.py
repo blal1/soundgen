@@ -6,8 +6,8 @@ import math
 
 import numpy as np
 
-from genny import designed, friction, fdstring, instruments as I, plates, reverbs
-from genny.physical import winds as W
+from soundsynth import designed, friction, fdstring, instruments as I, plates, reverbs
+from soundsynth.physical import winds as W
 
 SR = 44100
 

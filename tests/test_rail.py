@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from genny import rail as R
-from genny.analysis import detect_clicks
-from genny.dsp import a_weighting_db
-from genny.sfx import REGISTRY
+from soundsynth import rail as R
+from soundsynth.analysis import detect_clicks
+from soundsynth.dsp import a_weighting_db
+from soundsynth.sfx import REGISTRY
 
 SR = 48000
 

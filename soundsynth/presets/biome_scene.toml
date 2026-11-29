@@ -1,0 +1,116 @@
+schema = "soundsynth.preset/1"
+family = "scene"
+
+# Whole biomes (daily_life.py `biome`): a bed and the catalogue's voices of that place; `opt` layers
+# (wildlife.py voices) are skipped when absent.
+
+[savanna]
+bed = "desert"
+layers = [
+  {sfx = "night_insects", db = -9.0, wide = true, params = {density = 0.4, temp = 30.0}},
+  {sfx = "gust", db = -8.0, every = [8, 16], params = {through = "leaves", strength = 0.3}},
+  {sfx = "roar", db = -12.0, every = [18, 34], params = {species = "lion"}},
+  {sfx = "elephant", db = -16.0, every = [20, 40], params = {kind = "rumble"}},
+  {sfx = "wild_animal", db = -14.0, every = [14, 28], params = {kind = "hyene"}},
+  {sfx = "bird_kind", db = -16.0, every = [6, 12], params = {kind = "tropicaux"}},
+  {sfx = "mammal_species", db = -14.0, opt = true, every = [14, 28], params = {species = "zebra"}},
+  {sfx = "mammal_species", db = -18.0, opt = true, every = [20, 40], params = {species = "giraffe"}},
+]
+
+[amazon]
+bed = "jungle"
+layers = [
+  {sfx = "night_insects", db = -3.0, wide = true, params = {density = 0.9, temp = 29.0}},
+  {sfx = "rain_on", db = -12.0, wide = true, params = {surface = "feuilles", intensity = 0.25}},
+  {sfx = "primate", db = -9.0, every = [9, 18], params = {kind = "singe"}},
+  {sfx = "bird_kind", db = -8.0, every = [3, 7], params = {kind = "tropicaux"}},
+  {sfx = "frog", db = -12.0, every = [5, 10], params = {kind = "trill", calls = 3}},
+  {sfx = "cicada", db = -14.0, every = [10, 20], params = {dur = 3.0}},
+  {sfx = "exotic_bird", db = -10.0, opt = true, every = [8, 16], params = {species = "parrot"}},
+  {sfx = "exotic_bird", db = -12.0, opt = true, every = [10, 20], params = {species = "toucan"}},
+  {sfx = "night_chorus", db = -12.0, wide = true, opt = true, params = {kind = "tropical"}},
+]
+
+[mangrove]
+bed = "swamp"
+layers = [
+  {sfx = "lap", db = -6.0, wide = true, params = {kind = "clapot"}},
+  {sfx = "night_insects", db = -8.0, wide = true, params = {density = 0.6, temp = 28.0}},
+  {sfx = "bird_kind", db = -10.0, every = [6, 12], params = {kind = "echassiers"}},
+  {sfx = "reptile", db = -16.0, every = [18, 34], params = {kind = "crocodile"}},
+  {sfx = "drops", db = -14.0, every = [4, 8], params = {dur = 1.0, rate = 4.0, size = 0.2}},
+  {sfx = "marine", db = -16.0, wide = true, opt = true, params = {kind = "snapping_shrimp"}},
+  {sfx = "exotic_bird", db = -14.0, opt = true, every = [12, 24], params = {species = "pelican"}},
+]
+
+[coral_reef]
+layers = [
+  {sfx = "underwater_ambience", db = 2.0, wide = true, params = {depth = 8.0, biophony = 0.9, ships = 0.0}},
+  {sfx = "bubbles", db = -10.0, every = [5, 10], params = {dur = 1.5, underwater = 1}},
+  {sfx = "whale", db = -18.0, every = [20, 40], params = {kind = "dauphin"}},
+  {sfx = "marine", db = -6.0, wide = true, opt = true, params = {kind = "snapping_shrimp"}},
+  {sfx = "marine", db = -10.0, opt = true, every = [6, 12], params = {kind = "fish_grunt"}},
+  {sfx = "marine", db = -12.0, opt = true, every = [8, 16], params = {kind = "fish_school"}},
+]
+
+[pack_ice]
+bed = "tundra"
+layers = [
+  {sfx = "gust", db = -4.0, every = [6, 12], params = {through = "canyon", strength = 0.5}},
+  {sfx = "lake_ice", db = -8.0, every = [8, 16], params = {dur = 3.0}},
+  {sfx = "ice_crack", db = -10.0, every = [10, 20], params = {thickness = 1.0, distance = 200.0}},
+  {sfx = "glacier_calving", db = -16.0, every = [25, 45], params = {size = 0.5}},
+  {sfx = "lap", db = -14.0, wide = true, params = {kind = "clapot"}},
+  {sfx = "bird_kind", db = -18.0, every = [14, 28], params = {kind = "marins"}},
+  {sfx = "marine", db = -12.0, opt = true, every = [12, 24], params = {kind = "seal"}},
+  {sfx = "marine", db = -12.0, opt = true, every = [16, 30], params = {kind = "walrus"}},
+]
+
+[boreal_forest]
+bed = "forest"
+layers = [
+  {sfx = "gust", db = -8.0, every = [8, 16], params = {through = "leaves", strength = 0.4}},
+  {sfx = "birdsong", db = -14.0, every = [8, 16], params = {species = "woodpecker"}},
+  {sfx = "owl", db = -16.0, every = [14, 28], params = {kind = "tawny"}},
+  {sfx = "wild_animal", db = -16.0, every = [18, 34], params = {kind = "loup"}},
+  {sfx = "crack", db = -18.0, every = [10, 20], params = {kind = "branche"}},
+  {sfx = "snowfall", db = -18.0, wide = true, params = {hiss = 0.1}},
+  {sfx = "exotic_bird", db = -12.0, opt = true, every = [16, 30], params = {species = "loon"}},
+  {sfx = "mammal_species", db = -14.0, opt = true, every = [20, 40], params = {species = "moose"}},
+]
+
+[rice_paddy]
+bed = "meadow"
+layers = [
+  {sfx = "frog", db = -4.0, every = [2, 5], params = {kind = "croak", calls = 5}},
+  {sfx = "frog", db = -8.0, every = [3, 7], params = {kind = "ribbit", calls = 3}},
+  {sfx = "night_insects", db = -6.0, wide = true, params = {density = 0.7, temp = 27.0}},
+  {sfx = "lap", db = -16.0, wide = true, params = {kind = "baignade"}},
+  {sfx = "bird_kind", db = -14.0, every = [8, 16], params = {kind = "echassiers"}},
+  {sfx = "farm_bird", db = -18.0, every = [12, 24], params = {kind = "canard"}},
+  {sfx = "night_chorus", db = -10.0, wide = true, opt = true, params = {kind = "toad"}},
+]
+
+[oasis]
+bed = "desert"
+layers = [
+  {sfx = "sand_storm", db = -16.0, wide = true, params = {wind = 0.25, hard = 0.1}},
+  {sfx = "fountain", db = -12.0, wide = true, params = {jets = 1, height = 0.3}},
+  {sfx = "foliage", db = -10.0, every = [5, 10], params = {kind = "feuilles"}},
+  {sfx = "bird_kind", db = -14.0, every = [6, 12], params = {kind = "tropicaux"}},
+  {sfx = "fly", db = -18.0, every = [8, 16], params = {dur = 2.0}},
+  {sfx = "mammal_species", db = -12.0, opt = true, every = [16, 30], params = {species = "camel"}},
+  {sfx = "exotic_bird", db = -14.0, opt = true, every = [10, 20], params = {species = "turtle_dove"}},
+]
+
+[high_mountain]
+bed = "alpine"
+layers = [
+  {sfx = "gust", db = -2.0, every = [5, 10], params = {through = "canyon", strength = 0.6}},
+  {sfx = "wind_howl", db = -8.0, wide = true, params = {gust = 0.7}},
+  {sfx = "rockfall", db = -16.0, every = [20, 40], params = {blocks = 4}},
+  {sfx = "bird_kind", db = -14.0, every = [14, 28], params = {kind = "rapaces"}},
+  {sfx = "ice_crack", db = -20.0, every = [20, 40], params = {thickness = 0.3, distance = 300.0}},
+  {sfx = "mammal_species", db = -14.0, opt = true, every = [14, 28], params = {species = "marmot"}},
+  {sfx = "exotic_bird", db = -16.0, opt = true, every = [18, 34], params = {species = "eagle"}},
+]

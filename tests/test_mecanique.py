@@ -3,15 +3,15 @@ import numpy as np
 import pytest
 from scipy.signal import hilbert
 
-from genny import cyber as C
-from genny import engines as E
-from genny import foley as FO
-from genny import friction as Fr
-from genny import heavy_vehicles as H
-from genny import machines as M
-from genny import rail as R
-from genny.analysis import detect_clicks
-from genny.reverbs import doppler
+from soundsynth import cyber as C
+from soundsynth import engines as E
+from soundsynth import foley as FO
+from soundsynth import friction as Fr
+from soundsynth import heavy_vehicles as H
+from soundsynth import machines as M
+from soundsynth import rail as R
+from soundsynth.analysis import detect_clicks
+from soundsynth.reverbs import doppler
 
 SR = 48000
 

@@ -1,4 +1,4 @@
-# Genny 0.15 — Stateful Polyphonic Piano
+# Soundsynth 0.15 — Stateful Polyphonic Piano
 
 ## Added
 

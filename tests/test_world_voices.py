@@ -1,16 +1,16 @@
-"""World vocal styles, voice qualities, French interjections and the supporter chant (genny.world_voices)."""
+"""World vocal styles, voice qualities, French interjections and the supporter chant (soundsynth.world_voices)."""
 import numpy as np
 import pytest
 from scipy.signal import hilbert, welch
 
-from genny import choir as C
-from genny import filters as FL
-from genny import instruments as I
-from genny import speech as SP
-from genny import world_voices as W
-from genny.analysis import brightness, hnr, sharpness, yin
-from genny.notes import midi_to_freq, note_to_midi
-from genny.sfx import render_sfx
+from soundsynth import choir as C
+from soundsynth import filters as FL
+from soundsynth import instruments as I
+from soundsynth import speech as SP
+from soundsynth import world_voices as W
+from soundsynth.analysis import brightness, hnr, sharpness, yin
+from soundsynth.notes import midi_to_freq, note_to_midi
+from soundsynth.sfx import render_sfx
 
 SR = 22050
 

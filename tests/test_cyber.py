@@ -1,10 +1,10 @@
-"""genny.cyber and identify_machine: machines, engine, road, interface cues, effects, textures. Predictions + smoke."""
+"""soundsynth.cyber and identify_machine: machines, engine, road, interface cues, effects, textures. Predictions + smoke."""
 import numpy as np
 import pytest
 from scipy.signal import hilbert
 
-import genny.cyber as c
-from genny.sfx import REGISTRY, render_sfx
+import soundsynth.cyber as c
+from soundsynth.sfx import REGISTRY, render_sfx
 
 SR = c.SR
 
@@ -166,7 +166,7 @@ def test_pass_by_pitch_drops_and_level_peaks_at_the_pass():
 
 
 def test_doppler_ground_reflection_is_a_comb():
-    from genny.reverbs import doppler
+    from soundsynth.reverbs import doppler
     x = np.random.default_rng(1).standard_normal(SR * 2)
     dry = doppler(x, SR, speed=0.0, closest=4.0, pan=False, air=False)
     wet = doppler(x, SR, speed=0.0, closest=4.0, pan=False, air=False, ground=0.35, height=1.8)
@@ -182,7 +182,7 @@ def test_doppler_ground_reflection_is_a_comb():
 
 @pytest.mark.parametrize("kind", c.UI_KINDS)
 def test_cyber_ui_is_short_and_never_piercing(kind):
-    from genny.analysis import describe
+    from soundsynth.analysis import describe
     for seed in range(4):
         y = c.cyber_ui(44100, kind=kind, seed=seed)
         d = describe(y, 44100)
@@ -239,7 +239,7 @@ def test_waveset_and_formant_shift():
     assert len(c.waveset(x, SR, repeats=3, keep_length=False)) > 2.5 * len(x)
     t = np.arange(SR) / SR
     saw = sum(np.sin(2 * np.pi * 110 * k * t) / k for k in range(1, 60))
-    from genny.fx import apply_chain
+    from soundsynth.fx import apply_chain
     vowel = apply_chain(saw, [{"type": "bandpass", "center": 1000.0, "q": 4.0}], SR)
     cen = lambda s: float(np.sum(np.fft.rfftfreq(len(s), 1 / SR) * np.abs(np.fft.rfft(s)) ** 2) / np.sum(np.abs(np.fft.rfft(s)) ** 2))
     up, down = c.formant_shift(vowel, SR, 7.0), c.formant_shift(vowel, SR, -7.0)
@@ -269,7 +269,7 @@ def test_texture_synthesis_matches_the_statistics_it_was_given():
     rng = np.random.default_rng(5)
     n = SR * 4
     t = np.arange(n) / SR
-    from genny import filters as F
+    from soundsynth import filters as F
     low = F.bandpass(rng.standard_normal(n), 300.0, SR, 2.0)
     high = F.bandpass(rng.standard_normal(n), 3000.0, SR, 2.0) * (0.5 + 0.5 * np.sin(2 * np.pi * 6.0 * t)) ** 2 * 0.2
     target = c.texture_stats(low + high, SR)
@@ -286,7 +286,7 @@ def test_texture_synthesis_matches_the_statistics_it_was_given():
 
 def test_texture_keeps_the_direction_of_sharp_onsets():
     # McDermott & Simoncelli's C2: abrupt onsets and slow decays have a phase that time reversal conjugates
-    from genny import filters as F
+    from soundsynth import filters as F
     rng = np.random.default_rng(3)
     n = SR * 4
     env = np.zeros(n)
@@ -320,7 +320,7 @@ def test_texture_keeps_the_direction_of_sharp_onsets():
     ("tyre_squeal", dict(), "unknown", dict()),
 ])
 def test_identify_machine_recovers_the_parameters_of_a_render(name, kw, kind, expect):
-    from genny.identify import identify_machine
+    from soundsynth.identify import identify_machine
     r = identify_machine(render_sfx(name, 44100, **{"dur": 5.0, **kw}), 44100)
     assert r["kind"] == kind
     for key, value in expect.items():
@@ -339,7 +339,7 @@ def test_more_registered_and_safe(name):
 
 @pytest.mark.parametrize("name", ["packet_loss", "beat_repeat", "paulstretch", "waveset", "formant_shift", "cyber_voice", "texturize"])
 def test_effects_registered(name):
-    from genny.fx import REGISTRY as FX
+    from soundsynth.fx import REGISTRY as FX
     assert name in FX and FX[name]["desc"]
 
 
@@ -365,7 +365,7 @@ def test_slip_adds_up_for_rolling_elements_and_not_for_teeth():
 
 
 def test_identify_names_a_ball_defect_by_its_cage_rate_and_ignores_mains_hum():
-    from genny.identify import identify_machine
+    from soundsynth.identify import identify_machine
     rng = np.random.default_rng(0)
     t = np.arange(10 * 44100) / 44100
     hiss = rng.standard_normal(len(t))
@@ -452,7 +452,7 @@ def test_sixteen_cylinders_are_allowed():
 
 
 def test_tyre_lateral_force_is_the_brush_tyre():
-    from genny import cyber as C
+    from soundsynth import cyber as C
     F, mu, k = 4000.0, 1.0, 60e3
     a = 1e-4
     assert abs(float(C.tyre_lateral_force(a, F, mu, k)) / np.tan(a) - k) < 0.01 * k

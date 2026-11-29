@@ -2,16 +2,16 @@ import numpy as np
 import pytest
 from scipy.signal import find_peaks, hilbert
 
-from genny import filters as F
-from genny import world_percussion2 as W
-from genny.drums import REGISTRY as DRUMS, render_drum
-from genny.fdstring import spring_echo_time
-from genny.instruments import REGISTRY as INSTR, render_note
-from genny.notes import midi_to_freq, note_to_midi
-from genny.sfx import REGISTRY as SFX, render_sfx
+from soundsynth import filters as F
+from soundsynth import world_percussion2 as W
+from soundsynth.drums import REGISTRY as DRUMS, render_drum
+from soundsynth.fdstring import spring_echo_time
+from soundsynth.instruments import REGISTRY as INSTR, render_note
+from soundsynth.notes import midi_to_freq, note_to_midi
+from soundsynth.sfx import REGISTRY as SFX, render_sfx
 
 SR = 44100
-MOD = "genny.world_percussion2"
+MOD = "soundsynth.world_percussion2"
 DRUM_NAMES = sorted(k for k, e in DRUMS.items() if e["fn"].__module__ == MOD)
 INST_NAMES = sorted(k for k, e in INSTR.items() if e["fn"].__module__ == MOD)
 SFX_NAMES = sorted(k for k, e in SFX.items() if e["fn"].__module__ == MOD)
@@ -296,7 +296,7 @@ def test_herd_events_rate():
 
 
 def test_horse_bells_jingle_on_the_hoof_beats():
-    from genny.creatures import footsteps_plan
+    from soundsynth.creatures import footsteps_plan
     times = footsteps_plan("trot", 0.0, 8, 0.5, seed=2)          # four diagonal pairs, 30 ms apart
     y = render_sfx("horse_bells", SR, steps=8, hooves=0.0, seed=2)
     t = onsets(y, ms=6.0, height=0.25, gap=0.15)

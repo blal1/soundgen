@@ -2,9 +2,9 @@
 import numpy as np
 from scipy.signal import butter, hilbert, sosfiltfilt
 
-from genny import percussion as P
-from genny.analysis import detect_clicks
-from genny.drums import render_drum
+from soundsynth import percussion as P
+from soundsynth.analysis import detect_clicks
+from soundsynth.drums import render_drum
 
 SR = 44100
 
@@ -103,7 +103,7 @@ def test_head_bend_scales_with_velocity_squared():
 
 def test_membrane_drum_bend_scales_with_velocity_squared():
     """MembraneDrum (conga, bongo, djembe, tabla, tom, snare): the same cubic-spring pitch drop as _head."""
-    from genny.physics import MembraneDrum
+    from soundsynth.physics import MembraneDrum
 
     def lead(v):                                                        # lag of the bent render behind the flat one
         a, b = (np.asarray(MembraneDrum(150.0, air_coupling=0.0, bend=bd).strike(0.2, velocity=v, sr=SR))
@@ -134,7 +134,7 @@ def test_snare_meyer():
 
 def test_membrane_radiation_follows_premier_table():
     """(0,n) modes radiate as monopoles: T60 ratios to the neighbouring (m,1) modes as the Premier 2500 table."""
-    from genny.physics import MembraneDrum
+    from soundsynth.physics import MembraneDrum
     plain, rad = (MembraneDrum(150.0, radiation=r)._modes(0.3, "tone").decays for r in (0.0, 1.0))
     assert np.allclose((rad / plain)[[0, 3, 8]], [2.8 / 0.4, 4.2 / 0.5, 4.6 / 1.0])
     assert np.allclose((rad / plain)[[1, 2, 4, 5, 6, 7]], 1.0)
@@ -142,7 +142,7 @@ def test_membrane_radiation_follows_premier_table():
 
 def test_808_cowbell_and_hat_oscillators():
     """TR-808 circuit: cowbell on the 540 and 800 Hz oscillators; the square waves run at 47.98 % duty."""
-    from genny import osc as O
+    from soundsynth import osc as O
     y = render_drum("cowbell", SR, 1.0, decay=1.0)
     X = np.abs(np.fft.rfft(y))
     fr = np.fft.rfftfreq(len(y), 1 / SR)
@@ -168,7 +168,7 @@ def test_808_cowbell_and_hat_oscillators():
 
 def test_low_bells_second_strike_note():
     """Nominal under ~500 Hz: a second note on I-7 / 2, about a fourth above (Petersglocke 253.4 and 328.0 Hz)."""
-    from genny.foley import _hibbert_modes, church_bell, _HIBBERT_G
+    from soundsynth.foley import _hibbert_modes, church_bell, _HIBBERT_G
     f, _, g = _hibbert_modes("petersglocke", 328.0, 1240.0, "second", 8.0)
     assert abs(f[3] / 2 / 328.0 - 1) < 0.01
     assert abs(f[0] - 252.3) < 0.01 and np.allclose(g, np.array(_HIBBERT_G[4:11]) / max(_HIBBERT_G[4:11]))
@@ -180,7 +180,7 @@ def test_low_bells_second_strike_note():
 
 def test_bell_size_law():
     """ln d = 6.95 - 1.04 ln f_n: 700 Hz for 1.147 m; diameter replaces the note."""
-    from genny.foley import bell_nominal, _hibbert_modes, church_bell
+    from soundsynth.foley import bell_nominal, _hibbert_modes, church_bell
     assert abs(bell_nominal(1.147) / 700.0 - 1) < 0.005
     y = church_bell(220.0, 0.5, SR, diameter=1.147)
     X = np.abs(np.fft.rfft(y[:SR // 2] * np.hanning(len(y[:SR // 2]))))
@@ -191,7 +191,7 @@ def test_bell_size_law():
 
 def test_ariutti_additive_bell():
     """(osc(r f) line)^2 amp: partials at 2 r f; the three loudest at r = 1, 2.803, 5.074, level 1 : 0.891 : 0.794."""
-    from genny.foley import church_bell
+    from soundsynth.foley import church_bell
     y = church_bell(440.0, 1.0, SR, type="ariutti")
     _clean(y)
     m = SR // 2
@@ -205,7 +205,7 @@ def test_ariutti_additive_bell():
 def test_timpani_measured_table():
     """Default timpani = the measured kettledrum: 11 on the note, 21 at 1.50 and 31 at 1.98; T60 3.7 s (21), 4.6 s (31);
     the hand brings the principal down to 0.2 s high in the range."""
-    from genny.acoustic import timpani
+    from soundsynth.acoustic import timpani
     y = timpani(145.0, 4.0, SR, decay=1.6)
     _clean(y)
     assert abs(_t60(y, 1.50 * 145, 0.5, 2.5) / 3.7 - 1) < 0.15
@@ -222,7 +222,7 @@ def test_timpani_measured_table():
 
 
 def test_tubular_bell_modes_4_5_6():
-    from genny.acoustic import tubular_bell
+    from soundsynth.acoustic import tubular_bell
     y = tubular_bell(220.0, 1.0, SR)
     X = np.abs(np.fft.rfft(y[:SR] * np.hanning(SR)))
     fr = np.fft.rfftfreq(SR, 1 / SR)
@@ -234,7 +234,7 @@ def test_tubular_bell_modes_4_5_6():
 
 def test_ola_has_no_search():
     """OLA (WSOLA with no tolerance) for the percussive part of HPS: frames are taken at the mapped positions."""
-    from genny import spectral as Sp
+    from soundsynth import spectral as Sp
     x = np.random.default_rng(1).standard_normal(SR)
     M = int(0.01 * SR) // 2 * 2
     y = Sp._wsola(x, np.array([0.0, SR]), np.array([0.0, SR]), SR, M, SR, search=False)
@@ -245,7 +245,7 @@ def test_ola_has_no_search():
 
 def test_marimba_bar_tuned_on_two_ratios():
     """Marimba bars: the arch puts partials 2 and 3 at 4 and 10 times the first."""
-    from genny.fdstring import Bar, fd_bar
+    from soundsynth.fdstring import Bar, fd_bar
     s = Bar(440.0, SR, ("free", "free"), (440.0, 1.0, 4000.0, 0.2), 32, (4.0, 10.0))
     assert abs(s.modes[1] / s.modes[0] / 4.0 - 1) < 0.01 and abs(s.modes[2] / s.modes[0] / 10.0 - 1) < 0.01
     y = fd_bar(220.0, 0.5, SR, tuning="marimba", material="metal", position=0.3)      # off the centre node of mode 2
@@ -259,14 +259,14 @@ def test_marimba_bar_tuned_on_two_ratios():
 
 def test_rosewood_bar_viscous_loss():
     """E 2.13e10 Pa, eta 5.0e3 N s/m^2 (Kelvin-Voigt): T60 = 2 ln 1000 E / (omega^2 eta), 7.7 s at 440 Hz, 0.093 s at 4 kHz."""
-    from genny.fdstring import _MATERIAL
+    from soundsynth.fdstring import _MATERIAL
     lo, hi = _MATERIAL["rosewood"]
     assert abs(lo - 7.70) < 0.01 and abs(hi - 0.0932) < 0.001
 
 
 def test_l_membrane():
     """Three unit squares: lambda 9.6397, 15.1973, 2 pi^2, 29.5215 ...; f ~ sqrt(lambda). The grid confirms 9.6397."""
-    from genny import contact as C
+    from soundsynth import contact as C
     lam, sh = C._l_modes()
     assert abs(lam[0] - 9.6397238) < 1e-6 and abs(lam[2] - 2 * np.pi ** 2) < 1e-9
     b = C.ShapeBody("l_membrane", 100.0, position=(0.25, 0.25), n_modes=12)
@@ -284,7 +284,7 @@ def test_l_membrane():
 
 
 def test_l_membrane_renders():
-    from genny.sfx import REGISTRY as S
+    from soundsynth.sfx import REGISTRY as S
     y = S["impact"]["fn"](SR, shape="l_membrane", material="metal")
     assert np.isfinite(y).all() and np.abs(y).max() > 0.01
 
@@ -292,8 +292,8 @@ def test_l_membrane_renders():
 def test_mode_radiation_monopole_share():
     """Rectangle, simple support: |int phi| / int |phi| = 1/(m n) for odd-odd modes, 0 otherwise; circle m > 0: 0.
     radiation=modes keeps the breathing mode and lowers the others by ka / sqrt 3."""
-    from genny import contact as C
-    from genny.sfx import REGISTRY as S
+    from soundsynth import contact as C
+    from soundsynth.sfx import REGISTRY as S
     b = C.ShapeBody("rect_membrane", 100.0, aspect=1.0, n_modes=10)
     q = b.monopole_share()
     for m, n, qq in zip(b._desc["m"], b._desc["n"], q):

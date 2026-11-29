@@ -1,4 +1,4 @@
-# Genny 0.18 — Shared Physical String Core
+# Soundsynth 0.18 — Shared Physical String Core
 
 ## Added
 

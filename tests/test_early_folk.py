@@ -2,10 +2,10 @@
 monochord, jaw harps, electric keys."""
 import numpy as np
 
-from genny import early_folk as E
-from genny.analysis import brightness, sharpness
-from genny.instruments import REGISTRY, render_note
-from genny.notes import midi_to_freq, note_to_midi, to_freq
+from soundsynth import early_folk as E
+from soundsynth.analysis import brightness, sharpness
+from soundsynth.instruments import REGISTRY, render_note
+from soundsynth.notes import midi_to_freq, note_to_midi, to_freq
 
 SR = 44100
 NAMES = ["crumhorn", "shawm", "sackbut", "cornett", "serpent", "ophicleide", "dungchen", "dungkar", "nyckelharpa", "hardingfele",
@@ -82,7 +82,7 @@ def test_in_tune_and_not_piercing():
 
 
 def test_bass_fundamentals_exact():
-    from genny.friction import _spectral_peak
+    from soundsynth.friction import _spectral_peak
     for n, m, kw in (("electric_bass", "B0", dict(strings=6)), ("electric_bass", "E1", {}), ("upright_slap", "E1", dict(slaps=0))):
         f = to_freq(m)
         got = _spectral_peak(note(n, f, 1.0, **kw)[int(0.1 * SR):int(0.9 * SR)], f, SR)
@@ -192,7 +192,7 @@ def test_upright_slap_click_count():
     dur, k = 0.9, 2
     ts = E.slap_times(dur, k)
     assert np.allclose(ts, [0.0, 0.3, 0.6])
-    from genny import filters as F
+    from soundsynth import filters as F
     y = raw("upright_slap", to_freq("A1"), dur, slaps=k)
     e = np.convolve(np.abs(F.highpass(y, 1500.0, SR, order=4)), np.ones(88) / 88, mode="same")
     hits = [i / SR for i in range(1, e.size - 1) if e[i] > 0.3 * e.max() and e[i] == e[max(0, i - 2000):i + 2000].max()]

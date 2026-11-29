@@ -1,6 +1,6 @@
 [project]
-name = "genny"
-version = "1.5.0"
+name = "soundsynth"
+version = "1.6.0"
 description = "Procedural and physically informed sound synthesis: DSP, modal bodies, waveguides, particles, fluids, voices, environments and acoustics."
 readme = "README.md"
 authors = [{ name = "blal1" }]
@@ -15,23 +15,23 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# genny.calibrate.roughness (Daniel & Weber via MoSQITo; MoSQITo 1.2 imports matplotlib at load)
+# soundsynth.calibrate.roughness (Daniel & Weber via MoSQITo; MoSQITo 1.2 imports matplotlib at load)
 eval = ["mosqito>=1.2", "matplotlib"]
-# genny.family_v.load_hrir reads measured .sofa HRIR sets through h5py
+# soundsynth.family_v.load_hrir reads measured .sofa HRIR sets through h5py
 sofa = ["h5py>=3"]
-# genny.export.write_audio: .flac / .ogg / .opus / .mp3 output (already a core dependency today; kept as an extra for lean installs)
+# soundsynth.export.write_audio: .flac / .ogg / .opus / .mp3 output (already a core dependency today; kept as an extra for lean installs)
 audio = ["soundfile>=0.12"]
 
 [project.scripts]
-genny = "genny.cli:main"
+soundsynth = "soundsynth.cli:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.hatch.build.targets.wheel]
-packages = ["genny"]
+packages = ["soundsynth"]
 
 [tool.hatch.build.targets.sdist]
-include = ["genny", "tests", "examples", "docs", "skill", "README.md", "CHANGELOG.md", "AGENTS.md", "THIRD_PARTY_*", "install.py", "uv.lock"]
-exclude = ["genny/out", "**/__pycache__", "*.pyc", "*.wav", "*.nbi", "*.nbc", "*.pdf"]
+include = ["soundsynth", "tests", "examples", "docs", "skill", "README.md", "CHANGELOG.md", "AGENTS.md", "THIRD_PARTY_*", "install.py", "uv.lock"]
+exclude = ["soundsynth/out", "**/__pycache__", "*.pyc", "*.wav", "*.nbi", "*.nbc", "*.pdf"]

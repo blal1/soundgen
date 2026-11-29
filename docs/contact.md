@@ -1,6 +1,6 @@
 # Contact sounds: solid objects hitting, bouncing, breaking, crumpling, rolling, scraping
 
-Module `genny/contact.py`. Everything here is built from three parts, as in *The Sounding Object*
+Module `soundsynth/contact.py`. Everything here is built from three parts, as in *The Sounding Object*
 (Rocchesso & Fontana, 2003) and van den Doel's modal work:
 
 1. **a resonator**: a modal body whose pitch comes from its shape, size and material, and whose mode
@@ -409,7 +409,7 @@ plates are both heard as glass, large ones as steel; a damped glass plate is hea
 ## Library use
 
 ```python
-from genny import contact as C
+from soundsynth import contact as C
 
 body = C.ShapeBody.from_size("rect_plate", 0.3, "glass", aspect=1.4, position=(0.3, 0.4), n_modes=30)
 body.freqs, body.decays, body.gains()                 # Hz, 1/s, heard amplitudes at this strike point

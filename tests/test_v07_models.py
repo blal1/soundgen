@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from genny.physics import MembraneDrum, CymbalPlate, SurfaceContact, Rotor, JetEngine, Helicopter, Destruction
-from genny.drums import render_drum
-from genny.sfx import REGISTRY as SFX
-from genny.instruments import render_note
+from soundsynth.physics import MembraneDrum, CymbalPlate, SurfaceContact, Rotor, JetEngine, Helicopter, Destruction
+from soundsynth.drums import render_drum
+from soundsynth.sfx import REGISTRY as SFX
+from soundsynth.instruments import render_note
 
 
 def sane(x):

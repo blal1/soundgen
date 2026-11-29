@@ -2,24 +2,24 @@
 
 ## Klang / procedural physical-model engines
 
-Parts of `genny/physical/` are adapted from the user-supplied **procedural** project by Chris Nash,
+Parts of `soundsynth/physical/` are adapted from the user-supplied **procedural** project by Chris Nash,
 Copyright © 2025 Chris Nash, under the **Klang Open License 1.0** (based on Apache 2.0).
 The complete license is included as `THIRD_PARTY_KLANG_LICENSE.txt` and
-`genny/physical/KLANG_LICENSE.txt`.
+`soundsynth/physical/KLANG_LICENSE.txt`.
 
-Since genny 1.0, `genny/klang.py` (vehicle, interface, body and world sounds translated to Python),
-and functions marked as ports in `genny/creatures.py`, `genny/choir.py`, `genny/compose.py` and
-`genny/foley.py`, are also derived from that project and fall under the same licence.
+Since soundsynth 1.0, `soundsynth/klang.py` (vehicle, interface, body and world sounds translated to Python),
+and functions marked as ports in `soundsynth/creatures.py`, `soundsynth/choir.py`, `soundsynth/compose.py` and
+`soundsynth/foley.py`, are also derived from that project and fall under the same licence.
 
-The adapted files were reorganized under `genny.physical`, package imports were changed for Genny,
-and a stable high-level API was added in `genny.physics`, `genny.acoustics`, and `genny.identify`.
+The adapted files were reorganized under `soundsynth.physical`, package imports were changed for Soundsynth,
+and a stable high-level API was added in `soundsynth.physics`, `soundsynth.acoustics`, and `soundsynth.identify`.
 
 Important: the Klang Open License adds an attribution requirement for interactive audio-visual
 products. Consult the bundled license before shipping a game, simulation, or multimedia installation.
 
-## genny/cyber.py: models and constants read in other projects
+## soundsynth/cyber.py: models and constants read in other projects
 
-`genny/cyber.py` contains no code copied from another project. It re-implements published models, and
+`soundsynth/cyber.py` contains no code copied from another project. It re-implements published models, and
 some of its numeric constants were read in these sources:
 
 - `pipe_engine`: the engine model of Baldan, Lachambre, Delle Monache & Boussard (2015) as implemented in
@@ -39,9 +39,9 @@ some of its numeric constants were read in these sources:
   author, or replace these constants, before a release that must be licence-clean.
 - `texturize`: the model of McDermott & Simoncelli (Neuron, 2011), reduced.
 
-## genny/chiptune.py: the Yamaha YM2612 core is a port of ymfm
+## soundsynth/chiptune.py: the Yamaha YM2612 core is a port of ymfm
 
-The FM section of `genny/chiptune.py` (`_opn_core`, `_opn_vol` and the `OPN_*` tables) is a Python port of parts
+The FM section of `soundsynth/chiptune.py` (`_opn_core`, `_opn_vol` and the `OPN_*` tables) is a Python port of parts
 of **ymfm** by Aaron Giles (`ymfm_fm.ipp`, `ymfm_opn.cpp`), used under the BSD 3-Clause License:
 
     Copyright (c) 2021, Aaron Giles. All rights reserved.
@@ -65,9 +65,9 @@ of **ymfm** by Aaron Giles (`ymfm_fm.ipp`, `ymfm_opn.cpp`), used under the BSD 3
     POSSIBILITY OF SUCH DAMAGE.
 
 The NES and Game Boy sections contain no code from another project: they implement the hardware as described
-in the NESdev wiki and in Pan Docs. The FM patches (`FM_PATCHES`) and the wave shapes (`GB_WAVES`) are genny's own.
+in the NESdev wiki and in Pan Docs. The FM patches (`FM_PATCHES`) and the wave shapes (`GB_WAVES`) are soundsynth's own.
 
-## genny/chiptune2.py: sources read
+## soundsynth/chiptune2.py: sources read
 
 - `ym2151`, `ym2610`: the FM engine is the ymfm port above. `OPM_STEP` is ymfm's table of YM2151 phase steps, which
   ymfm credits to David Viens' analysis of the chip (used there with his permission); the second-detune offsets and
@@ -81,7 +81,7 @@ in the NESdev wiki and in Pan Docs. The FM patches (`FM_PATCHES`) and the wave s
 - `snes`: the 4-point Gaussian interpolation table of the S-DSP is documented in **fullsnes** (Martin Korth, nocash); the table
   is a hardware measurement, listed there as documentation. No code is taken.
 - `opll`: the YM2413 built-in instrument patch values were consulted in **Nuked-OPLL** (Nuke.YKT, LGPL 2.1+). No code is copied;
-  genny's OPLL voice is its own implementation, only the patch constants are read from the chip's measured ROM.
+  soundsynth's OPLL voice is its own implementation, only the patch constants are read from the chip's measured ROM.
 - `namco_wsg`, `huc6280`: the register layout, the 20-bit accumulator, the wave index and the 18-bit noise polynomial were read in
   MAME's `namco.cpp` and `c6280.cpp` (BSD 3-Clause, Aaron Giles, Alex Marshall, Nicola Salmoria and others). No code is copied.
 - `sn76489`: written from the SMS Power development wiki page "SN76489". `dpcm`: from the NESdev wiki, "APU DMC".
@@ -110,7 +110,7 @@ in the NESdev wiki and in Pan Docs. The FM patches (`FM_PATCHES`) and the wave s
       CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
       DEALINGS IN THE SOFTWARE.
 
-## genny/retro.py: sfxr (jsfxr), Bfxr2, ZzFX, ZzFXM instruments and AKWF waves
+## soundsynth/retro.py: sfxr (jsfxr), Bfxr2, ZzFX, ZzFXM instruments and AKWF waves
 
 - `sfxr_core`, the sfxr presets and the knob conversions are a port of **jsfxr** (`sfxr.js`), Eric Fredricksen's
   HTML5 port of DrPetter's sfxr. jsfxr is released into the public domain under **The Unlicense**
@@ -137,7 +137,7 @@ in the NESdev wiki and in Pan Docs. The FM patches (`FM_PATCHES`) and the wave s
 
   Bfxr2's synthesis file `js/audio/Bfxr_DSP.js`, from which the extras are read, carries its own notice: it "uses
   ported/modified code from Thomas Vian's SfxrSynth", **Copyright 2010 Thomas Vian, Apache License, Version 2.0**
-  (full text at the end of this file). genny's Python port of those parts is a modified version: the code was
+  (full text at the end of this file). soundsynth's Python port of those parts is a modified version: the code was
   translated from JavaScript to Python/Numba and restructured.
 
 - `zzfx_core` (`buildSamples`) and the ZzFX slot defaults are a port of **ZzFX** 1.3.2 (`ZzFX.js`), MIT License:
@@ -179,7 +179,7 @@ in the NESdev wiki and in Pan Docs. The FM patches (`FM_PATCHES`) and the wave s
   `AKWF_hvoice_0012` from the Adventure Kid Waveforms, as converted by Brad Roy and shipped in Bfxr2's `AKWF.js`;
   they are public domain (CC0 1.0), so no notice is required.
 
-## genny/vehicle.py: PTR exhaust resonators
+## soundsynth/vehicle.py: PTR exhaust resonators
 
 `PTR_EXHAUST` holds nine numbers per exhaust (a delay and two feedback coefficients for each of three resonators)
 read from the trained checkpoints of **ptr-model** by Robin Doerfler and Lonce Wyse
@@ -187,7 +187,7 @@ read from the trained checkpoints of **ptr-model** by Robin Doerfler and Lonce W
 Synthesis", arXiv:2603.09391), released under CC BY-NC 4.0. No code and no network weights are included; the pulse
 and resonator structure is written from the paper.
 
-## genny/physical/nonverbal.py: soundgen presets
+## soundsynth/physical/nonverbal.py: soundgen presets
 
 `PRESETS` (laugh, scream, cry, moan) are the parameter values of the M1 and F1 presets in `presets.R` of
 **soundgen** by Andrey Anikin (GPL >= 2), and the bandwidth formula is its `getBandwidth`. No code is taken; the
@@ -375,10 +375,10 @@ Behav. Res. Methods 51, 778-792 (2019) and the package's parameter documentation
    END OF TERMS AND CONDITIONS
 ```
 
-## genny/data/cmudict.txt.gz: CMU Pronouncing Dictionary
+## soundsynth/data/cmudict.txt.gz: CMU Pronouncing Dictionary
 
 The English pronunciation fallback ships the CMU Pronouncing Dictionary (Carnegie Mellon University), under its BSD-style licence:
-see `genny/data/CMUDICT_LICENSE`.
+see `soundsynth/data/CMUDICT_LICENSE`.
 
 ## Datasets read for validation (not shipped)
 
@@ -390,7 +390,7 @@ repository.
 | TinySOL, NSynth, VocalSet, MoReS guitars, MP-RIR, InsectSet32 | CC BY 4.0 |
 | TinySOL (Zenodo, IRCAM; used as a test bench in `research/datasets_bench/`, the audio is not redistributed) | CC BY 4.0 |
 | Dresden room responses (Sci. Data 7:255) | licence of the article |
-| CIPIC HRTF, MIT KEMAR | free use; `genny/data/hrtf_mit_kemar.npz` is converted from the MIT KEMAR normal-pinna set (Gardner & Martin, MIT Media Lab, 1994-95), "provided without any usage restrictions" |
+| CIPIC HRTF, MIT KEMAR | free use; `soundsynth/data/hrtf_mit_kemar.npz` is converted from the MIT KEMAR normal-pinna set (Gardner & Martin, MIT Media Lab, 1994-95), "provided without any usage restrictions" |
 | SONICOM HRTF | MIT |
 | Lexique 3.83 | CC BY-SA 4.0 |
 | MAESTRO | CC BY-NC-SA 4.0 (non commercial; never embedded) |
@@ -408,7 +408,7 @@ Numerical facts only (values of hardware tables and published constants); no cod
 | Chip facts (HuC6280, VRC6, FDS, SAA1099, WonderSwan, SNES, OPL, SID, Paula) | MAME, Nuked-OPL3 / OPLL, reSID, ymfm sources and the nesdev, ws.nesdev, fullsnes and Amiga Hardware Reference documentation; read, values and formulas only |
 | Moore-Glasberg tables (threshold, G, A, alpha) | open implementation of the Cambridge loudness model (M. Slaney, GitHub), values only; ISO 532-3 itself was not available |
 
-## genny/mix_tools.py: jfxr synthesis engine and presets
+## soundsynth/mix_tools.py: jfxr synthesis engine and presets
 
 - The `jfxr` sfx ports the sound engine, the seven preset generators (pickup, laser, explosion, powerup, hit, jump,
   blip) and the mutation of **jfxr** by Thomas ten Cate (github.com/ttencate/jfxr, `lib/`), released under the BSD 3-Clause
@@ -444,12 +444,12 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-## genny/data/openair_irs.npz and genny/presets/mozart_dice.toml (measured-data round, 2026-11-28)
+## soundsynth/data/openair_irs.npz and soundsynth/presets/mozart_dice.toml (measured-data round, 2026-11-28)
 
-- `genny/data/openair_irs.npz` key `jack_lyons_hall`: derived from "rir_jack_lyons_lp1_96k.wav", Jack Lyons Concert Hall, University of York, OpenAIR (www.openairlib.net). Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Audiolab, University of York; Alex Duffell, Aishwarya Sridhar, Zhong Li. Changes: B-format decoded to stereo (two cardioids at +-90 deg: L, R = (sqrt2 W +- Y)/2, FuMa W), resampled 96 -> 48 kHz, leading 13.8 ms removed, trimmed at -60 dB re peak (1.55 s), 10 ms fade, peak-normalised, float16.
-- `genny/data/openair_irs.npz` key `st_patricks_church`: derived from "ortf_s1r1.wav", St Patrick's Church, Patrington, OpenAIR (www.openairlib.net). Licence CC BY 4.0. Credit: www.openairlib.net, Audiolab, University of York, Damian T. Murphy. Changes: resampled 96 -> 48 kHz, leading 24.4 ms removed, trimmed at -60 dB re peak (1.36 s), 10 ms fade, peak-normalised, float16.
+- `soundsynth/data/openair_irs.npz` key `jack_lyons_hall`: derived from "rir_jack_lyons_lp1_96k.wav", Jack Lyons Concert Hall, University of York, OpenAIR (www.openairlib.net). Licence CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Credit: Audiolab, University of York; Alex Duffell, Aishwarya Sridhar, Zhong Li. Changes: B-format decoded to stereo (two cardioids at +-90 deg: L, R = (sqrt2 W +- Y)/2, FuMa W), resampled 96 -> 48 kHz, leading 13.8 ms removed, trimmed at -60 dB re peak (1.55 s), 10 ms fade, peak-normalised, float16.
+- `soundsynth/data/openair_irs.npz` key `st_patricks_church`: derived from "ortf_s1r1.wav", St Patrick's Church, Patrington, OpenAIR (www.openairlib.net). Licence CC BY 4.0. Credit: www.openairlib.net, Audiolab, University of York, Damian T. Murphy. Changes: resampled 96 -> 48 kHz, leading 24.4 ms removed, trimmed at -60 dB re peak (1.36 s), 10 ms fade, peak-normalised, float16.
 - reverbs.PLACE_T30: factual numbers read from OpenAIR pages of CC BY-SA 3.0 sets (York Minster, Lady Chapel St Albans Cathedral, Innocent Railway Tunnel, St Andrew's Church Lyddington, Central Hall University of York); no audio shipped. Courtesy line suggested: "Octave-band T30 values from OpenAIR (www.openairlib.net), Audiolab, University of York."
-- `genny/presets/mozart_dice.toml`: W. A. Mozart (attr.), Musikalisches Würfelspiel K. 516f / K. Anh. C 30.01 (1787; Rellstab edition Op. 142, Berlin ~1790), public domain. Table and notes re-derived as facts by our own parser from the Humdrum encoding of Craig Stuart Sapp's Musikalisches-Wuerfelspiel repository (file has no licence: not copied, no kern syntax or comments kept). Courtesy credit suggested: "Dice table and measures transcribed from the Humdrum encoding by Craig Stuart Sapp (dice.humdrum.org)."
+- `soundsynth/presets/mozart_dice.toml`: W. A. Mozart (attr.), Musikalisches Würfelspiel K. 516f / K. Anh. C 30.01 (1787; Rellstab edition Op. 142, Berlin ~1790), public domain. Table and notes re-derived as facts by our own parser from the Humdrum encoding of Craig Stuart Sapp's Musikalisches-Wuerfelspiel repository (file has no licence: not copied, no kern syntax or comments kept). Courtesy credit suggested: "Dice table and measures transcribed from the Humdrum encoding by Craig Stuart Sapp (dice.humdrum.org)."
 - Mars/Venus/Voyager: numbers only (NASA public domain / papers); no clips shipped.
 - Read only, not shipped: Wikimedia Commons cymbal recordings (Crash.ogg CC BY-SA 4.0; Ride.ogg, Hi-Hat_Abierto, China_cymbal_music.ogg, Ride cloche by Clngre CC BY-SA 3.0), measured for spectral targets; numbers only.
 

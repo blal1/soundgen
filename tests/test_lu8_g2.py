@@ -2,7 +2,7 @@ import math
 
 import numpy as np
 
-from genny import nature as N
+from soundsynth import nature as N
 
 
 def test_drop_force_impulse_and_peak():

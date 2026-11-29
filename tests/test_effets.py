@@ -6,13 +6,13 @@ import numpy as np
 import pytest
 from scipy.signal import sosfreqz
 
-from genny import dsp as D
-from genny import filters as F
-from genny import fx as FX
-from genny import reverbs as R
-from genny import spectral as S
-from genny.analysis import alias_snr, detect_clicks, true_peak_db
-from genny.core import write_wav
+from soundsynth import dsp as D
+from soundsynth import filters as F
+from soundsynth import fx as FX
+from soundsynth import reverbs as R
+from soundsynth import spectral as S
+from soundsynth.analysis import alias_snr, detect_clicks, true_peak_db
+from soundsynth.core import write_wav
 
 SR = 44100
 

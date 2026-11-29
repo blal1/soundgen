@@ -2,8 +2,8 @@
 import numpy as np
 import pytest
 
-from genny import arms, ballistics as B, foley
-from genny.analysis import detect_clicks
+from soundsynth import arms, ballistics as B, foley
+from soundsynth.analysis import detect_clicks
 
 SR = 48000
 

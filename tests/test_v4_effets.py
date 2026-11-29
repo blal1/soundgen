@@ -3,11 +3,11 @@ import math
 
 import numpy as np
 
-from genny import analysis as A
-from genny import dsp as D
-from genny import foley as FO
-from genny import fx as FX
-from genny.sfx import REGISTRY as SFX
+from soundsynth import analysis as A
+from soundsynth import dsp as D
+from soundsynth import foley as FO
+from soundsynth import fx as FX
+from soundsynth.sfx import REGISTRY as SFX
 
 SR = 48000
 
@@ -157,7 +157,7 @@ def test_gsm_interpolates_reflection_coefficients():
 
 
 # ------------------------------------------------------------------ filters
-from genny import filters as FL  # noqa: E402
+from soundsynth import filters as FL  # noqa: E402
 
 
 def _gain_db(y, x, sr, f):
@@ -269,7 +269,7 @@ def test_tube_amplitudes_are_free_bar_shapes():
 
 
 def test_dice_contact_is_hertz_acrylic():
-    from genny import contact as C
+    from soundsynth import contact as C
     m = C.get_material("acrylic").density * FO.DICE_EDGE ** 3
     k = C.hertz_k(2.4e9, 0.37, C.get_material("wood").young, C.get_material("wood").poisson, FO.DICE_CORNER_R)
     assert abs(FO.dice_contact_ms(1.0) - 1e3 * 2.94 * (5 * m / (4 * k)) ** 0.4) < 1e-9
@@ -310,7 +310,7 @@ def test_convolve_loop_folds_the_tail():
 
 
 def test_ir_spring_delay_follows_spring_dispersion():
-    from genny import fdstring as FS
+    from soundsynth import fdstring as FS
     assert D.SPRING_IR_COILS == ((1.0e-4, 2.5e-3, 112), (1.0e-4, 2.5e-3, 126))
     r, R, t = D.SPRING_IR_COILS[0]
     f = np.array([500.0, 3000.0])
@@ -440,7 +440,7 @@ def test_tape_wow_rate():
 
 
 # ------------------------------------------------------------------ passage 2A : cyber
-from genny import cyber as CY  # noqa: E402
+from soundsynth import cyber as CY  # noqa: E402
 
 
 def test_transformer_leq_follows_induction():
@@ -509,7 +509,7 @@ def test_grain_delay_is_delayed_and_stereo():
 
 
 def test_sallen_key_is_svf_with_2r_2_minus_k():
-    from genny import filters as FLT
+    from soundsynth import filters as FLT
     x = np.sin(2 * np.pi * 1000 * np.arange(SR) / SR)
     y = FLT.sallen_key(x, "lowpass", 1000.0, SR, k=1.5)
     g = 20 * np.log10(np.sqrt(np.mean(y[SR // 2:] ** 2)) / np.sqrt(np.mean(x[SR // 2:] ** 2)))
@@ -519,14 +519,14 @@ def test_sallen_key_is_svf_with_2r_2_minus_k():
 
 # ------------------------------------------------------------------ passage 2A : reverbs
 def test_fdn_lengths_mode_density():
-    from genny import reverbs as RV
+    from soundsynth import reverbs as RV
     M = RV.fdn_lengths(48000, 3.0, 8, t60=2.0)
     assert M.sum() >= 0.15 * 2.0 * 48000 * 0.98
     assert np.array_equal(RV.fdn_lengths(48000, 3.0, 8), RV.fdn_lengths(48000, 3.0, 8, t60=None))
 
 
 def test_greedy_filter_and_scattering_helpers():
-    from genny import reverbs as RV
+    from soundsynth import reverbs as RV
     tau = np.array([[1.0, 0.0], [0.0, 1.0]])
     phi = RV.greedy_filter_assign(tau, np.zeros((2, 2)), np.ones((2, 2)))
     assert list(phi) == [0, 1]
@@ -536,7 +536,7 @@ def test_greedy_filter_and_scattering_helpers():
 
 
 # ------------------------------------------------------------------ passage 2A : spectral, sfx
-from genny import spectral as SP  # noqa: E402
+from soundsynth import spectral as SP  # noqa: E402
 
 
 def test_phase_rotate_correlation_is_cos_phi():
@@ -583,7 +583,7 @@ def test_freqshift_glide_and_spectacle_delay():
 
 def test_riser_pulse_and_vinyl_wear_and_scratch():
     assert abs(SFX["riser"]["fn"](sr=SR, dur=1.0).std() - SFX["riser"]["fn"](sr=SR, dur=1.0, pulse=0.0).std()) == 0
-    ph = __import__("genny.sfx", fromlist=["x"]).riser_pulse_phase(SR, SR)
+    ph = __import__("soundsynth.sfx", fromlist=["x"]).riser_pulse_phase(SR, SR)
     assert abs(ph[-1] - 14 / np.log(8)) < 0.05                      # integral of 2 * 8^t over 1 s
     v = SFX["vinyl"]["fn"](sr=SR, dur=4.0, wear=1.0)
     turn = int(1.6 * SR)

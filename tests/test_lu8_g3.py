@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny.physical import bank_piano as bp
+from soundsynth.physical import bank_piano as bp
 
 SR = 44100
 
@@ -35,14 +35,14 @@ def test_horizontal_polarisation_tuning_below_detection():
 
 def test_blown_strings_and_brass_end_vibrato_follows_prame():
     import inspect
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert inspect.signature(A._blown).parameters["end_boost"].default == -1.0
     for name in ("oboe", "sax", "harmonica"):
         assert "end_boost=2.0" in inspect.getsource(getattr(A, name))
 
 
 def test_bass_drum_felt_contact_in_mallet_range():
-    from genny import percussion as P
+    from soundsynth import percussion as P
     felt, rute = P.BASS_DRUM_CONTACT_MS
     assert 2.0 <= felt <= 4.0 and rute < felt
 
@@ -54,7 +54,7 @@ def test_bridge_profile_bass_and_top_couple_less():
 
 
 def test_violin_sordino_band_shape():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     x = np.random.default_rng(0).standard_normal(2 * SR)
     X = np.abs(np.fft.rfft(x)) ** 2
     Y = np.abs(np.fft.rfft(A.violin_sordino(x, SR))) ** 2
@@ -83,7 +83,7 @@ def _peak(y, f0):
 
 
 def test_tubular_bell_loaded_tube_ratios():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert A.TUBULAR_BELL_RATIOS == (0.63, 1.22, 2.0, 2.93, 4.01, 5.21)
     y = A.tubular_bell(220.0, 1.0, SR)
     for r in (1.22, 2.93, 4.01):
@@ -91,7 +91,7 @@ def test_tubular_bell_loaded_tube_ratios():
 
 
 def test_glockenspiel_bar_ratios():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert A.GLOCKENSPIEL_RATIOS == (1.0, 2.71, 5.15, 8.43, 12.21)
     y = A.glockenspiel(784.0, 1.0, SR)
     for r in (1.0, 2.71, 5.15):
@@ -99,7 +99,7 @@ def test_glockenspiel_bar_ratios():
 
 
 def test_singing_bowl_qing_ratios():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert A.QING_RATIOS == (1.0, 2.75, 5.06, 7.78, 10.83)
     y = A.singing_bowl(200.0, 1.0, SR)
     for r in (2.75, 5.06, 7.78):
@@ -107,7 +107,7 @@ def test_singing_bowl_qing_ratios():
 
 
 def test_accordion_bend_drops_pitch_per_kpa():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert np.allclose(A.accordion(264.0, 0.5, SR), A.accordion(264.0, 0.5, SR, bend=0.0))
     for b, f in ((2.5, 259.0), (5.1, 253.8)):
         y = A.accordion(264.0, 1.0, SR, musette=0, bend=b, pressure=2.0)
@@ -115,7 +115,7 @@ def test_accordion_bend_drops_pitch_per_kpa():
 
 
 def test_free_reed_harmonium_preset_speaks_just_below_its_reed():
-    from genny import tubes as T
+    from soundsynth import tubes as T
     y, tip = T.free_reed(dur=0.8, kind="-+", reed="harmonium", full=True)
     z = tip[tip.size // 2:] - tip[tip.size // 2:].mean()
     f = np.sum((z[:-1] < 0) & (z[1:] >= 0)) / (z.size / (tip.size / 0.8))
@@ -123,7 +123,7 @@ def test_free_reed_harmonium_preset_speaks_just_below_its_reed():
 
 
 def test_harmonium_partials_from_the_measured_source():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert len(A.HARMONIUM_PARTIALS) == 37 and A.HARMONIUM_PARTIALS[:3] == (1.0, 0.2121, 0.3841)
     y = A.harmonium(349.0, 1.0, SR)
     X = np.abs(np.fft.rfft(y[:SR] * np.hanning(SR)))
@@ -132,7 +132,7 @@ def test_harmonium_partials_from_the_measured_source():
 
 
 def test_gamelan_jegogan_option_keeps_saron_default():
-    from genny import acoustic as A
+    from soundsynth import acoustic as A
     assert A.GAMELAN_BARS["jegogan"][0] == (1.0, 2.7, 5.2, 8.4, 12.2)
     assert np.allclose(A.gamelan(200.0, 2.0, SR), A.gamelan(200.0, 2.0, SR, bar="saron"))
     y = A.gamelan(200.0, 2.0, SR, bar="jegogan", ombak=0.0)

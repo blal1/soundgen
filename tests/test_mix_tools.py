@@ -2,11 +2,11 @@ import numpy as np
 import pytest
 from scipy.signal import fftconvolve
 
-from genny import mix_tools as mt
-from genny.compose import _pitches, generate, parse_progression, scale_offsets
-from genny.dsp import split_bands
-from genny.fx import REGISTRY as FX
-from genny.sfx import REGISTRY as SFX
+from soundsynth import mix_tools as mt
+from soundsynth.compose import _pitches, generate, parse_progression, scale_offsets
+from soundsynth.dsp import split_bands
+from soundsynth.fx import REGISTRY as FX
+from soundsynth.sfx import REGISTRY as SFX
 
 PROG = "I vi IV V I ii V I IV I V vi"
 

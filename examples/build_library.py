@@ -1,7 +1,7 @@
 """Builds examples/library/<category>.json batch files (25 sounds each) and renders them to sounds/<category>/.
 
 Run:  uv run python examples/build_library.py [--no-render]
-Each entry is a plain genny spec, so the JSON files double as reference examples.
+Each entry is a plain soundsynth spec, so the JSON files double as reference examples.
 """
 from __future__ import annotations
 
@@ -223,7 +223,7 @@ def main():
         print(f"wrote {path.relative_to(ROOT)} ({len(sounds)} sounds)")
     if "--no-render" in sys.argv:
         return
-    cmd = [sys.executable, "-m", "genny.cli", "render", "--quiet", *map(str, files)]
+    cmd = [sys.executable, "-m", "soundsynth.cli", "render", "--quiet", *map(str, files)]
     print("rendering...")
     r = subprocess.run(cmd, cwd=ROOT)
     sys.exit(r.returncode)

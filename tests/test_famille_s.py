@@ -5,11 +5,11 @@ import pytest
 from scipy.integrate import solve_ivp
 from scipy.special import jv
 
-from genny import analysis as AN
-from genny import fx as FX
-from genny import instruments as INS
-from genny import sfx as SFX
-from genny import synth_s as S
+from soundsynth import analysis as AN
+from soundsynth import fx as FX
+from soundsynth import instruments as INS
+from soundsynth import sfx as SFX
+from soundsynth import synth_s as S
 
 SR = 44100
 CAR_COUNT = {1: 2, 2: 2, 3: 2, 4: 2, 5: 3, 6: 3, 7: 2, 8: 2, 9: 2, 10: 2, 11: 2, 12: 2, 13: 2, 14: 2, 15: 2, 16: 1, 17: 1, 18: 1, 19: 3, 20: 3,

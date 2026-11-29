@@ -9,11 +9,11 @@ import pytest
 from scipy.signal import butter, hilbert, sosfiltfilt
 from scipy.special import gammainc
 
-from genny import choir as C, speech as S
-from genny.analysis import detect_clicks
-from genny.creatures import crowd_murmur
-from genny.physical import nonverbal as NV, story as ST, voice as V
-from genny.physical.core import SR
+from soundsynth import choir as C, speech as S
+from soundsynth.analysis import detect_clicks
+from soundsynth.creatures import crowd_murmur
+from soundsynth.physical import nonverbal as NV, story as ST, voice as V
+from soundsynth.physical.core import SR
 
 SP = 44100
 # Story 2008, Table II: calculated formants of his 11 vowels, in the table's order

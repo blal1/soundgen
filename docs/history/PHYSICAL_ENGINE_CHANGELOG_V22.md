@@ -1,4 +1,4 @@
-# Genny 0.22.0 — Continuous String Performance
+# Soundsynth 0.22.0 — Continuous String Performance
 
 ## Added
 

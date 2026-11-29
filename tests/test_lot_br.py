@@ -4,9 +4,9 @@ Run:  uv run python tests/test_lot_br.py
 """
 import numpy as np
 
-from genny import acoustic as A
-from genny import creatures, klang, nature, tubes
-from genny.physical import nonverbal, winds
+from soundsynth import acoustic as A
+from soundsynth import creatures, klang, nature, tubes
+from soundsynth.physical import nonverbal, winds
 
 SR = 44100
 
@@ -72,7 +72,7 @@ def test_laugh_calls_rhythm():
     b = nonverbal.vocalize("laugh", "female", rng, n_syl=5, rhythm="calls")
     st, ln = nonverbal.laugh_calls(5)
     assert ln[0] > ln[1] and abs(b).max() > 0.5 and a.size != b.size
-    from genny.sfx import render_sfx
+    from soundsynth.sfx import render_sfx
     assert abs(render_sfx("laugh", SR, rhythm="calls", seed=2)).max() > 0
 
 

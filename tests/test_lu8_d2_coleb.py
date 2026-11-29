@@ -1,6 +1,6 @@
 import numpy as np
 
-from genny import ordnance as O
+from soundsynth import ordnance as O
 
 
 def test_surface_period_factor_matches_small_charge_measurement():

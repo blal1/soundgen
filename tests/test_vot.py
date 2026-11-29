@@ -1,7 +1,7 @@
 import numpy as np
 import pytest
 
-from genny import speech
+from soundsynth import speech
 
 
 def _segs(text, lang, prevoice=None):

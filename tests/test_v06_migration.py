@@ -1,7 +1,7 @@
 import numpy as np
-from genny.instruments import render_note
-from genny.drums import render_drum
-from genny.sfx import render_sfx
+from soundsynth.instruments import render_note
+from soundsynth.drums import render_drum
+from soundsynth.sfx import render_sfx
 
 
 def ok(x):

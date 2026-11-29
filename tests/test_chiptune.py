@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-import genny.chiptune as C
-import genny.spec as SP
-from genny import instruments as I
+import soundsynth.chiptune as C
+import soundsynth.spec as SP
+from soundsynth import instruments as I
 
 SR = 48000
 

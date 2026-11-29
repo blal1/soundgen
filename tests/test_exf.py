@@ -5,11 +5,11 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ["GENNY_PRESETS_USER"] = ""
-os.environ.pop("GENNY_PRESETS", None)
+os.environ["SOUNDSYNTH_PRESETS_USER"] = ""
+os.environ.pop("SOUNDSYNTH_PRESETS", None)
 
-from genny import arms, foley, presets  # noqa: E402
-from genny.fx import REGISTRY  # noqa: E402
+from soundsynth import arms, foley, presets  # noqa: E402
+from soundsynth.fx import REGISTRY  # noqa: E402
 
 
 def test_car_cabin_runs_mono_and_stereo():
@@ -43,7 +43,7 @@ def test_accepted_names_unchanged():
 def test_user_cartridge():
     with tempfile.TemporaryDirectory() as d:
         p = Path(d) / "u.toml"
-        p.write_text('schema = "genny.preset/1"\nfamily = "case_of"\n\n[ma_balle]\ncase = "9x19"\n', encoding="utf-8")
+        p.write_text('schema = "soundsynth.preset/1"\nfamily = "case_of"\n\n[ma_balle]\ncase = "9x19"\n', encoding="utf-8")
         presets.register(p)
         try:
             assert np.array_equal(foley.casing(count=2, caliber="ma_balle"), foley.casing(count=2, caliber="9mm"))

@@ -1,11 +1,11 @@
-# Genny 0.10.0 — Common sample-by-sample physical solver
+# Soundsynth 0.10.0 — Common sample-by-sample physical solver
 
 This release adds the first shared sample-by-sample numerical core used by the
 instrument interaction layer.
 
 ## New common solver
 
-`genny.graphsolver` adds:
+`soundsynth.graphsolver` adds:
 
 - `FractionalDelay`
 - `CommonPhysicalSolver`

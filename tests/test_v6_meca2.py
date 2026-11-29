@@ -5,7 +5,7 @@ SR = 44100
 
 
 def test_sampler_hold_extends_at_stable_rms():
-    from genny.klang import _extend
+    from soundsynth.klang import _extend
     t = np.arange(int(0.6 * SR)) / SR
     env = np.minimum(1.0, t / 0.02) * np.where(t < 0.5, 1.0, np.exp(-(t - 0.5) / 0.02))
     y = 0.5 * env * np.sin(2 * np.pi * 220.0 * t)
@@ -23,7 +23,7 @@ def test_sampler_hold_extends_at_stable_rms():
 
 
 def test_collision_step_conserves_energy_equal_masses():
-    from genny.plates import collision_step
+    from soundsynth.plates import collision_step
     k, kap, al = 1e-6, 1e8, 1.3
     x1, x1p = 0.0, 0.0
     x2, x2p = -1e-4 + k, -1e-4
@@ -41,7 +41,7 @@ def test_collision_step_conserves_energy_equal_masses():
 
 
 def test_snare_wires_far_away_leave_the_head_linear_and_buzz_when_touching():
-    from genny import plates as P
+    from soundsynth import plates as P
     mdl = P._model(8000, 1.0, "ssss", 0.0, 120.0, 1.0, 0.0, 0.3, None, True, 0.0)
     f = P.pulse(1600, 8000, 1.0, 2.0) * (200.0 / (P.HEAD_DENSITY * 0.33 ** 3))
     exc, pts = (0.6, 0.55, 0.1), ((0.71, 0.33),)
@@ -60,8 +60,8 @@ def test_snare_wires_far_away_leave_the_head_linear_and_buzz_when_touching():
 
 
 def test_sfx_helicopter_exposes_the_new_fields_with_unchanged_defaults():
-    from genny.physics import Helicopter
-    from genny.sfx import helicopter
+    from soundsynth.physics import Helicopter
+    from soundsynth.sfx import helicopter
     a = helicopter(dur=0.5, seed=1)
     b = Helicopter(320.0, 4, 1600, 4, .55).render(0.5, sr=SR, seed=1)
     assert np.array_equal(a, b)
@@ -78,7 +78,7 @@ def test_sfx_helicopter_exposes_the_new_fields_with_unchanged_defaults():
 
 
 def test_tube_steepening_advances_the_compression_peak():
-    from genny.tubes import steepen_through
+    from soundsynth.tubes import steepen_through
     fs = 44100
     t = np.arange(4096) / fs
     y = np.exp(-0.5 * ((t - 0.04) / 0.002) ** 2)
@@ -91,7 +91,7 @@ def test_tube_steepening_advances_the_compression_peak():
 
 
 def test_tube_silencer_is_the_polack_diffusion():
-    from genny.tubes import silence_through, tube
+    from soundsynth.tubes import silence_through, tube
     fs = 44100
     x = np.zeros(fs)
     x[0] = 1.0
@@ -105,7 +105,7 @@ def test_tube_silencer_is_the_polack_diffusion():
 
 def _hammer(note, speed, mass_factor=1.0, agraffe=False):
     import math
-    from genny.piano import PianoHammerAction
+    from soundsynth.piano import PianoHammerAction
     h = PianoHammerAction(note, sr=SR)
     h = PianoHammerAction(note, sr=SR, hammer_mass_kg=mass_factor * h.hammer_mass_kg, agraffe=agraffe)
     h.strike(math.log(speed / 0.5) / math.log(8.0))
@@ -113,7 +113,7 @@ def _hammer(note, speed, mass_factor=1.0, agraffe=False):
 
 
 def test_agraffe_reflection_brings_the_bass_double_mass_to_sixty_percent():
-    from genny.piano import PianoHammerAction
+    from soundsynth.piano import PianoHammerAction
     assert PianoHammerAction(60).agraffe_delay_s() == pytest.approx((0.145 - 0.06 * 39 / 87) / 261.6256, rel=1e-4)
     r_old = _hammer(36, 2.5, 2.0) / _hammer(36, 2.5)
     r_new = _hammer(36, 2.5, 2.0, True) / _hammer(36, 2.5, 1.0, True)
@@ -125,7 +125,7 @@ def test_agraffe_reflection_brings_the_bass_double_mass_to_sixty_percent():
 
 
 def test_agung_partial_626_fades_and_returns_at_3_s():
-    from genny.percussion import gong
+    from soundsynth.percussion import gong
     y = gong(SR, vel=1.0, tune=90, decay=8.0, glide=0.0, preset="agung")
     t = np.arange(len(y)) / SR
 
@@ -142,7 +142,7 @@ def test_agung_partial_626_fades_and_returns_at_3_s():
 
 
 def test_weighted_rw_and_wall_presets():
-    from genny.dsp import RW_REF, wall_rw, weighted_rw
+    from soundsynth.dsp import RW_REF, wall_rw, weighted_rw
     ref = np.asarray(RW_REF, float)
     assert weighted_rw(ref + 10) == 64                    # shifted 12 dB: 16 bands x 2 dB = 32 dB of deviations
     dip = ref + 10
@@ -157,7 +157,7 @@ def test_weighted_rw_and_wall_presets():
 
 
 def test_tsa_drs_sanc_separate_a_line_from_noise():
-    from genny.identify import drs, sanc, tsa
+    from soundsynth.identify import drs, sanc, tsa
     rng = np.random.default_rng(3)
     fs = 8000
     t = np.arange(8 * fs) / fs
@@ -177,7 +177,7 @@ def test_tsa_drs_sanc_separate_a_line_from_noise():
 
 def test_med_and_ar_residual_raise_kurtosis_of_smeared_impulses():
     from scipy.signal import lfilter
-    from genny.identify import ar_residual, kurtosis4, med
+    from soundsynth.identify import ar_residual, kurtosis4, med
     rng = np.random.default_rng(4)
     imp = np.zeros(20000)
     imp[::997] = 1.0
@@ -193,8 +193,8 @@ def test_med_and_ar_residual_raise_kurtosis_of_smeared_impulses():
 
 def test_filtered_kurtosis_of_an_inner_race_fault_exceeds_healthy():
     from scipy.signal import butter, sosfiltfilt
-    from genny.cyber import bearing
-    from genny.identify import kurtosis4
+    from soundsynth.cyber import bearing
+    from soundsynth.identify import kurtosis4
     sos = butter(4, 1500.0, "highpass", fs=SR, output="sos")
     k = {s: kurtosis4(sosfiltfilt(sos, np.asarray(bearing(SR, dur=1.0, state=s, severity=1.0), float)))
          for s in ("healthy", "inner")}
@@ -202,7 +202,7 @@ def test_filtered_kurtosis_of_an_inner_race_fault_exceeds_healthy():
 
 
 def test_material_from_modal_damping_distribution():
-    from genny.identify import material_from_modes
+    from soundsynth.identify import material_from_modes
     f = np.array([500.0, 1200.0, 2600.0, 4100.0])
     assert material_from_modes(f, f / 477.0)[0][0] == "metal"
     assert material_from_modes(f, f / 3.2)[0][0] == "rubber"
@@ -210,7 +210,7 @@ def test_material_from_modal_damping_distribution():
 
 
 def test_register_break_hysteresis_tenor():
-    from genny.choir import VOICES, break_states
+    from soundsynth.choir import VOICES, break_states
     brk = VOICES["tenor"]["brk"]
     up = [62, 64, 66, 69, 71]
     down = [71, 69, 67, 65, 60]
@@ -227,7 +227,7 @@ def _peak_hz(y, fs):
 
 
 def test_gardner_labia_oscillate_above_threshold_at_the_labial_frequency():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     n = int(0.3 * C.KSR)
     quiet = C.gardner_source(np.full(n, 0.8), np.full(n, 3000.0), 3500.0)
     loud = C.gardner_source(np.full(n, 2.0), np.full(n, 3000.0), 3500.0)
@@ -237,7 +237,7 @@ def test_gardner_labia_oscillate_above_threshold_at_the_labial_frequency():
 
 
 def test_suboscine_pitch_rises_with_pressure_alone():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     n = int(0.3 * C.KSR)
     s = slice(int(0.2 * C.KSR), n)
     for k2, ke in C.SUBOSCINE.values():
@@ -250,7 +250,7 @@ def test_suboscine_pitch_rises_with_pressure_alone():
 
 
 def test_spectral_content_index_of_a_pure_tone_and_a_rich_wave():
-    from genny.creatures import spectral_content_index
+    from soundsynth.creatures import spectral_content_index
     t = np.arange(4800) / 48000
     assert spectral_content_index(np.sin(2 * np.pi * 1000 * t), 48000) == pytest.approx(1.0, abs=0.05)
     saw = sum(np.sin(2 * np.pi * 1000 * k * t) / k for k in range(1, 8))
@@ -258,7 +258,7 @@ def test_spectral_content_index_of_a_pure_tone_and_a_rich_wave():
 
 
 def test_wilson_cowan_gestures_follow_the_forcing_rate():
-    from genny.creatures import WC, wc_pressure
+    from soundsynth.creatures import WC, wc_pressure
     for rate in (5.0, 15.0):
         g = wc_pressure(2.0, rate)[int(WC["fs"]):]
         on = np.sum(np.diff((g > 0.5).astype(int)) == 1)
@@ -268,7 +268,7 @@ def test_wilson_cowan_gestures_follow_the_forcing_rate():
 
 
 def test_sparrow_preset_within_chingolo_ranges():
-    from genny.creatures import birdsong_plan
+    from soundsynth.creatures import birdsong_plan
     for seed in range(4):
         for s in birdsong_plan("sparrow", seed):
             assert 0.010 <= s["dur"] <= 0.300
@@ -276,7 +276,7 @@ def test_sparrow_preset_within_chingolo_ranges():
 
 
 def test_stridulation_grasshopper_broadband_lobster_modal():
-    from genny.creatures import stridulation
+    from soundsynth.creatures import stridulation
 
     def centroid(y):
         S = np.abs(np.fft.rfft(y)) ** 2
@@ -288,7 +288,7 @@ def test_stridulation_grasshopper_broadband_lobster_modal():
 
 
 def test_body_fall_schedule_and_debris():
-    from genny.creatures import body_fall, fall_schedule
+    from soundsynth.creatures import body_fall, fall_schedule
     s = fall_schedule(1.0, seed=0)
     assert len(s) == 3
     p0, p1 = s[1][0] - s[0][0], s[2][0] - s[1][0]
@@ -301,7 +301,7 @@ def test_body_fall_schedule_and_debris():
 
 
 def test_footsteps_walker_and_mood():
-    from genny import creatures as C
+    from soundsynth import creatures as C
     assert C.WALKERS["woman"][0] == 120.0 and C.WALKERS["man"][0] == 75.0
     a = C.footsteps(SR, steps=4, seed=1)
     b = C.footsteps(SR, steps=4, seed=1, walker="", mood="neutral")
@@ -314,7 +314,7 @@ def test_footsteps_walker_and_mood():
 
 
 def test_ruler_slide_raises_pitch_as_inverse_square_length():
-    from genny.fdstring import length_slide, twang
+    from soundsynth.fdstring import length_slide, twang
     fs, f0, s = 8000, 200.0, 0.3
     n = 8000
     y = np.sin(2 * np.pi * f0 * np.arange(int(n / (1 - s)) + 2) / fs)

@@ -8,8 +8,8 @@ import math
 import numpy as np
 from scipy import signal as sg
 
-from genny import compose, dsp, filters as F, graphsolver, spectral
-from genny.physical import modal, space, winds
+from soundsynth import compose, dsp, filters as F, graphsolver, spectral
+from soundsynth.physical import modal, space, winds
 
 SR = 44100
 

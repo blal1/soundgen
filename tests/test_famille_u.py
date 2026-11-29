@@ -2,9 +2,9 @@ import math
 
 import numpy as np
 
-from genny import geo_u as U
-from genny import matter as Ma
-from genny.core import DEFAULT_SR
+from soundsynth import geo_u as U
+from soundsynth import matter as Ma
+from soundsynth.core import DEFAULT_SR
 
 SR = Ma.SR
 

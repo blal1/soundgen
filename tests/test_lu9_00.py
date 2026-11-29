@@ -2,14 +2,14 @@ import math
 
 import numpy as np
 
-from genny import contact as C
-from genny import creatures as CR
-from genny import geo as G
-from genny import identify as I
-from genny import nature as N
-from genny import spectral as SP
-from genny import tubes as T
-from genny.physical import story as S
+from soundsynth import contact as C
+from soundsynth import creatures as CR
+from soundsynth import geo as G
+from soundsynth import identify as I
+from soundsynth import nature as N
+from soundsynth import spectral as SP
+from soundsynth import tubes as T
+from soundsynth.physical import story as S
 
 
 def test_levine_fit_matches_rational_end_reflection():
@@ -112,6 +112,6 @@ def test_formant_spacing_and_kuramoto_helpers():
 
 
 def test_speech_vot_tables_are_lisker_abramson_values():
-    from genny import speech as SPK
+    from soundsynth import speech as SPK
     assert SPK.ASPIRATED_VOT == {"lab": 0.058, "alv": 0.070, "vel": 0.080}
     assert SPK.SPANISH_VOT == {"lab": 0.004, "alv": 0.009, "vel": 0.029}

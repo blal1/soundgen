@@ -1,9 +1,9 @@
 import numpy as np
 import pytest
 
-from genny import chiptune as CT
-from genny import chiptune_r as R
-from genny import spec as SP
+from soundsynth import chiptune as CT
+from soundsynth import chiptune_r as R
+from soundsynth import spec as SP
 
 SR = 44100
 
@@ -287,7 +287,7 @@ def test_opl_envelope_rates_feedback_and_opl3():
 
 
 def test_registered_instruments_and_layers_render_clean():
-    from genny.instruments import REGISTRY
+    from soundsynth.instruments import REGISTRY
     for name, kw in (("vrc6", {}), ("vrc6", dict(wave="saw")), ("n163", dict(channels=4)), ("fds", dict(mod_gain=12)),
                      ("paula", dict(led=True)), ("opl2", dict(patch="bell")), ("opl3", dict(patch="wow4", wave=1))):
         y = REGISTRY[name]["fn"](220.0, 0.3, SR, **kw)

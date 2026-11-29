@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from genny import designed as D
-from genny.analysis import detect_clicks
-from genny.matter import ice_crack
-from genny.sfx import REGISTRY
+from soundsynth import designed as D
+from soundsynth.analysis import detect_clicks
+from soundsynth.matter import ice_crack
+from soundsynth.sfx import REGISTRY
 
 SR = 22050
 HI = 48000

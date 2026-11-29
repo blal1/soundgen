@@ -1,0 +1,9 @@
+schema = "soundsynth.preset/1"
+family = "banjo_tuning"
+
+# Strings 1 to 5 (the 5th is the short drone string): open pitch, gauge, speaking length, tension.
+[open_g]
+freq = [293.7, 246.9, 196.0, 146.8, 392.0]
+diameter_mm = [0.25, 0.28, 0.33, 0.53, 0.24]
+length_m = [0.67, 0.67, 0.67, 0.67, 0.50]
+tension_kg = [6.19, 5.29, 4.66, 5.76, 5.56]

@@ -1,4 +1,4 @@
-# Footwear, sport, kitchen, city, clocks, weather, water, biomes, transport (`genny/daily_life.py`)
+# Footwear, sport, kitchen, city, clocks, weather, water, biomes, transport (`soundsynth/daily_life.py`)
 
 **footwear** — one person's footwear or mobility aid. `kind`: slippers (barefoot steps through a felt sole, a cotton scuff before each), flip_flops (heel strike, then the sole slapping back against the heel when it rises, 35 % of the gait cycle later), roller_skates (wheels rolling at `speed` m/s, default 3, front then rear wheel clicking over each 1.5 m slab joint, 0.25 m / v apart, a push scrape per stride), crutches (swing-through: two rubber tips 12 ms apart with the aluminium tube ringing, the foot 0.5 s later, 1.2 s cycles), wheelchair (24-inch wheels and a 5-inch caster rolling, the caster ticking once a turn, 2 pi r / v, a hand on the push rim each second), stilts (wooden pegs at 70 steps/min, heavy boot, strap creak). `steps`, `ground` (any `footsteps` ground).
 
