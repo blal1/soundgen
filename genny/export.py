@@ -72,6 +72,19 @@ def render_to_file(spec: dict, out=None, out_dir=None, sr=None) -> Path:
     path = Path(out or spec.get("out") or "out.wav")
     if path.suffix.lower() in ("", ".wav", ".wave"):
         return SP.render_to_file(spec, out, out_dir, sr)
+    if spec.get("layout") == "adm":
+        raise ValueError("layout adm writes ADM metadata in a BW64 .wav: use a .wav output")
+    if path.suffix.lower() == ".iamf":                       # AOM IAMF, LPCM (genny.iamf)
+        from .iamf import write_iamf
+        from .multichannel import render_multichannel
+        layout = spec.get("layout") or "stereo"
+        if layout in ("binaural", "adm"):
+            raise ValueError(f"layout {layout} has no IAMF form: use stereo, 5.1 .. 9.1.6 or ambix1..3")
+        y, sr = SP.render_spec(dict(spec, layout=None), sr) if layout == "stereo" else render_multichannel(spec, sr)
+        if out_dir and not path.is_absolute():
+            path = Path(out_dir) / path
+        return write_iamf(path, y, sr, layout, bits=24 if int(spec.get("bits", 24)) == 24 else 16,
+                          dither=spec.get("dither", "auto"), seed=int(spec.get("dither_seed", 0)), title=str(spec.get("title") or path.stem))
     if spec.get("layout") not in (None, "stereo"):          # multichannel / ambisonic / binaural (genny.multichannel)
         from .multichannel import render_multichannel
         y, sr = render_multichannel(spec, sr)

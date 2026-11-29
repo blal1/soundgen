@@ -463,7 +463,7 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--sr", type=int, default=None)
     s.add_argument("--quiet", "-q", action="store_true")
     s.add_argument("--strict", action="store_true", help="stop at first error")
-    s.add_argument("--layout", help="5.1 | 5.1.2 | 5.1.4 | 7.1 | 7.1.4 | ambix1 | ambix2 | ambix3 | binaural (layers placed by their azimuth / elevation)")
+    s.add_argument("--layout", help="5.1 | 5.1.2 | 5.1.4 | 7.1 | 7.1.4 | 9.1.6 | ambix1 | ambix2 | ambix3 | binaural | adm (layers placed by their azimuth / elevation; adm = one object per layer in an ADM BW64 .wav)")
     s.set_defaults(fn=cmd_render)
 
     s = sub.add_parser("list", help="list instruments, drums, sfx, fx, extra layer types and their params")

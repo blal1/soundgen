@@ -128,26 +128,58 @@ PL = {
 }
 
 
-def _sympathetic(y, sr, freqs, mixv, t60=3.0, partials=3, tail=1.5):
-    """Bank of tuned resonators (each string with its first few partials) excited by `y`; a tone on a partial rings back at `mixv` times its own
-    amplitude and keeps ringing `t60` after the main note is damped. Returns y with the bank added and `tail` seconds of ring."""
+def _sympathetic(y, sr, freqs, mixv, t60=3.0, partials=3, tail=1.5, rolloff=1.0, top=5000.0, drive=0, corner=1000.0):
+    """Bank of tuned resonators (each string with its first `partials` partials, gain k^-rolloff, up to `top` Hz) excited by `y`; a tone on a
+    partial rings back at `mixv` times its own amplitude and keeps ringing `t60` after the main note is damped. `drive` > 0 excites the bank
+    through that many shelves 1 + s / (2 pi corner) (flat below `corner` Hz, +6 dB/octave each above): a bridge whose admittance
+    rises with frequency. Returns y with the
+    bank added and `tail` seconds of ring."""
     if mixv <= 0 or len(freqs) == 0:
         return y
     f = np.array([k * x for x in freqs for k in range(1, partials + 1)], float)
-    g = np.array([1.0 / k for _ in freqs for k in range(1, partials + 1)])
+    g = np.array([float(k) ** -rolloff for _ in freqs for k in range(1, partials + 1)])
     T = np.array([t60 / np.sqrt(k) for _ in freqs for k in range(1, partials + 1)])
-    keep = f < min(0.42 * sr, 5000.0)
+    keep = f < min(0.42 * sr, top)
     f, g, T = f[keep], g[keep], T[keep]
     x = np.concatenate((y, np.zeros(samples(tail, sr))))
     scale = np.sqrt(6.9078 / (t60 * sr)) * np.sqrt(f.size)
-    out = x + mixv * scale * _unit_bank(x, f, T, g, sr)
+    d = x
+    for _ in range(int(drive)):
+        d = d + np.concatenate(([0.0], np.diff(d))) * (sr / (2.0 * np.pi * corner))   # 1 + s / (2 pi corner)
+    out = x + mixv * scale * _unit_bank(d, f, T, g, sr)
     m = samples(0.15, sr)
     out[-m:] *= np.cos(np.linspace(0, np.pi / 2, m)) ** 2
     return out
 
 
-def _taraf(sa, n):
-    return [sa * _DEG[i % 7] * 2 ** (i // 7) for i in range(int(n))]
+# the taraf is retuned for each raga to the raga's own notes, from Sa upward (sitarpedia.com "How to tune a sitar";
+# Batish, RagaNet 4: 11 strings on Banaras / Miraj / Bombay / Delhi sitars, 13 on Bengal ones); just ratios, komal
+# Re 16/15, komal Ga 6/5, tivra Ma 45/32, komal Dha 8/5, komal Ni 9/5
+RAGA_TARAF = {
+    "bilaval": _DEG,
+    "yaman": (1.0, 9 / 8, 5 / 4, 45 / 32, 3 / 2, 5 / 3, 15 / 8),
+    "bhairav": (1.0, 16 / 15, 5 / 4, 4 / 3, 3 / 2, 8 / 5, 15 / 8),
+    "kafi": (1.0, 9 / 8, 6 / 5, 4 / 3, 3 / 2, 5 / 3, 9 / 5),
+    "khamaj": (1.0, 9 / 8, 5 / 4, 4 / 3, 3 / 2, 5 / 3, 9 / 5),
+    "bhupali": (1.0, 9 / 8, 5 / 4, 3 / 2, 5 / 3),
+}
+
+
+# sitar taraf bank, set against Weisser & Demoucron (POMA 15, 035006, 2014, Table 2: 13 sitar notes with and without the taraf):
+# the taraf raises the centroid / f0 by 9 %, lowers Tristimulus 1 by 8 % and raises T3 by 8 %. Fitted on 13 bilaval notes
+# from Sa (3 s, vel 0.8, sympathetic 0.25), centroid / T1 / T3: waveguide +2.5 / -17 / +4 %; fd keeps its old bank
+# (no bridge drive: the driven bank stops the sympathy check, a raga note no longer rings twice as long), which darkens.
+# ponytail: one bank cannot fit centroid, T1 and T3 together (T1 overshoots, the centroid rise is a quarter of the
+# measured); no taraf T60 is published, t60 is the fit's. `scale` multiplies the level.
+SITAR_TARAF_BANK = {"waveguide": dict(t60=3.0, partials=12, rolloff=0.25, top=20000.0, drive=2, corner=500.0, scale=0.2),
+                    "fd": dict(scale=1.0)}
+
+
+def _taraf(sa, n, raga="bilaval"):
+    if raga not in RAGA_TARAF:
+        raise ValueError(f"raga {raga!r}: one of {', '.join(RAGA_TARAF)}")
+    d = RAGA_TARAF[raga]
+    return [sa * d[i % len(d)] * 2 ** (i // len(d)) for i in range(int(n))]
 
 
 def _jawari(y, sr, buzz):

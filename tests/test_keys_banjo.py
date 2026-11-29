@@ -52,18 +52,27 @@ def test_upright_and_honky_use_the_board():
 
 
 def test_fortepiano_viennese_wire():
-    from genny.world_strings2 import BRASS, IRON, forte_string
+    # Anton Walter c. 1790 (a1 = 415): the measured lengths, gauges and wires; tensions as listed (c2 9.34 kgf)
+    from genny.world_strings2 import BRASS, IRON, WALTER_1790, WALTER_A1, WIRE, forte_string
     assert I.REGISTRY["fortepiano"]["range"] == "F1-F6"
-    lo, hi = forte_string(43.65), forte_string(1396.9)
-    assert math.isclose(lo["d"], 0.90e-3, rel_tol=1e-3) and (lo["E"], lo["rho"]) == BRASS
-    assert math.isclose(hi["d"], 0.36e-3, rel_tol=1e-3) and (hi["E"], hi["rho"]) == IRON
-    B, T = bank_piano.string_B(1396.9, hi)
-    L = bank_piano._row(89.0)["L"]
-    S = math.pi * hi["d"] ** 2 / 4.0
-    assert math.isclose(T, 4.0 * L ** 2 * 1396.9 ** 2 * IRON[1] * S, rel_tol=1e-4)
-    assert math.isclose(B, math.pi ** 3 * IRON[0] * hi["d"] ** 4 / (64.0 * T * L ** 2), rel_tol=1e-4)
-    assert B < 0.25 * steinway_B(89.0)                  # thin wire: far less stiff than the modern treble
+    f = lambda m: WALTER_A1 * 2 ** ((m - 69) / 12)
+    for m, L, d, w in WALTER_1790:
+        s = forte_string(f(m), WALTER_A1)
+        assert math.isclose(s["L"], L, rel_tol=1e-6) and math.isclose(s["d"], d, rel_tol=1e-6) and (s["E"], s["rho"]) == WIRE[w]
+    assert WIRE["b"][0] == BRASS[0] and WIRE["i"][0] == IRON[0]
+    hi = forte_string(f(72), WALTER_A1)
+    B, T = bank_piano.string_B(f(72), hi)
+    assert abs(T / 9.80665 - 9.34) < 0.1
+    assert math.isclose(B, math.pi ** 3 * IRON[0] * hi["d"] ** 4 / (64.0 * T * hi["L"] ** 2), rel_tol=1e-4)
+    assert forte_string(440.0, 440.0)["L"] == forte_string(415.0, 415.0)["L"]      # the key, not the sounding pitch
     assert math.isclose(bank_piano.string_B(1396.9)[0], steinway_B(89.0), rel_tol=1e-3)
+
+
+def test_fortepiano_light_string_single_blow():
+    # the hammer scaled with the string: one contact per blow, finite, as loud as before
+    for f in (130.8, 261.6, 1046.5):
+        y = I.render_note("fortepiano", f, 0.4, SR, 0.8)
+        assert np.isfinite(y).all() and 0.3 < np.max(np.abs(y)) < 1.0
 
 
 def test_fortepiano_a435():
@@ -131,3 +140,16 @@ def test_forward_roll():
     assert arp["mode"] == "forward_roll"
     p = [e["pitch"] for e in C.generate(arp, L["bpm"])][:8]
     assert p[2] == p[5] and p[0] == p[3] == p[6] and p[1] == p[4] == p[7]
+
+
+def test_upright_hamilton_strings():
+    # Fletcher 1964, Table I: Hamilton upright plain strings, keys 31-88; Table III: key 31 at 152.8 Hz measured B = 0.000444
+    from genny.world_strings2 import HAMILTON_UPRIGHT, upright_string
+    assert len(HAMILTON_UPRIGHT) == 88 - 31 + 1
+    s31 = upright_string(155.56)
+    assert math.isclose(s31["L"], 0.861) and math.isclose(s31["d"], 0.119e-2)
+    assert abs(bank_piano.string_B(152.8, s31)[0] / 0.000444 - 1) < 0.03
+    assert upright_string(146.83) is None                              # key 30: wound, the bank keeps the grand's
+    assert math.isclose(upright_string(4186.0)["L"], 0.049)
+    for f in (155.56, 261.63, 1046.5, 4186.0):                         # an upright's tensions: 60-95 kgf
+        assert 60 < bank_piano.string_B(f, upright_string(f))[1] / 9.80665 < 95

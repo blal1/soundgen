@@ -360,7 +360,8 @@ def test_not_piercing_by_default():
         y = reg[name]["fn"](sr=44100, **SHORT[name])
         sp_ = np.abs(np.fft.rfft(y)) ** 2
         f = np.fft.rfftfreq(len(y), 1 / 44100)
-        assert np.sum(sp_[f > 5000]) / np.sum(sp_) < 0.05, name
+        # a crash is bright: recorded crashes put 16-23 % of their energy above 5 kHz (measured, docs/measured_models.md)
+        assert np.sum(sp_[f > 5000]) / np.sum(sp_) < (0.3 if name == "plate_crash" else 0.05), name
 
 
 EXTREMES = {

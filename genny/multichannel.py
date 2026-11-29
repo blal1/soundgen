@@ -1,7 +1,9 @@
 """Multichannel and spatial output, ornaments, a measured default HRTF and real-place convolution reverbs.
 
-* `layout` on a spec: "5.1" / "7.1" / "5.1.2" / "5.1.4" / "7.1.4" (WAV with WAVE_FORMAT_EXTENSIBLE and its channel
-  mask; the height layouts pan by 3-D VBAP), "ambix1".."ambix3" (AmbiX: ACN channel order, SN3D normalisation),
+* `layout` on a spec: "5.1" / "7.1" / "5.1.2" / "5.1.4" / "7.1.4" / "9.1.6" (WAV with WAVE_FORMAT_EXTENSIBLE and its
+  channel mask; the height layouts pan by 3-D VBAP), "adm" (open object-based export: a BW64 file, ITU-R BS.2088,
+  carrying one track per object and its ADM metadata, ITU-R BS.2076, in `axml` and `chna` chunks; any ADM renderer,
+  e.g. the EBU reference `ear` (BS.2127), renders it to any BS.2051 layout), "ambix1".."ambix3" (AmbiX: ACN channel order, SN3D normalisation),
   "binaural" (each layer through the measured HRTF), "stereo" (the ordinary renderer, unchanged). Every top-level layer
   is placed by its own `azimuth` (degrees, 0 ahead, +90 right, 180 behind), `elevation` (degrees up), `width` (degrees
   between the two objects of a stereo layer) and `lfe` (0..1 send to the LFE channel). `render_multichannel`,
@@ -48,7 +50,15 @@ LAYOUTS = {
     "7.1.4": (("FL", "FR", "FC", "LFE", "BL", "BR", "SL", "SR", "TFL", "TFR", "TBL", "TBR"),
               (-30.0, 30.0, 0.0, None, -135.0, 135.0, -90.0, 90.0, -45.0, 45.0, -135.0, 135.0), 0x63F | sum(_TOP.values())),
 }
-HEIGHTS = {"5.1.2": (0.0,) * 6 + (30.0,) * 2, "5.1.4": (0.0,) * 6 + (30.0,) * 4, "7.1.4": (0.0,) * 8 + (30.0,) * 4}
+# 9.1.6: the subset of BS.2051 system H (9+10+3) that IAMF 2.0 names 9.1.6 (FLc/FC/FRc/FL/FR/SiL/SiR/BL/BR/TpFL/TpFR/
+# TpSiL/TpSiR/TpBL/TpBR/LFE1): mains M+-030 (FLc/FRc), wides M+-060 (FL/FR), sides M+-090, backs M+-135, tops U+-045,
+# U+-090, U+-135 at 30 degrees up. WAVEFORMATEXTENSIBLE has no bit for a top-side speaker nor for a wide, so the mask
+# is 0 (no speaker assignment) and the channels follow the WAV order of the other layouts: FL FR FC LFE BL BR, then the
+# wides FLw FRw, sides SL SR, tops TFL TFR TBL TBR TSL TSR.
+LAYOUTS["9.1.6"] = (("FL", "FR", "FC", "LFE", "BL", "BR", "FLw", "FRw", "SL", "SR", "TFL", "TFR", "TBL", "TBR", "TSL", "TSR"),
+                    (-30.0, 30.0, 0.0, None, -135.0, 135.0, -60.0, 60.0, -90.0, 90.0, -45.0, 45.0, -135.0, 135.0, -90.0, 90.0), 0)
+HEIGHTS = {"5.1.2": (0.0,) * 6 + (30.0,) * 2, "5.1.4": (0.0,) * 6 + (30.0,) * 4, "7.1.4": (0.0,) * 8 + (30.0,) * 4,
+           "9.1.6": (0.0,) * 10 + (30.0,) * 6}
 LFE_HZ = 120.0           # LFE channel low-pass
 STEREO_WIDTH = 60.0      # degrees between the two objects of a stereo layer (a +-30 pair)
 _GUID_PCM = bytes.fromhex("0100000000001000800000aa00389b71")
@@ -147,6 +157,111 @@ def write_wav_ext(path, y, sr: int, bits: int = 16, mask: int = 0, **kw) -> Path
     return path
 
 
+# ============================================================================ open object-based export (ADM in BW64)
+ADM_VERSION = "ITU-R_BS.2076-2"
+
+
+def _adm_ids(n: int) -> list:
+    if not 0 < n <= 0xFFF:
+        raise ValueError(f"ADM export: 1 to 4095 objects, not {n}")
+    return [f"{0x1000 + i + 1:04X}" for i in range(n)]
+
+
+def adm_xml(objects, title: str = "genny") -> bytes:
+    """ADM metadata (ITU-R BS.2076-2) of static objects [(name, azimuth, elevation)], azimuth in genny's sense (+right)
+    written in the ADM's (+left). Object i is audioObject AO_1xxx -> audioPackFormat AP_00031xxx (type Objects) ->
+    audioChannelFormat AC_00031xxx with one static audioBlockFormat (polar, distance 1), carried by audioTrackUID
+    ATU_0000000i -> audioTrackFormat AT_00031xxx_01 -> audioStreamFormat AS_00031xxx (PCM)."""
+    from xml.sax.saxutils import quoteattr
+    ids = _adm_ids(len(objects))
+    L = ['<?xml version="1.0" encoding="UTF-8"?>',
+         '<ebuCoreMain xmlns="urn:ebu:metadata-schema:ebuCore_2014" xmlns:dc="http://purl.org/dc/elements/1.1/">',
+         f'<coreMetadata><format><audioFormatExtended version="{ADM_VERSION}">',
+         f'<audioProgramme audioProgrammeID="APR_1001" audioProgrammeName={quoteattr(title)}>',
+         '<audioContentIDRef>ACO_1001</audioContentIDRef></audioProgramme>',
+         f'<audioContent audioContentID="ACO_1001" audioContentName={quoteattr(title)}>']
+    L += [f"<audioObjectIDRef>AO_{h}</audioObjectIDRef>" for h in ids]
+    L.append("</audioContent>")
+    for i, ((name, az, el), h) in enumerate(zip(objects, ids)):
+        nm = quoteattr(str(name))
+        a = -((float(az) + 180.0) % 360.0 - 180.0)             # +right -> +left
+        e = float(np.clip(el, -90.0, 90.0))
+        u = f"ATU_{i + 1:08X}"
+        L += [f'<audioObject audioObjectID="AO_{h}" audioObjectName={nm}>',
+              f"<audioPackFormatIDRef>AP_0003{h}</audioPackFormatIDRef><audioTrackUIDRef>{u}</audioTrackUIDRef></audioObject>",
+              f'<audioPackFormat audioPackFormatID="AP_0003{h}" audioPackFormatName={nm} typeLabel="0003" typeDefinition="Objects">',
+              f"<audioChannelFormatIDRef>AC_0003{h}</audioChannelFormatIDRef></audioPackFormat>",
+              f'<audioChannelFormat audioChannelFormatID="AC_0003{h}" audioChannelFormatName={nm} typeLabel="0003" typeDefinition="Objects">',
+              f'<audioBlockFormat audioBlockFormatID="AB_0003{h}_00000001">',
+              f'<position coordinate="azimuth">{a:.4f}</position><position coordinate="elevation">{e:.4f}</position>'
+              '<position coordinate="distance">1.0</position></audioBlockFormat></audioChannelFormat>',
+              f'<audioStreamFormat audioStreamFormatID="AS_0003{h}" audioStreamFormatName={nm} formatLabel="0001" formatDefinition="PCM">',
+              f"<audioChannelFormatIDRef>AC_0003{h}</audioChannelFormatIDRef><audioPackFormatIDRef>AP_0003{h}</audioPackFormatIDRef>"
+              f"<audioTrackFormatIDRef>AT_0003{h}_01</audioTrackFormatIDRef></audioStreamFormat>",
+              f'<audioTrackFormat audioTrackFormatID="AT_0003{h}_01" audioTrackFormatName={nm} formatLabel="0001" formatDefinition="PCM">',
+              f"<audioStreamFormatIDRef>AS_0003{h}</audioStreamFormatIDRef></audioTrackFormat>",
+              f'<audioTrackUID UID="{u}"><audioTrackFormatIDRef>AT_0003{h}_01</audioTrackFormatIDRef>'
+              f"<audioPackFormatIDRef>AP_0003{h}</audioPackFormatIDRef></audioTrackUID>"]
+    L.append("</audioFormatExtended></format></coreMetadata></ebuCoreMain>")
+    return "\n".join(L).encode("utf-8")
+
+
+def chna_chunk(n: int) -> bytes:
+    """`chna` (ITU-R BS.2088): numTracks, numUIDs, then per track: trackIndex (1-based), audioTrackUID (12 bytes),
+    audioTrackFormatID (14), audioPackFormatID (11), one pad byte (the layout of the EBU `ear` reader)."""
+    body = struct.pack("<HH", n, n) + b"".join(
+        struct.pack("<H12s14s11sx", i + 1, f"ATU_{i + 1:08X}".encode(), f"AT_0003{h}_01".encode(), f"AP_0003{h}".encode())
+        for i, h in enumerate(_adm_ids(n)))
+    return b"chna" + struct.pack("<I", len(body)) + body
+
+
+def write_adm(path, y, sr: int, objects, bits: int = 24, title: str = "genny", **kw) -> Path:
+    """One track per object (the columns of `y`) and its ADM metadata: `core.write_wav` quantisation and dither, then
+    the file rebuilt as RIFF/WAVE (BS.2088 keeps RIFF below 4 GiB): fmt (PCM) + chna + axml + data."""
+    y = np.asarray(y, float)
+    y = y[:, None] if y.ndim == 1 else y
+    if y.shape[1] != len(objects):
+        raise ValueError(f"ADM export: {y.shape[1]} tracks for {len(objects)} objects")
+    path = write_wav(path, y, sr, bits=bits, **kw)
+    raw = path.read_bytes()
+    i = raw.find(b"data", 12)
+    n = struct.unpack("<I", raw[i + 4:i + 8])[0]
+    ch, ba = y.shape[1], y.shape[1] * bits // 8
+    fmt = struct.pack("<HHIIHH", 1, ch, int(sr), int(sr) * ba, ba, bits)
+    axml = adm_xml(objects, title)
+    body = (b"WAVE" + b"fmt " + struct.pack("<I", len(fmt)) + fmt + chna_chunk(ch)
+            + b"axml" + struct.pack("<I", len(axml)) + axml + b"\0" * (len(axml) % 2)
+            + b"data" + struct.pack("<I", n) + raw[i + 8:i + 8 + n] + b"\0" * (n % 2))
+    if len(body) + 8 >= 1 << 32:
+        raise ValueError("ADM export above 4 GiB needs a BW64 ds64 chunk: shorten the render")
+    path.write_bytes(b"RIFF" + struct.pack("<I", len(body)) + body)
+    return path
+
+
+def read_adm(path) -> dict:
+    """{'sr', 'channels', 'bits', 'chna': [(track, uid, track_format, pack_format)], 'axml': bytes, 'data': (offset,
+    size)} of a RIFF / BW64 WAVE file with ADM chunks."""
+    raw = Path(path).read_bytes()
+    if raw[:4] not in (b"RIFF", b"BW64", b"RF64") or raw[8:12] != b"WAVE":
+        raise ValueError(f"{path}: not a RIFF / BW64 WAVE file")
+    out, i = {}, 12
+    while i + 8 <= len(raw):
+        cid, size = raw[i:i + 4], struct.unpack("<I", raw[i + 4:i + 8])[0]
+        d = raw[i + 8:i + 8 + size]
+        if cid == b"fmt ":
+            _, out["channels"], out["sr"], _, _, out["bits"] = struct.unpack("<HHIIHH", d[:16])
+        elif cid == b"chna":
+            nu = struct.unpack("<H", d[2:4])[0]
+            out["chna"] = [(t, u.decode(), f.decode().rstrip("\0"), p.decode().rstrip("\0"))
+                           for t, u, f, p in (struct.unpack("<H12s14s11sx", d[4 + 40 * k:44 + 40 * k]) for k in range(nu))]
+        elif cid == b"axml":
+            out["axml"] = d.rstrip(b"\0")
+        elif cid == b"data":
+            out["data"] = (i + 8, size)
+        i += 8 + size + (size % 2)
+    return out
+
+
 # ============================================================================ measured HRTF (MIT KEMAR)
 @lru_cache(maxsize=1)
 def kemar_hrtf() -> dict:
@@ -212,24 +327,56 @@ def render_multichannel(spec: dict, sr: int | None = None) -> tuple[np.ndarray, 
     degrees apart (default 60; 0 = folded to mono), a mono one as one object. Length (`duration`, `beats` + `bpm`, `tail`),
     trim, declick, `normalize` (peak dB over all channels, default -1) and `gain` as in `spec.render_spec`.
     A top-level `fx` chain is refused (the effects are mono/stereo): put effects on the layers."""
+    y, sr, _ = _render(spec, sr)
+    return y, sr
+
+
+def _objects(y, layer):
+    """[(signal, azimuth, elevation)] of one rendered layer, split as `_place_layer` places it."""
+    y = np.asarray(y, float)
+    az, el = float(layer.get("azimuth", 0.0)), float(layer.get("elevation", 0.0))
+    w = float(layer.get("width", layer.get("spread", STEREO_WIDTH)))
+    if y.ndim == 2 and y.shape[1] == 2 and w > 0 and not np.allclose(y[:, 0], y[:, 1]):
+        k = 1.0 / math.sqrt(2.0)
+        return [(k * y[:, 0], az - w / 2, el), (k * y[:, 1], az + w / 2, el)]
+    return [(to_mono(y), az, el)]
+
+
+def _render(spec: dict, sr=None):
+    """(y, sr, objects): the placed signal; for layout "adm" one column per object and objects = [(name, azimuth,
+    elevation)] (the layers' `lfe` sends are not exported: an ADM renderer derives its own), else objects = None."""
     sr = int(sr or spec.get("sr", DEFAULT_SR))
     layout = str(spec.get("layout", "5.1"))
-    if layout not in LAYOUTS and layout != "binaural" and not _ambix_order(layout):
-        raise SpecError(f"layout {layout!r}: stereo, binaural, {', '.join(LAYOUTS)}, ambix1, ambix2 or ambix3")
+    if layout not in LAYOUTS and layout not in ("binaural", "adm") and not _ambix_order(layout):
+        raise SpecError(f"layout {layout!r}: stereo, binaural, adm, {', '.join(LAYOUTS)}, ambix1, ambix2 or ambix3")
     if spec.get("fx"):
         raise SpecError("a multichannel spec cannot take a top-level fx chain: put the effects on its layers")
     layers = spec.get("layers") or ([spec] if "type" in spec else [])
     if not layers:
         raise SpecError("spec needs a 'layers' list")
     bpm = spec.get("bpm")
-    parts = []
-    for l in layers:
-        y, at = SP.render_layer(l, sr, bpm)
-        parts.append((_place_layer(y, l, layout, sr), at))
-    y = np.zeros((max(int(round(at * sr)) + p.shape[0] for p, at in parts), parts[0][0].shape[1]))
-    for p, at in parts:
-        s = int(round(at * sr))
-        y[s:s + p.shape[0]] += p
+    parts, objs = [], None
+    if layout == "adm":
+        objs = []
+        for i, l in enumerate(layers):
+            y, at = SP.render_layer(l, sr, bpm)
+            ob = _objects(y, l)
+            name = str(l.get("name") or l.get("inst") or l.get("type") or f"layer {i + 1}")
+            for j, (x, az, el) in enumerate(ob):
+                objs.append((f"{name} {'LR'[j]}" if len(ob) == 2 else name, az, el))
+                parts.append((x, at, len(objs) - 1))
+        y = np.zeros((max(int(round(at * sr)) + x.shape[0] for x, at, _ in parts), len(objs)))
+        for x, at, c in parts:
+            s = int(round(at * sr))
+            y[s:s + x.shape[0], c] += x
+    else:
+        for l in layers:
+            y, at = SP.render_layer(l, sr, bpm)
+            parts.append((_place_layer(y, l, layout, sr), at))
+        y = np.zeros((max(int(round(at * sr)) + p.shape[0] for p, at in parts), parts[0][0].shape[1]))
+        for p, at in parts:
+            s = int(round(at * sr))
+            y[s:s + p.shape[0]] += p
     length = spec.get("duration")
     if spec.get("beats") and bpm:
         length = float(spec["beats"]) * 60.0 / float(bpm) + float(spec.get("tail", 0.0))
@@ -243,11 +390,11 @@ def render_multichannel(spec: dict, sr: int | None = None) -> tuple[np.ndarray, 
     lvl = spec.get("normalize", -1.0)
     if lvl is not None and lvl is not False:
         y = normalize(y, float(lvl))
-    return np.clip(y * float(spec.get("gain", 1.0)), -1.0, 1.0), sr
+    return np.clip(y * float(spec.get("gain", 1.0)), -1.0, 1.0), sr, objs
 
 
 def render_to_file(spec: dict, out=None, out_dir=None, sr=None) -> Path:
-    y, sr = render_multichannel(spec, sr)
+    y, sr, objs = _render(spec, sr)
     path = Path(out or spec.get("out") or "out.wav")
     if out_dir and not path.is_absolute():
         path = Path(out_dir) / path
@@ -255,6 +402,8 @@ def render_to_file(spec: dict, out=None, out_dir=None, sr=None) -> Path:
     kw = dict(dither=spec.get("dither", "auto"), seed=int(spec.get("dither_seed", 0)))
     if spec.get("layout") == "binaural":
         return write_wav(path, y, sr, bits=bits, **kw)
+    if objs is not None:
+        return write_adm(path, y, sr, objs, bits=bits, title=str(spec.get("title") or path.stem), **kw)
     return write_wav_ext(path, y, sr, bits=bits, mask=channel_mask(spec.get("layout")), **kw)
 
 

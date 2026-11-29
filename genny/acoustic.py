@@ -2687,16 +2687,26 @@ def koto(freq, dur, sr=DEFAULT_SR, vel=1.0, glide=0.0, loss="guitar"):
             family="plucked", span=("C3", "C5"), buzz=(0.45, "0..1 amount of bridge buzz"), glide=(0.0, "cents a hard pluck starts sharp and glides down as it rings (tension modulation; 0 off, 10-40 audible)"),
             model=("waveguide", "waveguide | fd (Siddiq 2012: a stiff string striking its curved flat bridge; the buzz "
                                 "grows with velocity; glide ignored)"),
-            loss=("guitar", "guitar (the losses measured on steel guitar strings) | air (the string's own T60 plus the Stokes air drag, which grows with frequency)"))
-def sitar(freq, dur, sr=DEFAULT_SR, vel=1.0, buzz=0.45, glide=0.0, model="waveguide", loss="guitar"):
+            loss=("guitar", "guitar (the losses measured on steel guitar strings) | air (the string's own T60 plus the Stokes air drag, which grows with frequency)"),
+            sympathetic=(0.25, "0..1 level of the taraf, the sympathetic strings under the frets (0 = off)"),
+            sa=(138.59, "Hz, the tonic Sa (C#3 by default: the jor string; the main string is Ma above it)"),
+            raga=("bilaval", "the raga the taraf is tuned to: bilaval | yaman | bhairav | kafi | khamaj | bhupali"),
+            taraf=(13, "number of sympathetic strings, the raga's notes up from Sa (11 on most sitars, 13 on Bengal ones)"))
+def sitar(freq, dur, sr=DEFAULT_SR, vel=1.0, buzz=0.45, glide=0.0, model="waveguide", loss="guitar", sympathetic=0.25, sa=138.59,
+          raga="bilaval", taraf=13):
+    from .world_strings import SITAR_TARAF_BANK, _sympathetic, _taraf
+    strings = _taraf(float(sa), int(np.clip(taraf, 0, 24)), str(raga))
+    g = float(np.clip(sympathetic, 0.0, 1.0))
     if model == "fd":
         from .fdstring import sitar_fd
-        return sitar_fd(freq, dur, sr, vel, buzz)
+        bank = dict(SITAR_TARAF_BANK["fd"])
+        return _sympathetic(sitar_fd(freq, dur, sr, vel, buzz), sr, strings, g * bank.pop("scale"), **bank)
     y = _pluck_string(freq, dur, sr, vel, glide=glide, material="steel", kind="pick", hardness=0.8, position=0.06, t60=3.5, tail=1.6, release=0.2,
                       measured=loss != "air")
     t = np.arange(y.shape[0]) / sr
     b = F.peak(F.highpass(np.tanh(6.0 * y), 700, sr), 2400, sr, 1.2, 4.0) * (1 - np.exp(-t / 0.05)) * np.exp(-t / 0.9)
-    return F.lowpass(y + float(np.clip(buzz, 0, 1)) * b, 4200, sr, 0.7, order=2) * 0.8
+    bank = dict(SITAR_TARAF_BANK["waveguide"])
+    return _sympathetic(F.lowpass(y + float(np.clip(buzz, 0, 1)) * b, 4200, sr, 0.7, order=2) * 0.8, sr, strings, g * bank.pop("scale"), **bank)
 
 
 @instrument("pizzicato", "Pizzicato strings: short, woody finger-plucked violin/cello notes (playful, sneaky, classical).",

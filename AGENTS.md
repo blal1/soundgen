@@ -379,7 +379,7 @@ Set `"bpm"` on a spec (or on a batch, a group or one layer) and every musical ti
 - speech tables: RU_VOT, RU_LEAD, AR_VOT, AR_LEAD, AR_GLOTTAL_VOT, LANG_STOP_ASP, PREVOICE_LANGS, helper _lang_stop; VOT_LANGUAGES["russian"], VOT_SENTENCES["arabic_palestinian"|"arabic_najdi"].
 - `upright_piano` / `honky_tonk`: the bank's soundboard is the measured upright board (`presets/soundboard.toml [upright]`: 10 modes 81-303 Hz, eta 0.02, one mode every 19.5 Hz to 1.1 kHz, 9 kg, bridge conductance n/(4M)).
 - `honky_tonk` `detune` help: 2-4 cents = just out of tune; above = the honky-tonk effect.
-- `fortepiano`: span F1-F6; Viennese plain-wire inharmonicity (0.90 mm brass to 0.36 mm iron); new param `a1` (440; 435 = restored 1813 Viennese pitch).
+- `fortepiano`: span F1-F6; strung as Anton Walter c. 1790 (`world_strings2.WALTER_1790`: measured speaking length, gauge and wire per key, red brass / brass / iron from F2); param `a1` (440; 415 = the Walter's pitch, 435 = restored 1813 Viennese pitch). `forte_string(freq, a1=440)` returns {d, rho, E, L}.
 - `bank_piano.note(board=..., string=...)`: `board` = {modes, eta, spacing, mass, plate_hz} (modal soundboard + plate conductance); `string` = {d, rho, E} plain wire whose B replaces the Steinway's. Helpers `bank_piano.modal_board`, `board_conductance`, `string_B`.
 - `rhodes_bass`: bell moved to the bass strike line (0.37 of the tine): `early_folk.rhodes_bass_bell()`.
 - `banjo`: one definition only; open G strings from `presets/banjo_tuning.toml`; new params `tuning` ("open_g" | "generic") and `head_tension` (1.0; head modes x sqrt); span D3-C7; 632 Hz Q 2.1 bridge formant + 3 head modes Q 100. Helpers `banjo_string`, `banjo_head_modes`, `banjo_formant`, `banjo_tuning`.
@@ -407,6 +407,13 @@ Set `"bpm"` on a spec (or on a batch, a group or one layer) and every musical ti
 - physics.CYMBAL_TOP_HZ = 20000.
 - fdstring.SITAR_BRIDGE = (position, depth): the sitar_fd bridge.
 - No new user-facing drum/instrument parameters.
+
+### Open object export, 9.1.6, taraf, plate cymbals, fortepiano lengths
+- spec `layout`: `9.1.6` (BS.2051 system H subset as named by IAMF 2.0: mains ±30, wides ±60, sides ±90, backs ±135, tops ±45 / ±90 / ±135 at 30°; channels FL FR FC LFE BL BR FLw FRw SL SR TFL TFR TBL TBR TSL TSR, channel mask 0) and `adm`: one track per object (a stereo layer = two objects) in a RIFF/BW64 .wav with ADM metadata (ITU-R BS.2076-2 `axml`, BS.2088 `chna`), static polar positions (ADM azimuth = -genny azimuth), layer `name` names the object; `lfe` sends are not exported; non-.wav outputs refused. multichannel.adm_xml / chna_chunk / write_adm / read_adm. An `.iamf` output (export.render_to_file) writes an AOM IAMF IA Sequence: LPCM (ipcm, little endian, 24 bits default; 16/32/44.1/48/96 kHz only), 1024-sample frames with end trim, one Audio Element (channel-based: stereo, 5.1, 5.1.2, 5.1.4, 7.1, 7.1.4, 9.1.6 = expanded layout 8, profile base-enhanced; scene-based ambisonics mono for ambix1..3), one Mix Presentation (ungated BS.1770 loudness + digital peak); binaural / adm refused. genny.iamf.write_iamf / iamf_bytes / read_iamf.
+- `sitar`: params `sympathetic` (0.25, taraf level), `sa` (138.59 Hz), `raga` (bilaval | yaman | bhairav | kafi | khamaj | bhupali), `taraf` (13 strings); both models. world_strings.RAGA_TARAF; `_taraf(sa, n, raga="bilaval")`.
+- `vk_cymbal`, `plate_crash`: the measured HF cascade (physics.cymbal_wash) added over the plate (plates.VK_CYMBAL_WASH, PLATE_CRASH_WASH). **Default sound changed** (brighter).
+- physical.bank_piano: `string` may carry `L` (m) and `mh` (kg): with `L` the wire's length, mass and pitch tension set the string; the hammer mass, felt stiffness and hysteresis scale with the string mass (Steinway ratio) unless `mh` is given.
+- `upright_piano`, `honky_tonk`: plain strings from world_strings2.HAMILTON_UPRIGHT (Fletcher 1964 Table I, keys 31-88); `upright_string(freq)` (None in the wound bass).
 
 ## Speech (spoken letters, numbers, short words)
 

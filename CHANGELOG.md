@@ -1,5 +1,31 @@
 # Changelog
 
+## 1.5.0 (2026-11-29)
+
+Closing the last gaps of the measured-data round (sources checked in Chrome: ITU-R BS.2076-2, IAMF 2.0, Microsoft
+WAVEFORMATEXTENSIBLE, the EBU `ear` sources, a fortepiano scaling list, sitar tuning guides).
+
+- Open object-based export: `layout: "adm"` writes one track per object (a stereo layer = two objects) in a RIFF/BW64
+  .wav with ADM metadata (ITU-R BS.2076-2 `axml`, BS.2088 `chna`), the open alternative to Dolby Atmos; any ADM renderer
+  (e.g. the EBU reference `ear`, BS.2127) renders it to any BS.2051 layout. `multichannel.write_adm` / `read_adm`.
+- IAMF export: a `.iamf` output (any loudspeaker layout, 9.1.6 as IAMF's expanded layout, or ambix1..3) writes an
+  AOM IA Sequence in LPCM with one Mix Presentation; FFmpeg 8.0 decodes it bit-exact (tests/test_iamf.py).
+  `genny.iamf.write_iamf` / `read_iamf`.
+- `layout: "9.1.6"` (the BS.2051 system H subset named 9.1.6 by IAMF 2.0), 3-D VBAP; channel mask 0 (no WAVE bits for
+  wides and top sides).
+- `sitar`: the taraf, 13 sympathetic strings tuned to a raga (`raga`, `sa`, `taraf`, `sympathetic`), both models.
+  **Default sound changed** (the taraf rings at 0.25; `sympathetic=0` for the old sound). The waveguide bank is driven
+  through a bridge admittance rising above 500 Hz, set against Weisser & Demoucron (2014, Table 2: the taraf raises the
+  centroid 9 % and T3 8 %, lowers T1 8 %; genny +2.5 / +4 / -17 %); `fd` keeps the plain bank.
+- `vk_cymbal`, `plate_crash`: the measured high-frequency cascade over the plate (they measured 0.6-1.8 kHz centroid,
+  now 3-4.5 kHz as recorded crashes). **Default sound changed.**
+- `fortepiano`: Anton Walter's measured stringing of about 1790 (speaking lengths 1.735 m to 0.115 m, gauges, red
+  brass / brass / iron) replaces the Steinway lengths; the piano bank's hammer scales with the string's mass.
+  **Default sound changed.**
+- `upright_piano`, `honky_tonk`: the plain strings (D#3-C8) of a Hamilton upright as measured by Fletcher (1964, Table I:
+  86 cm to 4.9 cm, 1.19 to 0.79 mm) instead of the grand's; key 31's B is Fletcher's measured 0.000444 within 1 %.
+  **Default sound changed.**
+
 ## 1.4.0 (2026-11-28)
 
 Port of the upstream genny 0.2.0 additions, and French speech.

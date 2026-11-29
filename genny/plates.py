@@ -1238,8 +1238,33 @@ def _nl_params(size, thickness, force, decay, dur):
       "the hit, more with `force`.", **_nl_params(0.4, 1.0, 400.0, 6.9, 2.2))
 def plate_crash(sr=DEFAULT_SR, vel=1.0, size=0.4, thickness=1.0, force=400.0, decay=6.9, dur=2.2, bright=0.6,
                 model="vk", quality=1.0, edges="supported"):
-    return nl_plate(sr, vel, size, thickness, force, 12.0, (0.2, 0.3), decay, 0.005, model, 1.0, BRONZE, bright,
-                    quality, dur, loss=_law(float(np.clip(decay, 0.1, 30.0)), CYMBAL_LOSS), edges=edges)
+    y = nl_plate(sr, vel, size, thickness, force, 12.0, (0.2, 0.3), decay, 0.005, model, 1.0, BRONZE, bright,
+                 quality, dur, loss=_law(float(np.clip(decay, 0.1, 30.0)), CYMBAL_LOSS), edges=edges)
+    return _hf_wash(y, sr, vel, *PLATE_CRASH_WASH)
+
+
+# The plate models keep the modes their grid or mode count resolves (top a few kHz) and the output low-pass of `bright`:
+# the energy the large-amplitude modes pass up to the dense 5-20 kHz continuum is missing, so they measured 0.6-1.8 kHz
+# centroid and < 0.1 % above 5 kHz against 3.6-4.0 kHz and 16-23 % on recorded crashes. physics.cymbal_wash adds that
+# cascade (measured per-octave T60, build-up, level ~ velocity^2): (preset, wash level re the body), the level set so
+# the crash lands in the recorded range (centroid 3-4.5 kHz from 50 to 200 ms, rising from the first 50 ms; 15-30 %
+# above 5 kHz), the ride's ping 4-6 kHz, the china 1.3-2.6 kHz with < 8 % above 5 kHz.
+PLATE_CRASH_WASH = ("crash", 2.0)
+VK_CYMBAL_WASH = {"crash": ("crash", 3.0), "splash": ("crash", 3.0), "ride": ("ride", 3.0), "china": ("china", 2.0)}
+
+
+def _hf_wash(y, sr, vel, preset, level, seed=0):
+    from .physics import CYMBAL_PRESETS, cymbal_wash
+    y = np.asarray(y, float)
+    pre = dict(CYMBAL_PRESETS[preset], wash=float(level))
+    out = cymbal_wash(y, sr, pre, float(np.clip(vel, 0.0, 1.0)), 1.0, np.random.default_rng(seed))
+    pk_in, pk_out = float(np.max(np.abs(y), initial=0.0)), float(np.max(np.abs(out), initial=0.0))
+    if pk_out > pk_in > 0.0:                       # the wash brightens the hit, it does not make it louder
+        out *= pk_in / pk_out
+    n = min(out.size, int(0.01 * sr))              # the wash rings longer than a short body: end on silence as the body does
+    if n > 1:
+        out[-n:] *= 0.5 + 0.5 * np.cos(np.linspace(0.0, np.pi, n))
+    return out
 
 
 @drum("shell_crash", "Crash cymbal as a shallow spherical shell: the curvature stiffens the low modes and strengthens the crash.",
@@ -1428,9 +1453,11 @@ _VK_COMMON = dict(force=(0.0, "peak strike force N at vel 1 (0 = the kind's own)
       kind=("crash", "crash | ride | splash | china"), dome=(-1.0, "rise of the cap in m (-1 = the kind's own; 0 = flat)"),
       **_VK_COMMON)
 def vk_cymbal(sr=DEFAULT_SR, vel=1.0, kind="crash", dome=-1.0, force=0.0, dur=2.5, bright=0.6, modes=48, scheme="sav"):
-    size, prof, d0, edges, law, ms, pos, f0 = VK_CYMBALS.get(str(kind), VK_CYMBALS["crash"])
-    return vk_plate(sr, vel, size, 1.0, prof, d0 if dome < 0 else float(dome), edges, law,
-                    f0 if not force else float(force), ms, pos, modes=modes, scheme=scheme, dur=dur, bright=bright)
+    kind = str(kind) if str(kind) in VK_CYMBALS else "crash"
+    size, prof, d0, edges, law, ms, pos, f0 = VK_CYMBALS[kind]
+    y = vk_plate(sr, vel, size, 1.0, prof, d0 if dome < 0 else float(dome), edges, law,
+                 f0 if not force else float(force), ms, pos, modes=modes, scheme=scheme, dur=dur, bright=bright)
+    return _hf_wash(y, sr, vel, *VK_CYMBAL_WASH.get(kind, VK_CYMBAL_WASH["crash"]))
 
 
 @drum("vk_gong", "Modal von Karman gong: a flat opera gong glides down after the hit, a small curved gong glides "

@@ -374,14 +374,14 @@ def board_conductance(board: dict) -> float:
 
 
 def string_B(freq: float, string: dict | None = None):
-    """(B, T) of the key at ``freq``: the Steinway string's, or with ``string`` = {"d": m, "rho": kg/m3, "E": Pa} a
-    plain wire of that gauge and metal on the same speaking length, its tension set by the pitch, T = 4 L^2 f^2 mu,
-    and B = pi^3 E d^4 / (64 T L^2)."""
+    """(B, T) of the key at ``freq``: the Steinway string's, or with ``string`` = {"d": m, "rho": kg/m3, "E": Pa,
+    optional "L": m} a plain wire of that gauge and metal on its own speaking length (default the Steinway's), its
+    tension set by the pitch, T = 4 L^2 f^2 mu, and B = pi^3 E d^4 / (64 T L^2)."""
     midi = 69.0 + 12.0 * math.log2(max(freq, 1.0) / 440.0)
     r = _row(midi)
     if not string:
         return steinway_B(midi), r["T0"]
-    d, L = float(string["d"]), r["L"]
+    d, L = float(string["d"]), float(string.get("L", r["L"]))
     T = 4.0 * L * L * float(freq) ** 2 * float(string["rho"]) * math.pi * d * d / 4.0
     return math.pi ** 3 * float(string.get("E", E_STEEL)) * d ** 4 / (64.0 * T * L * L), T
 
@@ -542,13 +542,22 @@ def note(freq: float, dur: float, sr: int = 48000, vel: float = 0.8, *, tail: fl
     (default 0.1) so the two planes never beat as a mistuned pair.
     ``board``: a soundboard given by its modes, {"modes": Hz, "eta", "spacing": Hz, "mass": kg, "plate_hz"} (see
     ``modal_board``); the bridge conductance becomes the plate's mean n / (4 M). ``string``: a plain-wire stringing
-    {"d", "rho", "E"} whose stiffness B replaces the Steinway's (see ``string_B``); hammer, impedance and longitudinal
-    modes stay the Steinway's."""
+    {"d", "rho", "E"} whose stiffness B replaces the Steinway's (see ``string_B``); with a speaking length "L" (m) the
+    string is that wire throughout: length, mass per metre and the tension its pitch needs set the modes' admittance,
+    the bridge coupling and the air damping. Hammer and longitudinal modes stay the Steinway's."""
     if soundboard not in ("filter", "fdn"):
         raise ValueError(f"soundboard must be 'filter' or 'fdn', not {soundboard!r}")
     midi = 69.0 + 12.0 * math.log2(max(freq, 1.0) / 440.0)
     r = _row(midi)
-    B = string_B(freq, string)[0]
+    B, T = string_B(freq, string)
+    if string and "L" in string:
+        # ponytail: no measured hammer of a light-strung piano here. At the same pitch the string's wave impedance
+        # sqrt(T mu) = 2 f mu L scales with its mass, so the hammer keeps the Steinway's contact dynamics when its mass
+        # and felt stiffness scale by the same ratio (a Steinway hammer on a 10x lighter wire rebounds over a hundred
+        # times in one blow). Give string["mh"] (kg) once a measured hammer mass is known.
+        q = float(string["rho"]) * float(string["d"]) ** 2 * float(string["L"]) / (r["rho"] * r["d"] ** 2 * r["L"])
+        mh = float(string.get("mh", r["mh"] * q))
+        r = dict(r, d=float(string["d"]), rho=float(string["rho"]), L=float(string["L"]), T0=T, mh=mh, K=r["K"] * mh / r["mh"], hs=mh / r["mh"])
     L, T0 = r["L"], r["T0"]
     S = math.pi * r["d"] ** 2 / 4.0
     mu = r["rho"] * S
@@ -567,7 +576,7 @@ def note(freq: float, dur: float, sr: int = 48000, vel: float = 0.8, *, tail: fl
     wb = k * np.pi * T0 / L
     a1, a2, bk = _resonator(fk, sigma, A, sr)
     K = r["K"] * float(hardness)
-    RH = 2.434e5 * (1.477e6 / 2.434e5) ** ((float(np.clip(midi, 24.0, 107.0)) - 24.0) / 83.0) * float(hardness)
+    RH = 2.434e5 * (1.477e6 / 2.434e5) ** ((float(np.clip(midi, 24.0, 107.0)) - 24.0) / 83.0) * float(hardness) * r.get("hs", 1.0)
     v0 = 0.5 + 4.0 * float(np.clip(vel, 0.0, 1.0)) ** 1.5
     os_ = 4
     h1, h2, hb = _resonator(fk, sigma, A, sr * os_)

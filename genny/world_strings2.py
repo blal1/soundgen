@@ -460,10 +460,30 @@ HALF_BLOW = 0.6              # the upright's soft pedal moves the hammers closer
 FORTE_LOSS = 2.2             # light strings on a wooden frame
 FORTE_LEATHER = 2.0          # leather-covered hammers: harder than felt
 MODERATOR = 0.35             # the cloth strip between hammers and strings
-FORTE_GAUGE = ((29.0, 0.90e-3), (89.0, 0.36e-3))   # (MIDI, wire diameter m): lowest bass key F1, highest treble key F6
-FORTE_BRASS_TOP = 52         # highest brass-strung key (MIDI, E3); iron above
 BRASS = (1.0e11, 8500.0)     # E Pa, density kg/m3
 IRON = (2.02e11, 7850.0)
+# Anton Walter, Vienna, c. 1790 (FF-g3, a1 = 415 Hz; W. Gamerith collection, Oberschuetzen; measured by K. & S. Wittmayer
+# and W. Gamerith; "fortepiano scaling list", nextftp.com/clav4/pdf/fortepiano_scaling.pdf, p. 6): key (MIDI of the
+# note name), speaking length m, wire diameter m, wire (r red brass, b brass, i iron) and the list's densities kg/m3.
+# Its tensions, T = 4 L^2 f^2 mu, are the list's to 1 % (c2: 9.33 kgf, listed 9.34). Bichords to f1, trichords above.
+WALTER_1790 = ((29, 1.735, 0.87e-3, "r"), (36, 1.619, 0.76e-3, "b"), (41, 1.393, 0.68e-3, "i"), (48, 1.070, 0.61e-3, "i"),
+               (53, 0.827, 0.54e-3, "i"), (60, 0.555, 0.54e-3, "i"), (65, 0.410, 0.48e-3, "i"), (72, 0.282, 0.44e-3, "i"),
+               (77, 0.214, 0.44e-3, "i"), (84, 0.149, 0.41e-3, "i"), (89, 0.115, 0.38e-3, "i"))
+WALTER_A1 = 415.0
+WIRE = {"r": (BRASS[0], 8769.0), "b": (BRASS[0], 8536.0), "i": (IRON[0], 7769.0)}   # E Pa (brass for red brass), density
+# Hamilton upright (new model, key system 763), plain steel strings, keys 31-88 (Fletcher 1964, JASA 36, 203, Table I):
+# (diameter cm, speaking length cm) from key 31 (D#3) up. Below key 31 the strings are wound (the bank keeps the grand's).
+HAMILTON_KEY0 = 31
+HAMILTON_UPRIGHT = ((0.119, 86.1), (0.119, 83.6), (0.119, 81.1), (0.119, 78.5), (0.114, 76.0), (0.114, 73.4), (0.114, 70.8),
+                    (0.114, 68.4), (0.109, 65.3), (0.109, 63.2), (0.109, 60.7), (0.109, 58.2), (0.104, 55.8), (0.104, 53.5),
+                    (0.104, 51.4), (0.104, 49.4), (0.099, 47.4), (0.099, 45.3), (0.099, 43.6), (0.099, 41.7), (0.094, 40.0),
+                    (0.094, 38.1), (0.094, 36.4), (0.094, 34.6), (0.094, 33.0), (0.094, 31.4), (0.094, 29.8), (0.094, 28.3),
+                    (0.094, 23.8), (0.094, 22.8), (0.094, 21.9), (0.094, 21.0), (0.094, 20.1), (0.094, 19.1), (0.085, 18.3),
+                    (0.085, 17.5), (0.085, 16.7), (0.085, 15.9), (0.085, 15.05), (0.085, 14.35), (0.085, 13.65), (0.085, 12.95),
+                    (0.084, 12.25), (0.084, 11.55), (0.084, 10.88), (0.084, 10.24), (0.084, 9.63), (0.084, 9.15), (0.084, 8.60),
+                    (0.084, 8.08), (0.079, 7.59), (0.079, 7.13), (0.079, 6.77), (0.079, 6.36), (0.079, 5.97), (0.079, 5.60),
+                    (0.079, 5.25), (0.079, 4.90))
+STEEL_RHO = 7850.0
 SOUNDBOARDS = presets.schema("soundboard", {
     "modes": presets.F(tuple, of=presets.F(float, lo=10.0, hi=5000.0), unit="Hz"), "eta": presets.F(float, lo=1e-4, hi=0.5),
     "spacing": presets.F(float, lo=1.0, hi=500.0, unit="Hz"), "mass": presets.F(float, lo=0.1, hi=100.0, unit="kg"),
@@ -475,14 +495,28 @@ def upright_board():
     return dict(SOUNDBOARDS["upright"])
 
 
-def forte_string(freq):
-    """Viennese stringing of the key at `freq`: the gauge log-interpolated from the bass to the treble wire, brass in
-    the bass and iron above: {"d", "rho", "E"} for the piano bank (its tension follows from the pitch)."""
-    midi = 69.0 + 12.0 * math.log2(max(freq, 1.0) / 440.0)
-    (m0, d0), (m1, d1) = FORTE_GAUGE
-    d = float(np.exp(np.interp(midi, (m0, m1), (math.log(d0), math.log(d1)))))
-    E, rho = BRASS if midi < FORTE_BRASS_TOP + 0.5 else IRON
-    return {"d": d, "rho": rho, "E": E}
+def forte_string(freq, a1=440.0):
+    """The Walter fortepiano's string for the key sounding `freq` at pitch `a1`: speaking length and gauge
+    log-interpolated between the measured keys, the wire of the nearest measured key at or below: {"d", "rho", "E",
+    "L"} for the piano bank (the tension follows from the pitch played)."""
+    midi = 69.0 + 12.0 * math.log2(max(freq, 1.0) * 440.0 / float(a1) / 440.0)
+    keys = [r[0] for r in WALTER_1790]
+    L = float(np.exp(np.interp(midi, keys, [math.log(r[1]) for r in WALTER_1790])))
+    d = float(np.exp(np.interp(midi, keys, [math.log(r[2]) for r in WALTER_1790])))
+    wire = WALTER_1790[max(0, int(np.searchsorted(keys, midi + 0.5, side="right")) - 1)][3]
+    E, rho = WIRE[wire]
+    return {"d": d, "rho": rho, "E": E, "L": L}
+
+
+def upright_string(freq):
+    """The Hamilton upright's plain steel string for the key nearest `freq` ({"d", "rho", "E", "L"} for the piano bank),
+    or None in the wound bass (below key 31), where the bank keeps the grand's strings."""
+    from .physical.bank_piano import E_STEEL
+    k = int(round(49.0 + 12.0 * math.log2(max(freq, 1.0) / 440.0))) - HAMILTON_KEY0
+    if k < 0:
+        return None
+    d, L = HAMILTON_UPRIGHT[min(k, len(HAMILTON_UPRIGHT) - 1)]
+    return {"d": d * 1e-2, "rho": STEEL_RHO, "E": E_STEEL, "L": L * 1e-2}
 
 
 def unison_factor(cents):
@@ -490,7 +524,7 @@ def unison_factor(cents):
     return float(2.0 ** (-abs(cents) / 600.0))
 
 
-@instrument("upright_piano", "Upright piano: the grand's strings and hammers on an upright's soundboard (its measured low modes from 81 Hz, "
+@instrument("upright_piano", "Upright piano: a Hamilton upright's measured plain strings (shorter than the grand's: 86 cm at D#3, 4.9 cm at C8; the wound bass and the hammers are the grand's) on an upright's soundboard (its measured low modes from 81 Hz, "
             "loss factor 0.02, a 9 kg plate with one mode every 19.5 Hz) in a closed case (shorter ring, thin fundamental in the low bass, "
             "darker top); `soft` is the half-blow pedal (the hammers start closer and hit slower), `pedal` the sustain.", family="keys",
             span=("A0", "C8"),
@@ -499,7 +533,7 @@ def unison_factor(cents):
 def upright_piano(freq, dur, sr=DEFAULT_SR, vel=1.0, bright=1.0, pedal=0, soft=0):
     v = vel * (HALF_BLOW if soft else 1.0)
     return _bank(freq, dur, sr, v, loss=UPRIGHT_LOSS, hardness=float(np.clip(bright, 0.3, 3.0)), pedal=bool(pedal), lid_state="half",
-                 board=upright_board())
+                 board=upright_board(), string=upright_string(freq))
 
 
 @instrument("honky_tonk", "Honky-tonk (bar-room) piano: an upright (its measured soundboard) whose unisons have drifted apart, so every "
@@ -511,19 +545,20 @@ def upright_piano(freq, dur, sr=DEFAULT_SR, vel=1.0, bright=1.0, pedal=0, soft=0
 def honky_tonk(freq, dur, sr=DEFAULT_SR, vel=1.0, detune=12.0, bright=1.8):
     ep = unison_factor(detune) if detune > 0.05 else None
     y = _bank(freq, dur, sr, vel, loss=UPRIGHT_LOSS, hardness=float(np.clip(bright, 0.3, 3.0)), tuning_factor=ep, action=1.0, lid_state="half",
-              octave_tuned=True, board=upright_board())
+              octave_tuned=True, board=upright_board(), string=upright_string(freq))
     return F.lowpass(y, min(5000.0, 0.42 * sr), sr, 0.7, order=2)       # hard felt in a closed case: the top above 5 kHz stays in the box
 
 
-@instrument("fortepiano", "Fortepiano: the Viennese piano of about 1800-1813, F1-F6, strung with plain wire from 0.90 mm brass in the bass "
-            "to 0.36 mm iron in the treble (thin wire: a nearly harmonic treble), leather-covered hammers: bright attack, quick decay, "
+@instrument("fortepiano", "Fortepiano: the Viennese piano of Mozart's time, F1-F6, strung as Anton Walter's of about 1790 (measured "
+            "speaking lengths 1.74 m in the bass to 0.115 m at f3; red brass and brass in the low bass, iron from F2, 0.87 to 0.38 mm: "
+            "light, nearly harmonic strings at a tenth of the modern tension), leather-covered hammers: bright attack, quick decay, "
             "a clear knock of the action; `moderator` slides a cloth strip under the hammers.", family="keys", span=("F1", "F6"),
             moderator=(0, "1 = cloth between hammers and strings: soft and veiled"),
-            a1=(440.0, "pitch of a1 in Hz (every note moves by a1 / 440): 435 = the pitch of a restored Viennese piano of 1813"))
+            a1=(440.0, "pitch of a1 in Hz (every note moves by a1 / 440): 415 = the Walter's measured pitch, 435 = a restored Viennese piano of 1813"))
 def fortepiano(freq, dur, sr=DEFAULT_SR, vel=1.0, moderator=0, a1=440.0):
     h = FORTE_LEATHER * (MODERATOR if moderator else 1.0)
     f = float(freq) * float(np.clip(a1, 380.0, 470.0)) / 440.0
-    return _bank(f, dur, sr, vel, loss=FORTE_LOSS, hardness=h, action=1.0, octave_tuned=True, string=forte_string(f))
+    return _bank(f, dur, sr, vel, loss=FORTE_LOSS, hardness=h, action=1.0, octave_tuned=True, string=forte_string(f, a1))
 
 
 VIRGINAL_PLUCK = {"muselar": 0.47, "spinett": 0.10}   # pluck point / length: near the middle, or near the left end
