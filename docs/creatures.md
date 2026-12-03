@@ -1,9 +1,9 @@
-# Creatures: animals, insects, birds, body, crowds, footsteps (`soundsynth/creatures.py`)
+# Creatures: animals, insects, birds, body, crowds, footsteps (`soundgen/creatures.py`)
 
 35 sound effects and one instrument for living things. Every sfx is dry mono, peak-normalised, and takes a
 `seed` (same params give the same samples). Kernels run at 48 kHz and are resampled to the spec's `sr`.
 
-Sung voice and choirs are not here: see `soundsynth/choir.py`.
+Sung voice and choirs are not here: see `soundgen/choir.py`.
 
 Numbers come from Farnell (*Designing Sound*, Practicals 26-29 and his Pd patches), Cook, Visell, Smyth & Smith,
 Dolbear, Weissler and the LovelyHeart patch. Where no source gives a number, the value is a design choice listed as `connaissance` in `research/SOURCES.md`;

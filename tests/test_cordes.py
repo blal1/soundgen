@@ -7,10 +7,10 @@ import math
 import numpy as np
 from scipy.signal import butter, sosfiltfilt
 
-from soundsynth.analysis import detect_clicks
-from soundsynth.instruments import REGISTRY as INSTRUMENTS, render_note
-from soundsynth.physical import bank_piano as BP
-from soundsynth.physical import bow
+from soundgen.analysis import detect_clicks
+from soundgen.instruments import REGISTRY as INSTRUMENTS, render_note
+from soundgen.physical import bank_piano as BP
+from soundgen.physical import bow
 
 SR = 44100
 
@@ -247,7 +247,7 @@ def test_harp_has_its_five_resonances_and_a_position():
 
 def test_pickup_comb_digs_the_right_notch():
     # 1 - z^-(x/(L f_open) fs): notch at L f_open / x; on the low E at 0.25: 330 Hz
-    from soundsynth.acoustic import pickup_comb
+    from soundgen.acoustic import pickup_comb
     x = np.zeros(1 << 15)
     x[0] = 1.0
     H = np.abs(np.fft.rfft(pickup_comb(x, SR, 82.41, 0.25, (82.41,))))
@@ -259,7 +259,7 @@ def test_pickup_comb_digs_the_right_notch():
 
 def test_pickup_circuit_resonates_where_the_paper_says():
     # 2 H, 50 pF: 16 kHz, +12 dB, by bilinear (Paiva Sec. 5)
-    from soundsynth.acoustic import pickup_circuit
+    from soundgen.acoustic import pickup_circuit
     x = np.zeros(1 << 15)
     x[0] = 1.0
     H = 20 * np.log10(np.abs(np.fft.rfft(pickup_circuit(x, 192000))) + 1e-12)
@@ -270,7 +270,7 @@ def test_pickup_circuit_resonates_where_the_paper_says():
 
 
 def test_clav_flux_polynomial_adds_harmonics_with_swing():
-    from soundsynth.acoustic import clav
+    from soundgen.acoustic import clav
     f = midi(48)
     y = np.asarray(clav(f, 0.6, SR, 1.0, flux=True), float)
     assert np.all(np.isfinite(y)) and np.abs(y).max() > 0.01

@@ -22,9 +22,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from soundsynth import arms as A  # noqa: E402
-from soundsynth.core import DEFAULT_SR, write_wav  # noqa: E402
-from soundsynth.sfx import render_sfx  # noqa: E402
+from soundgen import arms as A  # noqa: E402
+from soundgen.core import DEFAULT_SR, write_wav  # noqa: E402
+from soundgen.sfx import render_sfx  # noqa: E402
 
 BANDS = [1000.0 * 10.0 ** (0.1 * n) for n in range(-16, 13)]     # 25 Hz .. 16 kHz
 IMPACT_MATERIALS = ["metal", "metal_thin", "concrete", "wood", "flesh", "flesh_armor", "water", "dirt", "glass"]

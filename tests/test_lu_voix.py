@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 
 import numpy as np
 
-from soundsynth import compose as C
+from soundgen import compose as C
 
 
 def _ctx():
@@ -48,10 +48,10 @@ def test_melodic_and_harmonic_intonation():
 
 
 def test_beak_end_correction_fletcher():
-    from soundsynth.physical import voice as V
+    from soundgen.physical import voice as V
     assert math.isclose(V.beak_end_correction(3000.0, 0.01, 0.05), 0.0025 + 0.0075)
 
 
 def test_choir_vib_arch_prame():
-    from soundsynth import choir
+    from soundgen import choir
     assert choir.VIB_ARCH == (0.56, 0.73)

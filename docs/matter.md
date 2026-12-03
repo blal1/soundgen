@@ -1,6 +1,6 @@
 # matter — sounds by state of matter
 
-`soundsynth/matter.py` registers 33 sound effects for liquids, gases, fire, electricity and ice. Solids
+`soundgen/matter.py` registers 33 sound effects for liquids, gases, fire, electricity and ice. Solids
 (impacts, rolling, breaking, friction) live in `contact` and `friction`.
 
 Every effect takes `seed` (same parameters and seed give identical samples), works at any sample
@@ -110,14 +110,14 @@ Handy numbers: bubble radius 10 mm rings at 330 Hz for 325 ms; 5 mm at 660 Hz fo
 - Bubble physics options (all off by default): `bubbles flow_lpm forcing amp_law transfer surface vessel`, `pour
   temperature collective`, `drip harmonic crater`, `splash entrain=stochastic`, `fizz pops`, `surf sizes plume puffs
   active`, `underwater_ambience surf tide wind ships biophony`, `cave_drips drop_ml` (see the tables above).
-- Python helpers in `soundsynth.matter`: `excitation_amp` (source amplitude by radius, Moss or Xue), `image_gain` (a bubble
+- Python helpers in `soundgen.matter`: `excitation_amp` (source amplitude by radius, Moss or Xue), `image_gain` (a bubble
   under the free surface as a dipole), `bubble_cloud(dist="plume")`, `plume_frequency` (lowest collective mode of a
   plume), `coupled_frequencies` (natural frequencies of bubbles close together), `collective_shift`,
   `bubble_capacitance` and `capacitance_pitch` (pitch near a surface or wall), `entrain_weight`, `forcing`,
   `merge_time`, `forced_bubble`, `terminal_speed` (raindrop: 9.65 − 10.3 exp(−0.6 D)), `crater_freq`,
   `vapour_fraction`, `air_speed_ratio` and `vapour_bubble_scale` (hot liquid), `surf_spectrum_db`, `sea_noise_bands`.
-  In `soundsynth.physical.particles`: `plume_radii` (broken power law a^−2.5 / a^−4.5 at 1.3 mm), `plume_skin_depth`,
-  `micro_bubbles`, `bubble_field(plume=, micro=)`, `bubble_pop`. In `soundsynth.physical.ambience`: `surf(sizes, plume,
+  In `soundgen.physical.particles`: `plume_radii` (broken power law a^−2.5 / a^−4.5 at 1.3 mm), `plume_skin_depth`,
+  `micro_bubbles`, `bubble_field(plume=, micro=)`, `bubble_pop`. In `soundgen.physical.ambience`: `surf(sizes, plume,
   puffs, active)`, `puff_gate`, `active_window`, `cave_drips(drop_ml)`.
 
 ## Recipes

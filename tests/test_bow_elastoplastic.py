@@ -1,4 +1,4 @@
-"""Elasto-plastic bowed string (soundsynth.physical.bow; `cello` with model=elastoplastic).
+"""Elasto-plastic bowed string (soundgen.physical.bow; `cello` with model=elastoplastic).
 
 Run:  uv run --with pytest pytest tests/test_bow_elastoplastic.py -q
 """
@@ -6,8 +6,8 @@ import math
 
 import numpy as np
 
-from soundsynth.physical import bow
-from soundsynth.physical.waveguides import measure_f0
+from soundgen.physical import bow
+from soundgen.physical.waveguides import measure_f0
 
 SR = 48000.0
 

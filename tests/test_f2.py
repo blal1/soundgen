@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import chiptune_q as Q
-from soundsynth import psychoacoustics_p2 as P
+from soundgen import chiptune_q as Q
+from soundgen import psychoacoustics_p2 as P
 
 SR = 44100
 

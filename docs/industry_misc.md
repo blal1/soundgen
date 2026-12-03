@@ -1,4 +1,4 @@
-# Industry, medical devices, toys, fire, rubber-tyred metro (`soundsynth/industry_misc.py`)
+# Industry, medical devices, toys, fire, rubber-tyred metro (`soundgen/industry_misc.py`)
 
 (`docs/industry_misc.md`, or a row in the "Modules without a page" table: "Old industry, imaging and emergency machines, toys in motion, embers / gas deflagration / wood stove, rubber-tyred metro")
 

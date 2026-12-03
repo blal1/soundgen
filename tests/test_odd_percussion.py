@@ -2,16 +2,16 @@ import numpy as np
 import pytest
 from scipy.signal import find_peaks
 
-from soundsynth import odd_percussion as O
-from soundsynth import world_percussion2 as W
-from soundsynth.analysis import brightness, sharpness
-from soundsynth.drums import REGISTRY as DRUMS, render_drum
-from soundsynth.instruments import REGISTRY as INSTR, render_note
-from soundsynth.notes import midi_to_freq, note_to_midi
-from soundsynth.sfx import REGISTRY as SFX, render_sfx
+from soundgen import odd_percussion as O
+from soundgen import world_percussion2 as W
+from soundgen.analysis import brightness, sharpness
+from soundgen.drums import REGISTRY as DRUMS, render_drum
+from soundgen.instruments import REGISTRY as INSTR, render_note
+from soundgen.notes import midi_to_freq, note_to_midi
+from soundgen.sfx import REGISTRY as SFX, render_sfx
 
 SR = 44100
-MOD = "soundsynth.odd_percussion"
+MOD = "soundgen.odd_percussion"
 DRUM_NAMES = sorted(k for k, e in DRUMS.items() if e["fn"].__module__ == MOD)
 INST_NAMES = sorted(k for k, e in INSTR.items() if e["fn"].__module__ == MOD)
 SFX_NAMES = sorted(k for k, e in SFX.items() if e["fn"].__module__ == MOD)

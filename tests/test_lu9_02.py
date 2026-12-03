@@ -5,7 +5,7 @@ import numpy as np
 import pytest
 from scipy import signal as sg
 
-from soundsynth import acoustic, analysis as A, contact, cyber, dsp, fauna, filters as F, machines, matter, sports
+from soundgen import acoustic, analysis as A, contact, cyber, dsp, fauna, filters as F, machines, matter, sports
 
 
 def test_fdn_saturation_time_coprime_pair():

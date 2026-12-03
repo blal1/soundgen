@@ -1,4 +1,4 @@
-# Soundsynth 0.14.0 — Sympathetic Piano Network
+# Soundgen 0.14.0 — Sympathetic Piano Network
 
 ## Added
 

@@ -9,11 +9,11 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-import soundsynth  # noqa: F401  (registers every module)
-from soundsynth import compose as C
-from soundsynth import notes as N
-from soundsynth import spec as SP
-from soundsynth.midi_in import GM_DRUMS, midi_layers, read_midi
+import soundgen  # noqa: F401  (registers every module)
+from soundgen import compose as C
+from soundgen import notes as N
+from soundgen import spec as SP
+from soundgen.midi_in import GM_DRUMS, midi_layers, read_midi
 
 NEW = ["musette", "flamenco", "samba", "country", "boom_bap", "dubstep", "trance", "afrobeat", "military_march"]
 
@@ -124,8 +124,8 @@ def test_midi_layer_renders(tmp_path):
 
 def test_flac_export_round_trip(tmp_path):
     sf = pytest.importorskip("soundfile")
-    from soundsynth import export as EX
-    from soundsynth.core import read_wav
+    from soundgen import export as EX
+    from soundgen.core import read_wav
     sr = 22050
     y = 0.5 * np.sin(2 * np.pi * 440 * np.arange(sr) / sr)
     p = EX.write_audio(tmp_path / "t.flac", y, sr)
@@ -142,7 +142,7 @@ def test_flac_export_round_trip(tmp_path):
 
 def test_flac_missing_soundfile_message(tmp_path, monkeypatch):
     import sys
-    from soundsynth import export as EX
+    from soundgen import export as EX
     monkeypatch.setitem(sys.modules, "soundfile", None)
     with pytest.raises(RuntimeError, match="soundfile"):
         EX.write_audio(tmp_path / "t.flac", np.zeros(10), 22050)
@@ -156,11 +156,11 @@ def test_new_styles_render(name):
     y, _ = SP.render_layer({"type": "arrangement", "style": name, "bars": 2, "seed": 2, "tail": 0.2}, 22050, None)
     assert np.all(np.isfinite(y)) and 1e-3 < np.max(np.abs(y)) <= 1.0 + 1e-9
     lib = Path(__file__).resolve().parents[1] / "examples" / "library" / "styles.json"
-    assert (lib.parent.parent.parent / "soundsynth" / "data" / "styles.json").read_bytes() == lib.read_bytes()
+    assert (lib.parent.parent.parent / "soundgen" / "data" / "styles.json").read_bytes() == lib.read_bytes()
 
 
 def test_new_styles_json_render():
-    from soundsynth.docs import styles
+    from soundgen.docs import styles
     for name in NEW:
         sp = dict(styles()[name])
         sp["beats"] = 4

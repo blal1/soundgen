@@ -1,12 +1,12 @@
 import numpy as np
 
-from soundsynth import spectral as S
+from soundgen import spectral as S
 
 SR = 44100
 
 
 def test_bend_inertance_and_sign_change():
-    from soundsynth import tubes as T
+    from soundgen import tubes as T
     assert abs(T.BEND_BETA - 0.5) < 0.01
     assert T.bend_inertance(0.0) == 1.0
     assert abs(T.bend_inertance(0.5) - 0.9330) < 1e-3
@@ -20,7 +20,7 @@ def test_bend_inertance_and_sign_change():
 
 
 def test_bubble_peak_pressure_one_mm_at_one_metre():
-    from soundsynth import matter as M
+    from soundgen import matter as M
     p = float(M.bubble_peak_pressure(1e-3))
     assert 0.1 < p < 0.2
     assert abs(float(M.bubble_peak_pressure(1e-3, r=2.0)) - p / 2.0) < 1e-12
@@ -28,7 +28,7 @@ def test_bubble_peak_pressure_one_mm_at_one_metre():
 
 
 def test_periodicity_gauss_window_tracks_snr():
-    from soundsynth import analysis as A
+    from soundgen import analysis as A
     t = np.arange(SR) / SR
     x = np.sin(2 * np.pi * 150 * t) + 0.5 * np.sin(2 * np.pi * 300 * t)
     rng = np.random.default_rng(0)
@@ -40,7 +40,7 @@ def test_periodicity_gauss_window_tracks_snr():
 
 
 def test_hann_default_six_periods_gauss_four_and_half():
-    from soundsynth import analysis as A
+    from soundgen import analysis as A
     t = np.arange(SR) / SR
     x = np.sin(2 * np.pi * 150 * t) + 0.5 * np.sin(2 * np.pi * 300 * t)
     a =A.periodicity(x, SR)["frames_hnr"]
@@ -50,7 +50,7 @@ def test_hann_default_six_periods_gauss_four_and_half():
 
 
 def test_bubble_surface_tension_term_haris_eq5():
-    from soundsynth import matter as M
+    from soundgen import matter as M
     r = 50e-6
     w0 = float(M.bubble_params(r)[0])
     ref = np.sqrt(3 * M.GAMMA * (M.P_ATM + 2 * M.SIGMA_W / r) - 2 * M.SIGMA_W / r) / (r * np.sqrt(M.RHO_W))

@@ -1,4 +1,4 @@
-# Soundsynth 0.16.0 - Piano action and pedals
+# Soundgen 0.16.0 - Piano action and pedals
 
 - Added true sostenuto capture semantics to `PolyphonicPiano`.
 - Added una-corda/soft-pedal state. Treble/mid courses strike one fewer string and use a softer hammer excitation.

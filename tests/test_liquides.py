@@ -4,10 +4,10 @@ import math
 import numpy as np
 from scipy.signal import hilbert
 
-import soundsynth.matter as m
-from soundsynth.analysis import detect_clicks
-from soundsynth.physical import ambience as A
-from soundsynth.physical import particles as P
+import soundgen.matter as m
+from soundgen.analysis import detect_clicks
+from soundgen.physical import ambience as A
+from soundgen.physical import particles as P
 
 SR = m.SR
 
@@ -139,7 +139,7 @@ def test_rain_level_grows_as_10_log_n():
 
 
 def test_rain_water_sfx_and_rate():
-    from soundsynth.sfx import render_sfx
+    from soundgen.sfx import render_sfx
     y = render_sfx("rain_water", sr=44100, dur=1.0, rate=5.0)
     assert np.isfinite(y).all() and abs(len(y) - 44100) < 10
     assert A.rain_rate(1.0, 3.0) == 600.0                    # 200 /s/m2 x 3 m2
@@ -147,8 +147,8 @@ def test_rain_water_sfx_and_rate():
 
 def test_rain_spikes_layer_is_farnells_drops():
     # same numbers as nature.drop_spikes
-    from soundsynth import nature
-    from soundsynth.foley import P as NP
+    from soundgen import nature
+    from soundgen.foley import P as NP
     assert NP == SR
     noise = np.random.default_rng(3).uniform(-1, 1, SR)
     a = A.drop_spikes(noise)

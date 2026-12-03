@@ -3,11 +3,11 @@ import math
 
 import numpy as np
 
-import soundsynth.matter as m
-from soundsynth import calibrate as C
-from soundsynth import nature as N
-from soundsynth.physical import ambience as A
-from soundsynth.physical import particles as P
+import soundgen.matter as m
+from soundgen import calibrate as C
+from soundgen import nature as N
+from soundgen.physical import ambience as A
+from soundgen.physical import particles as P
 
 SR = m.SR
 
@@ -291,17 +291,17 @@ def test_diffuse_field_keeps_power_and_decorrelates():
 
 
 def test_sword_groove_rossiter_modes_at_3_mm():
-    from soundsynth.physical import modal as MD
+    from soundgen.physical import modal as MD
     fd, _ = MD.cavity_frequencies(24.0, 3.07e-3, 1.5e-3, 0.5)
     assert all(abs(a / b - 1) < 0.01 for a, b in zip(fd, (3213.0, 7497.0, 11780.0, 16064.0)))
-    from soundsynth import foley as FO
+    from soundgen import foley as FO
     a = np.asarray(FO.sword(sr=SR, seed=0))
     b = np.asarray(FO.sword(sr=SR, seed=0, groove=1.0))
     assert not np.array_equal(a, b)
 
 
 def test_tnt_jwl_and_charge_radius():
-    from soundsynth import ordnance as O
+    from soundgen import ordnance as O
     assert abs(O.charge_radius(23.0) - 0.150) < 0.002
     assert abs(O.charge_radius(960.0) - 0.520) < 0.003
     assert abs(O.charge_radius(18000.0) - 1.381) < 0.005
@@ -312,7 +312,7 @@ def test_tnt_jwl_and_charge_radius():
 
 
 def test_snow_precursor_rate_rises_then_quiet():
-    from soundsynth import geo as G
+    from soundgen import geo as G
     y = G.snow_precursor(10.0, 200.0, np.random.default_rng(0))
     n = len(y)
     e = lambda a, b: float(np.mean(y[int(a * n):int(b * n)] ** 2))
@@ -324,7 +324,7 @@ def test_snow_precursor_rate_rises_then_quiet():
 
 
 def test_pickup_window_aperture():
-    from soundsynth import reverbs as R
+    from soundgen import reverbs as R
     h = R.pickup_window(200.0, "humbucker")
     assert abs(h.sum() - 1) < 1e-12 and len(h) % 2 == 1
     assert len(R.pickup_window(200.0, "single")) < len(h)
@@ -336,7 +336,7 @@ def test_pickup_window_aperture():
 
 
 def test_swing_sources_measured_geometry():
-    from soundsynth.physical import modal_data as md
+    from soundgen.physical import modal_data as md
     assert set(md.SWING_SOURCES) == {"metal_sword", "wood_sword", "bat", "wood3", "broom"}
     for pts in md.SWING_SOURCES.values():
         r = [p[0] for p in pts]

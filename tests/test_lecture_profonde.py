@@ -1,9 +1,9 @@
-"""Sounds added from the deep-reading report (reports/Lecture profonde soundsynth 2026-10-29.md)."""
+"""Sounds added from the deep-reading report (reports/Lecture profonde soundgen 2026-10-29.md)."""
 import numpy as np
 import pytest
 
-from soundsynth.drums import REGISTRY as DRUMS
-from soundsynth.instruments import REGISTRY as INST
+from soundgen.drums import REGISTRY as DRUMS
+from soundgen.instruments import REGISTRY as INST
 
 SR = 44100
 
@@ -36,7 +36,7 @@ def test_hat808_decay_and_highpass():
 
 
 def test_measured_bell_plays_the_written_note():
-    from soundsynth.foley import BELLS, bell_partial, church_bell
+    from soundgen.foley import BELLS, bell_partial, church_bell
     assert BELLS["measured"] == "sy_bell4" and abs(bell_partial("sy_bell4") - 196.52) < 0.1
     assert abs(bell_partial("sy_bell4", "prime") / bell_partial("sy_bell4") - 2.0) < 0.02
     y = church_bell(220.0, 1.0, SR, type="measured")
@@ -80,7 +80,7 @@ def test_tube_favours_the_fundamental(name):
 
 
 def _ringing(kind, res, sr=SR):
-    from soundsynth.filters import ladder
+    from soundgen.filters import ladder
     x = np.zeros(sr)
     x[0] = 0.01                                             # small: stays in the linear part of the tanh
     return ladder(x, 1000.0, sr, res, kind)
@@ -96,7 +96,7 @@ def test_diode_ladder_resonates_at_cutoff_over_sqrt2():
 
 @pytest.mark.parametrize("kind", ["moog", "diode"])
 def test_ladder_self_oscillates_and_stays_bounded(kind):
-    from soundsynth.filters import ladder
+    from soundgen.filters import ladder
     x = np.zeros(SR)
     x[0] = 0.01
     y = ladder(x, 800.0, SR, 1.05, kind)
@@ -112,7 +112,7 @@ def test_diode_acid_renders():
 
 
 def test_dattorro_is_stereo_and_decays():
-    from soundsynth import fx
+    from soundgen import fx
     d = fx.REGISTRY["dattorro"]["fn"]
     x = np.zeros(4410)
     x[0] = 1.0
@@ -128,7 +128,7 @@ def test_dattorro_is_stereo_and_decays():
 
 
 def test_tape_hysteresis_has_a_loop():
-    from soundsynth.dsp import _ja_kernel, ja_hysteresis
+    from soundgen.dsp import _ja_kernel, ja_hysteresis
     t = np.arange(SR) / SR
     x = np.sin(2 * np.pi * 110 * t)
     y = _ja_kernel(x, 3.0, 380.0, 720.0, 380.0, 0.015, 0.25, 4)
@@ -137,12 +137,12 @@ def test_tape_hysteresis_has_a_loop():
     i = (np.abs(x) < 0.05) & (t > 0.2)
     assert np.mean(y[i & rising]) < np.mean(y[i & ~rising]) - 1e-3   # the two branches cross zero at different levels
     assert np.isfinite(ja_hysteresis(np.stack([x, x], axis=1), SR, 2.0)).all()
-    tape = __import__("soundsynth.fx", fromlist=["REGISTRY"]).REGISTRY["tape"]["fn"]
+    tape = __import__("soundgen.fx", fromlist=["REGISTRY"]).REGISTRY["tape"]["fn"]
     assert np.isfinite(tape(x, SR, model="hysteresis", hiss=-120)).all()
 
 
 def test_priority_ducks_the_lower_layer():
-    from soundsynth.spec import render_layers
+    from soundgen.spec import render_layers
     pad = {"type": "synth", "inst": "sine", "notes": "A3", "dur": 2.0, "priority": 1}
     hit = {"type": "synth", "inst": "sine", "notes": "A5", "dur": 1.0, "at": 0.5, "priority": 3}
     y = render_layers([pad, hit], SR)
@@ -154,7 +154,7 @@ def test_priority_ducks_the_lower_layer():
 
 
 def test_gverb_and_binaural():
-    from soundsynth import fx
+    from soundgen import fx
     x = np.zeros(4410)
     x[0] = 1.0
     g = fx.REGISTRY["gverb"]["fn"](x, SR, revtime=2.0)
@@ -173,7 +173,7 @@ def test_gverb_and_binaural():
 
 
 def test_spring_hf_branch_is_quiet_and_stable():
-    from soundsynth import fx
+    from soundgen import fx
     x = np.zeros(SR // 2)
     x[0] = 1.0
     s = fx.REGISTRY["spring_reverb"]["fn"]
@@ -181,7 +181,7 @@ def test_spring_hf_branch_is_quiet_and_stable():
 
 
 def test_saxofony_speaks_in_tune():
-    from soundsynth.physical import waveguides as wg
+    from soundgen.physical import waveguides as wg
     d = 1.5
     n = int(d * wg.SR)
     y = wg.saxofony(np.full(n, 220.0), np.full(n, 0.7), d, np.random.default_rng(0))
@@ -196,7 +196,7 @@ def test_sax_stk_instrument():
 
 
 def test_engine_knock_frequency_and_kinds():
-    from soundsynth.sfx import REGISTRY as S
+    from soundgen.sfx import REGISTRY as S
     k = S["engine_knock"]["fn"]
     y = k(SR, severity=1.0)
     assert abs(_peak_hz(y, 3000, 10000) - 6470.0) < 300.0
@@ -204,7 +204,7 @@ def test_engine_knock_frequency_and_kinds():
 
 
 def test_steepen_adds_harmonics_with_level():
-    from soundsynth.dsp import steepen
+    from soundgen.dsp import steepen
     x = np.sin(2 * np.pi * 350 * np.arange(SR) / SR)
     h2 = lambda y: _band(y, 680, 720) / _band(y, 330, 370)
     assert h2(steepen(x, SR, 2.8, 15000.0)) > 100 * h2(steepen(x, SR, 2.8, 500.0))
@@ -212,7 +212,7 @@ def test_steepen_adds_harmonics_with_level():
 
 
 def test_hibbert_bells():
-    from soundsynth.foley import _hibbert_modes, church_bell
+    from soundgen.foley import _hibbert_modes, church_bell
     f, t, g = _hibbert_modes("hibbert", 350.0, 1270.3, "nominal", 8.0)   # nominal 350 Hz x 1
     f2, _, _ = _hibbert_modes("hibbert", 350.0, 1240.0, "strike", 8.0)
     assert abs(1200 * np.log2(f[8] / f[4]) - (1.668 * 1270.3 + 0.106)) < 0.01
@@ -223,13 +223,13 @@ def test_hibbert_bells():
 
 
 def test_budgie_reaches_its_trachea():
-    from soundsynth.sfx import REGISTRY as S
+    from soundgen.sfx import REGISTRY as S
     y = S["bird_call"]["fn"](SR, freq=2125.0, species="budgie", two_voice=0.0, dur=0.2)
     assert 2000.0 < _peak_hz(y, 500, 12000) < 8000.0
 
 
 def test_shell_stiffens_the_plate():
-    from soundsynth import plates as P
+    from soundgen import plates as P
     f = np.zeros(4000)
     f[0] = 1.0
     d = dict(force=2.0, contact_ms=2.0, decay=8.0, damping=0.0, dur=0.3, size=0.4, thickness=1.0, accel=False, hp=20.0, level=0.8)
@@ -248,20 +248,20 @@ GEO = ("rockfall", "landslide", "debris_flow", "singing_dune", "mud_pot", "geyse
 
 @pytest.mark.parametrize("name", GEO)
 def test_geo_sfx_render(name):
-    from soundsynth.sfx import REGISTRY as S
+    from soundgen.sfx import REGISTRY as S
     y = S[name]["fn"](SR, dur=4.0)
     assert np.isfinite(y).all() and 0.05 < np.max(np.abs(y)) <= 1.0 and abs(len(y) / SR - 4.0) < 0.5
 
 
 def test_dune_sings_at_its_frequency_and_geyser_rings_at_minnaert():
-    from soundsynth.sfx import REGISTRY as S
+    from soundgen.sfx import REGISTRY as S
     assert abs(_peak_hz(S["singing_dune"]["fn"](SR, freq=105.0, dur=4.0), 50, 400) - 105.0) < 5.0
     y = S["geyser"]["fn"](SR, dur=6.0, erupt=1.0)
     assert 40.0 < _peak_hz(y, 20, 300) < 120.0                       # 3.26 / 0.05 = 65 Hz
 
 
 def test_farin_scaling():
-    from soundsynth.geo import boulder
+    from soundgen.geo import boulder
     l1, f1 = boulder(8.0, 2.0)
     l2, f2 = boulder(8.0, 8.0)
     assert abs(l2 / l1 - 4.0 ** 1.3) < 1e-6 and f2 > f1
@@ -269,12 +269,12 @@ def test_farin_scaling():
 
 
 def test_psg_tables_and_shared_load():
-    from soundsynth import retro as R
+    from soundgen import retro as R
     for d in R.PSG_DACS.values():
         assert d[0] == 0.0 and abs(d[15] - 1.0) < 1e-9 and (np.diff(d) > 0).all()
     y = _call(INST, "psg")(220.0, 0.3, SR, dac="ym2149")
     assert abs(_peak_hz(y, 150, 300) - 220.0) < 6.0
-    from soundsynth.chiptune2 import stk_fm  # noqa: F401
+    from soundgen.chiptune2 import stk_fm  # noqa: F401
     y3 = _call(INST, "psg3")(220.0, 0.3, SR)
     S = np.abs(np.fft.rfft(y3 * np.hanning(len(y3))))
     assert np.isfinite(y3).all() and S.max() > 0
@@ -286,7 +286,7 @@ def test_psg_tables_and_shared_load():
 
 
 def test_sfxr_link_round_trip_and_jumps():
-    from soundsynth import retro as R
+    from soundgen import retro as R
     p = R.sfxr_params("laser", seed=3)
     raw = bytes([p["wave"]]) + np.array([p[k] for k in R.KNOBS], "<f4").tobytes()
     v, s = int.from_bytes(raw, "big"), ""
@@ -309,7 +309,7 @@ def test_sfxr_link_round_trip_and_jumps():
 
 
 def test_zzfx_mutate_and_bytebeat():
-    from soundsynth import retro as R
+    from soundgen import retro as R
     rng = np.random.default_rng(1)
     a = R._zz_array(None, {}, None)
     b = R.zz_mutate(a, rng)
@@ -324,7 +324,7 @@ def test_zzfx_mutate_and_bytebeat():
 
 
 def test_stk_fm_voices_and_tables():
-    from soundsynth.chiptune2 import STK_FM_GAINS, STK_FM_SUS, _STK_FM
+    from soundgen.chiptune2 import STK_FM_GAINS, STK_FM_SUS, _STK_FM
     assert STK_FM_GAINS[99] == 1.0 and abs(20 * np.log10(STK_FM_GAINS[98]) + 0.602) < 0.002 and abs(20 * np.log10(STK_FM_SUS[14]) + 3.01) < 0.002
     for v in _STK_FM:
         y = _call(INST, "stk_fm")(220.0, 0.6, SR, voice=v)
@@ -337,16 +337,16 @@ def test_stk_fm_voices_and_tables():
 
 
 def test_rankine_hugoniot_kinney_example_and_strokes():
-    from soundsynth.physics import rankine_hugoniot
+    from soundgen.physics import rankine_hugoniot
     ms, wind, tr = rankine_hugoniot(10.0 * 6894.76)
     assert abs(ms - 1.258) < 0.001 and abs(wind / 0.3048 - 436.0) < 6.0 and 1.1 < tr < 1.2
-    from soundsynth.sfx import REGISTRY as S
+    from soundgen.sfx import REGISTRY as S
     y = S["lightning"]["fn"](SR, dur=2.0, distance=100.0, strokes=3)
     assert np.isfinite(y).all() and np.max(np.abs(y)) <= 1.0
 
 
 def test_paulstretch_options():
-    from soundsynth.fx import REGISTRY as X
+    from soundgen.fx import REGISTRY as X
     x = np.sin(2 * np.pi * 440.0 * np.arange(SR) / SR) * 0.5
     ps = X["paulstretch"]["fn"]
     y = ps(x, SR, stretch=2.0, window=0.1, phase=0.0)
@@ -363,7 +363,7 @@ def test_paulstretch_options():
 
 
 def test_serge_fold_and_soft_sync():
-    from soundsynth.fx import REGISTRY as X
+    from soundgen.fx import REGISTRY as X
     x = np.sin(2 * np.pi * 110.0 * np.arange(SR // 2) / SR) * 0.9
     y = X["serge_fold"]["fn"](x, SR, drive=1.0)
     S = np.abs(np.fft.rfft(y * np.hanning(len(y))))
@@ -378,8 +378,8 @@ def test_serge_fold_and_soft_sync():
 
 
 def test_french_sirens_footsteps_hummer_blast():
-    from soundsynth.sfx import REGISTRY as S
-    from soundsynth.physics import blast_ground
+    from soundgen.sfx import REGISTRY as S
+    from soundgen.physics import blast_ground
     fn = S["siren_wail"]["fn"]
     y = fn(SR, kind="pompiers", dur=4.0, echo=0.0)
     Y = np.abs(np.fft.rfft(y))
@@ -402,7 +402,7 @@ def test_french_sirens_footsteps_hummer_blast():
 
 
 def test_chowning_jaw_harp_cuica():
-    from soundsynth.sfx import REGISTRY as S
+    from soundgen.sfx import REGISTRY as S
     for v, h in (("clarinet", 3), ("woodwind", 3), ("bassoon", 5)):
         y = _call(INST, "chowning")(300.0, 0.8, SR, voice=v)
         assert np.isfinite(y).all()

@@ -1,10 +1,10 @@
 import math
 import numpy as np
-import soundsynth
+import soundgen
 
 
 def test_string_properties_consistent():
-    p=soundsynth.StringPhysicalProperties(length_m=.65,radius_m=.00035,material='steel',frequency_hz=440.)
+    p=soundgen.StringPhysicalProperties(length_m=.65,radius_m=.00035,material='steel',frequency_hz=440.)
     assert 50 < p.tension_n < 2000
     assert math.isclose(p.ideal_frequency_hz,440.,rel_tol=1e-10)
     assert p.characteristic_impedance_n_s_m > 0
@@ -15,8 +15,8 @@ def test_string_properties_consistent():
 
 
 def test_material_changes_string_physics():
-    s=soundsynth.StringPhysicalProperties.from_frequency(220,material='steel')
-    n=soundsynth.StringPhysicalProperties.from_frequency(220,material='nylon')
+    s=soundgen.StringPhysicalProperties.from_frequency(220,material='steel')
+    n=soundgen.StringPhysicalProperties.from_frequency(220,material='nylon')
     assert s.material.young_pa > n.material.young_pa
     assert not math.isclose(s.tension_n,n.tension_n)
     assert s.longitudinal_speed_m_s > n.longitudinal_speed_m_s
@@ -24,8 +24,8 @@ def test_material_changes_string_physics():
 
 def test_dispersive_string_renders_finite_multiple_rates():
     for sr in (22050,44100,48000):
-        p=soundsynth.StringPhysicalProperties.from_frequency(220,length_m=.72,radius_m=.00045)
-        s=soundsynth.DispersiveString(p,sr=sr)
+        p=soundgen.StringPhysicalProperties.from_frequency(220,length_m=.72,radius_m=.00045)
+        s=soundgen.DispersiveString(p,sr=sr)
         y=s.render_pluck(.08,velocity=.7,position=.23)
         assert len(y)==round(.08*sr)
         assert np.isfinite(y).all()
@@ -34,7 +34,7 @@ def test_dispersive_string_renders_finite_multiple_rates():
 
 
 def test_piano_course_exposes_physical_specs():
-    p=soundsynth.PolyphonicPiano(sr=22050)
+    p=soundgen.PolyphonicPiano(sr=22050)
     c=p._course(60)
     assert hasattr(c,'physical_properties')
     assert len(c.physical_properties)==len(c.lines)
@@ -43,7 +43,7 @@ def test_piano_course_exposes_physical_specs():
 
 
 def test_plucked_string_physical_note():
-    inst=soundsynth.PluckedString(kind='guitar')
+    inst=soundgen.PluckedString(kind='guitar')
     y=inst.physical_note(196,.06,sr=22050,velocity=.7)
     assert len(y)==round(.06*22050)
     assert np.isfinite(y).all()
@@ -53,7 +53,7 @@ def test_plucked_string_physical_note():
 def test_rauhala_dispersion_stretches_the_partials_like_a_stiff_string():
     import math
     from scipy.optimize import brentq
-    from soundsynth.strings import rauhala_dispersion
+    from soundgen.strings import rauhala_dispersion
     sr = 48000
     def lag(w, coefs):
         return sum(-(math.atan2(-math.sin(w), a + math.cos(w)) - math.atan2(-a * math.sin(w), 1 + a * math.cos(w))) for a in coefs)
@@ -70,7 +70,7 @@ def test_rauhala_dispersion_stretches_the_partials_like_a_stiff_string():
 
 
 def test_tension_modulation_glides_down_to_the_unmodulated_pitch():
-    from soundsynth.strings import DispersiveString, StringPhysicalProperties
+    from soundgen.strings import DispersiveString, StringPhysicalProperties
     sr = 48000
     def cents(y, t0, t1, f):
         seg = y[int(t0 * sr):int(t1 * sr)]

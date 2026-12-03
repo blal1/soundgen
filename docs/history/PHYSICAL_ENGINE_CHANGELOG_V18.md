@@ -1,4 +1,4 @@
-# Soundsynth 0.18 — Shared Physical String Core
+# Soundgen 0.18 — Shared Physical String Core
 
 ## Added
 

@@ -1,9 +1,9 @@
 import numpy as np
-import soundsynth
+import soundgen
 
 
 def test_polyphonic_chord_is_finite_and_nonzero():
-    p=soundsynth.PolyphonicPiano(sr=12000)
+    p=soundgen.PolyphonicPiano(sr=12000)
     p.note_on(60,.8); p.note_on(64,.7); p.note_on(67,.75)
     y=p.render(.08)
     assert len(y)==960
@@ -14,11 +14,11 @@ def test_polyphonic_chord_is_finite_and_nonzero():
 
 def test_sustain_changes_release_decay():
     # Compare identical notes after note-off, with and without sustain.
-    dry=soundsynth.PolyphonicPiano(sr=12000)
+    dry=soundgen.PolyphonicPiano(sr=12000)
     dry.note_on(60,.8); dry.render(.05); dry.note_off(60)
     yd=dry.render(.08)
 
-    sus=soundsynth.PolyphonicPiano(sr=12000)
+    sus=soundgen.PolyphonicPiano(sr=12000)
     sus.note_on(60,.8); sus.render(.05); sus.sustain_pedal(True); sus.note_off(60)
     ys=sus.render(.08)
     # Pedal path should retain materially more tail energy.
@@ -26,7 +26,7 @@ def test_sustain_changes_release_decay():
 
 
 def test_render_events_and_aliquots():
-    p=soundsynth.PolyphonicPiano(sr=12000)
+    p=soundgen.PolyphonicPiano(sr=12000)
     events=[
         {'time':0.0,'type':'note_on','note':60,'velocity':.8},
         {'time':0.02,'type':'sustain','down':True},
@@ -39,15 +39,15 @@ def test_render_events_and_aliquots():
 
 
 def test_piano_facade_polyphonic():
-    p=soundsynth.Piano().polyphonic(sr=12000)
-    assert isinstance(p,soundsynth.PolyphonicPiano)
+    p=soundgen.Piano().polyphonic(sr=12000)
+    assert isinstance(p,soundgen.PolyphonicPiano)
     p.note_on(69,.7)
     y=p.render(.04)
     assert np.max(np.abs(y))>0
 
 
 def test_frequency_dependent_bridge_is_finite():
-    b=soundsynth.FrequencyDependentBridge(sr=12000)
+    b=soundgen.FrequencyDependentBridge(sr=12000)
     vals=[b.step_split(1.0 if i==0 else 0.0) for i in range(200)]
     arr=np.asarray(vals)
     assert np.all(np.isfinite(arr))

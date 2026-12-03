@@ -1,4 +1,4 @@
-# Soundsynth 0.15 — Stateful Polyphonic Piano
+# Soundgen 0.15 — Stateful Polyphonic Piano
 
 ## Added
 

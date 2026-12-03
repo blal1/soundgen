@@ -2,10 +2,10 @@ import numpy as np
 import pytest
 from scipy.signal import find_peaks
 
-import soundsynth
-from soundsynth import world_percussion as W
-from soundsynth.drums import REGISTRY, render_drum
-from soundsynth.spec import render_layer
+import soundgen
+from soundgen import world_percussion as W
+from soundgen.drums import REGISTRY, render_drum
+from soundgen.spec import render_layer
 
 SR = 44100
 NAMES = ["mridangam", "pakhawaj", "ghatam", "kanjira", "dholak", "dhol", "pandeiro", "repinique", "caixa", "tamborim", "atabaque",

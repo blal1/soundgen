@@ -3,12 +3,12 @@ import numpy as np
 import pytest
 from scipy.signal import butter, hilbert, sosfilt
 
-from soundsynth import creatures as C
-from soundsynth import human as H
-from soundsynth import matter as M
-from soundsynth.analysis import detect_clicks
-from soundsynth.percussion import snap
-from soundsynth.sfx import REGISTRY
+from soundgen import creatures as C
+from soundgen import human as H
+from soundgen import matter as M
+from soundgen.analysis import detect_clicks
+from soundgen.percussion import snap
+from soundgen.sfx import REGISTRY
 
 SR = 44100
 HI = 48000

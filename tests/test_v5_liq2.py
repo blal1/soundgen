@@ -2,11 +2,11 @@ import math
 
 import numpy as np
 
-from soundsynth import matter as M
-from soundsynth import reverbs as RV
-from soundsynth.physical import space as S
-from soundsynth.physical import voice as V
-from soundsynth.physical.core import SR
+from soundgen import matter as M
+from soundgen import reverbs as RV
+from soundgen.physical import space as S
+from soundgen.physical import voice as V
+from soundgen.physical.core import SR
 
 
 def _band_db(p, lo, hi, ref_lo, ref_hi):

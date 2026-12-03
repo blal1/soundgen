@@ -4,7 +4,7 @@ import inspect
 import numpy as np
 import pytest
 
-from soundsynth import arms, presets
+from soundgen import arms, presets
 
 SR = 44100
 GEN = dict(centroid=(500, 1600), b_low=(-10, -1), b_1_4k=(-9, 3), b_4_16k=(-20, -7), crest=(8, 18), e50=(20, 200),

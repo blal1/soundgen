@@ -1,9 +1,9 @@
 import numpy as np
 
-from soundsynth import chiptune as CT
-from soundsynth import chiptune2 as C2
-from soundsynth import chiptune_q as Q
-from soundsynth import spec as SP
+from soundgen import chiptune as CT
+from soundgen import chiptune2 as C2
+from soundgen import chiptune_q as Q
+from soundgen import spec as SP
 
 SR = 44100
 

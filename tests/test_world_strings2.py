@@ -1,11 +1,11 @@
-"""World chordophones, second lot (soundsynth/world_strings2.py): damper pedal, frets and sympathetic strings, harmonics and lever,
+"""World chordophones, second lot (soundgen/world_strings2.py): damper pedal, frets and sympathetic strings, harmonics and lever,
 diapasons, chord bars and drones, harp pedal glissandos, detuned unisons, virginal pluck point."""
 import numpy as np
 from scipy.signal import find_peaks
 
-from soundsynth import instruments as I
-from soundsynth.notes import midi_to_freq, note_to_midi
-from soundsynth.world_strings2 import (BOWED2, DIAPASON_T60, _bow_note, _bow_params, LUTES, autoharp_strings, bau_harmonic, drone_freqs, hammered_spec, harp_set,
+from soundgen import instruments as I
+from soundgen.notes import midi_to_freq, note_to_midi
+from soundgen.world_strings2 import (BOWED2, DIAPASON_T60, _bow_note, _bow_params, LUTES, autoharp_strings, bau_harmonic, drone_freqs, hammered_spec, harp_set,
                                   harp_strings, lute_spec, unison_factor, wood_body)
 
 SR = 44100

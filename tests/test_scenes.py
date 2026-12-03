@@ -2,12 +2,12 @@
 import numpy as np
 import pytest
 
-import soundsynth  # noqa: F401
-from soundsynth import scenes as Sc
-from soundsynth.analysis import detect_clicks
+import soundgen  # noqa: F401
+from soundgen import scenes as Sc
+from soundgen.analysis import detect_clicks
 SR = 22050                # as test_household; the full rate costs twice the time, on a machine short of RAM
-from soundsynth.physical import ambience as Am
-from soundsynth.sfx import REGISTRY, render_sfx
+from soundgen.physical import ambience as Am
+from soundgen.sfx import REGISTRY, render_sfx
 
 DUR = 4.0
 

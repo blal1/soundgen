@@ -1,7 +1,7 @@
-# osc — oscillators and noise (`soundsynth/osc.py`)
+# osc — oscillators and noise (`soundgen/osc.py`)
 
 The waves behind the `synth` instrument (`wave`), the tonal sfx and many models. Every function takes a scalar
-frequency or a per-sample frequency array (sweeps). `soundsynth list waves` prints the names `osc.osc(wave, freq, n,
+frequency or a per-sample frequency array (sweeps). `soundgen list waves` prints the names `osc.osc(wave, freq, n,
 sr, **kw)` accepts.
 
 ## Waves

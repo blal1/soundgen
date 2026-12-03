@@ -1,4 +1,4 @@
-# Vintage synths, combo organs, toys, pedals and amps (`soundsynth/electro.py`)
+# Vintage synths, combo organs, toys, pedals and amps (`soundgen/electro.py`)
 
 **vintage_synth** — one instrument for twelve classic analog synthesizers. `model` picks the architecture from `presets/vintage_synth.toml`: the oscillator bank (`waves`, `tune` in semitones, `levels`, PWM, sub-oscillator, noise, ring modulator, Prophet poly-mod, analog drift), the filter (`ladder` Moog 24 dB, `ssm`/`cem` the Prophet-5's two filter chips, `ir3109` Roland 24 dB, `svf12` Oberheim 12 dB state variable, `korg35` MS-20 Sallen-Key high-pass + low-pass with screaming resonance, `cs80` 12 dB high-pass then low-pass, `diode` the VCS3 diode ladder) with its contour and key tracking, the amp contour, the Juno BBD chorus (I 0.513 Hz, II 0.863 Hz, I+II 9.75 Hz), the CS-80's two layers and its aftertouch swell. Overrides: `cutoff`, `res`, `chorus`, `swell`. Add a model with your own `vintage_synth` preset (any field omitted takes the default).
 

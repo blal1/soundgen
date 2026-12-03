@@ -6,8 +6,8 @@ import pytest
 from scipy.signal import welch
 from scipy.stats import skew
 
-from soundsynth import aero as A
-from soundsynth import analysis
+from soundgen import aero as A
+from soundgen import analysis
 
 SR = 48000
 

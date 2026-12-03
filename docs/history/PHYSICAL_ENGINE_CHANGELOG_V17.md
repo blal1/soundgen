@@ -1,4 +1,4 @@
-# Soundsynth 0.17 — Piano String Coupling
+# Soundgen 0.17 — Piano String Coupling
 
 ## Added
 

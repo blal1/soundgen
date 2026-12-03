@@ -1,10 +1,10 @@
-"""String-bridge-plate of van Walstijn & Mehes, DAFx-17 (soundsynth.physical.sbp; instrument string_bridge_plate).
+"""String-bridge-plate of van Walstijn & Mehes, DAFx-17 (soundgen.physical.sbp; instrument string_bridge_plate).
 
 Run:  uv run --with pytest pytest tests/test_string_bridge_plate.py -q
 """
 import numpy as np
 
-from soundsynth.physical import sbp
+from soundgen.physical import sbp
 
 SR = 48000.0
 
@@ -40,7 +40,7 @@ def test_cubic_springs_spread_energy_upwards():
 
 def test_sitar_bridge_breaks_the_young_helmholtz_law():
     # Siddiq 2012, Fig. 11: plucked at 1/5, an ideal string has no 5th partial; with the flat bridge it has one
-    from soundsynth.fdstring import sitar_fd
+    from soundgen.fdstring import sitar_fd
     f0 = 131.0
     h5 = {}
     for buzz in (0.0, 0.5):
@@ -53,8 +53,8 @@ def test_sitar_bridge_breaks_the_young_helmholtz_law():
 
 
 def test_instrument_fundamental_is_in_tune():
-    from soundsynth import instruments as I
-    from soundsynth.notes import midi_to_freq
+    from soundgen import instruments as I
+    from soundgen.notes import midi_to_freq
     sr = 44100
     for m in (28, 46, 64):
         f0 = midi_to_freq(m)

@@ -1,4 +1,4 @@
-"""soundsynth inside a project: generate the sounds a program needs, from code, instead of shipping files.
+"""soundgen inside a project: generate the sounds a program needs, from code, instead of shipping files.
 
     uv run python examples/in_your_code.py        # writes out_code/*.wav and prints what it made
 
@@ -15,12 +15,12 @@ from pathlib import Path
 
 import numpy as np
 
-import soundsynth  # noqa: F401  (registers every instrument, sound effect and effect)
-from soundsynth import fx, spec
-from soundsynth.core import write_wav
-from soundsynth.identify import identify_machine
-from soundsynth.instruments import render_note
-from soundsynth.sfx import render_sfx
+import soundgen  # noqa: F401  (registers every instrument, sound effect and effect)
+from soundgen import fx, spec
+from soundgen.core import write_wav
+from soundgen.identify import identify_machine
+from soundgen.instruments import render_note
+from soundgen.sfx import render_sfx
 
 SR = 44100
 OUT = Path("out_code")

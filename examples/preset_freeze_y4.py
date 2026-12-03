@@ -18,7 +18,7 @@ SR = 22050
 def _tab(mod, name):
     def f():
         import importlib
-        return dict(getattr(importlib.import_module(f"soundsynth.{mod}"), name))
+        return dict(getattr(importlib.import_module(f"soundgen.{mod}"), name))
     return f
 
 
@@ -40,7 +40,7 @@ def _layer_dict(k, v):
 
 
 def _scene_cases():
-    from soundsynth import scenes as S
+    from soundgen import scenes as S
     out = {}
     for k in S.SCENES:
         out[f"scene.{k}"] = lambda k=k: S.scene(sr=SR, kind=k, dur=3.0, seed=0)
@@ -51,12 +51,12 @@ def _scene_cases():
 
 
 def _scene_extras():
-    from soundsynth import scenes as S
+    from soundgen import scenes as S
     return {"UCS": S.UCS, "TEXT": S.TEXT, "ROOM_TONES": S.ROOM_TONES}
 
 
 def _lofi_cases():
-    from soundsynth import dsp as D
+    from soundgen import dsp as D
     x = _signal()
     out = {f"lofi.{k}": (lambda k=k: D.lofi(x, 44100, preset=k)) for k in D.LOFI_PRESETS}
     out["lofi.none"] = lambda: D.lofi(x, 44100, preset="none")
@@ -65,7 +65,7 @@ def _lofi_cases():
 
 
 def _spring_cases():
-    from soundsynth import fdstring as S
+    from soundgen import fdstring as S
     x = _signal(6000)
     out = {f"spring.{k}": (lambda k=k: S.spring_reverb(x, 44100, preset=k)) for k in S.SPRING_PRESETS}
     out["spring.two"] = lambda: S.spring_reverb(x, 44100, preset="sansui", tank="two_spring", efficient=True)
@@ -73,7 +73,7 @@ def _spring_cases():
 
 
 def _comp_cases():
-    from soundsynth import fx as X
+    from soundgen import fx as X
     x = _signal(12000)
     out = {f"compressor.{k}": (lambda k=k: X.compressor(x, 44100, preset=k)) for k in X._COMP_PRESETS}
     out["compressor.none"] = lambda: X.compressor(x, 44100)
@@ -81,12 +81,12 @@ def _comp_cases():
 
 
 def _reed_cases():
-    from soundsynth import family_v as V
+    from soundgen import family_v as V
     out = {}
     for k in V.FREE_REED_PRESETS:
         out[f"reed.{k}"] = lambda k=k: V.free_reed_voice(220.0, 0.15, 22050, k)
         out[f"reed_over.{k}"] = lambda k=k: V.free_reed_voice(330.0, 0.1, 22050, k, vel=0.5, Q=80.0)
-    from soundsynth.instruments import render_note
+    from soundgen.instruments import render_note
     for name in ("accordion_reed", "harmonica_reed", "melodica_reed", "sho_reed", "khaen_reed"):
         try:
             out[f"inst.{name}"] = lambda name=name: render_note(name, 261.63, 0.15, 22050)
@@ -96,7 +96,7 @@ def _reed_cases():
 
 
 def _bearing_cases():
-    from soundsynth import cyber as C
+    from soundgen import cyber as C
     out = {}
     for k in C.BEARING_RESONANCE_PRESETS:
         out[f"bearing.{k}"] = lambda k=k: C.bearing(sr=22050, dur=0.6, preset=k)

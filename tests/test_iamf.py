@@ -5,9 +5,9 @@ import subprocess
 import numpy as np
 import pytest
 
-from soundsynth import iamf
-from soundsynth import multichannel as MC
-from soundsynth.export import render_to_file
+from soundgen import iamf
+from soundgen import multichannel as MC
+from soundgen.export import render_to_file
 
 
 def _sig(C, sr=48000, n=24000):

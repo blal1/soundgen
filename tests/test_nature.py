@@ -6,9 +6,9 @@ import pytest
 from scipy.ndimage import uniform_filter1d
 from scipy.signal import find_peaks, welch
 
-from soundsynth import nature as N
-from soundsynth.analysis import detect_clicks
-from soundsynth.spec import render_spec
+from soundgen import nature as N
+from soundgen.analysis import detect_clicks
+from soundgen.spec import render_spec
 
 SR = 22050
 P = 48000
@@ -530,7 +530,7 @@ def test_suikinkutsu_recipe_rings_after_the_drops():
 
 
 def test_earthquake_s_wave_rattle_arrives_0_119_s_per_km_after_p():
-    from soundsynth import geo as G
+    from soundgen import geo as G
     assert G.S_MINUS_P == pytest.approx(0.119, abs=0.001)
     assert G.s_delay(20.0, 14.0) == pytest.approx(2.38, abs=0.01)   # halved, it was 1.2 s
     assert G.s_delay(200.0, 14.0) == 7.0

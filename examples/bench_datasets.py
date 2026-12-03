@@ -1,4 +1,4 @@
-"""Bench: soundsynth against recorded notes (TinySOL, CC BY 4.0, Zenodo 3685367) on three spectral descriptors.
+"""Bench: soundgen against recorded notes (TinySOL, CC BY 4.0, Zenodo 3685367) on three spectral descriptors.
 
     uv run python examples/bench_datasets.py                  # streams the first 250 MB of the archive, keeps 3 notes per instrument
     uv run python examples/bench_datasets.py --max-mb 1100    # the whole archive (1 GB), all instruments
@@ -25,8 +25,8 @@ import soundfile as sf
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-from soundsynth import instruments as I  # noqa: E402
-from soundsynth.notes import note_to_midi  # noqa: E402
+from soundgen import instruments as I  # noqa: E402
+from soundgen.notes import note_to_midi  # noqa: E402
 
 URL = "https://zenodo.org/api/records/3685367/files/TinySOL.tar.gz/content"
 META = "https://zenodo.org/api/records/3685367/files/TinySOL_metadata.csv/content"
@@ -36,7 +36,7 @@ SR = 44100
 
 class _Limit(Exception):
     pass
-SOUNDSYNTH = {"Fl": "flute", "Ob": "oboe", "ClBb": "clarinet", "Bn": "bassoon", "ASax": "sax", "BTb": "tuba", "Hn": "french_horn",
+SOUNDGEN = {"Fl": "flute", "Ob": "oboe", "ClBb": "clarinet", "Bn": "bassoon", "ASax": "sax", "BTb": "tuba", "Hn": "french_horn",
          "TpC": "trumpet", "Tbn": "trombone", "Acc": "accordion", "Cb": "upright_bass", "Vn": "violin", "Va": "viola", "Vc": "cello"}
 
 
@@ -53,7 +53,7 @@ def download(meta, max_mb, per_inst):
     dest = OUT / "tinysol"
     dest.mkdir(exist_ok=True)
     kept, got = {}, 0
-    req = urllib.request.Request(URL, headers={"User-Agent": "soundsynth-bench"})
+    req = urllib.request.Request(URL, headers={"User-Agent": "soundgen-bench"})
     with urllib.request.urlopen(req) as resp:
         class Counter:
             def read(self, n):
@@ -101,9 +101,9 @@ def compare(meta):
     rows = []
     for p in sorted((OUT / "tinysol").glob("*.wav")):
         r = meta.get(p.name)
-        if r is None or r["Instrument (abbr.)"] not in SOUNDSYNTH:
+        if r is None or r["Instrument (abbr.)"] not in SOUNDGEN:
             continue
-        name = SOUNDSYNTH[r["Instrument (abbr.)"]]
+        name = SOUNDGEN[r["Instrument (abbr.)"]]
         midi = note_to_midi(r["Pitch"])
         f_nom = 440.0 * 2 ** ((midi - 69) / 12.0)
         y, sr = sf.read(p)
@@ -120,9 +120,9 @@ def compare(meta):
 
 
 def report(rows, kept, mb):
-    L = ["# Bench soundsynth vs TinySOL", "", f"Downloaded: {sum(kept.values())} notes (ordinario, mf), {mb:.0f} MB streamed of 1026 MB. "
+    L = ["# Bench soundgen vs TinySOL", "", f"Downloaded: {sum(kept.values())} notes (ordinario, mf), {mb:.0f} MB streamed of 1026 MB. "
          "Descriptors on 0.6 s after the attack: spectral centroid (Hz), tilt (dB per octave, 100 Hz-4 kHz), f0 error (cents).", "",
-         "| note | soundsynth | centroid ref / soundsynth | tilt ref / soundsynth | f0 error ref / soundsynth |", "|---|---|---|---|---|"]
+         "| note | soundgen | centroid ref / soundgen | tilt ref / soundgen | f0 error ref / soundgen |", "|---|---|---|---|---|"]
     for r in rows:
         if len(r) == 3:
             L.append(f"| {r[0]} | {r[1]} | {r[2]} | | |")

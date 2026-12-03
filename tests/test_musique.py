@@ -6,8 +6,8 @@ from pathlib import Path
 
 import numpy as np
 
-from soundsynth import compose as C
-from soundsynth.core import read_wav
+from soundgen import compose as C
+from soundgen.core import read_wav
 
 
 def test_swing_auto_follows_tempo():
@@ -99,7 +99,7 @@ def test_adaptive_oneshot_state():
     with tempfile.TemporaryDirectory() as d:
         L = {"type": "adaptive", "style": "ambient", "bpm": 120, "bars": 1, "seed": 2, "out_stems": d, "master": False,
              "states": {"intro": {"oneshot": True, "next": "loop", "tail": 0.5}, "loop": {}}, "order": ["intro", "loop"]}
-        from soundsynth import spec as SP
+        from soundgen import spec as SP
         y, _ = SP.render_layer(L, 22050)
         g = json.loads((Path(d) / "graph.json").read_text())
         assert g["states"]["intro"]["loop"] is False and g["states"]["intro"]["next"] == "loop"
@@ -123,7 +123,7 @@ def _partials(y, f0, K, B, sr=44100):
 
 def test_clav_dwg_dispersion_per_key():
     # Gabrielli et al. 2013, Table 1: B = 2e-4 at A#1, 9e-5 at D3, linearly interpolated between keys
-    from soundsynth import acoustic as A
+    from soundgen import acoustic as A
     assert abs(A.clav_b(58.27) - 2e-4) < 1e-7 and abs(A.clav_b(146.83) - 9e-5) < 1e-7 and abs(A.clav_b(155.56) - 1e-4) < 1e-7
     for f0 in (58.27, 146.83):
         B = A.clav_b(f0)
@@ -137,8 +137,8 @@ def test_clav_dwg_dispersion_per_key():
 
 def test_clav_dwg_pulse_and_knock():
     # eq. 7: N = fs d / v, v from 1 m/s (soft) to 4 m/s (hard): the soft pulse is 4 times longer
-    from soundsynth import acoustic as A
-    from soundsynth.analysis import detect_clicks
+    from soundgen import acoustic as A
+    from soundgen.analysis import detect_clicks
     soft, hard = len(A.clav_pulse(0.0, 44100)), len(A.clav_pulse(1.0, 44100))
     assert abs(soft / hard - 4.0) < 0.1
     # knock: energy below 1200 Hz at the attack of a high key (E6, 1319 Hz), gone 100 ms later
@@ -184,8 +184,8 @@ def test_markov_orders_and_logistic():
 
 def test_risset_arpeggio_csound_values():
     # Csound Catalog version (Bain, Csound Journal 17): 9 oscillators f + k 0.03 Hz, GEN10 1 0 0 0 .7 x6, rise .02, decay .5
-    from soundsynth import instruments as I
-    import soundsynth.instruments_extra  # noqa: F401
+    from soundgen import instruments as I
+    import soundgen.instruments_extra  # noqa: F401
     sr, f = 8000, 96.0
     y = I.render_note("risset_arpeggio", f, 4.0, sr, 1.0, delta=0.0)[sr // 2: 4 * sr]
     S = np.abs(np.fft.rfft(y * np.hanning(len(y))))
@@ -206,7 +206,7 @@ def test_risset_arpeggio_csound_values():
 
 def test_chowning_percussion_and_brass():
     # Chowning 1973: bell 15 s c 200 m 280 I 0-10; drum 0.2 s I 0-2; wood drum c 80 m 55 I 0-25; brass c = m = 440 I 0-5
-    from soundsynth.chiptune2 import chowning
+    from soundgen.chiptune2 import chowning
     sr = 48000
     line = lambda y, f: np.abs(np.fft.rfft(y))[int(round(f * len(y) / sr))]   # noqa: E731
     bell = chowning(200.0, 1.0, sr, voice="bell")
@@ -269,7 +269,7 @@ def test_kth_double_duration_floor_uphill_repetition_sharp():
 
 def test_tension_glide_kirchhoff_carrier():
     # Bilbao 2009 (8.38): u_tt = gamma^2 G u_xx, G = 1 + alpha^2/2 ||u_x||^2; one mode: f = f0 sqrt(1 + alpha^2 pi^2 A^2 / 8)
-    from soundsynth.physical import modal as M
+    from soundgen.physical import modal as M
     sr, f0, d, alpha = M.SR, 440.0, 2.0, 1.0
     y = M.tension_glide(M.Modes([f0], [d], [1.0], "vdd"), 2 * sr, alpha)
     for t0 in (0.05, 0.5, 1.5):
@@ -396,7 +396,7 @@ def test_high_sharp_keeps_leap_steps():
 
 def test_monte_carlo_without_admissible_degree_fails_fast():
     import threading
-    from soundsynth.spec import SpecError
+    from soundgen.spec import SpecError
     res = []
 
     def run():
@@ -413,7 +413,7 @@ def test_monte_carlo_without_admissible_degree_fails_fast():
 
 
 def test_adaptive_markers_tails_zone_and_layer_stinger():
-    from soundsynth import spec as SP
+    from soundgen import spec as SP
     with tempfile.TemporaryDirectory() as d:
         L = {"type": "adaptive", "style": "ambient", "bpm": 120, "bars": 2, "seed": 2, "out_stems": d, "master": False, "tails": True,
              "states": {"calm": {"condition": {"type": "less", "value": 30}}, "zone": {"xfade_in": 0.1}},
@@ -453,7 +453,7 @@ def test_sync_phase_drift_trend_expression_accent_group_silence():
 
 
 def test_chromatic_charge_and_cents():
-    from soundsynth.notes import to_freq
+    from soundgen.notes import to_freq
     assert abs(to_freq("A4+100c") - to_freq("A#4")) < 1e-9 and abs(to_freq("440hz-1200c") - 220.0) < 1e-9
     # Friberg 1991 GMA 2B: C = [(32 - dN) mod 12] - 6; a line of semitones has C = 1 everywhere: +1.35 dB
     base = {"type": "compose", "role": "melody", "bars": 1, "mode": "motif", "motif": "C4 C#4 D4 D#4 E4 F4"}

@@ -1,4 +1,4 @@
-# What soundsynth models, and how
+# What soundgen models, and how
 
 One row per physical phenomenon: the model used, the catalog names that reach it, the module, and the
 source the model was ported from. Each module page (`docs/<module>.md`) gives parameters, recipes, the
@@ -222,7 +222,7 @@ decay time, pitch, event rate). Nothing here was validated by listening tests.
 | `marine.lap(plume=)`, `plume_tone` | Each wave traps a bubble plume of that radius (m): a damped sine at `plume_f0`, Q 3 (0.1 m = a 47 Hz thump, 0.75 m = 6 Hz) | |
 | `physical.modal.sword_swing`, `SWING_PRESETS` | Selfridge Aeolian swing presets SWD1, SWD2, PGA, MLB plus BROOM and WOODSWD built from measured geometry (5 d correlation) | Selfridge et al. 2017 |
 
-## Wind acoustics (`soundsynth.physical.winds`)
+## Wind acoustics (`soundgen.physical.winds`)
 
 Analytic wind acoustics, all in SI units: air constants and bore losses, tone-hole lengths (Lefebvre, Dubos,
 Keefe), the lattice cutoff, closed-form inharmonicity of a woodwind bore (cents = IH/5.78e-4), transfer-matrix

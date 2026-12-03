@@ -6,13 +6,13 @@ import numpy as np
 import pytest
 from scipy.signal import sosfreqz
 
-from soundsynth import dsp as D
-from soundsynth import filters as F
-from soundsynth import fx as FX
-from soundsynth import reverbs as R
-from soundsynth import spectral as S
-from soundsynth.analysis import alias_snr, detect_clicks, true_peak_db
-from soundsynth.core import write_wav
+from soundgen import dsp as D
+from soundgen import filters as F
+from soundgen import fx as FX
+from soundgen import reverbs as R
+from soundgen import spectral as S
+from soundgen.analysis import alias_snr, detect_clicks, true_peak_db
+from soundgen.core import write_wav
 
 SR = 44100
 

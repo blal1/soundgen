@@ -1,11 +1,11 @@
 """World aerophones (second set): natural-harmonic horns and calls, bagpipes, free reeds, edge-blown flutes."""
 import numpy as np
 
-from soundsynth import world_winds2 as W
-from soundsynth.analysis import brightness
-from soundsynth.instruments import REGISTRY, render_note
-from soundsynth.notes import midi_to_freq, note_to_midi
-from soundsynth.spec import render_spec
+from soundgen import world_winds2 as W
+from soundgen.analysis import brightness
+from soundgen.instruments import REGISTRY, render_note
+from soundgen.notes import midi_to_freq, note_to_midi
+from soundgen.spec import render_spec
 
 SR = 44100
 NAMES = ["signal_horn", "zampogna", "gaida", "biniou", "sheng", "hulusi", "chromatic_harmonica", "bass_melodica",

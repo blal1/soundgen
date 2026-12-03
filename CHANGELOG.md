@@ -1,10 +1,14 @@
 # Changelog
 
+## 1.7.0 (2026-12-03)
+
+- Renamed to `soundgen` everywhere: package (`pip install soundgen`), import name (`import soundgen`), command
+  (`soundgen`), environment variables (`SOUNDGEN_PRESETS`, `SOUNDGEN_PRESETS_USER`, `SOUNDGEN_IR_DIR`, ...), the
+  bundled Claude Code skill (`skill/soundgen`, `/soundgen`), docs and repository. No behaviour change.
+
 ## 1.6.0 (2026-11-29)
 
-- Renamed from `genny` to `soundsynth`: package, import name (`import soundsynth`), command (`soundsynth`),
-  environment variables (`SOUNDSYNTH_PRESETS`, `SOUNDSYNTH_PRESETS_USER`, `SOUNDSYNTH_IR_DIR`, ...) and the bundled skill.
-  `pip install soundsynth`. No behaviour change.
+- Package renamed. No behaviour change.
 
 ## 1.5.0 (2026-11-29)
 
@@ -16,13 +20,13 @@ WAVEFORMATEXTENSIBLE, the EBU `ear` sources, a fortepiano scaling list, sitar tu
   (e.g. the EBU reference `ear`, BS.2127) renders it to any BS.2051 layout. `multichannel.write_adm` / `read_adm`.
 - IAMF export: a `.iamf` output (any loudspeaker layout, 9.1.6 as IAMF's expanded layout, or ambix1..3) writes an
   AOM IA Sequence in LPCM with one Mix Presentation; FFmpeg 8.0 decodes it bit-exact (tests/test_iamf.py).
-  `soundsynth.iamf.write_iamf` / `read_iamf`.
+  `soundgen.iamf.write_iamf` / `read_iamf`.
 - `layout: "9.1.6"` (the BS.2051 system H subset named 9.1.6 by IAMF 2.0), 3-D VBAP; channel mask 0 (no WAVE bits for
   wides and top sides).
 - `sitar`: the taraf, 13 sympathetic strings tuned to a raga (`raga`, `sa`, `taraf`, `sympathetic`), both models.
   **Default sound changed** (the taraf rings at 0.25; `sympathetic=0` for the old sound). The waveguide bank is driven
   through a bridge admittance rising above 500 Hz, set against Weisser & Demoucron (2014, Table 2: the taraf raises the
-  centroid 9 % and T3 8 %, lowers T1 8 %; soundsynth +2.5 / +4 / -17 %); `fd` keeps the plain bank.
+  centroid 9 % and T3 8 %, lowers T1 8 %; soundgen +2.5 / +4 / -17 %); `fd` keeps the plain bank.
 - `vk_cymbal`, `plate_crash`: the measured high-frequency cascade over the plate (they measured 0.6-1.8 kHz centroid,
   now 3-4.5 kHz as recorded crashes). **Default sound changed.**
 - `fortepiano`: Anton Walter's measured stringing of about 1790 (speaking lengths 1.735 m to 0.115 m, gauges, red
@@ -34,25 +38,25 @@ WAVEFORMATEXTENSIBLE, the EBU `ear` sources, a fortepiano scaling list, sitar tu
 
 ## 1.4.0 (2026-11-28)
 
-Port of the upstream soundsynth 0.2.0 additions, and French speech.
+Port of the upstream soundgen 0.2.0 additions, and French speech.
 
-- New instruments (`soundsynth/more_instruments.py`): `bouzouki`, `lute`, `lap_steel`, `hammered_dulcimer`, `flugelhorn`, `melodica`,
+- New instruments (`soundgen/more_instruments.py`): `bouzouki`, `lute`, `lap_steel`, `hammered_dulcimer`, `flugelhorn`, `melodica`,
   `kazoo`, `steel_tongue`, `fm_epiano`, `moog_bass`, `hoover`, `sync_lead`, `talkbox`, `house_organ` (levels in `_levels.py`).
-- New drums (`soundsynth/more_drums.py`): `kick909`, `rimshot`, `pedal_hat`, `ride_bell`, `china`, `splash`, `finger_cymbals`, `windchimes`,
+- New drums (`soundgen/more_drums.py`): `kick909`, `rimshot`, `pedal_hat`, `ride_bell`, `china`, `splash`, `finger_cymbals`, `windchimes`,
   `castanets`, `maracas`, `rainstick`, `slapstick`, `vibraslap`, `cuica`, `darbuka`, `frame_drum`, `log_drum`, `surdo`, `talking_drum`,
   `udu`, `stomp`.
-- New sfx (`soundsynth/more_foley.py`, `soundsynth/more_nature.py`): `camera`, `card`, `cash_register`, `chips`, `clock_tick`, `doorbell`,
+- New sfx (`soundgen/more_foley.py`, `soundgen/more_nature.py`): `camera`, `card`, `cash_register`, `chips`, `clock_tick`, `doorbell`,
   `footfall`, `glass_break`, `keyboard`, `phone_ring`, `wood_crack`, `airplane`, `birds`, `caw`, `charge`, `computer`, `crickets`,
   `forcefield`, `insect`, `owl`, `quack`, `ufo`, `water_drip`, `waves`, `wind_howl` (levels in `_sfx_levels.py`).
-- CLI: `soundsynth catalog`, `soundsynth manual [topic]` (generated `soundsynth/data/MANUAL.md`, `examples/sync_manual.py`), `soundsynth styles [name]`
-  (`soundsynth/data/styles.json`), and a filter argument for `soundsynth list` (`soundsynth list sfx water`).
+- CLI: `soundgen catalog`, `soundgen manual [topic]` (generated `soundgen/data/MANUAL.md`, `examples/sync_manual.py`), `soundgen styles [name]`
+  (`soundgen/data/styles.json`), and a filter argument for `soundgen list` (`soundgen list sfx water`).
 - Speech: English words missing from the built-in dictionary are looked up in the bundled CMU Pronouncing Dictionary
-  (`soundsynth/data/cmudict.txt.gz`); unstressed function words, flaps and word linking in running English; Spanish linking and soft
+  (`soundgen/data/cmudict.txt.gz`); unstressed function words, flaps and word linking in running English; Spanish linking and soft
   b/d/g between vowels. **Default sound changed** for English and Spanish phrases (durations of unstressed and function words).
-- Speech: French (`lang=fr`, `soundsynth/speech_fr.py`): spelling rules, exception dictionary, numbers, elision and liaison; new phonemes
+- Speech: French (`lang=fr`, `soundgen/speech_fr.py`): spelling rules, exception dictionary, numbers, elision and liaison; new phonemes
   `YY EU OE AN ON IN UY RH` (nasal vowels open the velum for their whole length).
 
-Missing P1 sounds and music features (report `Manques soundsynth 2026-11-27`). **Default sound changed** for French speech (YY, EU, OE formants; h aspiré; liaison rules).
+Missing P1 sounds and music features (report `Manques soundgen 2026-11-27`). **Default sound changed** for French speech (YY, EU, OE formants; h aspiré; liaison rules).
 
 - Drum machines: 909 snare, three toms, rimshot, clap, closed / open hat, crash and ride (6-bit 30 kHz sampled-cymbal character, accent); LinnDrum-, CR-78-, 707-, 727- and 606-style voices (57 drums in all).
 - Named drum kits (`drum_kit` preset family: 909, linn, cr78, 707, 606, rock, acoustic_jazz, brush_jazz); `drum` and `pattern` layers accept `"kit"` and read `kind` as a role.
@@ -66,11 +70,11 @@ Missing P1 sounds and music features (report `Manques soundsynth 2026-11-27`). *
 - compose: concert pitch `a4` on compose/arrangement layers (default 440 unchanged).
 - compose: measured-style pelog / slendro tunings (`tuning="pelog_gamelan"` ...) and cents scales for maqam rast, bayati, saba, sikah, hijaz, nahawand and Turkish AEU rast.
 - compose: altered / extended chords in progressions (7b9, 7#9, 7#11, 13, m7b5, dim7, 6, m6, 6/9, 7sus4) and b/# degrees (bVII ...); named chords for note lists.
-- New layer type `midi` and `soundsynth.midi_in.read_midi`: Standard MIDI File import (format 0/1, tempo map, running status, GM drums).
-- Export: FLAC / OGG / Opus / MP3 output by file extension (`soundsynth.export.write_audio`, CLI `-o x.flac`); WAV path unchanged.
-- Nine styles: musette, flamenco, samba, country, boom_bap, dubstep, trance, afrobeat, military_march (STYLES and examples/library/styles.json, copy in soundsynth/data).
+- New layer type `midi` and `soundgen.midi_in.read_midi`: Standard MIDI File import (format 0/1, tempo map, running status, GM drums).
+- Export: FLAC / OGG / Opus / MP3 output by file extension (`soundgen.export.write_audio`, CLI `-o x.flac`); WAV path unchanged.
+- Nine styles: musette, flamenco, samba, country, boom_bap, dubstep, trance, afrobeat, military_march (STYLES and examples/library/styles.json, copy in soundgen/data).
 
-Missing P2 sounds and music features (report `Manques soundsynth 2026-11-27`). **Default sound changed** for French speech intonation (rhythmic groups, continuation rises, question contours).
+Missing P2 sounds and music features (report `Manques soundgen 2026-11-27`). **Default sound changed** for French speech intonation (rhythmic groups, continuation rises, question contours).
 
 - New `signal_horn` instrument: bugle, clairon, trompe de chasse, lur and carnyx on the lip-reed waveguide; `snap=1` plays the tube's natural harmonics.
 - New `bugle_call` layer: taps, charge, reveille and a hunting call played only on the natural harmonic series.
@@ -127,7 +131,7 @@ Missing P2 sounds and music features (report `Manques soundsynth 2026-11-27`). *
 - speech: Arabic (`lang="ar"`): romanised MSA or vocalised script, weight-based stress, emphatic vowel colouring, ʕ ħ q, geminates, long vowels, numbers.
 - speech: Russian (`lang="ru"`): Cyrillic, stress (mark / ё / dictionary / penult), vowel reduction, palatalisation, voicing assimilation and final devoicing, numbers.
 - speech: new phonemes UU, YI, Arabic vowels (plain + pharyngealised), AIN, HQ, Q; per-language tokenizer / pitch hooks.
-- Multichannel output: spec `layout` 5.1 / 7.1 (WAVE_FORMAT_EXTENSIBLE with channel mask 0x3F / 0x63F), first- to third-order AmbiX (ACN/SN3D), binaural; per-layer `azimuth` / `elevation` / `lfe`; `soundsynth render --layout`.
+- Multichannel output: spec `layout` 5.1 / 7.1 (WAVE_FORMAT_EXTENSIBLE with channel mask 0x3F / 0x63F), first- to third-order AmbiX (ACN/SN3D), binaural; per-layer `azimuth` / `elevation` / `lfe`; `soundgen render --layout`.
 - Measured default HRTF: MIT KEMAR (unrestricted licence) shipped; effect `binaural_hrtf`; `layout: binaural` uses it.
 - Effect `place_reverb`: convolution with OpenAIR impulse responses of real places (York Minster, St Albans Lady Chapel, Hamilton Mausoleum, Maes Howe, Newgrange, caves, a mine...); files downloaded by the user (CC BY 4.0), mono / stereo / B-format IRs.
 - Layer `ornament`: trill, mordent, appoggiatura, turn, harp glissando, Irish cut and roll, gamaka, blues bend, layer-wide or per note (`A4:1~trill`).
@@ -136,7 +140,7 @@ Missing P2 sounds and music features (report `Manques soundsynth 2026-11-27`). *
 
 - German speech: a vowel before a doubled consonant (tt, ff, nn, mm...) is now short (Götter, Butter, Sonne, Zimmer).
 
-Missing P3 sounds, composition tools and mixing effects (report `Manques soundsynth 2026-11-27`).
+Missing P3 sounds, composition tools and mixing effects (report `Manques soundgen 2026-11-27`).
 
 - Renaissance and baroque winds: `crumhorn` (capped reed on a cylinder, same timbre at every dynamic), `shawm` (conical double reed, flared bell), `sackbut` (narrow-bore trombone), `cornett`, `serpent` (veiled forked notes), `ophicleide` (keyed notes duller than the bell notes).
 - Tibetan horns: `dungchen` (3 m telescopic horn, natural tones with `snap`, lip `growl` subharmonic) and `dungkar` (conch pair that beats).
@@ -173,11 +177,11 @@ Missing P3 sounds, composition tools and mixing effects (report `Manques soundsy
 - New `jfxr` sfx: the jfxr engine in physical units with its seeded preset generators (pickup, laser, explosion, powerup, hit, jump, blip) and mutation.
 - New effects `ott` (3-band upward/downward compression), `transient_shaper`, `ms_eq` (mid/side EQ), `dereverb` (late-reverb suppression), `denoise` (Wiener spectral denoiser).
 - compose: `voicing: "lead"` on chords/pad parts voices the progression in four parts with voice-leading rules (no parallel fifths/octaves, common tones held, leading tone resolved, smallest motion).
-- compose melody modes `dice` (musical dice game over generated bars), `ddm` (stochastic binary subdivision) and `fract` (fractal melody interpolation); library helpers `kpa` (key-phrase in-betweening), `divvy`, `ddm`, `fract`, `dice_game`, `lead_voicing` in `soundsynth.mix_tools`.
+- compose melody modes `dice` (musical dice game over generated bars), `ddm` (stochastic binary subdivision) and `fract` (fractal melody interpolation); library helpers `kpa` (key-phrase in-betweening), `divvy`, `ddm`, `fract`, `dice_game`, `lead_voicing` in `soundgen.mix_tools`.
 
 - **Default sound changed**: `binaural_move` and `binaural_room` now use the measured MIT KEMAR HRTF (`hrtf=kemar`); `hrtf=parametric` gives the former spherical-head model.
 - German speech: an unstressed -er before a consonant is one vowel ɐ (Götterfunken, Fensterbank, Eltern); gestern, besser, bessere stressed on the stem.
-- The biome scenes moved to `soundsynth/presets/biome_scene.toml`: `scene kind=savanna|amazon|...` lists them in its help.
+- The biome scenes moved to `soundgen/presets/biome_scene.toml`: `scene kind=savanna|amazon|...` lists them in its help.
 - README: counts brought up to date.
 
 Measured data from the web replace general-knowledge values (reports `Mesures web 2026-11-28`, `Mesures web qualite 2026-11-28`, `downloads/REPORT_downloads.md`). **Default sound changed** where marked.
@@ -197,7 +201,7 @@ Measured data from the web replace general-knowledge values (reports `Mesures we
 - multichannel: layouts 5.1.2, 5.1.4, 7.1.4 (BS.2051) with height channels and 3-D VBAP; WAVE masks for the top channels. **Default sound changed**: 7.1 back speakers at ±135 (were ±150).
 - multichannel: a stereo layer is no longer folded to mono: it is placed as two objects `width` degrees apart (default 60, `width: 0` restores the fold). **Default sound changed** for layers whose two channels differ (identical channels still fold to mono, unchanged).
 - compose melody mode `dice` with `table: "mozart"`: the real Mozart dice minuet (K. 516f, 11 x 16 table, 176 measures, both hands); `mix_tools.mozart_dice_spec()` gives the piece as a ready-to-render piano group (C major, 3/8, quarter = 80).
-- `place_reverb`: two real-room IRs ship with soundsynth (`jack_lyons_hall`, `st_patricks_church`, OpenAIR, CC BY 4.0): no download needed.
+- `place_reverb`: two real-room IRs ship with soundgen (`jack_lyons_hall`, `st_patricks_church`, OpenAIR, CC BY 4.0): no download needed.
 - `velvet_reverb` presets for five OpenAIR places from their measured octave T30 (York Minster, St Albans Lady Chapel, Innocent Railway Tunnel, St Andrew's Lyddington, Central Hall York).
 - `space_bed`: new kinds mars (wind, helicopter, laser sparks with the measured Martian propagation), venus (lander wind), uranus / neptune (plasma-wave radio through the Voyager receiver's chain).
 - Duduk: its own measured reed (480 Hz, Q 3.3, 0.3 mm) instead of the clarinet reed: dark, almost only the fundamental when played soft, H2 about 15-20 dB down even loud. Range E3..A4 (the note always sounds below the reed resonance); in tune within 3 cents across the range at vel 0.5-1. **Default sound changed**.
@@ -207,7 +211,7 @@ Measured data from the web replace general-knowledge values (reports `Mesures we
 - `tubes.free_reed(freq=...)`: ValueError outside the range where the fixed-geometry reed keeps its pitch (blow-open 330-480 Hz, blow-closed 330-840 Hz, harmonium 440-1760 Hz) instead of silently playing tens of semitones off.
 - Cymbals: crash, ride, hihat, openhat, hat_foot_splash (physics.CymbalPlate), china, splash and ride_bell now reach 20 kHz (bounded by Nyquist) with measured per-octave decay times and a high-frequency wash that builds up after the strike and grows with velocity squared; centroid and share above 5 kHz match recorded hits (crash 3.6 kHz at 50-200 ms, 23 % > 5 kHz; ride ping 4.9 kHz; hats 10-12 kHz). **Default sound changed.**
 - fdstring.sitar_fd (acoustic.sitar model="fd"): the bridge is now an energy-conserving one-sided obstacle under a triangle-plucked string (velocity output); it buzzes (late share above 8 f0 at D3: 11 % vs 1 % free) and the formant falls through the note, instead of damping (30 % vs 43 %). **Default sound changed** (for model="fd").
-- New preset family `cymbal` (soundsynth/presets/cymbal.toml).
+- New preset family `cymbal` (soundgen/presets/cymbal.toml).
 
 ## 1.3.1 (2026-11-17)
 
@@ -412,7 +416,7 @@ Analysis/CLI
   Bark; `analysis.wav_check`.
 - `calibrate`: `compare` (a render against a recording), `fad`, `loudness_track`, `sdt`, `mushra_screen`,
   `align_stimuli`, `n_opt`, `emg_fit`; `identify.pcen`.
-- `soundsynth info --check`.
+- `soundgen info --check`.
 
 Last round of deep reading (new documents read in full)
 - New instruments `harmonium` (measured free-reed source spectrum; `tubes.free_reed(reed="harmonium")`), `pea_whistle`
@@ -449,7 +453,7 @@ Last round of deep reading (new documents read in full)
   damp the in-phase mode at the bridge (two-stage decay).
 - Datasets read for validation (TinySOL, NSynth, VocalSet, MAESTRO...) are listed in `THIRD_PARTY_NOTICES.md`; none is
   shipped. Full readings of Laje, Liao, Caracalla, Werner 2016 (R164 is 47 kOhm in Table 2.3 and 4.7 kOhm in Table 4.2;
-  soundsynth uses 47) and the geophysics sources (Lamb 2021, Johnson 2023, Kedar 1998, Gestrich 2025...) changed nothing.
+  soundgen uses 47) and the geophysics sources (Lamb 2021, Johnson 2023, Kedar 1998, Gestrich 2025...) changed nothing.
 
 Default sound changes
 - Clicks fixed at the source in `render_modes`, `strike`, bubbles, `stickslip_pulses`, `declick`, `vocalize`,
@@ -503,16 +507,16 @@ Removed
 Lots 3 and 4, families Q-Y and presets (2026-11-15 and 16)
 
 Added
-- Presets (new module `soundsynth.presets`, `docs/presets.md`): the tables of weapons, cartridges, cases, engines, vehicles,
-  scenes and more now live in TOML files (`soundsynth/presets/*.toml`, schema `soundsynth.preset/1`, inheritance with `extends`,
-  errors name the file, table and key). A user folder (`SOUNDSYNTH_PRESETS`, `presets.register`) adds or overrides a preset
-  without code. Command `soundsynth presets list|show|check|path`, `soundsynth list presets`, spec key `"presets"`,
+- Presets (new module `soundgen.presets`, `docs/presets.md`): the tables of weapons, cartridges, cases, engines, vehicles,
+  scenes and more now live in TOML files (`soundgen/presets/*.toml`, schema `soundgen.preset/1`, inheritance with `extends`,
+  errors name the file, table and key). A user folder (`SOUNDGEN_PRESETS`, `presets.register`) adds or overrides a preset
+  without code. Command `soundgen presets list|show|check|path`, `soundgen list presets`, spec key `"presets"`,
   `examples/preset_freeze.py`. Families: `weapon`, `cartridge`, `case`, `case_dim`, `case_extra`, `case_of`,
   `gun_legacy`, `two_stroke`, `engine_layout`, `diesel`, `tracks`, `moto_2t`, `scooter`, `garden`, `ev`, `avas_style`,
   `interior`, `air_leak`, `door`, `horn`, `tyre_surface`, `rail_kind`, `ship`, `lap`, `scene` (49 scenes), `lofi`,
   `spring`, `compressor`, `free_reed`, `bearing`, and `patch` (a TOML file defines a whole sound, for example a bus, a
-  tram or a pick-played guitar, as an `sfx`, `instrument` or `drum` plus `params`, resolved by `soundsynth sfx`,
-  `soundsynth render` and `soundsynth synth`; `soundsynth list --json` says `"origin": "patch"`). `firearm weapon=`, `two_stroke
+  tram or a pick-played guitar, as an `sfx`, `instrument` or `drum` plus `params`, resolved by `soundgen sfx`,
+  `soundgen render` and `soundgen synth`; `soundgen list --json` says `"origin": "patch"`). `firearm weapon=`, `two_stroke
   kind=`, `tracks kind=` and `scene kind=` take a name or an inline dict (`{"extends": "ar15", "barrel": 0.4}`);
   a user cartridge or weapon works in `bullet_pass`, `bullet_impact`, `firearm` and `casing`. No sound changed
   (bit-identical).
@@ -706,7 +710,7 @@ Earlier in this release
 - `bird_call species=budgie` reaches its measured 3.4 kHz trachea mode (Brittan-Powell et al. 1997), `freq` up to 3000.
 - New drum `shell_crash`, `nl_plate dome=`: shallow spherical shell (Bilbao 13.3, with 2 q in the Airy equation). The edge is
   still rectangular and simply supported; the lowest modes rise about 40 % as far as the short-wave law.
-- Corrections from the deep reading (`reports/Lecture profonde soundsynth 2026-10-29.md`): `avalanche fmax` 160; `glass`
+- Corrections from the deep reading (`reports/Lecture profonde soundgen 2026-10-29.md`): `avalanche fmax` 160; `glass`
   fracture toughness 80 (Zheng & James), new `ceramic` physics material, so fewer glass pieces; choir spectral tilt 16 dB per
   unit effort (was an unsourced 36, Brockmann), so soft singing is brighter; `interaction` wobble follows the speed curve;
   PTR engines bank cylinders 1-4 / 5-8 and bound the jitter to +-40 crank degrees; bottle end correction 1.46 r
@@ -755,7 +759,7 @@ markers are being removed from the code module by module. Default sounds that ch
   beats by 107.2 - 0.306 bpm ms (Friberg & Sundström 2002); melody `mode="ga"` (genetic-algorithm rhythm, `fit`,
   `generations`).
 - Analysis: `zwicker_loudness` (ISO 532-1 stationary, sone), `zwicker_sharpness` (DIN 45692), `loudness_percentiles`
-  (N5, N10), `spectral_tilt` with the -5 dB/octave reference of commercial mixes; `soundsynth info --json` has `tilt`.
+  (N5, N10), `spectral_tilt` with the -5 dB/octave reference of commercial mixes; `soundgen info --json` has `tilt`.
   Zwicker loudness reads analyser-shaped third-octave bands (`third_octave_power(order=3)`; 1 kHz at 40 dB = 1.02
   sone). Also `binaural_loudness`, `duration_loudness_db`, `yin`, `bark_flux`, `mfcc`, `jitter_shimmer` (Praat's
   definitions), `tempo_from_loudness`.
@@ -853,7 +857,7 @@ markers are being removed from the code module by module. Default sounds that ch
 - contact: contact-mechanics library (elliptic Hertz, elasto-plastic indentation and crater, Mindlin, oblique impact,
   thin layers, rough surfaces, Rayleigh waves, viscoelastic contact...); `jkr_pulloff` contact radius fixed (missing
   pi).
-- New `soundsynth.physical.winds`: wind acoustics (tone holes, inharmonicity, transfer matrices, brassiness, lip and reed
+- New `soundgen.physical.winds`: wind acoustics (tone holes, inharmonicity, transfer matrices, brassiness, lip and reed
   tables, flue-jet laws) and the `modal_clarinet`, `trombone_lip`, `trumpet_lip2d`, `lip_buzz`, `auvray_recorder`
   models.
 - `impedance.clarinet`: conical bore, reed hardness, bite, aging, wet reed, pitch bend, squeak gesture, swept reed
@@ -1032,8 +1036,8 @@ markers are being removed from the code module by module. Default sounds that ch
   unilossless check, `apdist`, waveguide oscillator, wave digital elements, variation filter, head shadow,
   decorrelation FIR, dynamic all-pass, median harmonic comb, frequency-domain modal synthesis. identify: velvet-noise
   fit of an impulse response. `marine.plume_f0`, `engines.cold_idle`.
-- `soundsynth info --json` reports `overs` (runs at full scale); the text output is unchanged.
-- drums: the dead duplicate `kick` and `tom` definitions are removed (same sound; `soundsynth list` order changes).
+- `soundgen info --json` reports `overs` (runs at full scale); the text output is unchanged.
+- drums: the dead duplicate `kick` and `tom` definitions are removed (same sound; `soundgen list` order changes).
 - `physical.bank_piano`: two polarisations, bidirectional tension feedback, bridge mode and angle, sustain pedal and
   sympathetic strings, lid, ribs, action noise. Default sound changes: keys above MIDI 89 are no longer damped at
   release.
@@ -1164,8 +1168,8 @@ Verification round (2026-11-16): chips, instruments, weapons, levels
 
 Added
 - `sfx`: common parameter `out_level` (dBFS RMS of the loudest 400 ms, `"-23lufs"`, or `"match"` = fixed per-sfx gain
-  from the generated table `soundsynth/_sfx_levels.py`, 580 entries) through `render_sfx` (`sfx.apply_level`); layer key
-  `level` in specs; `soundsynth sfx NAME --level -18|match|-23lufs`. A spec whose sfx layer carries `level` is no longer
+  from the generated table `soundgen/_sfx_levels.py`, 580 entries) through `render_sfx` (`sfx.apply_level`); layer key
+  `level` in specs; `soundgen sfx NAME --level -18|match|-23lufs`. A spec whose sfx layer carries `level` is no longer
   normalised to -1 dB peak (an explicit `normalize` is still respected). Regenerate the table with
   `examples/sfx_level_match.py` when an sfx is added or revoiced. No default sound changes. `level` stays the own
   parameter of `firearm`, `minigun`, `bullet_impact`, `bullet_pass` and others; the generic one is `out_level`.
@@ -1219,7 +1223,7 @@ ratios, donkey bray figures.
 
 Catalog: 144 instruments (was 136), 50 drums (was 48), 242 sound effects (was 234), 98 effects, 14 extra layer types.
 
-Physical-synthesis bibliography (`reports/Bibliographie synthèse physique soundsynth.md`, roadmap P0 to P5): every value
+Physical-synthesis bibliography (`reports/Bibliographie synthèse physique soundgen.md`, roadmap P0 to P5): every value
 below comes from the paper or data set named in the code, or is marked UNSOURCED there.
 
 Keys
@@ -1265,10 +1269,10 @@ Sound effects
 Space, mastering, analysis
 - ISO 9613-1 air absorption, Delany-Bazley ground effect, `velvet_reverb`, TPT state-variable filters, a
   Giannoulis compressor with knee, `loudness` presets, 1/f humanize, polyBLAMP and ADAA.
-- `soundsynth info` prints the log-attack time and the spectral flux; `onset_lag`, `bright` and `warmth` on every
+- `soundgen info` prints the log-attack time and the spectral flux; `onset_lag`, `bright` and `warmth` on every
   instrument.
 - New module `calibrate`: inharmonicity from a recording (Rauhala's PFD), ESPRIT modes with band residuals, Rayleigh
-  alpha/beta, McDermott texture SNR, Daniel & Weber roughness (`pip install soundsynth[eval]`), and `soundsynth eval` to make a
+  alpha/beta, McDermott texture SNR, Daniel & Weber roughness (`pip install soundgen[eval]`), and `soundgen eval` to make a
   webMUSHRA listening test.
 
 Constants checked against the delivered literature (about 430 texts): some 30 values now come from a source and
@@ -1336,12 +1340,12 @@ New module `cyber` (`docs/cyber.md`, `tests/test_cyber.py`); its sources are lis
   `texturize` (texture synthesis from envelope statistics, after McDermott & Simoncelli);
 - `doppler` takes `ground` and `height`: the reflection off the ground.
 
-Examples: `examples/in_your_code.py` (soundsynth called from a program) and `examples/library/cyber.json`
+Examples: `examples/in_your_code.py` (soundgen called from a program) and `examples/library/cyber.json`
 (47 renders of the new sounds and effects).
 
-`soundsynth.identify.identify_machine` and `soundsynth identify file.wav`: from a steady recording to the kind of
+`soundgen.identify.identify_machine` and `soundgen identify file.wav`: from a steady recording to the kind of
 machine (transformer, gearbox, bearing fault, engine) and the sfx parameters that reproduce it. A first,
-rule-based version: reliable on soundsynth's own renders, weak on real recordings (`docs/cyber.md`, "Limits").
+rule-based version: reliable on soundgen's own renders, weak on real recordings (`docs/cyber.md`, "Limits").
 
 `bearing` is fitted to recordings (FSTF sound dataset, SKF 6004): housing modes at 0.7, 1, 2 and 4.1 kHz
 ringing 7 ms, impacts level with the rolling noise at the default severity, a soft outer-race tick, a
@@ -1372,7 +1376,7 @@ bars, membranes, linear and nonlinear plates), `tubes` (Webster tubes, reeds, vo
 `compose` (generated parts, arrangements, Euclidean rhythms, stingers), `klang` (vehicle ports, sampler,
 articulations, QA harness).
 
-Fixed in the string core (`soundsynth/strings.py`):
+Fixed in the string core (`soundgen/strings.py`):
 - the loop delay ignored the phase delay of its own filters: notes played up to 134 cents flat;
 - the bridge term removed 3.5 % of the energy every period: a plucked note was gone in 0.2 s whatever its T60;
 - the loop resonated at 0 Hz: a large DC offset in every string sound;
@@ -1386,7 +1390,7 @@ Also fixed: sample-rate conversion was linear interpolation (now band-limited); 
 stale (piano 12 dB low); drums could end on a step or exceed full scale; notes carried DC; `BarBody` damping
 lacked a factor 1/2; some physical scenes returned 10-25 times full scale.
 
-New: `soundsynth list layers`; `docs/catalog.md` and `docs/api.md` generated by `examples/build_docs.py`;
+New: `soundgen list layers`; `docs/catalog.md` and `docs/api.md` generated by `examples/build_docs.py`;
 `examples/build_showcase.py` (a tune per instrument, a groove per drum, a piece per style).
 
 Earlier versions (0.3 to 0.22): `docs/history/`.

@@ -1,7 +1,7 @@
 """Regression tests for the v0.5 high-level physical-engine compatibility wrappers."""
 import numpy as np
-from soundsynth import instruments as I
-from soundsynth import sfx as S
+from soundgen import instruments as I
+from soundgen import sfx as S
 
 
 def _finite_mono(x):

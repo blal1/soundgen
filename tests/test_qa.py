@@ -1,14 +1,14 @@
-"""Artefact checks across soundsynth: aliasing of the oscillators and saturators, clicks on smooth voices,
+"""Artefact checks across soundgen: aliasing of the oscillators and saturators, clicks on smooth voices,
 true peak after normalising, crest factor and spectral flatness sanity.
 
 Run:  uv run --with pytest pytest tests/test_qa.py -q     (plain asserts)
 """
 import numpy as np
 
-from soundsynth import analysis as A
-from soundsynth import fx as FX
-from soundsynth import osc
-from soundsynth import spec as SP
+from soundgen import analysis as A
+from soundgen import fx as FX
+from soundgen import osc
+from soundgen import spec as SP
 
 SR = 48000
 # f0 not commensurate with SR, so aliases do not fall back on the harmonics
@@ -91,7 +91,7 @@ def test_spectral_flux_separates_frozen_evolving_and_noisy_spectra():
 
 def test_lf_pulse_has_the_asked_rd():
     """Wang & Gobl 2023: the transformed LF pulse must measure Up/(0.11 Ee T0) = Rd, with zero net flow."""
-    from soundsynth.physical.voice import lf_waveform
+    from soundgen.physical.voice import lf_waveform
     for rd in (0.3, 0.8, 1.5, 1.71, 2.0, 2.7):
         x = lf_waveform(rd, 8192)
         flow = np.cumsum(x) / len(x)
@@ -101,7 +101,7 @@ def test_lf_pulse_has_the_asked_rd():
 
 def test_roughness_jitter_is_praat_local_jitter():
     """Praat local jitter (mean |T_i - T_(i-1)| / mean T) of the cycles drawn must equal the asked jitter."""
-    from soundsynth.physical.voice import SR, roughness
+    from soundgen.physical.voice import SR, roughness
     f0 = np.full(SR * 20, 100.0)
     fj, _ = roughness(f0, np.random.default_rng(1), jitter=0.01, shimmer=0.0)
     ph = np.cumsum(fj) / SR

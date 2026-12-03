@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import filters as F
+from soundgen import filters as F
 
 
 def _gain_at(y, x):
@@ -40,7 +40,7 @@ def test_levien_nonlinear_matches_linear_at_small_signal():
 
 
 def test_playhead_loss_is_spacing_thickness_and_gap_losses():
-    from soundsynth import dsp as D
+    from soundgen import dsp as D
     k = 2 * np.pi * 1000.0 / (7.5 * 0.0254)
     want = 20 * np.log10(np.exp(-k * 20e-6) * (1 - np.exp(-k * 35e-6)) / (k * 35e-6) * np.sinc(k * 5e-6 / (2 * np.pi)))
     assert abs(D.playhead_loss_db(1000.0, 7.5) - want) < 1e-9
@@ -49,7 +49,7 @@ def test_playhead_loss_is_spacing_thickness_and_gap_losses():
 
 
 def test_tape_speed_applies_the_playhead_loss_on_a_sine():
-    from soundsynth import dsp as D
+    from soundgen import dsp as D
     sr = 48000
     t = np.arange(sr) / sr
     x = 0.01 * np.sin(2 * np.pi * 1000.0 * t)
@@ -58,7 +58,7 @@ def test_tape_speed_applies_the_playhead_loss_on_a_sine():
 
 
 def test_esr_is_error_energy_over_target_energy():
-    from soundsynth import calibrate as C
+    from soundgen import calibrate as C
     y = np.sin(np.linspace(0, 20, 1000))
     assert C.esr(y, y) == 0.0
     assert abs(C.esr(np.zeros(1000), y) - 1.0) < 1e-12

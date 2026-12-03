@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import analysis, choir, designed, foley, heavy_vehicles, ordnance, percussion, spectral
+from soundgen import analysis, choir, designed, foley, heavy_vehicles, ordnance, percussion, spectral
 
 
 def _ok(y):

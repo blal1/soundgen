@@ -1,5 +1,5 @@
 """Builds examples/library/styles.json: one short loop (4-8 bars) per music style, and renders them
-to sounds/styles/<style>.wav. Each entry is a plain soundsynth spec, so the JSON doubles as a cookbook:
+to sounds/styles/<style>.wav. Each entry is a plain soundgen spec, so the JSON doubles as a cookbook:
 which instruments, registers, rhythms and mix levels make a style read as that style.
 
 Run:  uv run python examples/build_styles.py [--no-render] [--only lofi jazz ...]
@@ -26,7 +26,7 @@ GLUE = {"type": "compressor", "threshold": -16, "ratio": 2.5}
 
 
 class Song:
-    """Collects layers for one loop. Everything is in beats: the spec carries `"bpm"`, so soundsynth reads
+    """Collects layers for one loop. Everything is in beats: the spec carries `"bpm"`, so soundgen reads
     step durations, `at` and pattern steps as beats (see AGENTS.md "Music")."""
 
     def __init__(self, name, bpm, bars=4, beats=4, swing=0.0, fx=None, tail=1.5, about=""):
@@ -42,7 +42,7 @@ class Song:
         return " ".join(text.split())
 
     def line(self, inst, text, gain=1.0, vel=1.0, at=0.0, legato=1.0, params=None, fx=None, strum=0.0):
-        """A melodic / chord part. Tokens are soundsynth step notation with durations in beats; a token
+        """A melodic / chord part. Tokens are soundgen step notation with durations in beats; a token
         without a duration lasts one beat."""
         layer = {"type": "seq", "inst": inst, "steps": self._tidy(text), "step": 1, "gain": gain}
         if vel != 1.0:
@@ -460,13 +460,13 @@ def main():
     text = dump(batch)
     assert json.loads(text) == batch
     # the cookbook lives in the examples and next to the skill (the skill reads the style it needs)
-    for path in (LIB / "styles.json", ROOT / "skill" / "soundsynth" / "styles.json"):
+    for path in (LIB / "styles.json", ROOT / "skill" / "soundgen" / "styles.json"):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(text, encoding="utf-8")
         print(f"wrote {path.relative_to(ROOT)} ({len(SONGS)} styles)")
     if render:
         todo = {"out_dir": "sounds/styles", "sounds": [s.spec() for s in SONGS if not only or s.name in only]}
-        subprocess.run([sys.executable, "-m", "soundsynth.cli", "render", "-", "--quiet"], input=json.dumps(todo), text=True, cwd=ROOT, check=False)
+        subprocess.run([sys.executable, "-m", "soundgen.cli", "render", "-", "--quiet"], input=json.dumps(todo), text=True, cwd=ROOT, check=False)
 
 
 if __name__ == "__main__":

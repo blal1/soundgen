@@ -1,4 +1,4 @@
-# Soundsynth 0.21 — Expressive string gestures
+# Soundgen 0.21 — Expressive string gestures
 
 ## Shared-string interaction layer
 

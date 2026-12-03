@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from soundsynth import filters as F
+from soundgen import filters as F
 
 SR = 44100
 
@@ -28,7 +28,7 @@ def test_phasor_reson_retune_keeps_amplitude():
 
 
 def test_plectrum_release_follows_perng_table_2():
-    from soundsynth.acoustic import plectrum_release
+    from soundgen.acoustic import plectrum_release
     table = ((1 / 2, 2.2236), (1 / 3, 1.8708), (1 / 4, 1.6858), (1 / 5, 1.5285), (1 / 6, 1.3719), (1 / 7, 1.2636))
     amp = [math.hypot(*plectrum_release(b)[1:]) * 1e3 for b, _ in table]
     assert all(a > b for a, b in zip(amp, amp[1:])), amp
@@ -38,7 +38,7 @@ def test_plectrum_release_follows_perng_table_2():
 
 
 def test_harpsichord_pluck_near_nut_is_softer():
-    from soundsynth.acoustic import harpsichord
+    from soundgen.acoustic import harpsichord
     a = np.max(np.abs(harpsichord(220.0, 0.3, SR, soundboard=0.0, pluck=0.5)))
     b = np.max(np.abs(harpsichord(220.0, 0.3, SR, soundboard=0.0, pluck=1 / 7)))
     assert 1.4 < a / b < 1.9, a / b
@@ -50,7 +50,7 @@ def _poles(fs, qs):
 
 
 def test_admittance_reflectance_is_y_minus_y0_over_y_plus_y0():
-    from soundsynth.strings import admittance_reflect
+    from soundgen.strings import admittance_reflect
     p, w = _poles([110.0, 250.0, 900.0], [30.0, 40.0, 50.0]), np.array([0.3, 1.0, 0.2])
     h = admittance_reflect(np.r_[1.0, np.zeros(4000)][:, None], p, w[:, None, None], [[0.5]])[:, 0]
     from numpy.polynomial import polynomial as P
@@ -71,7 +71,7 @@ def test_admittance_reflectance_is_y_minus_y0_over_y_plus_y0():
 
 
 def test_admittance_matrix_bridge_is_passive():
-    from soundsynth.strings import admittance_reflect
+    from soundgen.strings import admittance_reflect
     rng = np.random.default_rng(3)
     p = _poles(rng.uniform(80, 3000, 30), rng.uniform(20, 80, 30))
     phi = rng.standard_normal((30, 2, 1))
@@ -85,7 +85,7 @@ def test_admittance_matrix_bridge_is_passive():
 
 def test_pluck_scattering_is_structurally_passive():
     from scipy.signal import freqz
-    from soundsynth.strings import pluck_scattering
+    from soundgen.strings import pluck_scattering
     rng = np.random.default_rng(1)
     for _ in range(50):
         M, R, K = rng.uniform(0, 0.02), rng.uniform(0, 5.0), rng.uniform(0, 5e4)
@@ -99,7 +99,7 @@ def test_pluck_scattering_is_structurally_passive():
 
 
 def test_tr808_bridged_t_resonators():
-    from soundsynth.drums import bridged_t
+    from soundgen.drums import bridged_t
     fc, q, _ = bridged_t("bass_drum")
     assert abs(fc - 45.74) < 0.05 and abs(q - 2.156) < 0.005
     assert abs(bridged_t("snare_low")[0] - 249.6) < 0.2 and abs(bridged_t("snare_high")[0] - 499.0) < 0.5
@@ -107,7 +107,7 @@ def test_tr808_bridged_t_resonators():
 
 
 def test_snare808_tones_sit_on_the_bridged_t_pair():
-    from soundsynth.percussion import snare808
+    from soundgen.percussion import snare808
     y = snare808(SR, snappy=0.0)[: SR // 10]
     s = np.abs(np.fft.rfft(y * np.hanning(y.size), 1 << 16))
     f = np.fft.rfftfreq(1 << 16, 1 / SR)
@@ -117,7 +117,7 @@ def test_snare808_tones_sit_on_the_bridged_t_pair():
 
 
 def test_daxophone_strip_and_pitch():
-    from soundsynth.friction import DAX_STRIP, dax_free_length, daxophone
+    from soundgen.friction import DAX_STRIP, dax_free_length, daxophone
     assert DAX_STRIP == (0.330, 0.030, 0.005)
     L = dax_free_length(220.0)
     assert 0.05 < L < DAX_STRIP[0]
@@ -134,7 +134,7 @@ def test_daxophone_strip_and_pitch():
 
 
 def test_ren_appendix_b_match_score():
-    from soundsynth.physical.modal import ren_features, ren_match_ratio, ren_match_score
+    from soundgen.physical.modal import ren_features, ren_match_ratio, ren_match_score
     assert np.allclose(ren_match_score([0.0, 0.5, 1.0, 2.0, 5.0, 5.01]), [1.0, 0.75, 0.5, 0.25, 0.1, 0.0])
     assert np.allclose(ren_features(600.0, 50.0), [5.0 * 6.0 * np.arcsinh(1.0), 2.0])
     modes = [(440.0, 20.0), (1200.0, 60.0)]
@@ -143,7 +143,7 @@ def test_ren_appendix_b_match_score():
 
 
 def test_thoret_additive_friction_source():
-    from soundsynth.friction import squeak, thoret_friction
+    from soundgen.friction import squeak, thoret_friction
     e = thoret_friction(200.0, 1.0, SR, eps=0.0)                  # self-sustained: harmonics 1/k on 200 Hz
     s = np.abs(np.fft.rfft(e)) / (SR / 2)
     assert abs(s[200] - 1.0) < 1e-3 and abs(s[600] - 1 / 3) < 1e-3 and abs(s[1000] - 0.2) < 1e-3
@@ -158,7 +158,7 @@ def test_thoret_additive_friction_source():
 
 def test_car_cabin_gain_rises_12_db_per_octave_below_first_mode():
     from scipy.signal import freqz
-    from soundsynth import dsp as D
+    from soundgen import dsp as D
     h = D.cabin_gain(np.r_[1.0, np.zeros(1 << 17)], SR)
     f, H = freqz(h, 1, [5.0, 20.0, 40.0, 1000.0], fs=SR)
     db = 20 * np.log10(np.abs(H))
@@ -169,7 +169,7 @@ def test_car_cabin_gain_rises_12_db_per_octave_below_first_mode():
 
 
 def test_wall_coincidence_follows_cremer_law():
-    from soundsynth import dsp as D
+    from soundgen import dsp as D
     m, fc = 10.0, 3800.0
     field = lambda f: 20 * np.log10(f * m) - 48.0                  # noqa: E731
     dip = field(fc) - D.wall_loss_db(fc, m, 200.0, fc)

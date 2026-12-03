@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import aero, compose
-from soundsynth.physical import waveguides as wg
+from soundgen import aero, compose
+from soundgen.physical import waveguides as wg
 
 
 def test_a0b0_split_at_unit_ratio():

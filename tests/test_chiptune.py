@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-import soundsynth.chiptune as C
-import soundsynth.spec as SP
-from soundsynth import instruments as I
+import soundgen.chiptune as C
+import soundgen.spec as SP
+from soundgen import instruments as I
 
 SR = 48000
 

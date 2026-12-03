@@ -1,4 +1,4 @@
-"""Modal piano after Bank, Zambon & Fontana 2010 (soundsynth.physical.bank_piano, the `piano` instrument).
+"""Modal piano after Bank, Zambon & Fontana 2010 (soundgen.physical.bank_piano, the `piano` instrument).
 
 Run:  uv run --with pytest pytest tests/test_bank_piano.py -q
 """
@@ -6,8 +6,8 @@ import math
 
 import numpy as np
 
-from soundsynth.physical import bank_piano as BP
-from soundsynth.physical import piano_data as PD
+from soundgen.physical import bank_piano as BP
+from soundgen.physical import piano_data as PD
 
 SR = 44100
 

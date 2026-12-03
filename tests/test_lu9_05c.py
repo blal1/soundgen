@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import aero, ordnance
+from soundgen import aero, ordnance
 
 
 def test_bubble_period_factor_tnt_is_one_and_rdx_longer():

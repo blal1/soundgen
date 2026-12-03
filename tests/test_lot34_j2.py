@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import contact, cyber, reverbs, spectral
-from soundsynth.physical import bank_piano, voice, vkmodal
+from soundgen import contact, cyber, reverbs, spectral
+from soundgen.physical import bank_piano, voice, vkmodal
 
 
 def test_piano_horizontal_coupling_is_adjustable_and_guarded():

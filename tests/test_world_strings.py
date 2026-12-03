@@ -1,9 +1,9 @@
-"""World chordophones (soundsynth/world_strings.py): course detune / octave strings, sympathetic ring, tremolo rate, rasgueado onsets, tunings."""
+"""World chordophones (soundgen/world_strings.py): course detune / octave strings, sympathetic ring, tremolo rate, rasgueado onsets, tunings."""
 import numpy as np
 from scipy.signal import find_peaks
 
-from soundsynth import instruments as I
-from soundsynth.world_strings import PL, SAZ_TUNINGS, _ascending
+from soundgen import instruments as I
+from soundgen.world_strings import PL, SAZ_TUNINGS, _ascending
 
 SR = 44100
 NAMES = list(PL) + ["sarangi", "esraj", "rasgueado"]
@@ -29,7 +29,7 @@ def test_render_all_names_and_registered():
     for n in NAMES:
         assert n in I.REGISTRY, n
         lo = I.REGISTRY[n]["range"].split("-")[0]
-        from soundsynth.notes import note_to_midi, midi_to_freq
+        from soundgen.notes import note_to_midi, midi_to_freq
         for sr in (22050, 48000):
             y = I.render_note(n, midi_to_freq(note_to_midi(lo) + 7), 0.3, sr, 0.8)
             assert np.all(np.isfinite(y)) and 1e-3 < np.abs(y).max() < 1.5, n

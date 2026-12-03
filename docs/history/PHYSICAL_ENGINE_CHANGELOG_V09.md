@@ -1,11 +1,11 @@
-# Soundsynth 0.9.0 — Unified Interaction Ports
+# Soundgen 0.9.0 — Unified Interaction Ports
 
-Version 0.9 introduces a common physical interaction interface above Soundsynth's
+Version 0.9 introduces a common physical interaction interface above Soundgen's
 specialized nonlinear waveguide solvers.
 
 ## New interaction layer
 
-`soundsynth.interactions` adds:
+`soundgen.interactions` adds:
 
 - `InteractionResult`
 - `HammerStringInteraction`

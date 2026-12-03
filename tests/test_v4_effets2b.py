@@ -4,7 +4,7 @@ Run:  uv run --with pytest pytest tests/test_v4_effets2b.py -q
 """
 import numpy as np
 
-from soundsynth import compose as C
+from soundgen import compose as C
 
 SR = 48000
 BASE = {"type": "compose", "key": "D", "scale": "dorian", "progression": "i VII VI VII", "bars": 8, "seed": 7}
@@ -89,7 +89,7 @@ def test_ks_loops():
 
 
 # ---------------------------------------------------------------- analysis
-from soundsynth import analysis as A  # noqa: E402
+from soundgen import analysis as A  # noqa: E402
 
 
 def test_wf_weight_points():
@@ -165,7 +165,7 @@ def test_exposed_tail():
 
 
 # ---------------------------------------------------------------- physical/waveguides
-from soundsynth.physical import waveguides as WG  # noqa: E402
+from soundgen.physical import waveguides as WG  # noqa: E402
 
 
 def test_nl_allpass_lossless():
@@ -193,7 +193,7 @@ def test_recorder_jet_offset_and_reynolds_gate():
 
 
 # ---------------------------------------------------------------- calibrate
-from soundsynth import calibrate as CAL  # noqa: E402
+from soundgen import calibrate as CAL  # noqa: E402
 
 
 def test_multiscale_spectral_distance():
@@ -242,7 +242,7 @@ def test_temporal_descriptors_decay():
 
 
 def test_spectral_kurtosis_impulses():
-    from soundsynth import identify as ID
+    from soundgen import identify as ID
     rng = np.random.default_rng(7)
     g = rng.standard_normal(SR)
     f, K = ID.spectral_kurtosis(g, SR)
@@ -254,7 +254,7 @@ def test_spectral_kurtosis_impulses():
 
 
 def test_bensa_decay_limit():
-    from soundsynth.physical import piano_data as PD
+    from soundgen.physical import piano_data as PD
     b1, b2 = PD.bensa_losses(261.6)
     assert abs(b1 - (4.4e-3 * 261.6 - 4e-2)) < 1e-12 and abs(b2 - (1e-6 * 261.6 + 1e-5)) < 1e-15
     n = np.arange(1, 6)
@@ -263,15 +263,15 @@ def test_bensa_decay_limit():
 
 
 def test_tonebar_roundtrip():
-    from soundsynth.physical import modal_data as MD
+    from soundgen.physical import modal_data as MD
     p = dict(w=0.0111, h=0.0034, E=69e9, rho=2700.0, m_e=0.030, Le=0.0268)
     L = MD.tonebar_length(293.7, **p)
     assert abs(MD.tonebar_f0(L, **p) - 293.7) < 1e-6 and abs(MD.TINE_BEAM_MASS - 3 / 1.8751 ** 4) < 1e-3
 
 
 def test_master_loudness_headroom_only():
-    from soundsynth import spec as SP
-    from soundsynth.physical.core import _true_peak
+    from soundgen import spec as SP
+    from soundgen.physical.core import _true_peak
     t = np.arange(SR) / SR
     y = 0.01 * np.sin(2 * np.pi * 1000 * t)
     y[SR // 2] = 0.5                                              # a spike: the true-peak margin is the limit
@@ -305,7 +305,7 @@ def test_sci_irregularity_centroid():
 
 
 def test_rauhala_tunable_and_strings():
-    from soundsynth.physical import piano_data as PD
+    from soundgen.physical import piano_data as PD
     p = PD._RAUHALA_T1[4]
     lb = np.log(3e-4)
     ik = 40.0
@@ -324,7 +324,7 @@ def test_distortion_grid():
 
 # ---------------------------------------------------------------- graphsolver
 def test_thiran_coeffs_order1_and_delay():
-    from soundsynth import graphsolver as GS
+    from soundgen import graphsolver as GS
     from scipy.signal import group_delay
     D = 0.6
     assert np.allclose(GS.thiran_coeffs(D, 1), [1.0, (1 - D) / (1 + D)])
@@ -334,7 +334,7 @@ def test_thiran_coeffs_order1_and_delay():
 
 
 def test_thiran_delay_frac_window():
-    from soundsynth import graphsolver as GS
+    from soundgen import graphsolver as GS
     d = GS.ThiranDelay(5.05, 64)
     imp = np.zeros(40)
     imp[0] = 1.0
@@ -349,7 +349,7 @@ def test_thiran_delay_frac_window():
 
 # ---------------------------------------------------------------- physical/winds
 def test_map_limits_and_iterated_map():
-    from soundsynth.physical import winds as W
+    from soundgen.physical import winds as W
     z, lam = 0.5, 0.93
     chi = (np.sqrt(3 + 1 / z ** 2) - 1 / z) / 9
     A = chi * (z + 1 / (3 * z)) - 1 / 18
@@ -362,7 +362,7 @@ def test_map_limits_and_iterated_map():
 
 
 def test_channel_flow_regimes():
-    from soundsynth.physical import winds as W
+    from soundgen.physical import winds as W
     w, L = 0.01, 0.01
     small = W.channel_flow(1000.0, w, 1e-6, L)
     assert abs(small - w * 1e-18 * 1000.0 / (12 * W.NU * W.RHO * L)) < 1e-20

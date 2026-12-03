@@ -1,4 +1,4 @@
-# Friction and the Baschet family (`soundsynth/friction.py`)
+# Friction and the Baschet family (`soundgen/friction.py`)
 
 Sounds made by rubbing (stick-slip), and the sound-sculpture instruments of the Baschet brothers: a
 vibrating rod, a heavy collector that mixes the rods, and a radiator (folded steel sheet, cone or balloon)

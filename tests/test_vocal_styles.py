@@ -4,11 +4,11 @@ import numpy as np
 import pytest
 from scipy.signal import butter, hilbert, sosfiltfilt
 
-import soundsynth  # noqa: F401
-from soundsynth import analysis as A
-from soundsynth import choir as C
-from soundsynth import speech as SP
-from soundsynth import vocal_styles as VS
+import soundgen  # noqa: F401
+from soundgen import analysis as A
+from soundgen import choir as C
+from soundgen import speech as SP
+from soundgen import vocal_styles as VS
 
 SR = 22050
 

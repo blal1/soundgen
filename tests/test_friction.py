@@ -6,12 +6,12 @@ import math
 
 import numpy as np
 
-from soundsynth import friction as X
-from soundsynth import fx as FX
-from soundsynth import instruments as I
-from soundsynth import sfx as S
-from soundsynth.analysis import brightness, loudness, sharpness
-from soundsynth.notes import midi_to_freq, note_to_midi
+from soundgen import friction as X
+from soundgen import fx as FX
+from soundgen import instruments as I
+from soundgen import sfx as S
+from soundgen.analysis import brightness, loudness, sharpness
+from soundgen.notes import midi_to_freq, note_to_midi
 
 FS = X.FS
 SR = 44100
@@ -268,7 +268,7 @@ def test_coil_spring_is_dispersive():
     y = I.render_note("coil_spring", 130.81, 0.5, SR, 0.9, dispersion=1.0, tone=0.0, hardness=1.0)
     seg = y[int(0.004 * SR):int(0.034 * SR)]
     def centroid(lo, hi):
-        from soundsynth import filters as F
+        from soundgen import filters as F
         e = F.bandpass(seg, math.sqrt(lo * hi), SR, q=1.0) ** 2
         return float((e * np.arange(e.size)).sum() / e.sum()) / SR
     assert centroid(1500, 3000) < centroid(150, 400)

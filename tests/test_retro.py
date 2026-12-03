@@ -1,4 +1,4 @@
-"""soundsynth.retro: sfxr / ZzFX parity with the reference JavaScript, presets, PSG divider, tracker song.
+"""soundgen.retro: sfxr / ZzFX parity with the reference JavaScript, presets, PSG divider, tracker song.
 
 Run:  uv run --with pytest pytest tests/test_retro.py -q     (or: uv run python tests/test_retro.py)
 
@@ -10,12 +10,12 @@ import time
 
 import numpy as np
 
-import soundsynth.spec as SP
-from soundsynth import instruments as I
-from soundsynth import retro as R
-from soundsynth import sfx as S
-from soundsynth.analysis import brightness, loudness, sharpness
-from soundsynth.notes import midi_to_freq, note_to_midi
+import soundgen.spec as SP
+from soundgen import instruments as I
+from soundgen import retro as R
+from soundgen import sfx as S
+from soundgen.analysis import brightness, loudness, sharpness
+from soundgen.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 VOICES = ("sfxr_voice", "zzfx_voice", "psg")

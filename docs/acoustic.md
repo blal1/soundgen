@@ -1,4 +1,4 @@
-# acoustic — physical strings, keys and winds (`soundsynth/acoustic.py`, `strings.py`, `piano.py`)
+# acoustic — physical strings, keys and winds (`soundgen/acoustic.py`, `strings.py`, `piano.py`)
 
 Every name and parameter is in [`catalog.md`](catalog.md) ("Index by module"); this page covers the newer string
 instruments, the options added to the existing ones and the Python helpers behind them. The models are listed in

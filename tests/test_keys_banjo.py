@@ -6,10 +6,10 @@ from pathlib import Path
 import numpy as np
 from scipy.signal import freqz
 
-from soundsynth import compose as C
-from soundsynth import instruments as I
-from soundsynth.physical import bank_piano
-from soundsynth.physical.piano_data import steinway_B
+from soundgen import compose as C
+from soundgen import instruments as I
+from soundgen.physical import bank_piano
+from soundgen.physical.piano_data import steinway_B
 
 SR = 44100
 BOARD_MODES = (81.0, 114.0, 134.0, 159.0, 177.0, 205.0, 253.0, 274.0, 295.0, 303.0)
@@ -23,7 +23,7 @@ def _poles(a1, a2, sr):
 
 
 def test_upright_board_is_the_measured_one():
-    from soundsynth.world_strings2 import upright_board
+    from soundgen.world_strings2 import upright_board
     b = upright_board()
     assert tuple(b["modes"]) == BOARD_MODES and b["eta"] == 0.02 and b["mass"] == 9.0
     a1, a2, d0, d1 = bank_piano.modal_board(SR, b["modes"], b["eta"], b["spacing"], b["plate_hz"])
@@ -53,7 +53,7 @@ def test_upright_and_honky_use_the_board():
 
 def test_fortepiano_viennese_wire():
     # Anton Walter c. 1790 (a1 = 415): the measured lengths, gauges and wires; tensions as listed (c2 9.34 kgf)
-    from soundsynth.world_strings2 import BRASS, IRON, WALTER_1790, WALTER_A1, WIRE, forte_string
+    from soundgen.world_strings2 import BRASS, IRON, WALTER_1790, WALTER_A1, WIRE, forte_string
     assert I.REGISTRY["fortepiano"]["range"] == "F1-F6"
     f = lambda m: WALTER_A1 * 2 ** ((m - 69) / 12)
     for m, L, d, w in WALTER_1790:
@@ -86,8 +86,8 @@ def test_fortepiano_a435():
 
 
 def test_rhodes_bass_strike_line():
-    from soundsynth.acoustic import _cantilever_shape as s
-    from soundsynth.early_folk import RHODES_BASS_STRIKE, rhodes_bass_bell
+    from soundgen.acoustic import _cantilever_shape as s
+    from soundgen.early_folk import RHODES_BASS_STRIKE, rhodes_bass_bell
     assert I.REGISTRY["rhodes_bass"]["range"] == "E1-B3"
     assert abs(RHODES_BASS_STRIKE - 0.37) < 0.01
     ratio = (s(4.6941, 0.3657) / s(1.8751, 0.3657)) / (s(4.6941, 0.3) / s(1.8751, 0.3))
@@ -95,7 +95,7 @@ def test_rhodes_bass_strike_line():
 
 
 def test_banjo_strings_match_measured_tensions():
-    from soundsynth.acoustic import STEEL_RHO, banjo_string, banjo_tuning
+    from soundgen.acoustic import STEEL_RHO, banjo_string, banjo_tuning
     t = banjo_tuning("open_g")
     assert tuple(t["freq"]) == (293.7, 246.9, 196.0, 146.8, 392.0)
     for i in (0, 1, 2, 4):                               # plain strings: T = (2 L f)^2 rho pi r^2 within 3 % of the table
@@ -110,7 +110,7 @@ def test_banjo_strings_match_measured_tensions():
 
 
 def test_banjo_head_modes_and_formant():
-    from soundsynth.acoustic import banjo_formant, banjo_head_modes
+    from soundgen.acoustic import banjo_formant, banjo_head_modes
     f01 = banjo_head_modes()[0]
     assert abs(f01 - 380.0) < 5.0                        # 2.405 / (pi d) sqrt(T / sigma)
     slack = banjo_head_modes(0.74 ** 2)
@@ -124,8 +124,8 @@ def test_banjo_head_modes_and_formant():
 
 
 def test_one_banjo_and_shamisen_uses_it():
-    import soundsynth.acoustic as A
-    import soundsynth.instruments_extra as X
+    import soundgen.acoustic as A
+    import soundgen.instruments_extra as X
     src = Path(A.__file__).read_text(encoding="utf-8")
     assert src.count('@instrument("banjo"') == 1
     assert X.banjo is A.banjo and "head_tension" in I.REGISTRY["banjo"]["params"]
@@ -144,7 +144,7 @@ def test_forward_roll():
 
 def test_upright_hamilton_strings():
     # Fletcher 1964, Table I: Hamilton upright plain strings, keys 31-88; Table III: key 31 at 152.8 Hz measured B = 0.000444
-    from soundsynth.world_strings2 import HAMILTON_UPRIGHT, upright_string
+    from soundgen.world_strings2 import HAMILTON_UPRIGHT, upright_string
     assert len(HAMILTON_UPRIGHT) == 88 - 31 + 1
     s31 = upright_string(155.56)
     assert math.isclose(s31["L"], 0.861) and math.isclose(s31["d"], 0.119e-2)

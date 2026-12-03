@@ -1,8 +1,8 @@
-"""Soundsynth 0.21 expressive string gestures."""
-import soundsynth
+"""Soundgen 0.21 expressive string gestures."""
+import soundgen
 
 SR = 48000
-guitar = soundsynth.PluckedString("guitar", position=0.18)
+guitar = soundgen.PluckedString("guitar", position=0.18)
 
 bend = guitar.expressive_note(196.0, 1.0, technique="bend", cents=200, sr=SR)
 vibrato = guitar.expressive_note(196.0, 1.0, technique="vibrato", depth_cents=22, rate_hz=5.4, sr=SR)
@@ -15,5 +15,5 @@ dead = guitar.expressive_note(196.0, 0.6, technique="dead_note", sr=SR)
 pinch = guitar.expressive_note(196.0, 1.0, technique="pinch_harmonic", harmonic=4, sr=SR)
 buzz = guitar.expressive_note(196.0, 1.0, technique="fret_buzz_feedback", fret=3, sr=SR)
 
-violin = soundsynth.BowedString(body="violin")
+violin = soundgen.BowedString(body="violin")
 bowed_vibrato = violin.vibrato_note(220.0, 1.2, depth_cents=17, rate_hz=5.2, sr=SR)

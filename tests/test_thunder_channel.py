@@ -1,11 +1,11 @@
-"""Few's string-of-pearls thunder (soundsynth.physical.ambience.thunder_channel) and the `thunder` sfx.
+"""Few's string-of-pearls thunder (soundgen.physical.ambience.thunder_channel) and the `thunder` sfx.
 
 Run:  uv run --with pytest pytest tests/test_thunder_channel.py -q
 """
 import numpy as np
 
-from soundsynth.physical import ambience as amb
-from soundsynth.physical.core import SR
+from soundgen.physical import ambience as amb
+from soundgen.physical.core import SR
 
 
 def test_channel_peaks_in_the_measured_band_and_lasts_the_range_spread():
@@ -25,7 +25,7 @@ def test_channel_peaks_in_the_measured_band_and_lasts_the_range_spread():
 
 
 def test_sfx_distance_is_metres():
-    from soundsynth.sfx import render_sfx
+    from soundgen.sfx import render_sfx
     for d in (80, 1000, 5000):
         y = render_sfx("thunder", 22050, dur=1.0, distance=d, seed=1)
         assert np.all(np.isfinite(y)) and 0 < np.max(np.abs(y)) <= 1.0

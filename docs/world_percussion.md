@@ -1,4 +1,4 @@
-# World, kit and marching percussion (`soundsynth/world_percussion.py`)
+# World, kit and marching percussion (`soundgen/world_percussion.py`)
 
 Indian drums: mridangam has a tonal head with near-harmonic modes (din, ta), a bass head that bends up (thom), both (dhin), and a faint shell resonance set near 0.5-1.4 kHz. pakhawaj is the deeper north Indian cousin. ghatam is a clay pot: tha rings the shell, gumki is the Helmholtz bloop of the mouth. kanjira is a small frame drum with one jingle pair; `bend` (semitones) is the pitch rise from pressing the head. dholak: ge bass head (`bend` presses it up), na and tin on the treble head. dhol: dagga (bass stick), tilli (thin cane, bright), both.
 Samba: pandeiro has `pairs` jingle pairs and strokes open, slap, thumb, jingles. repinique (head, rim), caixa (snare, `wires`), tamborim (stick tick), atabaque and timbal_brasileiro (hand drums, `slap` 0..1).

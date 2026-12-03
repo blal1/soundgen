@@ -3,7 +3,7 @@
 Run:  uv run python tests/test_spec.py     (plain asserts, no test framework needed)
 """
 import numpy as np
-from soundsynth import spec as SP
+from soundgen import spec as SP
 
 sr = 44100
 # 1. seconds vs beats give identical audio
@@ -56,7 +56,7 @@ k, _ = SP.render_spec({"layers": [{"type": "drum", "kind": "kick"}]})
 assert np.max(np.abs(y1)) < 0.5 and abs(np.max(np.abs(y2)) - 10 ** (-1 / 20)) < 1e-3 and abs(np.max(np.abs(k)) - 10 ** (-1 / 20)) < 1e-3
 # loudness presets: integrated LUFS on target, true peak held under -1 dBTP
 import pyloudnorm
-from soundsynth.physical.core import _true_peak
+from soundgen.physical.core import _true_peak
 pad = {"layers": [{"type": "synth", "inst": "warm_pad", "notes": "C4:maj", "dur": 2.0}]}
 for preset, lufs in (("streaming", -14.0), ("broadcast", -23.0), (-18.0, -18.0)):
     m, _ = SP.render_spec({**pad, "loudness": preset})

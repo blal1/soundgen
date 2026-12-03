@@ -1,5 +1,5 @@
 import numpy as np
-import soundsynth
+import soundgen
 
 
 def rms(x):
@@ -8,10 +8,10 @@ def rms(x):
 
 
 def test_una_corda_reduces_energy_and_struck_strings():
-    p=soundsynth.PolyphonicPiano(sr=22050)
+    p=soundgen.PolyphonicPiano(sr=22050)
     p.note_on(72, 0.85)
     normal=p.render(0.12)
-    p2=soundsynth.PolyphonicPiano(sr=22050)
+    p2=soundgen.PolyphonicPiano(sr=22050)
     p2.una_corda(True)
     p2.note_on(72, 0.85)
     soft=p2.render(0.12)
@@ -21,7 +21,7 @@ def test_una_corda_reduces_energy_and_struck_strings():
 
 
 def test_sostenuto_captures_only_current_notes():
-    p=soundsynth.PolyphonicPiano(sr=22050)
+    p=soundgen.PolyphonicPiano(sr=22050)
     p.note_on(60, .8)
     p.sostenuto_pedal(True)
     p.note_on(64, .8)
@@ -37,7 +37,7 @@ def test_sostenuto_captures_only_current_notes():
 
 def test_partial_damper_is_between_open_and_closed():
     def tail(amount):
-        p=soundsynth.PolyphonicPiano(sr=22050)
+        p=soundgen.PolyphonicPiano(sr=22050)
         p.note_on(55,.8)
         p.render(.08)
         p.note_off(55)
@@ -50,7 +50,7 @@ def test_partial_damper_is_between_open_and_closed():
 
 
 def test_hammer_geometry_varies_with_key():
-    p=soundsynth.PolyphonicPiano(sr=22050)
+    p=soundgen.PolyphonicPiano(sr=22050)
     lo=p._course(30)
     hi=p._course(90)
     assert lo.hammer_position_ratio > hi.hammer_position_ratio
@@ -58,7 +58,7 @@ def test_hammer_geometry_varies_with_key():
 
 
 def test_render_events_supports_all_three_pedals_and_damper():
-    p=soundsynth.PolyphonicPiano(sr=22050)
+    p=soundgen.PolyphonicPiano(sr=22050)
     y=p.render_events([
         {'time':0.00,'type':'note_on','note':60,'velocity':.8},
         {'time':0.02,'type':'sostenuto','down':True},

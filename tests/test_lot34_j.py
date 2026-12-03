@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import creatures as C, cyber, fx, klang, plates, reverbs, spectral
-from soundsynth.physical import ambience, voice
+from soundgen import creatures as C, cyber, fx, klang, plates, reverbs, spectral
+from soundgen.physical import ambience, voice
 
 
 def test_applause_ritard_and_warm():
@@ -18,7 +18,7 @@ def test_footsteps_ar9_correlated():
 
 
 def test_cavity_aspect_modes():
-    from soundsynth import contact
+    from soundgen import contact
     f, _, _ = contact.cavity_modes("box", 0.5, 1.0, 2000.0, aspect=(0.5, 0.4))
     assert abs(f[0] - 350.0) < 1e-6 and abs(f[1] - 700.0) < 1e-6
 

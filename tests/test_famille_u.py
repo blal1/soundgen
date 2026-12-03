@@ -2,9 +2,9 @@ import math
 
 import numpy as np
 
-from soundsynth import geo_u as U
-from soundsynth import matter as Ma
-from soundsynth.core import DEFAULT_SR
+from soundgen import geo_u as U
+from soundgen import matter as Ma
+from soundgen.core import DEFAULT_SR
 
 SR = Ma.SR
 

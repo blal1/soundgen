@@ -1,9 +1,9 @@
 import numpy as np
 
-from soundsynth import instruments as I
-from soundsynth import instruments_extra as X
-from soundsynth import viscous as V
-from soundsynth.tubes import C_AIR, _pipe
+from soundgen import instruments as I
+from soundgen import instruments_extra as X
+from soundgen import viscous as V
+from soundgen.tubes import C_AIR, _pipe
 
 SR = 44100
 

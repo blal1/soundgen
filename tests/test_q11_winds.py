@@ -4,11 +4,11 @@ import math
 import numpy as np
 import pytest
 
-from soundsynth import family_v as V
-from soundsynth import tubes as T
-from soundsynth import world_t as W
-from soundsynth.friction import _spectral_peak
-from soundsynth.instruments import REGISTRY as INST
+from soundgen import family_v as V
+from soundgen import tubes as T
+from soundgen import world_t as W
+from soundgen.friction import _spectral_peak
+from soundgen.instruments import REGISTRY as INST
 
 SR = 44100
 

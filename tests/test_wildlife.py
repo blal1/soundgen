@@ -1,4 +1,4 @@
-"""soundsynth.wildlife: model predictions (F0, carrier, pulse and stroke rates, click inter-pulse interval, flap rate against mass,
+"""soundgen.wildlife: model predictions (F0, carrier, pulse and stroke rates, click inter-pulse interval, flap rate against mass,
 bell strike rate) and a render-all smoke test.
 
 Run:  uv run --with pytest pytest tests/test_wildlife.py -q
@@ -7,12 +7,12 @@ import numpy as np
 import pytest
 from scipy import signal
 
-import soundsynth.creatures as C
-import soundsynth.wildlife as W
-from soundsynth import sfx as X
+import soundgen.creatures as C
+import soundgen.wildlife as W
+from soundgen import sfx as X
 
 SR = 48000
-NAMES = sorted(k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundsynth.wildlife")
+NAMES = sorted(k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundgen.wildlife")
 
 
 def R(name, sr=SR, **kw):
@@ -216,7 +216,7 @@ def test_swim_strokes_and_dive_size():
 
 
 def test_farm_scenes_reuse_animal_voices():
-    from soundsynth import scenes as S
+    from soundgen import scenes as S
     want = {"barnyard": {"chicken", "farm_bird", "pig"}, "cowshed": {"moo", "animal_bell"}, "sheep_flock": {"sheep", "animal_bell"},
             "beehive": {"insect_species", "bee"}}
     for k, names in want.items():

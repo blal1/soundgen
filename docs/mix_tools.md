@@ -1,4 +1,4 @@
-# Voice leading, dice game, Langston, jfxr, mixing effects (`soundsynth/mix_tools.py`)
+# Voice leading, dice game, Langston, jfxr, mixing effects (`soundgen/mix_tools.py`)
 
 ### mix_tools (new page or section in compose.md / dsp.md)
 **`voicing: "lead"`** (compose, roles chords and pad). Each chord becomes four voices: the root in the bass, the
@@ -6,7 +6,7 @@ upper voices chosen among the chord tones so that every tone is present, no voic
 stay within an octave, common tones stay in their voice, the leading tone rises to the tonic and no two voices move
 in parallel fifths or octaves (nor the outer voices into a hidden fifth/octave by leaps), and, under those rules,
 the voices move as little as possible. `voicing: "close"` (default) keeps the nearest close-position inversion.
-`soundsynth.mix_tools.lead_voicing(chords, key_pc, lo, hi)` gives the voicings of a list of pitch-class chords.
+`soundgen.mix_tools.lead_voicing(chords, key_pc, lo, hi)` gives the voicings of a list of pitch-class chords.
 
 **Melody mode `dice`**: every bar position gets a table of 11 generated bars over that bar's chord; the sum of two
 dice (2..12) picks one; the last bar of the section is the same in every column (the cadence). With `meter: 3`,

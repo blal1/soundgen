@@ -1,4 +1,4 @@
-# Sound chips (`soundsynth/chiptune.py`, `soundsynth/chiptune2.py`)
+# Sound chips (`soundgen/chiptune.py`, `soundgen/chiptune2.py`)
 
 Each chip is modelled on its own, from its hardware documentation, not as one generic "8-bit" oscillator:
 the NES 2A03, the Game Boy, the Yamaha YM2612, YM2151 and YM2610, the SN76489, the SID and the POKEY.
@@ -78,7 +78,7 @@ A lane is `steps` (the usual step notation; `step`, `vel`, `transpose` as in a `
 | `pitch` | all | driver table: semitone offsets, one per 1/60 s, the last one held (a drum: `[12, 7, 3, 0]`) |
 | `vib`, `vib_hz`, `vib_delay` | pulse, triangle, wave | vibrato depth in semitones, rate, delay; it moves the timer once per 1/60 s |
 
-The driver tables are what a game's music routine does on top of the chip, once per video frame; they are soundsynth's
+The driver tables are what a game's music routine does on top of the chip, once per video frame; they are soundgen's
 own convention, not hardware.
 
 ## What is modelled
@@ -112,7 +112,7 @@ Six channels `fm1` .. `fm6`, one note at a time each (spread a chord over severa
 (default 7670453 Hz; the chip runs at clock / 144 = 53267 Hz) and `mode`.
 
 A patch is a name (`bass`, `bell`, `brass`, `clav`, `epiano`, `lead`, `organ`, `pluck`, `sine`, `strings`; they are
-soundsynth's own starting points) or the chip's own parameters:
+soundgen's own starting points) or the chip's own parameters:
 
 | key | range | meaning |
 |---|---|---|

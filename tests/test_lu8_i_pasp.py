@@ -2,14 +2,14 @@ import math
 
 import numpy as np
 
-import soundsynth
-from soundsynth import dsp, graphsolver as GS
-from soundsynth.fx import REGISTRY
-from soundsynth.physical import waveguides as W
+import soundgen
+from soundgen import dsp, graphsolver as GS
+from soundgen.fx import REGISTRY
+from soundgen.physical import waveguides as W
 
 
 def _string_mode_energy(signs):
-    s = soundsynth.CoupledStringBank((220.0, 220.0, 220.0), sr=22050, coupling=.1)
+    s = soundgen.CoupledStringBank((220.0, 220.0, 220.0), sr=22050, coupling=.1)
     n = int(22050 / 220)
     for i in range(n):
         for (dl, _), a in zip(s.lines, signs):
@@ -31,7 +31,7 @@ def test_coupled_strings_in_phase_mode_decays_antiphase_rings():
 
 def _piano_mode_energy(signs, coupling):
     sr = 22050
-    p = soundsynth.SympatheticPiano(220.0, unison_detune_cents=(0.0, 0.0, 0.0), sympathetic_ratios=(), sr=sr,
+    p = soundgen.SympatheticPiano(220.0, unison_detune_cents=(0.0, 0.0, 0.0), sympathetic_ratios=(), sr=sr,
                                coupling=coupling)
     n = int(sr / 220)
     for i in range(n):
@@ -79,7 +79,7 @@ def test_wdf_oscillator_prewarped():
 
 def test_chorus_flanger_phaser_come_from_reverbs():
     for name in ('chorus', 'flanger', 'phaser'):
-        assert REGISTRY[name]['fn'].__module__ == 'soundsynth.reverbs'
+        assert REGISTRY[name]['fn'].__module__ == 'soundgen.reverbs'
 
 
 def test_pasp_tables():

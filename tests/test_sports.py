@@ -4,10 +4,10 @@ import numpy as np
 import pytest
 from scipy.signal import butter, hilbert, sosfiltfilt
 
-from soundsynth import sports as S
-from soundsynth.analysis import detect_clicks
-from soundsynth.physical import footsteps as FS
-from soundsynth.sfx import REGISTRY
+from soundgen import sports as S
+from soundgen.analysis import detect_clicks
+from soundgen.physical import footsteps as FS
+from soundgen.sfx import REGISTRY
 
 SR = 48000
 RMS = lambda y: float(np.sqrt(np.mean(y * y)))
@@ -367,7 +367,7 @@ def test_swim_kicks_per_arm_cycle():
 
 
 def test_bowling_patch_is_hertz():
-    from soundsynth.contact import MATERIALS
+    from soundgen.contact import MATERIALS
     w = MATERIALS["wood"]
     e = 1 / ((1 - S.NU_RESIN ** 2) / S.E_RESIN + (1 - w.poisson ** 2) / w.young)
     a = (3 * 6.8 * 9.81 * 0.108 / (4 * e)) ** (1 / 3)

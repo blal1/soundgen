@@ -7,7 +7,7 @@ import math
 import numpy as np
 from scipy.optimize import brentq
 
-from soundsynth.physical import piano_data as PD
+from soundgen.physical import piano_data as PD
 
 
 def test_table_is_consistent_and_B_has_its_minimum_at_the_break():
@@ -52,7 +52,7 @@ def test_dispersion_allpass_places_the_partials():
 
 
 def test_rendered_piano_partials_follow_the_steinway_scale():
-    from soundsynth.piano import PolyphonicPiano
+    from soundgen.piano import PolyphonicPiano
     sr = 48000
     for midi, partials, tol in ((36, range(2, 9), 1.5), (60, (2, 3, 4, 6, 7, 8), 3.0)):
         p = PolyphonicPiano(sr=sr)

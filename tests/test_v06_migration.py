@@ -1,7 +1,7 @@
 import numpy as np
-from soundsynth.instruments import render_note
-from soundsynth.drums import render_drum
-from soundsynth.sfx import render_sfx
+from soundgen.instruments import render_note
+from soundgen.drums import render_drum
+from soundgen.sfx import render_sfx
 
 
 def ok(x):

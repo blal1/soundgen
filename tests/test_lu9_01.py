@@ -2,9 +2,9 @@ import math
 
 import numpy as np
 
-from soundsynth import creatures as cr
-from soundsynth import geo, matter, speech, viscous
-from soundsynth.physical import ambience as amb
+from soundgen import creatures as cr
+from soundgen import geo, matter, speech, viscous
+from soundgen.physical import ambience as amb
 
 
 def test_vot_tables():

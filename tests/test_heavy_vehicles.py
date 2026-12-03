@@ -3,11 +3,11 @@ import numpy as np
 import pytest
 from scipy.signal import hilbert
 
-from soundsynth import heavy_vehicles as H
-from soundsynth.analysis import detect_clicks
-from soundsynth.cyber import _HN_F
-from soundsynth.sfx import REGISTRY
-from soundsynth.spec import render_spec
+from soundgen import heavy_vehicles as H
+from soundgen.analysis import detect_clicks
+from soundgen.cyber import _HN_F
+from soundgen.sfx import REGISTRY
+from soundgen.spec import render_spec
 
 SR = H.SR
 

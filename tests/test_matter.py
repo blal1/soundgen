@@ -1,9 +1,9 @@
-"""soundsynth.matter: liquids, gases, fire / electricity, ice. Physical predictions + smoke."""
+"""soundgen.matter: liquids, gases, fire / electricity, ice. Physical predictions + smoke."""
 import numpy as np
 from scipy.signal import hilbert, welch
 
-import soundsynth.matter as m
-from soundsynth.sfx import REGISTRY, render_sfx
+import soundgen.matter as m
+from soundgen.sfx import REGISTRY, render_sfx
 
 SR = m.SR
 NAMES = ["drip", "drops", "splash", "pour", "babble", "bubbles", "boil", "sizzle", "fizz", "gurgle", "drain",
@@ -226,7 +226,7 @@ def test_names_registered_with_help():
     for name in NAMES:
         assert name in REGISTRY, name
         entry = REGISTRY[name]
-        assert entry["fn"].__module__ == "soundsynth.matter", name    # pour and fire are replaced
+        assert entry["fn"].__module__ == "soundgen.matter", name    # pour and fire are replaced
         for k, v in entry["params"].items():
             assert isinstance(v, tuple) and len(v) == 2 and isinstance(v[1], str) and v[1], (name, k)
         assert "seed" in entry["params"], name
@@ -292,7 +292,7 @@ def test_kinds_and_parameter_extremes():
 
 
 def test_bubble_size_laws():
-    from soundsynth.physical import particles as P
+    from soundgen.physical import particles as P
     # Deane & Stokes 2002: r^-3/2 below the 1 mm Hinze scale, r^-10/3 above, continuous at the break
     r = P.broken_powerlaw(np.random.default_rng(0), 200000, 0.3e-3, 20e-3, 1e-3, -1.5, -10 / 3)
     h, e = np.histogram(np.log(r), bins=40)

@@ -2,9 +2,9 @@
 import numpy as np
 import pytest
 
-from soundsynth import engines as e, heavy_vehicles as h, marine as m
-from soundsynth.cyber import piston_x
-from soundsynth.physical.core import SR
+from soundgen import engines as e, heavy_vehicles as h, marine as m
+from soundgen.cyber import piston_x
+from soundgen.physical.core import SR
 
 FIRING = {"chainsaw": (9400.0, 1, 156.67), "scooter": (7000.0, 1, 116.67), "mx125": (11500.0, 1, 191.67), "mx250": (8500.0, 1, 141.67),
           "outboard": (5500.0, 3, 275.0), "snowmobile": (7000.0, 1, 116.67), "mower": (3000.0, 1, 50.0), "default": (7000.0, 1, 116.67)}
@@ -62,7 +62,7 @@ def test_the_limiter_cuts_the_ignition(kind):
 def test_a_cut_is_much_quieter_than_a_firing_engine():
     on = e.two_stroke(sr=SR, kind="mx125", dur=2.0, load=0.8)
     # the exhaust alone, raw: a spark that never comes leaves the motored pressure
-    from soundsynth.cyber import pipe_engine
+    from soundgen.cyber import pipe_engine
     kw = dict(sr=SR, dur=2.0, rpm=11500.0, load=0.8, cycle=2, ports=e.TWO_STROKE_KINDS["mx125"]["ports"], tuned_rpm=11500.0, header=0.3, pipe=0.5,
               unequal=0.0, mic=0.0, block=0.0, raw=1, seed=0)
     a, b = pipe_engine(fire=1.0, **kw), pipe_engine(fire=0.0, **kw)

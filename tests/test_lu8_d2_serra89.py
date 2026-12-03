@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import spectral as SP
+from soundgen import spectral as SP
 
 SR = 16000
 

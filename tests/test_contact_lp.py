@@ -5,9 +5,9 @@ import numpy as np
 import pytest
 from scipy.signal import butter, hilbert, sosfiltfilt, welch
 
-from soundsynth import contact as C
-from soundsynth.analysis import detect_clicks
-from soundsynth.designed import ROLL_PATTERN
+from soundgen import contact as C
+from soundgen.analysis import detect_clicks
+from soundgen.designed import ROLL_PATTERN
 
 SR = 44100
 

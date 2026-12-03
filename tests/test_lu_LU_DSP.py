@@ -2,8 +2,8 @@
 import numpy as np
 from scipy.signal import butter, freqz, sosfilt
 
-from soundsynth import reverbs as R
-from soundsynth import strings as S
+from soundgen import reverbs as R
+from soundgen import strings as S
 
 SR = 44100
 

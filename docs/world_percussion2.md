@@ -1,4 +1,4 @@
-# World drums, tuned idiophones, bells and cymbals (`soundsynth/world_percussion2.py`)
+# World drums, tuned idiophones, bells and cymbals (`soundgen/world_percussion2.py`)
 
 **bata** — Yoruba/Cuban double-headed batá. `kind` iya (largest), itotele, okonkolo; `head` enu (large, open tones) or chacha (small, high slaps); `stroke` open|slap|muff (or `head=both`). The idle head rings faintly in sympathy.
 

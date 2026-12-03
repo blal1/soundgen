@@ -4,9 +4,9 @@ import warnings
 import numpy as np
 import pytest
 
-from soundsynth import analysis, compose as C, contact, cyber
-from soundsynth.physical import nonverbal, space
-from soundsynth.reverbs import room_info
+from soundgen import analysis, compose as C, contact, cyber
+from soundgen.physical import nonverbal, space
+from soundgen.reverbs import room_info
 
 SR = 16000
 

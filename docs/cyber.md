@@ -1,7 +1,7 @@
 # cyber — machines, vehicles, interface cues, signal damage, textures
 
-`soundsynth/cyber.py` registers 8 sound effects and 7 effects for industrial and science-fiction scenes, and
-`soundsynth/identify.py` gains `identify_machine` (`soundsynth identify file.wav`), which reads a recording of a
+`soundgen/cyber.py` registers 8 sound effects and 7 effects for industrial and science-fiction scenes, and
+`soundgen/identify.py` gains `identify_machine` (`soundgen identify file.wav`), which reads a recording of a
 machine and returns the parameters of the model that explains it.
 
 The sound effects take `seed`, work at any sample rate (rendered at 48 kHz, resampled at the output), are
@@ -186,7 +186,7 @@ Gaver ("Auditory icons: using sound in computer interfaces", 1986; "The SonicFin
 "Synthesizing auditory icons", 1993) calls a symbolic mapping: arbitrary, learned by convention. His
 auditory icons are the other way to do it, a nomic mapping: the sound of a physical event whose
 attributes carry the information (size as pitch, type as material, progress as a vessel filling),
-which he expects to be easier to learn. soundsynth has those events already: `ui_tick`, `impact`, `scrape`,
+which he expects to be easier to learn. soundgen has those events already: `ui_tick`, `impact`, `scrape`,
 `bounce`, `pour`, `ratchet`, `switch`. A recorded icon played the same way every time annoys and tells
 little; one sound per `seed` and per parameter value is the parametric icon of Brazil & Fernström
 (The Sonification Handbook, chapter 13, 2011), who also pass on Mynatt's first rule: short sounds with
@@ -224,7 +224,7 @@ octave modulation band from 2 to 128 Hz across all cochlear bands, wider than th
 neighbours over 3-100 Hz) and the C2 correlations (each frequency-doubled modulation band against the next
 octave up, 1-128 Hz: the phase that tells an abrupt onset from an offset). They are imposed by projection
 instead of the paper's conjugate gradient. `target_snr` stops
-early once every class is matched that well (`soundsynth.calibrate.texture_snr`; the paper uses 30 dB). Consequence: dense noisy
+early once every class is matched that well (`soundgen.calibrate.texture_snr`; the paper uses 30 dB). Consequence: dense noisy
 textures (rain, streams, insects, static, a room full of fans, a crowd) come out well; textures made of
 sharp one-sided events (fire crackle, applause) keep their onset asymmetry through C2 but are still softer
 than the original; pitched or rhythmic material does not work, in this version or in the paper's.
@@ -248,14 +248,14 @@ A 4 s texture at 48 kHz takes about 1 s per iteration.
 ## Identifying a machine from a recording
 
 ```
-soundsynth identify hum.wav
-soundsynth identify gearbox.wav --rpm 1500
+soundgen identify hum.wav
+soundgen identify gearbox.wav --rpm 1500
 ```
 
 ```python
-from soundsynth.identify import identify_machine
+from soundgen.identify import identify_machine
 r = identify_machine(x, sr)          # {"kind", "sfx", "params", "evidence"}
-y = soundsynth.sfx.render_sfx(r["sfx"], sr, **r["params"])
+y = soundgen.sfx.render_sfx(r["sfx"], sr, **r["params"])
 ```
 
 | kind | Rule | Parameters returned |
@@ -268,7 +268,7 @@ y = soundsynth.sfx.render_sfx(r["sfx"], sr, **r["params"])
 `evidence` holds what the decision used: the strongest lines, the shaft rate, the envelope lines, the fault
 order, the mesh frequency. `spectral_lines(x, sr)` returns the tonal lines of any steady sound.
 
-Separating the periodic part from the rest, before an envelope analysis (`soundsynth.identify`):
+Separating the periodic part from the rest, before an envelope analysis (`soundgen.identify`):
 `tsa(x, period, n)` (time synchronous average over `n` periods, fractional period allowed),
 `drs(x, delay, nfft=4096)` (discrete random separation, returns deterministic and random parts),
 `sanc(x, delay, order, mu=0.01)` (self-adaptive noise cancellation, normalized LMS),
@@ -277,7 +277,7 @@ Separating the periodic part from the rest, before an envelope analysis (`sounds
 `kurtosis4(x)` (3 for Gaussian noise, large for sparse impulses). `material_from_modes(freqs, decays)` ranks the
 `contact.MATERIALS` by how well the modes' f/d fits each one's measured distribution.
 
-What the tests measure on soundsynth's own renders (5 s): mains frequency exact; gear `rpm` within 0.2 % and
+What the tests measure on soundgen's own renders (5 s): mains frequency exact; gear `rpm` within 0.2 % and
 both tooth counts exact on five gearboxes including two worn ones, one of them rattling; bearing `rpm` within 0.2 %, the
 fault type right for outer, inner and ball defects (the ball defect on a 20 s render: its cage rate needs
 a few hundred cage turns), 9 balls found for the 6205; a four-cylinder `pipe_engine` at 1800 rpm found
@@ -285,7 +285,7 @@ as 4 cylinders.
 
 Limits, all observed:
 
-- The bearing rules were set on soundsynth's renders and on two sets of real recordings, with `rpm` given.
+- The bearing rules were set on soundgen's renders and on two sets of real recordings, with `rpm` given.
   They find a fault more often than they name it:
 
   | Recordings | Inner race | Outer race | Ball or roller | Healthy, loose |

@@ -1,12 +1,12 @@
-"""Soundsynth-style non-verbal vocalisations (soundsynth.physical.nonverbal; sfx laugh, scream, cry, moan).
+"""Soundgen-style non-verbal vocalisations (soundgen.physical.nonverbal; sfx laugh, scream, cry, moan).
 
 Run:  uv run --with pytest pytest tests/test_nonverbal.py -q
 """
 import numpy as np
 from scipy.signal import butter, hilbert, sosfiltfilt
 
-from soundsynth.physical import nonverbal as NV
-from soundsynth.physical.core import SR
+from soundgen.physical import nonverbal as NV
+from soundgen.physical.core import SR
 
 
 def _env(y, lp):
@@ -28,7 +28,7 @@ def test_cry_carries_its_amplitude_modulation_and_scream_its_pitch():
     S = np.abs(np.fft.rfft((e - e.mean()) * np.hanning(e.size)))
     f = np.fft.rfftfreq(e.size, 1 / SR)
     band = (f > 60) & (f < 300)
-    assert abs(f[band][np.argmax(S[band])] - 125.0) < 8.0              # amFreq 125 Hz (soundsynth F1 cry)
+    assert abs(f[band][np.argmax(S[band])] - 125.0) < 8.0              # amFreq 125 Hz (soundgen F1 cry)
     s = NV.vocalize("scream", "female", np.random.default_rng(3))
     mid = s[int(0.3 * SR):int(0.6 * SR)]
     S = np.abs(np.fft.rfft(mid * np.hanning(mid.size)))

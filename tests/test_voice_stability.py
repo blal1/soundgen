@@ -8,8 +8,8 @@ import numpy as np
 import pytest
 from scipy.signal import butter, hilbert, sosfiltfilt
 
-import soundsynth.cli  # noqa: F401  registers every instrument
-from soundsynth import instruments as I
+import soundgen.cli  # noqa: F401  registers every instrument
+from soundgen import instruments as I
 
 SR = 48000
 FR = np.fft.rfftfreq(1 << 18, 1 / SR)

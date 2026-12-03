@@ -2,8 +2,8 @@ import math
 
 import numpy as np
 
-from soundsynth import contact as C
-from soundsynth import plates as P
+from soundgen import contact as C
+from soundgen import plates as P
 
 
 def _lam(bc, kappa=20.0, n=6):

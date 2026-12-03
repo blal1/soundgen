@@ -1,4 +1,4 @@
-# Drum machines and named kits (`soundsynth/drum_machines.py`)
+# Drum machines and named kits (`soundgen/drum_machines.py`)
 
 **909 voices** (`tr909_*`; the kick is `kick909`). `tr909_snare`: two triangle-to-sine oscillators (VCO-2 about 1.47 times VCO-1) whose pitch falls for about 20 ms after each trigger, plus snappy noise; `tune` Hz, `tone` 0..1, `snappy` 0..1, `decay` s. `tr909_tom_lo/mid/hi`: three oscillators each, pitch drop (`drop`), decay and a noise click; defaults 96, 148, 220 Hz. `tr909_rim`: an impulse rings three resonances (500, 1000, 1800 Hz), hard-clipped then high-passed. `tr909_clap`: noise through a 960 Hz band-pass, four bursts 9 ms apart (`spacing`), the last one carries the tail (`decay`). Every 909 voice takes `accent` 0..1: about 3 times the amplitude and a deeper pitch drop.
 

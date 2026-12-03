@@ -1,8 +1,8 @@
 """Snow squeak spectrum after Arabadzhi & Rudik (Priroda 1963 no. 10 p. 106)."""
 import numpy as np
 
-from soundsynth.physical import footsteps as S
-from soundsynth.physical.core import SR
+from soundgen.physical import footsteps as S
+from soundgen.physical.core import SR
 
 
 def _band_db(y, lo, hi):
@@ -32,7 +32,7 @@ def test_step_squeak_layer():
 
 
 def test_snow_ground_dip_is_lower_than_grass():
-    from soundsynth.physical import space
+    from soundgen.physical import space
     f = np.geomspace(40.0, 2000.0, 400)
     dip = {s: f[np.argmin(np.abs(space.ground_effect(f, 50.0, sigma=s)))] for s in (10.0, 300.0)}
     # softer ground (Albert 1990: snow 10-35 kN s m^-4) moves the ground dip to low frequencies
@@ -40,27 +40,27 @@ def test_snow_ground_dip_is_lower_than_grass():
 
 
 def test_miki_matches_delany_bazley_in_its_range():
-    from soundsynth.physical import space
+    from soundgen.physical import space
     f = np.geomspace(10.0, 1000.0, 50) * 300.0                     # x = f/sigma over Delany-Bazley's fitted range
     m, d = space.ground_impedance(f, 300.0), space.ground_impedance(f, 300.0, "delany")
     assert np.all(np.abs(m - d) / np.abs(d) < 0.25)
 
 
 def test_piano_stretch_curve():
-    from soundsynth.fdstring import _stretch_cents
+    from soundgen.fdstring import _stretch_cents
     assert _stretch_cents(440.0) == 0.0
     assert abs(_stretch_cents(55.0) - 5.0) < 1e-9 and abs(_stretch_cents(3520.0) - 20.0) < 1e-9
 
 
 def test_air_absorption_matches_iso_9613_2_table():
     # ISO 9613-2 Table 2 (recalled from memory), dB/km at 15 C / 50 %: octave values agree with the pure-tone formula
-    from soundsynth.physical.space import air_db_per_m
+    from soundgen.physical.space import air_db_per_m
     got = air_db_per_m(np.array([250.0, 500.0, 1000.0, 2000.0, 4000.0, 8000.0]), 50, 15.0) * 1000
     assert np.all(np.abs(got / np.array([1.2, 2.2, 4.2, 10.8, 36.2, 129.0]) - 1) < 0.03)
 
 
 def test_ground_presets_render():
-    from soundsynth.reverbs import distance
+    from soundgen.reverbs import distance
     x = np.random.default_rng(0).standard_normal(4800)
     forest = distance(x, 48000, metres=50.0, ground="forest")
     asphalt = distance(x, 48000, metres=50.0, ground="asphalt")

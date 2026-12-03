@@ -2,8 +2,8 @@ import math
 
 import numpy as np
 
-from soundsynth import chiptune as CT
-from soundsynth import chiptune2 as C
+from soundgen import chiptune as CT
+from soundgen import chiptune2 as C
 
 
 def test_tia_two_channels_and_five_bit_divider():
@@ -41,7 +41,7 @@ def _amp(x, f, sr):
 
 
 def test_priority_duck_band_only_turns_down_the_band():
-    from soundsynth import spec as SP
+    from soundgen import spec as SP
     sr = 44100
     t = np.arange(sr) / sr
     low = 0.3 * np.sin(2 * np.pi * 100 * t) + 0.3 * np.sin(2 * np.pi * 2000 * t)
@@ -58,8 +58,8 @@ def test_priority_duck_band_only_turns_down_the_band():
 
 def test_adaptive_first_pass_is_the_loop_without_its_folded_tail(tmp_path):
     import json
-    from soundsynth import spec as SP
-    from soundsynth.core import read_wav
+    from soundgen import spec as SP
+    from soundgen.core import read_wav
     lay = {"type": "adaptive", "style": "ambient", "key": "C", "bars": 2, "seed": 1, "out_stems": str(tmp_path),
            "first": True, "tails": True, "states": {"calm": {"intensity": [0.5]}}}
     SP.render_layer(lay, 22050, None)
@@ -79,7 +79,7 @@ def test_tia_grids_match_the_published_tuning_sets_ntsc():
              12: {"E3": -11, "G3": -17, "A3": -14, "C4": 3, "D4": -16, "A4": -13, "D5": -16},
              6: {"C1": 0, "D#1": 4, "F1": 16, "F#2": -6},
              14: {"G#0": 0, "B0": -11}}
-    from soundsynth import notes as N
+    from soundgen import notes as N
     for audc, notes in table.items():
         for name, cents in notes.items():
             hz = N.midi_to_freq(N.note_to_midi(name))
@@ -88,7 +88,7 @@ def test_tia_grids_match_the_published_tuning_sets_ntsc():
 
 
 def test_variants_expand_with_ranges_and_new_seeds():
-    from soundsynth import spec as SP
+    from soundgen import spec as SP
     spec = {"out": "sfx/step.wav", "variants": 4, "vary": {"pitch": [0.8, 1.1], "gain": [0.5, 0.7]},
             "layers": [{"type": "sfx", "kind": "footstep", "params": {"seed": 3}}]}
     vs = SP.load_specs(spec)

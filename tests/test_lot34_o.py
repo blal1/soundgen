@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import analysis, fx, friction
+from soundgen import analysis, fx, friction
 
 SR = 16000
 

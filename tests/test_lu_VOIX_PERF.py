@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import speech as SP
+from soundgen import speech as SP
 
 
 def _tracks(phonemes, **params):
@@ -57,7 +57,7 @@ def test_klatt1990_flutter_eq1():
 
 
 def test_langston_riffology_table():
-    from soundsynth import compose as C
+    from soundgen import compose as C
     assert len(C.RIFFS) == 40 and all(len(r) == 8 for r in C.RIFFS)
     assert C.RIFFS[0][:3] == [63, 62, 69] and C.RIFFS[2][2] is None
     assert C.RIFF_BIV == (28, 0, 7, 0, 14, 0, 7, 4) and C.RIFF_TRIES == 3
@@ -65,21 +65,21 @@ def test_langston_riffology_table():
 
 
 def test_langston_riffology_events():
-    from soundsynth import compose as C
+    from soundgen import compose as C
     ev = C.riffology(8, np.random.default_rng(1))
     assert ev and all(0 <= e["t"] < 32 and e["dur"] > 0 for e in ev)
     assert all(abs(e["t"] * 8 - round(e["t"] * 8)) < 1e-9 for e in ev)
 
 
 def test_huron_parallel_perfects():
-    from soundsynth import choir as CH
+    from soundgen import choir as CH
     assert CH.parallel_perfects((72, 67, 64, 60), (74, 69, 65, 62)) >= 1
     assert CH.parallel_perfects((72, 67, 64, 48), (71, 67, 62, 55)) == 0
     assert CH.PARALLEL_COST > 0
 
 
 def test_hennig_gamma_noise_beta():
-    from soundsynth import compose as C
+    from soundgen import compose as C
     assert C.HENNIG_BETA == 1.0
     g = C.gamma_noise(4096, 1.0, np.random.default_rng(0))
     P = np.abs(np.fft.rfft(g - g.mean()))[1:] ** 2
@@ -89,7 +89,7 @@ def test_hennig_gamma_noise_beta():
 
 
 def test_smf_writer_header_and_vlq():
-    from soundsynth import compose as C
+    from soundgen import compose as C
     assert C._vlq(0) == b"\x00" and C._vlq(0x40) == b"\x40" and C._vlq(0x80) == b"\x81\x00"
     assert C._vlq(0x0FFFFFFF) == b"\xff\xff\xff\x7f"
     d = C.write_midi([{"t": 0.0, "dur": 1.0, "pitch": 60, "vel": 1.0}], None, bpm=120, ppq=96)
@@ -99,7 +99,7 @@ def test_smf_writer_header_and_vlq():
 
 
 def test_ddsp_mss_log_term_on():
-    from soundsynth import calibrate as CAL
+    from soundgen import calibrate as CAL
     x = np.random.default_rng(0).standard_normal(4096)
     assert CAL.multiscale_spectral_distance(x, 0.5 * x) > CAL.multiscale_spectral_distance(x, 0.5 * x, w_log=0.0)
 
@@ -120,31 +120,31 @@ def test_klatt1990_diplophonia_halves_f0():
 
 
 def test_hennig_default_sigma_15ms():
-    from soundsynth import compose as C
+    from soundgen import compose as C
     assert C.HENNIG_MS == 15.0
 
 
 def test_huron_hidden_octave_needs_two_leaps():
-    from soundsynth import choir as CH
+    from soundgen import choir as CH
     assert CH.parallel_perfects((64, 60, 55, 48), (72, 67, 64, 60)) >= 1
     assert CH.parallel_perfects((71, 67, 62, 43), (72, 67, 64, 48)) == 0
 
 
 def test_prame1994_end_rate_curve():
-    from soundsynth import choir as CH
+    from soundgen import choir as CH
     assert CH.END_BOOST == (0.15, 1.7)
     assert abs(1 + CH.END_BOOST[0] * np.exp(-1 / CH.END_BOOST[1]) - 1.083) < 1e-3
 
 
 def test_briefer2015_valence_gap():
-    from soundsynth import fauna as FA
+    from soundgen import fauna as FA
     neg, pos = FA.whinny(valence=-1.0), FA.whinny(valence=1.0)
     assert abs((len(neg) - len(pos)) / 48000 - 2 * FA.WHINNY_VAL[0]) < 0.05
     assert FA.WHINNY_VAL == (0.145, 71.0, 29.0)
 
 
 def test_voss1975_rhythm_from_1f():
-    from soundsynth import compose as CO
+    from soundgen import compose as CO
     base = {"type": "compose", "key": "D", "scale": "dorian", "progression": "i VII VI VII", "bars": 8, "seed": 7,
             "role": "melody", "mode": "voss"}
     ev = sorted(CO.generate(dict(base, rhythm="voss")), key=lambda e: e["t"])
@@ -161,14 +161,14 @@ def test_lienard1999_f1_rises_with_effort():
 
 
 def test_friberg1999_stopping_steps_keep_their_rate():
-    from soundsynth import creatures as K
+    from soundgen import creatures as K
     assert K.STOP_RATE_END == 0.72
     g = np.diff(K.footsteps_plan("run", 180.0, 10, 0.0, stop=4))
     assert np.allclose(g[:5], g[0]) and g[-1] / g[0] < 1.5 and g[-1] > g[-2] > g[0]
 
 
 def test_gardner_voss_generators_grow_with_length():
-    from soundsynth import compose as CO
+    from soundgen import compose as CO
     a = CO.voss(1024, np.random.default_rng(3))
     b = CO.voss(1024, np.random.default_rng(3), generators=10)
     assert np.allclose(a, b)

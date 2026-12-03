@@ -1,4 +1,4 @@
-"""soundsynth.choir: measured checks of the sung-voice model (not just "it renders").
+"""soundgen.choir: measured checks of the sung-voice model (not just "it renders").
 
 Run:  uv run --with pytest pytest tests/test_choir.py -q      or      uv run python tests/test_choir.py
 Every test prints the numbers it measured (pytest -s, or the __main__ runner).
@@ -8,11 +8,11 @@ import time
 import numpy as np
 from scipy.signal import hilbert, welch
 
-from soundsynth import choir as C
-from soundsynth import instruments as I
-from soundsynth import spec as S
-from soundsynth.analysis import brightness, loudness, sharpness
-from soundsynth.notes import midi_to_freq, note_to_midi
+from soundgen import choir as C
+from soundgen import instruments as I
+from soundgen import spec as S
+from soundgen.analysis import brightness, loudness, sharpness
+from soundgen.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 NAMES = ("voice", "vocal_choir", "hum", "throat_singing", "falsetto", "boys_choir", "chant")

@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import fx, reverbs
-from soundsynth.reverbs import feedback_guitar, phaser
+from soundgen import fx, reverbs
+from soundgen.reverbs import feedback_guitar, phaser
 
 SR = 44100
 

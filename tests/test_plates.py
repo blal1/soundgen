@@ -1,4 +1,4 @@
-"""soundsynth.plates: 2D finite-difference membranes and plates (Bilbao 2009, ch.10-13; findings g03).
+"""soundgen.plates: 2D finite-difference membranes and plates (Bilbao 2009, ch.10-13; findings g03).
 
 Run:  uv run --with pytest pytest tests/test_plates.py -q      (plain asserts; also runs as a script)
 """
@@ -8,10 +8,10 @@ import numpy as np
 import scipy.sparse as sp
 from scipy.signal import butter, sosfiltfilt
 
-from soundsynth import drums as D
-from soundsynth import fx as FX
-from soundsynth import plates as P
-from soundsynth import sfx as S
+from soundgen import drums as D
+from soundgen import fx as FX
+from soundgen import plates as P
+from soundgen import sfx as S
 
 DRUMS = ["fd_drum", "plate_crash", "plate_ride", "plate_china", "plate_gong", "tam_tam", "thunder_sheet"]
 SFX = ["metal_plate", "glass_pane", "wood_panel", "plate_bow"]

@@ -4,10 +4,10 @@ import struct
 import numpy as np
 import pytest
 
-import soundsynth  # noqa: F401
-from soundsynth import multichannel as MC
-from soundsynth import spec as SP
-from soundsynth.fx import REGISTRY as FXR
+import soundgen  # noqa: F401
+from soundgen import multichannel as MC
+from soundgen import spec as SP
+from soundgen.fx import REGISTRY as FXR
 
 SPEC = {"layers": [{"type": "synth", "inst": "sine", "notes": "A4", "dur": 0.3, "azimuth": 30},
                    {"type": "drum", "kind": "kick", "azimuth": -110, "lfe": 0.5}]}

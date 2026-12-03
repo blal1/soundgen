@@ -1,4 +1,4 @@
-# household — objects, appliances and plumbing (`soundsynth/household.py`)
+# household — objects, appliances and plumbing (`soundgen/household.py`)
 
 Locks, doors, windows, office and hand tools, appliances, alarms, plumbing, games and furniture. Every name and
 parameter is in [`catalog.md`](catalog.md) ("Index by module"); this page gives the physics behind the entries

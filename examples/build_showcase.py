@@ -1,10 +1,10 @@
 """Writes and renders a short tune for every instrument, a groove for every drum and a generated
-piece for every music style, all in soundsynth's own notation (bpm, beats, step strings).
+piece for every music style, all in soundgen's own notation (bpm, beats, step strings).
 
     uv run python examples/build_showcase.py            # write the JSON batches and render them
     uv run python examples/build_showcase.py --no-render
 
-Batches (edit and re-render with `soundsynth render <file>`):
+Batches (edit and re-render with `soundgen render <file>`):
   examples/library/instrument_tunes.json   -> sounds/instrument_tunes/<instrument>.wav
   examples/library/drum_grooves.json       -> sounds/drum_grooves/<drum>.wav
   examples/library/style_pieces.json       -> sounds/style_pieces/<style>.wav   (the `arrangement` layer)
@@ -23,12 +23,12 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
-import soundsynth  # noqa: E402,F401  (registers every module)
-from soundsynth import compose as C  # noqa: E402
-from soundsynth import drums as D  # noqa: E402
-from soundsynth import instruments as I  # noqa: E402
-from soundsynth import spec as SP  # noqa: E402
-from soundsynth.notes import midi_to_name, note_to_midi  # noqa: E402
+import soundgen  # noqa: E402,F401  (registers every module)
+from soundgen import compose as C  # noqa: E402
+from soundgen import drums as D  # noqa: E402
+from soundgen import instruments as I  # noqa: E402
+from soundgen import spec as SP  # noqa: E402
+from soundgen.notes import midi_to_name, note_to_midi  # noqa: E402
 
 LIB = ROOT / "examples" / "library"
 SCALES = {"major": [0, 2, 4, 5, 7, 9, 11], "minor": [0, 2, 3, 5, 7, 8, 10], "dorian": [0, 2, 3, 5, 7, 9, 10]}

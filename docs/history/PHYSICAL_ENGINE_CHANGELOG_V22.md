@@ -1,4 +1,4 @@
-# Soundsynth 0.22.0 — Continuous String Performance
+# Soundgen 0.22.0 — Continuous String Performance
 
 ## Added
 

@@ -1,13 +1,13 @@
-"""Electrophones (soundsynth.electro): each check is a prediction of the model, plus a render-all smoke test."""
+"""Electrophones (soundgen.electro): each check is a prediction of the model, plus a render-all smoke test."""
 import numpy as np
 import pytest
 
-import soundsynth  # noqa: F401
-from soundsynth import electro as E
-from soundsynth import fx as FX
-from soundsynth import instruments as I
-from soundsynth import sfx as S
-from soundsynth import spec
+import soundgen  # noqa: F401
+from soundgen import electro as E
+from soundgen import fx as FX
+from soundgen import instruments as I
+from soundgen import sfx as S
+from soundgen import spec
 
 SR = 44100
 MODELS = ("minimoog", "moog_modular", "prophet5", "prophet5_rev3", "juno60", "juno106", "jupiter8", "cs80", "obxa",
@@ -221,7 +221,7 @@ def test_big_muff_scoop():
 
 
 def test_amps():
-    from soundsynth.acoustic import tonestack_coeffs
+    from soundgen.acoustic import tonestack_coeffs
     from scipy.signal import freqz
     f = np.linspace(100, 3000, 400)
     def notch(model):

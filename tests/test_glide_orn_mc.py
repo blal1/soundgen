@@ -6,12 +6,12 @@ import struct
 import numpy as np
 import pytest
 
-import soundsynth  # noqa: F401
-from soundsynth import electro as E
-from soundsynth import instruments as I
-from soundsynth import multichannel as MC
-from soundsynth import presets
-from soundsynth import spec as SP
+import soundgen  # noqa: F401
+from soundgen import electro as E
+from soundgen import instruments as I
+from soundgen import multichannel as MC
+from soundgen import presets
+from soundgen import spec as SP
 
 SR = 44100
 

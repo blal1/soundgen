@@ -4,9 +4,9 @@ import math
 import numpy as np
 import pytest
 
-from soundsynth import household as H
-from soundsynth.analysis import detect_clicks
-from soundsynth.sfx import REGISTRY
+from soundgen import household as H
+from soundgen.analysis import detect_clicks
+from soundgen.sfx import REGISTRY
 
 SR = 22050
 HI = 48000
@@ -356,7 +356,7 @@ def test_drop_bubble_decays_at_its_own_damping():
 
 @pytest.mark.parametrize("kind,material,length,gyr", [("buche", "wood", 0.4, 0.025), ("tube", "steel", 0.6, 0.025 / math.sqrt(2))])
 def test_roller_bends_as_a_free_free_bar(kind, material, length, gyr):
-    from soundsynth.contact import MATERIALS
+    from soundgen.contact import MATERIALS
     f1 = 4.73 ** 2 / (2 * math.pi * length ** 2) * gyr * MATERIALS[material].c
     assert H.ROLLERS[kind][4][0] == pytest.approx(f1, rel=1e-3)
     assert abs(top(H.roller_drop(sr=HI, kind=kind), HI, 0.7 * f1, 1.3 * f1) - f1) < 0.01 * f1

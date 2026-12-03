@@ -8,10 +8,10 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from soundsynth import analysis as A
-from soundsynth import calibrate as C
-from soundsynth import identify as I
-from soundsynth import spec as SP
+from soundgen import analysis as A
+from soundgen import calibrate as C
+from soundgen import identify as I
+from soundgen import spec as SP
 
 REC = Path(__file__).resolve().parents[2] / "recordings" / "voice_sung"
 VOWEL = REC / "vowel_a__ll_q1860_eng_flame_not_lame_natural_vowe.flac"
@@ -38,15 +38,15 @@ def test_hnr_reads_the_signal_to_noise_ratio_of_a_periodic_tone():
     assert A.hnr(rng.standard_normal(sr), sr) < 0.0
 
 
-def test_soundsynth_voice_hnr_against_finger_and_a_recording():
-    """Measured, not tuned here: soundsynth's solo voice reads about 20.7 dB at A3 and 24.6 dB at A4 (Hann, 6 periods,
+def test_soundgen_voice_hnr_against_finger_and_a_recording():
+    """Measured, not tuned here: soundgen's solo voice reads about 20.7 dB at A3 and 24.6 dB at A4 (Hann, 6 periods,
     Boersma 1993; 28.5 dB with the former 4.5 periods), Finger et al. 2009 (women, Praat): 19.3 +- 3.7 dB, max 26.5.
     The test pins the measurement."""
     for note in ("A3", "A4"):
         y, sr = _render({"type": "synth", "inst": "voice", "notes": note, "dur": 2.0})
         assert 18.0 < A.hnr(y, sr) < 27.0, note
     if VOWEL.exists():
-        from soundsynth.core import read_wav
+        from soundgen.core import read_wav
         x, sr = read_wav(VOWEL)
         x = x if x.ndim == 1 else x.mean(axis=1)
         h = A.hnr(x, sr)
@@ -129,7 +129,7 @@ def test_describe_carries_the_new_descriptors():
 
 def test_modal_fit_frequencies_are_interpolated_between_bins():
     """Half a bin is 5.9 Hz at 48 kHz, N 4096 (23 cents at 400 Hz, Addendum §2): the fit must do much better."""
-    from soundsynth.physical.analysis import SR, modal_fit
+    from soundgen.physical.analysis import SR, modal_fit
     t = np.arange(SR) / SR
     x = sum(np.exp(-8 * t) * np.sin(2 * np.pi * f * t) for f in (403.0, 1131.0, 2717.0))
     got = np.sort(modal_fit(x, n_modes=3).freqs)
@@ -234,7 +234,7 @@ def test_mushra_post_screening_follows_bs1534():
 
 
 def test_align_stimuli_levels_and_limit(tmp_path):
-    from soundsynth.core import read_wav, write_wav
+    from soundgen.core import read_wav, write_wav
     import pyloudnorm
     sr = 48000
     t = np.arange(sr) / sr
@@ -257,13 +257,13 @@ def test_fad_on_gaussians():
 
 
 def test_compare_render_to_a_recording():
-    """The first render-against-recording check: a sung /a/ (Openverse, CC0, recordings/voice_sung) against soundsynth's
+    """The first render-against-recording check: a sung /a/ (Openverse, CC0, recordings/voice_sung) against soundgen's
     voice at the recording's own f0, a saw, white noise and a flute. Measured: FAD on log-mel frames picks the voice
-    (1037 against 1154-1830); the Welch PSD RMSE does not (voice 20.3 dB, flute 13.5): soundsynth's sung /a/ spectrum is
+    (1037 against 1154-1830); the Welch PSD RMSE does not (voice 20.3 dB, flute 13.5): soundgen's sung /a/ spectrum is
     off this speaker's by 20 dB RMS, reported to the Voix theme."""
     if not VOWEL.exists():
         pytest.skip("recordings/ not present")
-    from soundsynth.core import read_wav
+    from soundgen.core import read_wav
     x, sr = read_wav(VOWEL)
     x = x if x.ndim == 1 else x.mean(axis=1)
     f0 = A.periodicity(x, sr)["f0"]
@@ -293,7 +293,7 @@ def test_pcen_steady_state_and_onset():
 
 
 def test_voice_breaks_count_gaps_over_1_25_of_the_floor_period():
-    from soundsynth.physical.analysis import voice_breaks
+    from soundgen.physical.analysis import voice_breaks
     p = np.r_[np.arange(0, 0.5, 0.01), np.arange(0.52, 1.0, 0.01)]     # 20 ms gap > 16.7 ms at 75 Hz, 10 ms intervals are not
     n, deg = voice_breaks(p, 1.0, 75.0)
     assert n == 1 and deg == pytest.approx(0.03, abs=1e-6)

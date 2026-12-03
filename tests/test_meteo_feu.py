@@ -7,10 +7,10 @@ import math
 
 import numpy as np
 
-from soundsynth import aero
-from soundsynth import matter as M
-from soundsynth.physical import ambience as amb
-from soundsynth.physical.core import SR
+from soundgen import aero
+from soundgen import matter as M
+from soundgen.physical import ambience as amb
+from soundgen.physical.core import SR
 
 
 def _spec(y):
@@ -202,8 +202,8 @@ def test_ice_c_axis_parallel_one_fifth_of_the_peak():
 
 
 def test_sfx_thunder_exposes_strokes_walk_fineberg():
-    from soundsynth import sfx
-    from soundsynth.physics import _to_sr
+    from soundgen import sfx
+    from soundgen.physics import _to_sr
     base = sfx.thunder(sr=SR, dur=3.0, seed=1)
     assert np.array_equal(base, sfx.thunder(sr=SR, dur=3.0, seed=1, strokes=1, walk="farnell", fineberg=0))
     y = sfx.thunder(sr=SR, dur=3.0, channel=1.0, strokes=2, walk="ribner", seed=1)
@@ -217,7 +217,7 @@ def test_sfx_thunder_exposes_strokes_walk_fineberg():
 
 def test_reverbs_scintillation_keeps_the_mean_power():
     from scipy.signal import butter, sosfiltfilt
-    from soundsynth import reverbs
+    from soundgen import reverbs
     b = sosfiltfilt(butter(4, (5400.0, 6600.0), "bandpass", fs=SR, output="sos"),
                     np.random.default_rng(0).standard_normal(20 * SR))
     db = [10 * math.log10(np.mean(reverbs._scintillate(b, SR, 5000.0, 20.0, 343.0, np.random.default_rng(s)) ** 2)

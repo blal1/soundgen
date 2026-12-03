@@ -1,8 +1,8 @@
-# World instruments (`soundsynth/world.py`)
+# World instruments (`soundgen/world.py`)
 
 Plucked, bowed, blown and struck instruments of Chinese, Arab, Persian, Mongolian, Japanese, Indian, Turkish,
 Javanese and West African traditions, built from the physical strings, bows, tubes and bars of the other modules.
-`soundsynth list instruments` has the parameters.
+`soundgen list instruments` has the parameters.
 
 | Name | What it is | Notable parameters |
 |---|---|---|

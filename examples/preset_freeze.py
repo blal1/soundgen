@@ -1,7 +1,7 @@
 """Freeze a preset table and its renders before a migration to TOML, export it, check it after.
 
     uv run python examples/preset_freeze.py --family weapon --out sounds/preset_ref     freeze (repr of every entry + float64 renders, twice each)
-    uv run python examples/preset_freeze.py --export weapon --toml soundsynth/presets/weapon.toml
+    uv run python examples/preset_freeze.py --export weapon --toml soundgen/presets/weapon.toml
     uv run python examples/preset_freeze.py --check weapon --out sounds/preset_ref       repr equality, then np.array_equal on every render
 
 A family is declared in FAMILIES (or with register_family): table() gives {name: value}, cases() gives {label: callable returning the
@@ -18,8 +18,8 @@ from typing import Callable
 
 import numpy as np
 
-from soundsynth import presets
-from soundsynth.presets import tomllib
+from soundgen import presets
+from soundgen.presets import tomllib
 
 
 @dataclass
@@ -139,12 +139,12 @@ def export(name, path):
 
 
 def _cartridge_table():
-    from soundsynth import ballistics
+    from soundgen import ballistics
     return dict(ballistics.CARTRIDGES)
 
 
 def _cartridge_to_dict(k, v):
-    from soundsynth import arms
+    from soundgen import arms
     d = {f.name: getattr(v, f.name) for f in dataclasses.fields(v) if getattr(v, f.name) is not None}
     d["legacy_peak_pa"], d["legacy_dir_db"] = arms.CALIBERS[k][3:5]
     d["legacy_e_j"] = arms.CHARGE[k][0]
@@ -152,7 +152,7 @@ def _cartridge_to_dict(k, v):
 
 
 def _cartridge_extras():
-    from soundsynth import arms, ballistics as B
+    from soundgen import arms, ballistics as B
     out = {f"CALIBERS.{k}": v for k, v in arms.CALIBERS.items()}
     out.update({f"CHARGE.{k}": v for k, v in arms.CHARGE.items()})
     out.update({f"state.{k}": B.muzzle_state(k, c.l_ref) for k, c in B.CARTRIDGES.items()})
@@ -160,7 +160,7 @@ def _cartridge_extras():
 
 
 def _cartridge_cases():
-    from soundsynth import arms
+    from soundgen import arms
     out = {f"bullet_pass.{k}": (lambda k=k: arms.bullet_pass(caliber=k)) for k in arms.CALIBERS}
     for m in arms.MATERIALS.split("|"):
         for k in ("22lr", "9x19", "556", "762x51", "50bmg"):
@@ -169,12 +169,12 @@ def _cartridge_cases():
 
 
 def _case_table():
-    from soundsynth import brass
+    from soundgen import brass
     return dict(brass.CASE_GEOM)
 
 
 def _case_extras():
-    from soundsynth import arms
+    from soundgen import arms
     out = {f"CASES.{k}": v for k, v in arms.CASES.items()}
     out.update({f"EXTRA.{k}": v for k, v in arms._CASE_EXTRA.items()})
     out.update({f"CASE_OF.{k}": v for k, v in arms._CASE_OF.items()})
@@ -182,7 +182,7 @@ def _case_extras():
 
 
 def _case_cases():
-    from soundsynth import arms, foley
+    from soundgen import arms, foley
     out = {f"casing.{k}": (lambda k=k: foley.casing(caliber=k)) for k in arms.CASES}
     out.update({f"casing_ricochet.{k}": (lambda k=k: arms.casing_ricochet(caliber=k)) for k in ("9mm", "556", "762", "50bmg", "12ga")})
     out.update({f"casing_physical.{f}": (lambda f=f: arms.casing_physical(48000, "556", f, 1.2, 2, 0.25, True, 0)) for f in ("concrete", "grass")})
@@ -190,12 +190,12 @@ def _case_cases():
 
 
 def _weapon_table():
-    from soundsynth import arms
+    from soundgen import arms
     return dict(arms.PRESETS)
 
 
 def _weapon_extras():
-    from soundsynth import arms
+    from soundgen import arms
     out = {f"WEAPONS.{k}": v for k, v in arms.WEAPONS.items()}
     out.update({f"BARREL_MM.{k}": v for k, v in arms.BARREL_MM.items()})
     out.update({"REF_PA": arms.REF_PA, "_PM_REF": arms._PM_REF, "_EB_REF": arms._EB_REF})
@@ -203,7 +203,7 @@ def _weapon_extras():
 
 
 def _weapon_cases():
-    from soundsynth import arms
+    from soundgen import arms
     out = {}
     for w in arms.PRESETS:
         out[f"firearm.{w}"] = lambda w=w: arms.firearm(weapon=w)
@@ -225,7 +225,7 @@ register_family("weapon", _weapon_table, _weapon_cases, _weapon_extras)
 
 
 def _case_dim_table():
-    from soundsynth import arms
+    from soundgen import arms
     return dict(arms.CASES)
 
 
@@ -234,12 +234,12 @@ def _case_dim_to_dict(k, v):
 
 
 def _case_extra_table():
-    from soundsynth import arms
+    from soundgen import arms
     return dict(arms._CASE_EXTRA)
 
 
 def _case_of_table():
-    from soundsynth import arms
+    from soundgen import arms
     return dict(arms._CASE_OF)
 
 
@@ -248,7 +248,7 @@ def _case_of_to_dict(k, v):
 
 
 def _gun_table():
-    from soundsynth import foley
+    from soundgen import foley
     return dict(foley.GUNS)
 
 
@@ -259,12 +259,12 @@ def _gun_to_dict(k, v):
 
 
 def _gun_extras():
-    from soundsynth import foley
+    from soundgen import foley
     return {f"crack_ms.{k}": foley.crack_ms(k) for k in foley.GUNS}
 
 
 def _gun_cases():
-    from soundsynth import foley
+    from soundgen import foley
     out = {f"gunshot.{k}": (lambda k=k: foley.gunshot(kind=k)) for k in foley.GUNS}
     out.update({f"gunshot_ground.{k}": (lambda k=k: foley.gunshot(kind=k, distance=40.0, ground="grass")) for k in foley.GUNS})
     out.update({f"reload.{k}": (lambda k=k: foley.reload(kind=k)) for k in foley.GUNS})
@@ -284,7 +284,7 @@ def main(argv=None):
     g.add_argument("--export", metavar="F", help="write the TOML from the in-memory table")
     g.add_argument("--check", metavar="F", help="compare with the frozen files")
     ap.add_argument("--out", default="sounds/preset_ref", help="frozen files folder")
-    ap.add_argument("--toml", help="TOML to write (default soundsynth/presets/F.toml)")
+    ap.add_argument("--toml", help="TOML to write (default soundgen/presets/F.toml)")
     a = ap.parse_args(argv)
     if a.family:
         return freeze(a.family, a.out)

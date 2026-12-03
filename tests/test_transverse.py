@@ -5,8 +5,8 @@ import numpy as np
 from scipy.signal import hilbert
 from scipy.special import erf
 
-from soundsynth import aero as A
-from soundsynth import reverbs as R
+from soundgen import aero as A
+from soundgen import reverbs as R
 
 SR = 16000
 
@@ -42,8 +42,8 @@ def test_doppler_turbulence_wanders_faster_while_crossing_the_line_of_sight():
 
 
 def test_rain_on_water_with_a_rate_is_the_drop_by_drop_model():
-    from soundsynth import matter as Ma
-    from soundsynth import nature as N
+    from soundgen import matter as Ma
+    from soundgen import nature as N
     a = np.asarray(N.rain_on(sr=48000, surface="eau", rate=5.0, dur=2.0, seed=2))
     b = np.asarray(Ma.rain_water(sr=48000, rate=5.0, dur=2.0, seed=2))
     m = min(len(a), len(b))
@@ -51,8 +51,8 @@ def test_rain_on_water_with_a_rate_is_the_drop_by_drop_model():
 
 
 def test_struck_bottle_with_water_drops_by_jundt_ratio():
-    from soundsynth import foley as FO
-    from soundsynth import matter as Ma
+    from soundgen import foley as FO
+    from soundgen import matter as Ma
 
     def peak(y):
         f = np.fft.rfftfreq(len(y), 1 / 48000)
@@ -65,8 +65,8 @@ def test_struck_bottle_with_water_drops_by_jundt_ratio():
 
 
 def test_gunshot_ground_reflection_lags_by_the_image_path():
-    from soundsynth import foley as FO
-    from soundsynth.physical import space
+    from soundgen import foley as FO
+    from soundgen.physical import space
     d, h = 7.35, 1.6
     kw = dict(sr=48000, kind="rifle", distance=d, crack=0.0, echo=0.0, action=0.0, seed=4)
     dry = np.asarray(FO.gunshot(**kw), float)
@@ -82,7 +82,7 @@ def test_gunshot_ground_reflection_lags_by_the_image_path():
 
 
 def test_relay_contact_moves_its_operate_and_release_time_after_the_coil():
-    from soundsynth import foley as FO
+    from soundgen import foley as FO
     m = 1 << 16
     for st, ms in (("on", 14.0), ("off", 12.0)):
         a, b = (np.asarray(FO.switch(sr=48000, kind="relay", state=st, coil=c), float) for c in (0, 1))
@@ -105,7 +105,7 @@ def test_doppler_tangent_pan_law_keeps_power_and_follows_chowning():
 
 
 def test_reflected_blast_fits_meet_at_the_domain_split():
-    from soundsynth.physics import _blast_fit
+    from soundgen.physics import _blast_fit
     assert abs(_blast_fit("pr", 0.4) / 42.34e3 - 1) < 0.005                # MPa -> kPa, Z = 0.40-
     assert abs(_blast_fit("pr", 0.40001) / 42.73e3 - 1) < 0.005
     assert abs(_blast_fit("ir", 0.4) / 1875.41 - 1) < 0.005
@@ -113,14 +113,14 @@ def test_reflected_blast_fits_meet_at_the_domain_split():
 
 
 def test_reflected_blast_is_above_the_incident_one():
-    from soundsynth.physics import _blast_fit, blast_reflected, blast_wave
+    from soundgen.physics import _blast_fit, blast_reflected, blast_wave
     for r in (2.0, 5.0, 20.0):
         pr, ir = blast_reflected(1.0, r)
         assert pr > blast_wave(1.0, r)[0] and ir > _blast_fit("is", r)    # always larger than the incident
 
 
 def test_windows_break_only_above_the_glass_threshold():
-    from soundsynth.physics import Explosion, blast_damage, blast_wave
+    from soundgen.physics import Explosion, blast_damage, blast_wave
     assert blast_damage(999.0) == [] and blast_damage(1.0e3) == ["windows"]
     assert blast_damage(13e3) == ["windows", "light", "panels", "concrete"]
     near, far = 30.0, 400.0
@@ -132,7 +132,7 @@ def test_windows_break_only_above_the_glass_threshold():
 
 
 def test_soil_presets_are_hess_delany_bazley_fits_and_order_the_first_dip():
-    from soundsynth.physical import space
+    from soundgen.physical import space
     table = {"sand": 253000, "sharp_sand": 906000, "dry_loam": 370000, "wet_loam": 218000, "clay": 106000,
              "rolled_clay": 168000, "silt": 110000, "compacted_silt": 1045000}
     f = np.linspace(50.0, 5000.0, 4000)
@@ -146,13 +146,13 @@ def test_soil_presets_are_hess_delany_bazley_fits_and_order_the_first_dip():
 
 
 def test_listening_test_sample_size_is_lindau_1071():
-    from soundsynth.calibrate import n_opt
+    from soundgen.calibrate import n_opt
     assert n_opt() == 1071
     assert n_opt(0.3583) < n_opt()
 
 
 def test_wav_check_thresholds():
-    from soundsynth.analysis import wav_check
+    from soundgen.analysis import wav_check
     sr = 44100
     t = np.arange(int(0.3 * sr)) / sr
     good = 0.8 * np.sin(2 * np.pi * 440 * t) * np.sin(np.pi * t / t[-1])
@@ -169,7 +169,7 @@ def test_wav_check_thresholds():
 
 
 def test_sway_force_tree_size_uses_moore_maguire_eq9():
-    from soundsynth.physical import ambience as amb
+    from soundgen.physical import ambience as amb
     w = np.full(20 * 48000 // 4, 0.6)
     a = amb.sway_force(w, np.random.default_rng(3), tree=(20.0, 15.0, False))
     b = amb.sway_force(w, np.random.default_rng(3), sway_hz=amb.tree_sway_hz(20.0, 15.0, False))
@@ -179,7 +179,7 @@ def test_sway_force_tree_size_uses_moore_maguire_eq9():
 
 
 def test_footstep_accel_and_incline_move_grf_toward_ball_farnell_20_6_3():
-    from soundsynth.physical import footsteps as S
+    from soundgen.physical import footsteps as S
 
     def amps(**kw):
         _, info = S.render_step("wood", 0, np.random.default_rng(4), return_info=True, **kw)
@@ -195,8 +195,8 @@ def test_footstep_accel_and_incline_move_grf_toward_ball_farnell_20_6_3():
 
 
 def test_explosion_explosive_scales_energy_by_tnt_equivalent():
-    from soundsynth import sfx
-    from soundsynth.ordnance import RE
+    from soundgen import sfx
+    from soundgen.ordnance import RE
     assert (RE["petn"], RE["anfo"], RE["c4"]) == (1.66, 0.74, 1.34)
     a = sfx.explosion(sr=SR, dur=0.5, energy=1.66, distance=20.0, seed=1)
     b = sfx.explosion(sr=SR, dur=0.5, energy=1.0, distance=20.0, seed=1, explosive="petn")
@@ -205,8 +205,8 @@ def test_explosion_explosive_scales_energy_by_tnt_equivalent():
 
 
 def test_explosion_contact_burst_apparent_yield_kinney_ex_7_6():
-    from soundsynth import sfx
-    from soundsynth.physics import BURST_YIELD
+    from soundgen import sfx
+    from soundgen.physics import BURST_YIELD
     assert abs(78 * (BURST_YIELD["rigid"] * 1e6) ** (1 / 3) - 9800) < 50
     assert abs(78 * (BURST_YIELD["crater"] * 1e6) ** (1 / 3) - 8700) < 50
     a = sfx.explosion(sr=SR, dur=0.5, energy=1.5, distance=20.0, seed=1)
@@ -215,7 +215,7 @@ def test_explosion_contact_burst_apparent_yield_kinney_ex_7_6():
 
 
 def test_pass_by_wind_fades_in_between_15_and_26_m_s_ice_simulator(monkeypatch):
-    from soundsynth import cyber as C
+    from soundgen import cyber as C
     real = C.O.pink
     def run(kmh, gain):
         monkeypatch.setattr(C.O, "pink", lambda n, s: real(n, s + gain))
@@ -225,7 +225,7 @@ def test_pass_by_wind_fades_in_between_15_and_26_m_s_ice_simulator(monkeypatch):
 
 
 def test_police_rc_siren_farnell_p5_log_rc_wave_clip_and_1500_hz_horn():
-    from soundsynth import foley as Fo
+    from soundgen import foley as Fo
     u = np.linspace(0.0, 0.5, 101)[:-1]
     w = Fo._rc_wave(u)
     assert abs(w[0] + 1) < 1e-12 and abs(Fo._rc_wave(np.array([0.5]))[0] - 1) < 1e-12
@@ -249,8 +249,8 @@ def _peak(y, sr, a, b, lo, hi):
 
 
 def test_teleport_ring_and_shield_up_follow_retro_sfx_gen_ranges():
-    from soundsynth import foley as Fo
-    from soundsynth.analysis import wav_check
+    from soundgen import foley as Fo
+    from soundgen.analysis import wav_check
     sr = 48000
     for seed in range(3):
         y = Fo.teleport(sr=sr, dur=0.7, style="ring", seed=seed)
@@ -265,7 +265,7 @@ def test_teleport_ring_and_shield_up_follow_retro_sfx_gen_ranges():
 
 
 def test_baschet_tables_ruiz_i_carulla_annexes():
-    from soundsynth import friction as Fr
+    from soundgen import friction as Fr
     for k, f in Fr.ORGUES_NOTE.items():
         assert f in Fr.BASCHET_MODES[f"orgues_{k}"]
     assert Fr.BASCHET_MODES["bell_prototype"][:2] == (106.0, 114.0)
@@ -274,7 +274,7 @@ def test_baschet_tables_ruiz_i_carulla_annexes():
 
 
 def test_layered_ground_hess_1990_eq_6_to_8_limits():
-    from soundsynth.physical import space as S
+    from soundgen.physical import space as S
     f = np.array([100.0, 500.0, 2000.0])
     z1 = 0.436 * np.sqrt(906000.0 / f) * (1 + 1j)
     z2 = 0.436 * np.sqrt(20000.0 / f) * (1 + 1j)
@@ -290,7 +290,7 @@ def test_layered_ground_hess_1990_eq_6_to_8_limits():
 
 
 def test_bearing_contact_angle_and_creep_randall_antoni_and_skf_suffix_b(monkeypatch):
-    from soundsynth import cyber as C
+    from soundgen import cyber as C
     k40 = C.bearing_frequencies(60.0, 9, 7.94, 39.04, 40.0)
     assert abs(k40["bpfo"] - 3.799) < 0.001 and abs(k40["bpfi"] - 5.201) < 0.001
     seen = []
@@ -304,7 +304,7 @@ def test_bearing_contact_angle_and_creep_randall_antoni_and_skf_suffix_b(monkeyp
 
 
 def test_wet_wood_obataya_minus_6_percent_e_over_rho_plus_24_percent_loss(monkeypatch):
-    from soundsynth import contact as K
+    from soundgen import contact as K
     got = []
     real = K.ImpactInteractor
     monkeypatch.setattr(K, "ImpactInteractor", lambda body, **kw: (got.append((body.freqs.copy(), body.decays.copy())), real(body, **kw))[1])
@@ -319,7 +319,7 @@ def test_wet_wood_obataya_minus_6_percent_e_over_rho_plus_24_percent_loss(monkey
 
 
 def test_wet_wood_keeps_its_loss_through_a_material_angle(monkeypatch):
-    from soundsynth import contact as K
+    from soundgen import contact as K
     got = []
     real = K.ImpactInteractor
     monkeypatch.setattr(K, "ImpactInteractor", lambda body, **kw: (got.append((body.freqs.copy(), body.decays.copy())), real(body, **kw))[1])
@@ -330,13 +330,13 @@ def test_wet_wood_keeps_its_loss_through_a_material_angle(monkeypatch):
 
 
 def test_reflected_blast_is_at_least_twice_the_incident_one():
-    from soundsynth.physics import _blast_fit, blast_reflected
+    from soundgen.physics import _blast_fit, blast_reflected
     for z in (5.0, 15.0, 20.0, 30.0, 40.0):
         assert blast_reflected(1.0, z)[0] >= 2.0 * _blast_fit("ps", z) * 1e3 * (1 - 1e-12)
 
 
 def test_emg_fit_sterling_2019_least_squares_overestimate_damping():
-    from soundsynth import calibrate as Cal
+    from soundgen import calibrate as Cal
     rng = np.random.default_rng(1)
     f = np.sort(rng.uniform(200.0, 8000.0, 752))
     a, b = 35.0, 4.6e-7
@@ -355,13 +355,13 @@ SR5 = 48000
 
 
 def test_building_period_is_kinney_h_over_175_and_breadth_rule():
-    from soundsynth import physics as Ph
+    from soundgen import physics as Ph
     assert abs(Ph.natural_period(175 * 0.3048) - 1.0) < 1e-12                     # T = H/175, H in ft
     assert abs(Ph.natural_period(100 * 0.3048, 25 * 0.3048) - 0.05 * 100 / 5.0) < 1e-12   # 0.05 H / sqrt(B)
 
 
 def test_potential_collision_conserves_energy_to_machine_accuracy_torin():
-    from soundsynth import physics as Ph
+    from soundgen import physics as Ph
     w, en = Ph.potential_collision(0.03, 2.0, 1e8, 1.5, sr=SR5)
     assert np.ptp(en[2:]) / en[2:].mean() < 1e-10
     assert abs(en[1] - 0.5 * 0.03 * 2.0 ** 2) < 1e-12                              # all of it was the mallet's
@@ -369,7 +369,7 @@ def test_potential_collision_conserves_energy_to_machine_accuracy_torin():
 
 
 def test_fireball_rises_in_100_ms_and_dies_over_8_s_farnell():
-    from soundsynth import physics as Ph
+    from soundgen import physics as Ph
     y = Ph.fireball(sr=SR5, seed=1)
     assert abs(len(y) / SR5 - 8.1) < 0.01
     env = np.array([np.sqrt(np.mean(y[i:i + SR5 // 10] ** 2)) for i in range(0, len(y) - SR5 // 10, SR5 // 10)])
@@ -380,7 +380,7 @@ def test_fireball_rises_in_100_ms_and_dies_over_8_s_farnell():
 
 
 def test_whip_follows_burger_then_the_measured_supersonic_ramp():
-    from soundsynth import foley as Fo
+    from soundgen import foley as Fo
     t, u = Fo.whip_speed(3.2)
     mu = 0.097 / 0.37e-3
     assert abs(u[0] * math.sqrt(mu + 1.0) - 744.0) < 1e-6                          # Vmax = U sqrt(M/m + 1)
@@ -396,8 +396,8 @@ def test_whip_follows_burger_then_the_measured_supersonic_ramp():
 
 
 def test_square_tubes_measured_partials_and_rayleigh_chime_decay():
-    from soundsynth import foley as Fo
-    from soundsynth.analysis import detect_clicks
+    from soundgen import foley as Fo
+    from soundgen.analysis import detect_clicks
     y = Fo.wind_chime(587.4, 1.0, sr=SR5, tube="square")
     sp = np.abs(np.fft.rfft(y[:SR5] * np.hanning(SR5)))
     f = np.fft.rfftfreq(SR5, 1 / SR5)
@@ -416,7 +416,7 @@ def test_square_tubes_measured_partials_and_rayleigh_chime_decay():
 
 
 def test_pulse_dial_is_n_pulses_of_40_ms_every_100_ms_farnell():
-    from soundsynth import foley as Fo
+    from soundgen import foley as Fo
     for d, k in ((7, 7), (0, 10)):
         y = Fo.pulse_dial(sr=SR5, digit=d, line=False)
         dy = np.diff(y)
@@ -431,7 +431,7 @@ def test_pulse_dial_is_n_pulses_of_40_ms_every_100_ms_farnell():
 
 
 def test_explosion_layers_follow_the_farnell_patch_timings():
-    from soundsynth import foley as Fo
+    from soundgen import foley as Fo
     rng = np.random.default_rng(0)
     for spread in (0.0, 0.349, 1.0):
         ev = Fo.blast_times(spread, rng)
@@ -445,7 +445,7 @@ def test_explosion_layers_follow_the_farnell_patch_timings():
 
 
 def test_scrape_stroke_normal_force_is_agarwal_eq_8_9():
-    from soundsynth import contact as C
+    from soundgen import contact as C
     m, L, w, ta, mu = 0.02, 0.05, 2 * math.pi, math.tan(math.radians(30)), 0.6
     n = C.stroke_force(np.array([0.0, 0.5]), 1.0, L, 30.0, mu, m)
     a = w * w * m * L * ta / (1 - mu * ta)
@@ -460,7 +460,7 @@ def test_scrape_stroke_normal_force_is_agarwal_eq_8_9():
 
 
 def test_modal_engine_misfire_per_cycle_and_stroke_gain_curves():
-    from soundsynth import contact as C
+    from soundgen import contact as C
     n, rpm, p = SR5 * 8, 6000.0, 0.01
     cyc = np.floor(np.cumsum(np.full(n, rpm / 120.0)) / SR5).astype(int)
     f = C.engine_force(np.random.default_rng(0), n, SR5, rpm=rpm, intake=0.0, exhaust=0.0, misfire=p)
@@ -479,7 +479,7 @@ def test_modal_engine_misfire_per_cycle_and_stroke_gain_curves():
 
 
 def test_free_disc_and_tube_fundamentals():
-    from soundsynth import contact as C
+    from soundgen import contact as C
     # Ducceschi & Touze: a 0.4 m, h 1 mm steel 7.7 Hz with their omega 5.093 (nu = 0.38); steel here has nu = 0.3
     k = C.free_disc_omega((2, 0), 0.3) / 5.093
     assert abs(C.free_disc_freq(0.8, 1e-3, "steel") - 7.7 * k) < 0.05 * k
@@ -490,7 +490,7 @@ def test_free_disc_and_tube_fundamentals():
 
 
 def test_rolling_resistance_tabor_and_loss_tangent():
-    from soundsynth import contact as C
+    from soundgen import contact as C
     assert abs(C.rolling_resistance(1e-3, 0.05, 0.1) - 2 * 0.26 * 1e-3 / (3 * math.pi * 0.05)) < 1e-15
     assert abs(C.rolling_resistance(1e-3, 0.05, 0.1, "sphere") - 0.26 * 3 / 16 * 1e-3 / 0.05) < 1e-15
     w = np.logspace(-2, 2, 4001)

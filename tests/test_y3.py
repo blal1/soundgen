@@ -7,10 +7,10 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ["SOUNDSYNTH_PRESETS_USER"] = ""
-os.environ.pop("SOUNDSYNTH_PRESETS", None)
+os.environ["SOUNDGEN_PRESETS_USER"] = ""
+os.environ.pop("SOUNDGEN_PRESETS", None)
 
-from soundsynth import engines as E, heavy_vehicles as H, marine as M, presets, rail, road  # noqa: E402
+from soundgen import engines as E, heavy_vehicles as H, marine as M, presets, rail, road  # noqa: E402
 
 TOML = Path(presets.__file__).with_name("presets")
 COUNTS = {"two_stroke": 9, "engine_layout": 21, "diesel": 2, "tracks": 7, "moto_2t": 2, "scooter": 2, "garden": 3, "ev": 3, "avas_style": 3,
@@ -34,7 +34,7 @@ class User:
 
 
 def head(family):
-    return f'schema = "soundsynth.preset/1"\nfamily = "{family}"\n'
+    return f'schema = "soundgen.preset/1"\nfamily = "{family}"\n'
 
 
 def test_builtin_files_and_counts():

@@ -5,8 +5,8 @@ import numpy as np
 import pytest
 from scipy.signal import butter, freqz, sosfiltfilt
 
-from soundsynth import reverbs as R
-from soundsynth.physical import space as S
+from soundgen import reverbs as R
+from soundgen.physical import space as S
 
 SR = 44100
 
@@ -438,7 +438,7 @@ def test_bell_rear_and_flute_and_drumhead():
 
 
 def test_new_renders_have_no_clicks():
-    from soundsynth.analysis import detect_clicks
+    from soundgen.analysis import detect_clicks
     x = tone(440.0) * np.hanning(SR)
     th = np.linspace(0, 2 * np.pi, 50)
     circle = np.column_stack([np.linspace(0, 1, 50), 8 * np.cos(th), 8 * np.sin(th), np.zeros(50)]).tolist()

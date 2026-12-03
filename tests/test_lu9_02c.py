@@ -3,8 +3,8 @@ import math
 
 import numpy as np
 
-from soundsynth import acoustic, analysis as A, contact, cyber, dsp, filters, machines, matter, sports
-from soundsynth.physical import nonverbal
+from soundgen import acoustic, analysis as A, contact, cyber, dsp, filters, machines, matter, sports
+from soundgen.physical import nonverbal
 
 SR = 44100
 

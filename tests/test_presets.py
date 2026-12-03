@@ -8,7 +8,7 @@ import tempfile
 import warnings
 from pathlib import Path
 
-from soundsynth import presets as P
+from soundgen import presets as P
 
 FIELDS = {
     "size": P.F(float, lo=0.5, hi=10.0, unit="m"),
@@ -17,18 +17,18 @@ FIELDS = {
     "pair": P.F(tuple, items=(float, str), required=False),
     "link": P.F(ref="tp_ref", required=False),
 }
-HEAD = 'schema = "soundsynth.preset/1"\nfamily = "{}"\n'
+HEAD = 'schema = "soundgen.preset/1"\nfamily = "{}"\n'
 
 
 @contextlib.contextmanager
 def sandbox(fam):
     with tempfile.TemporaryDirectory() as d:
-        keep = {k: os.environ.get(k) for k in ("SOUNDSYNTH_PRESETS", "SOUNDSYNTH_PRESETS_USER")}
+        keep = {k: os.environ.get(k) for k in ("SOUNDGEN_PRESETS", "SOUNDGEN_PRESETS_USER")}
         old = P._BUILTIN
         P._BUILTIN = Path(d) / "builtin"
         P._BUILTIN.mkdir()
-        os.environ["SOUNDSYNTH_PRESETS_USER"] = ""
-        os.environ.pop("SOUNDSYNTH_PRESETS", None)
+        os.environ["SOUNDGEN_PRESETS_USER"] = ""
+        os.environ.pop("SOUNDGEN_PRESETS", None)
         P.reload(clear=True)
         try:
             yield Path(d)
@@ -105,8 +105,8 @@ def test_schema_version_and_size():
     with sandbox("t4") as d:
         P.schema("t4", FIELDS)
         p = Path(d) / "v2.toml"
-        p.write_text('schema = "soundsynth.preset/2"\nfamily = "t4"\n[x]\nsize = 1.0\n', encoding="utf-8")
-        fails(lambda: P.load(p), "v2.toml", ".schema", "mettez soundsynth à jour")
+        p.write_text('schema = "soundgen.preset/2"\nfamily = "t4"\n[x]\nsize = 1.0\n', encoding="utf-8")
+        fails(lambda: P.load(p), "v2.toml", ".schema", "mettez soundgen à jour")
         big = Path(d) / "big.toml"
         big.write_text(HEAD.format("t4") + "# " + "x" * (1 << 20) + "\n[x]\nsize = 1.0\n", encoding="utf-8")
         fails(lambda: P.load(big), "big.toml", "1 MiB")
@@ -154,16 +154,16 @@ def test_precedence():
         reg_f = put(d / "reg", "r.toml", "t6", '[a]\nsize = 4.0\n')
         v = P.schema("t6", FIELDS)
         assert v["a"]["size"] == 1.0
-        os.environ["SOUNDSYNTH_PRESETS_USER"] = str(udir)
+        os.environ["SOUNDGEN_PRESETS_USER"] = str(udir)
         P.reload()
         assert v["a"]["size"] == 2.0 and set(v) == {"a", "only_builtin", "only_user"}
         assert P.origin("t6", "only_builtin") == "builtin" and P.origin("t6", "only_user").endswith("u.toml")
-        os.environ["SOUNDSYNTH_PRESETS"] = str(env_f)
+        os.environ["SOUNDGEN_PRESETS"] = str(env_f)
         P.reload()
         assert v["a"]["size"] == 3.0
         P.register(d / "reg")
         assert v["a"]["size"] == 4.0 and P.origin("t6", "a") == str(reg_f.resolve())
-        os.environ["SOUNDSYNTH_PRESETS"] = ""
+        os.environ["SOUNDGEN_PRESETS"] = ""
         P.reload(clear=True)
         assert v["a"]["size"] == 2.0
 
@@ -174,13 +174,13 @@ def test_register_refuses_bad_file_and_user_file_only_warns():
         bad = put(d / "u", "bad.toml", "t7", "[x]\nsize = 100.0\n")
         fails(lambda: P.register(bad), "bad.toml", "[x].size")
         assert "x" not in v and not P._REG
-        os.environ["SOUNDSYNTH_PRESETS"] = str(bad)
+        os.environ["SOUNDGEN_PRESETS"] = str(bad)
         with warnings.catch_warnings(record=True) as w:
             warnings.simplefilter("always")
             P._WARNED.clear()
             P.reload()
         assert any("bad.toml" in str(x.message) for x in w) and "x" not in v and P.problems()
-        os.environ["SOUNDSYNTH_PRESETS"] = ""
+        os.environ["SOUNDGEN_PRESETS"] = ""
         P.reload()
         put(d / "builtin", "b.toml", "t7", "[y]\nsize = 100.0\n")
         fails(P.reload, "b.toml", "[y].size")
@@ -234,7 +234,7 @@ def test_save_load_roundtrip_repr():
                 want = P.resolve("t11", data)
                 assert repr(got) == repr(want), (got, want)
             else:
-                from soundsynth.presets import _val
+                from soundgen.presets import _val
                 import tomllib
                 back = tomllib.loads(f"x = {_val(x)}")["x"]
                 assert repr(back) == repr(x)
@@ -252,8 +252,8 @@ def test_bad_user_file_does_not_break_import():
     with tempfile.TemporaryDirectory() as d:
         bad = Path(d) / "bad.toml"
         bad.write_text("this is = = not toml\n", encoding="utf-8")
-        env = dict(os.environ, SOUNDSYNTH_PRESETS=str(bad), SOUNDSYNTH_PRESETS_USER="")
-        code = "import warnings\nwarnings.simplefilter('always')\nimport soundsynth, soundsynth.presets as p\nprint('OK', len(p.problems()))\n"
+        env = dict(os.environ, SOUNDGEN_PRESETS=str(bad), SOUNDGEN_PRESETS_USER="")
+        code = "import warnings\nwarnings.simplefilter('always')\nimport soundgen, soundgen.presets as p\nprint('OK', len(p.problems()))\n"
         r = subprocess.run([sys.executable, "-c", code], env=env, capture_output=True, text=True)
         assert r.returncode == 0 and "OK 1" in r.stdout and "bad.toml" in r.stderr, (r.stdout, r.stderr)
 

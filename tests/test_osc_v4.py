@@ -2,9 +2,9 @@
 import numpy as np
 from scipy.special import jv
 
-from soundsynth import analysis as A
-from soundsynth import osc
-from soundsynth.sfx import REGISTRY
+from soundgen import analysis as A
+from soundgen import osc
+from soundgen.sfx import REGISTRY
 
 SR = 48000
 

@@ -8,13 +8,13 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ["SOUNDSYNTH_PRESETS_USER"] = ""
-os.environ.pop("SOUNDSYNTH_PRESETS", None)
+os.environ["SOUNDGEN_PRESETS_USER"] = ""
+os.environ.pop("SOUNDGEN_PRESETS", None)
 
-from soundsynth import arms, foley, presets  # noqa: E402
+from soundgen import arms, foley, presets  # noqa: E402
 
 TOML = Path(presets.__file__).with_name("presets")
-USER = '''schema = "soundsynth.preset/1"
+USER = '''schema = "soundgen.preset/1"
 family = "{fam}"
 
 {body}

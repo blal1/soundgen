@@ -4,7 +4,7 @@ from types import SimpleNamespace as NS
 
 import numpy as np
 
-from soundsynth import compose as C
+from soundgen import compose as C
 
 
 def _ev(ts, ps, dur=2.0):
@@ -84,7 +84,7 @@ def test_ga_rhythm():
 
 def test_mode_two_relative_spread():
     # Neda et al. 2000 eq. 6-7: D_I / D_II = 2.5 for half the rate, so the relative spread drops by 1.3
-    from soundsynth import creatures as K
+    from soundgen import creatures as K
     plan = K.applause_plan(64, 0.6, 12.0, seed=2, sync=1e-9)
     rates = np.array([1.0 / np.median(np.diff(p)) for p in plan])
     assert abs(rates.mean() / (0.5 * K.applause_rate(0.6)) - 1) < 0.03
@@ -94,7 +94,7 @@ def test_mode_two_relative_spread():
 def test_footsteps_stop_and_fractal_gait():
     # Friberg & Sundberg 1999: stopping runners, curve q 3; step rate ends near 0.72 (Fig. 3), speed via step length;
     # Hausdorff 1995: stride intervals with DFA alpha about 0.76
-    from soundsynth import creatures as K
+    from soundgen import creatures as K
     t = K.footsteps_plan("walk", 120.0, 9, 0.0, stop=4)
     f = C.ritard_map({"beats": 4, "q": 3.0, "v_end": K.STOP_RATE_END}, 8.0)
     assert np.allclose(np.diff(t), 0.5 * np.diff([f(i) for i in range(9)]))
@@ -110,7 +110,7 @@ def test_footsteps_stop_and_fractal_gait():
 def test_chowning_envelopes():
     # Chowning 1973: brass Fig. 11 (0, 1 at P3/6, 0.75 at P3/3, 0.62 at 5P3/6, 0 at P3); drum Fig. 15 (0.8, 1 at 0.05 s,
     # 0.5 at 0.08, 0.15 at 0.1, 0.05 at 0.13, 0 at 0.2); wood drum index Fig. 16 falls linearly to 0 in 25 ms; bell exp(-3t/P3)
-    from soundsynth.chiptune2 import chowning
+    from soundgen.chiptune2 import chowning
     sr = 48000
     pk = lambda y, t, w=0.006: np.max(np.abs(y[int((t - w) * sr):int((t + w) * sr)]))   # noqa: E731
     y = chowning(200.0, 1.2, sr, voice="brass")
@@ -131,7 +131,7 @@ def test_chowning_envelopes():
 def test_laje_labia_and_ellipse():
     # Laje, Gardner & Mindlin 2002: x' = y, y' = -k x - c x^2 y + b y - f0, c = 1e8; one ellipse in (b, k) per syllable,
     # phonation on the arc with b > 0; a large f0 (labia pushed together) stops the oscillation
-    from soundsynth import creatures as K
+    from soundgen import creatures as K
     k, b, f0 = K.laje_path(3000.0, 5000.0, 400, 200)
     kc, ka = 0.5 * ((2 * np.pi * 3000) ** 2 + (2 * np.pi * 5000) ** 2), 0.5 * ((2 * np.pi * 5000) ** 2 - (2 * np.pi * 3000) ** 2)
     assert np.allclose((b / b.max()) ** 2 + ((k - kc) / ka) ** 2, 1.0, atol=1e-3)
@@ -150,7 +150,7 @@ def test_laje_labia_and_ellipse():
 def test_mammal_glottis_ladder_tract():
     # Wilkinson & Reiss 2016: glottal flow eq. 2 (continuous, shut after e2), complexity ladder by phase modulation
     # (level 3 = subharmonic), 15-section Kelly-Lochbaum tract
-    from soundsynth import creatures as K
+    from soundgen import creatures as K
     e1, e2 = 0.4, 0.56
     g = K.glottal_pulse(np.array([e1 - 1e-9, e1, e2, e2 + 1e-6, 0.9]))
     assert np.allclose(g[:2], 2 * (e2 - e1) / np.pi) and abs(g[2]) < 1e-9 and g[3] == 0 and g[4] == 0
@@ -170,7 +170,7 @@ def test_mammal_glottis_ladder_tract():
 
 
 def test_zwicker_iso532_reference_and_tilt():
-    from soundsynth import analysis as A
+    from soundgen import analysis as A
     sr = 48000
     t = np.arange(2 * sr) / sr
     tone = lambda db: np.sqrt(2) * 2e-5 * 10 ** (db / 20) * np.sin(2 * np.pi * 1000 * t)   # noqa: E731
@@ -185,7 +185,7 @@ def test_zwicker_iso532_reference_and_tilt():
 
 
 def test_zwicker_sharpness_and_percentiles():
-    from soundsynth import analysis as A
+    from soundgen import analysis as A
     sr = 48000
     t = np.arange(sr) / sr
     s1k = A.zwicker_sharpness(A.zwicker_loudness(0.02 * np.sin(2 * np.pi * 1000 * t), sr)[1])
@@ -199,7 +199,7 @@ def test_zwicker_sharpness_and_percentiles():
 def test_zwicker_iso532_annex_b():
     # ISO 532-1 Annex B.2 test signal 1 (third-octave levels in, N = 83.296 sone) and B.3 test signal 3
     # (1 kHz 60 dB, N = 4.019 sone, compliance +-5 %)
-    from soundsynth import analysis as A
+    from soundgen import analysis as A
     lt = [-60, -60, 78, 79, 89, 72, 80, 89, 75, 87, 85, 79, 86, 80, 71, 70, 72, 71, 72, 74, 69, 65, 67, 77, 68, 58, 45, 30]
     assert abs(A.zwicker_from_bands(lt)[0] - 83.296) < 0.01
     sr = 48000
@@ -210,7 +210,7 @@ def test_zwicker_iso532_annex_b():
 
 def test_voiced_vot_by_place():
     # voiced VOT rises labial < alveolar < velar (Lisker & Abramson 1964)
-    from soundsynth import speech as S
+    from soundgen import speech as S
     segs = S._build_segments(S.text_to_phrases("bah dah gah"), 1.0, 0.1)
     S._durations(segs, 1.0)
     heads = [sg.get("head", 0.0) for sg in segs if sg["ph"] != "_" and S.PH[sg["ph"]]["k"] in S.SONORANT]
@@ -219,7 +219,7 @@ def test_voiced_vot_by_place():
 
 
 def test_belt_style_presses_and_raises_f1():
-    from soundsynth import choir as CH
+    from soundgen import choir as CH
     sr = 48000
     def centroid(style):
         y = CH.sing_phrase([(0.0, 69, 0.8, 1.0)], sr, stereo=False, lyrics="ah", style=style, singers=1)
@@ -230,7 +230,7 @@ def test_belt_style_presses_and_raises_f1():
 
 
 def test_analysis_helpers_yin_flux_mfcc_binaural_duration_jitter_tempo():
-    from soundsynth import analysis as A
+    from soundgen import analysis as A
     sr = 16000
     t = np.arange(sr) / sr
     assert abs(np.median(A.yin(np.sin(2 * np.pi * 220 * t), sr)) - 220) < 1.0

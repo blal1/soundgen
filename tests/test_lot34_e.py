@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import foley, klang, spec
-from soundsynth.core import DEFAULT_SR
+from soundgen import foley, klang, spec
+from soundgen.core import DEFAULT_SR
 
 
 def _spectrum(y, sr):
@@ -33,7 +33,7 @@ def test_red_alert_rejects_unknown_model():
 
 
 def test_klang_wind_formant_tables():
-    from soundsynth import instruments as I
+    from soundgen import instruments as I
     assert [p[0] for p in klang.HORN_BODY] == [340, 750, 1225, 2000, 3500]
     for name in ("bassoon", "contrabassoon", "bass_trombone", "natural_horn"):
         y = I.REGISTRY[name]["fn"](110.0, 0.3, DEFAULT_SR, 0.8)

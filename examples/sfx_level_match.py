@@ -1,5 +1,5 @@
 """Level-matches the sound effects: renders each sfx at its defaults, measures the RMS level of the loudest 400 ms and
-writes soundsynth/_sfx_levels.py, so that `level="match"` brings every sfx to the level of its family (ambience far below an
+writes soundgen/_sfx_levels.py, so that `level="match"` brings every sfx to the level of its family (ambience far below an
 impact, a weapon above a foley step) and a mix of sfx comes out balanced.
 
     uv run python examples/sfx_level_match.py                      measure everything (slow) and write the table
@@ -22,8 +22,8 @@ sys.path.insert(0, str(ROOT))
 
 import numpy as np  # noqa: E402
 
-from soundsynth import sfx as S  # noqa: E402
-from soundsynth.sfx import rms_db  # noqa: E402
+from soundgen import sfx as S  # noqa: E402
+from soundgen.sfx import rms_db  # noqa: E402
 
 SR = 44100
 
@@ -80,7 +80,7 @@ def family_of(name: str) -> str:
     for fam, names in NAME_FAMILY.items():
         if name in names.split():
             return fam
-    return MODULE_FAMILY.get(S.REGISTRY[name]["fn"].__module__.replace("soundsynth.", ""), "foley")
+    return MODULE_FAMILY.get(S.REGISTRY[name]["fn"].__module__.replace("soundgen.", ""), "foley")
 
 
 def measure(name: str) -> float | None:
@@ -105,7 +105,7 @@ def write_table(measured: dict[str, float | None]) -> int:
            f"LEVELS: dict[str, tuple[float, float, float]] = {{\n{body}\n}}\n"
            "GAIN_DB: dict[str, float] = {k: v[2] for k, v in LEVELS.items()}\n"
            f"UNMEASURED: tuple[str, ...] = {tuple(failed)!r}\n")
-    (ROOT / "soundsynth" / "_sfx_levels.py").write_text(src, encoding="utf-8", newline="\n")
+    (ROOT / "soundgen" / "_sfx_levels.py").write_text(src, encoding="utf-8", newline="\n")
     return len(rows)
 
 
@@ -136,7 +136,7 @@ def main():
         Path(a[a.index("--out") + 1]).write_text(json.dumps(measured), encoding="utf-8")
         return
     if check:
-        from soundsynth import _sfx_levels as L
+        from soundgen import _sfx_levels as L
         worst = 0.0
         for name, m in measured.items():
             if m is None or name not in L.LEVELS:
@@ -148,7 +148,7 @@ def main():
                 print(f"{name:<28} table {L.LEVELS[name][0]:7.2f}  now {m:7.2f}  ({d:+.2f})")
         print(f"{len(measured)} checked, worst gap {worst:.2f} dB")
         return
-    print(f"wrote {write_table(measured)} levels to soundsynth/_sfx_levels.py")
+    print(f"wrote {write_table(measured)} levels to soundgen/_sfx_levels.py")
 
 
 if __name__ == "__main__":

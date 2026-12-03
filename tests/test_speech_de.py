@@ -1,8 +1,8 @@
 """German speech front-end (lang="de"): rules, stress, numbers, new phonemes, clean render."""
 import numpy as np
 
-from soundsynth import speech as S
-from soundsynth.speech_de import number_words_de
+from soundgen import speech as S
+from soundgen.speech_de import number_words_de
 
 
 def ph(text):
@@ -52,7 +52,7 @@ def test_render_is_clean():
 
 
 def test_double_consonant_shortens_the_vowel():
-    from soundsynth.speech_de import g2p_de
+    from soundgen.speech_de import g2p_de
     got = {w: " ".join(p for p, _ in g2p_de(w)) for w in ("Götter", "Butter", "Löffel", "Sonne", "Zimmer", "Vater", "Höhle")}
     assert got == {"Götter": "G OE T AQ", "Butter": "B UH T AQ", "Löffel": "L OE F AX L", "Sonne": "Z AO N AX",
                    "Zimmer": "TS IH M AQ", "Vater": "F AA T AQ", "Höhle": "HH EU L AX"}, got

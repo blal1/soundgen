@@ -4,10 +4,10 @@ import inspect
 import numpy as np
 import pytest
 
-from soundsynth import road as R
-from soundsynth.analysis import detect_clicks
-from soundsynth.cyber import _HN_AR, _HN_F, road_noise_levels
-from soundsynth.sfx import REGISTRY
+from soundgen import road as R
+from soundgen.analysis import detect_clicks
+from soundgen.cyber import _HN_AR, _HN_F, road_noise_levels
+from soundgen.sfx import REGISTRY
 
 SR = 22050
 HI = 48000

@@ -1720,8 +1720,8 @@ wheels = [
 ]
 
 [[package]]
-name = "soundsynth"
-version = "1.6.0"
+name = "soundgen"
+version = "1.7.0"
 source = { editable = "." }
 dependencies = [
     { name = "numba" },

@@ -1,6 +1,6 @@
-# Soundsynth 0.6.0 — Physical catalogue migration
+# Soundgen 0.6.0 — Physical catalogue migration
 
-This release continues the migration of Soundsynth's public catalogue onto the shared physical engines introduced in 0.3–0.5.
+This release continues the migration of Soundgen's public catalogue onto the shared physical engines introduced in 0.3–0.5.
 
 ## New high-level physical models
 
@@ -45,4 +45,4 @@ The focused regression suite passes at release time:
 
 Result: **11 passed**.
 
-`compileall` also succeeds for `soundsynth/`, `tests/` and `examples/`.
+`compileall` also succeeds for `soundgen/`, `tests/` and `examples/`.

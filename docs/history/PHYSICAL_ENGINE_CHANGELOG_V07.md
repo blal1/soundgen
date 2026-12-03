@@ -1,6 +1,6 @@
-# Soundsynth 0.7 — membranes, plates, contact and rotor acoustics
+# Soundgen 0.7 — membranes, plates, contact and rotor acoustics
 
-Soundsynth 0.7 continues the migration from one-off DSP recipes to shared physical models.
+Soundgen 0.7 continues the migration from one-off DSP recipes to shared physical models.
 
 ## New shared physical models
 

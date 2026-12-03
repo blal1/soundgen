@@ -1,14 +1,14 @@
-"""Soundsynth 0.19: plain, wound and bowed strings using one common core."""
-import soundsynth
+"""Soundgen 0.19: plain, wound and bowed strings using one common core."""
+import soundgen
 
-plain = soundsynth.StringPhysicalProperties.from_frequency(196.0, material="steel")
-wound = soundsynth.WoundStringPhysicalProperties.from_frequency(
+plain = soundgen.StringPhysicalProperties.from_frequency(196.0, material="steel")
+wound = soundgen.WoundStringPhysicalProperties.from_frequency(
     55.0, length_m=0.864, core_material="steel", winding_material="nickel"
 )
 
-guitar = soundsynth.DispersiveString(plain, sr=48000).render_pluck(1.5, velocity=0.8)
-bass = soundsynth.DispersiveString(wound, sr=48000).render_pluck(2.0, velocity=0.8)
-bowed = soundsynth.DispersiveString(plain, sr=48000).render_bow(1.5, bow_velocity=0.18, bow_pressure=0.75)
+guitar = soundgen.DispersiveString(plain, sr=48000).render_pluck(1.5, velocity=0.8)
+bass = soundgen.DispersiveString(wound, sr=48000).render_pluck(2.0, velocity=0.8)
+bowed = soundgen.DispersiveString(plain, sr=48000).render_bow(1.5, bow_velocity=0.18, bow_pressure=0.75)
 
 print("plain tension N:", plain.tension_n)
 print("wound linear density kg/m:", wound.linear_density_kg_m)

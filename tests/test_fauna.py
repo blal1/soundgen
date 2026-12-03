@@ -3,10 +3,10 @@ import numpy as np
 import pytest
 from scipy.signal import butter, sosfilt
 
-from soundsynth import creatures as C
-from soundsynth import fauna as A
-from soundsynth.analysis import detect_clicks
-from soundsynth.sfx import REGISTRY
+from soundgen import creatures as C
+from soundgen import fauna as A
+from soundgen.analysis import detect_clicks
+from soundgen.sfx import REGISTRY
 
 SR = 22050
 HI = 48000

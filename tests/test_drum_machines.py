@@ -1,12 +1,12 @@
-"""soundsynth.drum_machines: 909 voices against their circuit numbers, sampled cymbals, kits."""
+"""soundgen.drum_machines: 909 voices against their circuit numbers, sampled cymbals, kits."""
 import numpy as np
 import pytest
 from scipy.signal import find_peaks, hilbert
 
-import soundsynth  # noqa: F401  (loads every module)
-from soundsynth import drum_machines as DM
-from soundsynth import spec
-from soundsynth.drums import REGISTRY as R
+import soundgen  # noqa: F401  (loads every module)
+from soundgen import drum_machines as DM
+from soundgen import spec
+from soundgen.drums import REGISTRY as R
 
 SR = 44100
 MACHINES = ("tr909_", "linn_", "cr78_", "tr707_", "tr727_", "tr606_")

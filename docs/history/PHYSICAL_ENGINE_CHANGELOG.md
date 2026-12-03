@@ -1,35 +1,35 @@
-# Soundsynth 0.3 physical-engine integration
+# Soundgen 0.3 physical-engine integration
 
-This integration keeps the original Soundsynth API and adds a second, physically informed synthesis layer.
+This integration keeps the original Soundgen API and adds a second, physically informed synthesis layer.
 
 ## Added low-level engines
 
-- `soundsynth.physical.core`: rate-correct DSP utilities, contact/felt exciters, filters, loudness helpers.
-- `soundsynth.physical.modal`: modal resonator banks, measured/analytic bodies, micro-collisions, fracture,
+- `soundgen.physical.core`: rate-correct DSP utilities, contact/felt exciters, filters, loudness helpers.
+- `soundgen.physical.modal`: modal resonator banks, measured/analytic bodies, micro-collisions, fracture,
   aeroacoustic aeolian/sword models.
-- `soundsynth.physical.particles`: PhISEM/STK shakers, granular footsteps, Minnaert bubbles and drips.
-- `soundsynth.physical.waveguides`: extended Karplus-Strong, mandolin, bowed strings, banded waveguides,
+- `soundgen.physical.particles`: PhISEM/STK shakers, granular footsteps, Minnaert bubbles and drips.
+- `soundgen.physical.waveguides`: extended Karplus-Strong, mandolin, bowed strings, banded waveguides,
   brass, clarinet, recorder/flute, stiff strings and nonlinear felt piano.
-- `soundsynth.physical.voice`: LF glottal source, dynamic Pink Trombone tract, formant/FOF tools and syrinx.
-- `soundsynth.physical.analysis`: LPC/lattice analysis-resynthesis, pitch tracking, PSOLA/granular tools,
+- `soundgen.physical.voice`: LF glottal source, dynamic Pink Trombone tract, formant/FOF tools and syrinx.
+- `soundgen.physical.analysis`: LPC/lattice analysis-resynthesis, pitch tracking, PSOLA/granular tools,
   modal fitting and environmental statistics.
-- `soundsynth.physical.space`: Zita/Puckette/Farnell reverbs, Sabine T60, air absorption and propagation.
-- `soundsynth.physical.ambience`: wind, stick-slip/creaks, fire, water, rain, thunder, surf and details.
-- `soundsynth.physical.footsteps`: step-force/material models connected to modal and particle engines.
+- `soundgen.physical.space`: Zita/Puckette/Farnell reverbs, Sabine T60, air absorption and propagation.
+- `soundgen.physical.ambience`: wind, stick-slip/creaks, fire, water, rain, thunder, surf and details.
+- `soundgen.physical.footsteps`: step-force/material models connected to modal and particle engines.
 
 ## Added stable high-level API
 
-- `soundsynth.physics`: `Material`, `ModalBody`, `ParticleMaterial`, `BubblePopulation`,
+- `soundgen.physics`: `Material`, `ModalBody`, `ParticleMaterial`, `BubblePopulation`,
   `StringInstrument`, `Piano`, `Clarinet`, `Brass`, `VocalTract`, `BirdSyrinx`, `Environment`.
-- `soundsynth.acoustics`: `Room`, `Propagation`, Sabine and air-absorption helpers.
-- `soundsynth.identify`: stable entry points for LPC and modal identification.
+- `soundgen.acoustics`: `Room`, `Propagation`, Sabine and air-absorption helpers.
+- `soundgen.identify`: stable entry points for LPC and modal identification.
 
-All high-level models accept normal Soundsynth sample rates; the research kernels are evaluated at 48 kHz
+All high-level models accept normal Soundgen sample rates; the research kernels are evaluated at 48 kHz
 and resampled at their boundary.
 
 ## Compatibility
 
-The original `soundsynth.instruments`, `soundsynth.drums`, `soundsynth.sfx`, `soundsynth.vehicle`, `soundsynth.spec`, filters,
+The original `soundgen.instruments`, `soundgen.drums`, `soundgen.sfx`, `soundgen.vehicle`, `soundgen.spec`, filters,
 effects and CLI remain intact. Existing instrument/spec regression tests pass.
 
 ## Tests performed
@@ -40,7 +40,7 @@ effects and CLI remain intact. Existing instrument/spec regression tests pass.
 - original high-frequency/piercing test: pass
 - original level-matching test: pass
 - new physical-model smoke tests: pass
-- `python -m compileall soundsynth`: pass
+- `python -m compileall soundgen`: pass
 
 ## Packaging
 
@@ -52,4 +52,4 @@ access to solve the new dependency graph; run `uv lock` on a connected machine.
 
 The adapted physical kernels originate from the user-supplied Klang/procedural project and retain the
 Klang Open License 1.0. See `THIRD_PARTY_NOTICES.md`, `THIRD_PARTY_KLANG_LICENSE.txt`, and
-`soundsynth/physical/KLANG_LICENSE.txt`.
+`soundgen/physical/KLANG_LICENSE.txt`.

@@ -6,9 +6,9 @@ import inspect
 
 import numpy as np
 
-from soundsynth import acoustic as A
-from soundsynth import fdstring, friction, klang, percussion
-from soundsynth.analysis import detect_clicks
+from soundgen import acoustic as A
+from soundgen import fdstring, friction, klang, percussion
+from soundgen.analysis import detect_clicks
 
 SR = 44100
 

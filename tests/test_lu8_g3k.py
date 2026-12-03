@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth.physical import bank_piano as bp
+from soundgen.physical import bank_piano as bp
 
 SR = 44100
 

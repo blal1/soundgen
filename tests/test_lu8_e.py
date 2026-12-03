@@ -11,7 +11,7 @@ def _peak(y, lo, hi, sr=SR):
 
 
 def test_sethares_dissonance_curve_minima_of_a_harmonic_tone():
-    from soundsynth.analysis import sethares_dissonance, SETHARES_DISS
+    from soundgen.analysis import sethares_dissonance, SETHARES_DISS
     assert SETHARES_DISS == (3.5, 5.75, 0.24, 0.021, 19.0)
     f = 500.0 * np.arange(1, 7)
     a = np.ones(6)
@@ -28,13 +28,13 @@ def test_sethares_dissonance_curve_minima_of_a_harmonic_tone():
 
 
 def test_gamelan_third_partial_on_the_saron_measure():
-    from soundsynth.acoustic import gamelan
+    from soundgen.acoustic import gamelan
     y = gamelan(200.0, 2.0, sr=SR)
     assert abs(_peak(y, 900.0, 1100.0) / 200.0 - 4.84) < 0.03
 
 
 def test_pea_whistle_constants_are_cooks():
-    from soundsynth import sports as S
+    from soundgen import sports as S
     assert S.PEA_FM == 0.07
     assert abs(20 * np.log10(S.PEA_AM) - 6.0) < 0.05 and abs(20 * np.log10(S.PEA_NOISE) - 2.0) < 0.05
     assert np.allclose(20 * np.log10(S.PEA_HARM), (0.0, -10.0, -25.0), atol=0.1)

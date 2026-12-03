@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import analysis, calibrate, drums, fx, instruments, sfx
+from soundgen import analysis, calibrate, drums, fx, instruments, sfx
 
 SR = 22050
 
@@ -24,7 +24,7 @@ def test_lahar_has_the_approach_before_the_front():
 
 
 def test_bedload_band_follows_the_pebble_size():
-    from soundsynth import matter
+    from soundgen import matter
     rng = lambda: np.random.default_rng(3)
     big = matter.bedload_impacts(SR * 4, rng(), pebble=100.0, rate=200.0)
     small = matter.bedload_impacts(SR * 4, rng(), pebble=5.0, rate=200.0)
@@ -76,7 +76,7 @@ def test_trautonium_has_subharmonics_and_martenot_is_near_sine():
 
 
 def test_opll_roms_decode_and_render():
-    from soundsynth import chiptune_r as R
+    from soundgen import chiptune_r as R
     p = R.opll_patch("piano")
     assert p["ops"][0]["tl"] == 0x19 and p["fb"] == 0 and p["ops"][1]["ar"] == 12 and len(R.OPLL_ROM) == 15
     y = instruments.REGISTRY["opll"]["fn"](440.0, 0.5, 44100, 1.0, patch="violin")
@@ -84,7 +84,7 @@ def test_opll_roms_decode_and_render():
 
 
 def test_brr_roundtrip_and_gauss_taps_sum_to_one():
-    from soundsynth import chiptune_r as R
+    from soundgen import chiptune_r as R
     x = 0.9 * np.sin(2 * np.pi * np.arange(32) / 32)
     d = R.brr_decode(R.brr_encode(x)) / 2.0
     assert np.sqrt(np.mean((d - x / 2.0 * 1.0) ** 2)) < 0.05 * 0.9
@@ -94,7 +94,7 @@ def test_brr_roundtrip_and_gauss_taps_sum_to_one():
 
 
 def test_saa1099_register_is_within_a_cent_of_the_pitch_in_the_middle_octaves():
-    from soundsynth import chiptune_r as R
+    from soundgen import chiptune_r as R
     for hz in (110.0, 440.0, 1760.0):
         assert abs(1200 * np.log2(R.saa_hz(hz) / hz)) < 3.0
     o, n = R.saa_register(440.0)

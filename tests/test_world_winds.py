@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from soundsynth import world_winds as W
-from soundsynth.analysis import brightness
-from soundsynth.instruments import REGISTRY, render_note
-from soundsynth.notes import midi_to_freq, note_to_midi
+from soundgen import world_winds as W
+from soundgen.analysis import brightness
+from soundgen.instruments import REGISTRY, render_note
+from soundgen.notes import midi_to_freq, note_to_midi
 
 SR = 44100
 NAMES = (list(W.OBOES) + list(W.SAXES) + list(W.BRASS) + list(W.FLUTES)
@@ -123,7 +123,7 @@ def test_melodeon_wet_beats():
     wet, dry = note("melodeon", 261.63, 1.0, musette=14.0), note("melodeon", 261.63, 1.0, musette=0.0)
     def modulation(y):
         from scipy.signal import hilbert
-        from soundsynth import filters as F
+        from soundgen import filters as F
         e = F.lowpass(np.abs(hilbert(y[int(0.3 * SR):int(0.9 * SR)])), 30.0, SR)[2000:-2000]
         return float(np.std(e) / np.mean(e))
     assert modulation(wet) > modulation(dry)

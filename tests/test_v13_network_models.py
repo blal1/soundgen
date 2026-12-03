@@ -1,5 +1,5 @@
 import numpy as np
-import soundsynth
+import soundgen
 
 
 def finite_nonzero(x):
@@ -9,7 +9,7 @@ def finite_nonzero(x):
 
 def test_multihole_bore_dynamic_fingering():
     sr=22050; n=int(.15*sr)
-    bore=soundsynth.MultiHoleBore(length_m=.55,sr=sr)
+    bore=soundgen.MultiHoleBore(length_m=.55,sr=sr)
     drive=np.zeros(n); drive[:8]=.1
     fing=np.zeros((n,len(bore.holes)))
     fing[n//2:, -2:]=1.0
@@ -19,7 +19,7 @@ def test_multihole_bore_dynamic_fingering():
 
 
 def test_multihole_clarinet():
-    c=soundsynth.MultiHoleClarinet(220,sr=22050)
+    c=soundgen.MultiHoleClarinet(220,sr=22050)
     f=np.zeros(len(c.bore.holes)); f[-1]=.7
     y,a,b=c.note(.12,fingering=f,seed=2)
     assert finite_nonzero(y)
@@ -27,7 +27,7 @@ def test_multihole_clarinet():
 
 
 def test_multihole_flute():
-    f=soundsynth.MultiHoleFlute(440,sr=22050)
+    f=soundgen.MultiHoleFlute(440,sr=22050)
     fing=np.zeros(len(f.bore.holes)); fing[-1]=1.0
     y,a,b=f.note(.12,fingering=fing)
     assert finite_nonzero(y)
@@ -35,13 +35,13 @@ def test_multihole_flute():
 
 
 def test_coupled_strings():
-    s=soundsynth.CoupledStringBank((220,220.4,219.6),sr=22050,coupling=.1)
+    s=soundgen.CoupledStringBank((220,220.4,219.6),sr=22050,coupling=.1)
     y=s.render(.15)
     assert finite_nonzero(y)
 
 
 def test_acoustic_cavity():
-    c=soundsynth.AcousticCavityNetwork(volume_m3=.03,sr=22050)
+    c=soundgen.AcousticCavityNetwork(volume_m3=.03,sr=22050)
     y=c.render_impulse(2000)
     assert finite_nonzero(y)
     assert np.max(np.abs(y))<=.900001

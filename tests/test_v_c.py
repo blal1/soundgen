@@ -1,10 +1,10 @@
 """V-C checks (Paula period floor, DX7 key scaling, SNES GAIN, SID 6581 cutoff, PPG table size). Run as a script: `uv run python tests/test_v_c.py`."""
 import numpy as np
 
-from soundsynth import chiptune2 as C2
-from soundsynth import chiptune_p2 as P2
-from soundsynth import chiptune_r as R
-from soundsynth import synth_s as S
+from soundgen import chiptune2 as C2
+from soundgen import chiptune_p2 as P2
+from soundgen import chiptune_r as R
+from soundgen import synth_s as S
 
 SR = 44100
 

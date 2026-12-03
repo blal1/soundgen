@@ -1,4 +1,4 @@
-# Presets (`soundsynth/presets.py`, `soundsynth/presets/*.toml`)
+# Presets (`soundgen/presets.py`, `soundgen/presets/*.toml`)
 
 A preset is a named set of values read from a TOML file. Weapons, cartridges, cases, engines, vehicles, scenes, doors,
 horns, ships and other tables of parameters are presets, so a new object is a text file, not code. Nothing about a sound
@@ -7,7 +7,7 @@ changes until a preset is selected.
 ## Format
 
 ```toml
-schema = "soundsynth.preset/1"
+schema = "soundgen.preset/1"
 family = "two_stroke"
 
 [default]
@@ -23,7 +23,7 @@ extends = "mx125"       # inherit everything, change what follows
 rpm = 12000.0
 ```
 
-- `schema` is `soundsynth.preset/1`; `family` names the table (see below); each `[name]` is one preset (letters, digits, `_`,
+- `schema` is `soundgen.preset/1`; `family` names the table (see below); each `[name]` is one preset (letters, digits, `_`,
   `.`, `-`). `extends = "other"` inherits the fields of another preset of the same family. Fields not listed keep the
   family default.
 - Values are numbers (finite), strings (at most 256 characters), booleans, arrays (at most 64 items), small tables, and for
@@ -34,18 +34,18 @@ rpm = 12000.0
 
 ## Where presets come from
 
-Later sources win over earlier ones: the shipped files (`soundsynth/presets/`), the user folder (`%APPDATA%\soundsynth\presets` on
-Windows, `~/.config/soundsynth/presets` elsewhere, `SOUNDSYNTH_PRESETS_USER` to move or disable it), the folders in
-`SOUNDSYNTH_PRESETS` (path-separated), `presets.register(path)` in Python, and the `"presets"` key of a spec (a folder or file
-path, or a list of them). `soundsynth presets path` prints the sources.
+Later sources win over earlier ones: the shipped files (`soundgen/presets/`), the user folder (`%APPDATA%\soundgen\presets` on
+Windows, `~/.config/soundgen/presets` elsewhere, `SOUNDGEN_PRESETS_USER` to move or disable it), the folders in
+`SOUNDGEN_PRESETS` (path-separated), `presets.register(path)` in Python, and the `"presets"` key of a spec (a folder or file
+path, or a list of them). `soundgen presets path` prints the sources.
 
 ## Command line
 
 ```
-soundsynth presets list [family]            # every preset and where it comes from (builtin, user, env, spec); --json
-soundsynth presets show <family> <name>     # the resolved fields (after extends)
-soundsynth presets check [file-or-folder]   # validate; exit code 1 on error
-soundsynth list presets                     # the families and their names, as JSON with --json
+soundgen presets list [family]            # every preset and where it comes from (builtin, user, env, spec); --json
+soundgen presets show <family> <name>     # the resolved fields (after extends)
+soundgen presets check [file-or-folder]   # validate; exit code 1 on error
+soundgen list presets                     # the families and their names, as JSON with --json
 ```
 
 ## Families
@@ -72,7 +72,7 @@ A cartridge-and-weapon pair of your own, used in a spec:
 
 ```toml
 family = "weapon"
-schema = "soundsynth.preset/1"
+schema = "soundgen.preset/1"
 [my_carbine]
 extends = "ar15"
 barrel = 0.4
@@ -86,7 +86,7 @@ A scene of your own (`scene` family: a `bed` and `layers`; every layer has `sfx`
 
 ```toml
 family = "scene"
-schema = "soundsynth.preset/1"
+schema = "soundgen.preset/1"
 [my_yard]
 bed = "open"
 layers = [
@@ -99,14 +99,14 @@ A patch: a bus, a tram or a guitar played with a pick, as a new sound name.
 
 ```toml
 family = "patch"
-schema = "soundsynth.preset/1"
+schema = "soundgen.preset/1"
 [tram]
 sfx = "rail"
 desc = "city tram"
 params = {kind = "tram_roll"}
 ```
 
-`soundsynth sfx tram`, `soundsynth render` and `soundsynth synth` resolve it; `soundsynth list --json` marks it `"origin": "patch"`. A patch
+`soundgen sfx tram`, `soundgen render` and `soundgen synth` resolve it; `soundgen list --json` marks it `"origin": "patch"`. A patch
 may not reuse the name of an existing sound and may only set parameters its parent declares.
 
 ## Adding a preset to the code base

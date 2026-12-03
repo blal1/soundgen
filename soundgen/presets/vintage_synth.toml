@@ -1,0 +1,180 @@
+# Classic analog synthesizers for the `vintage_synth` instrument (`model = "<name>"`): the oscillator bank, the filter
+# type and its contour, the chorus. A field left out takes the schema default (soundgen/electro.py, VINTAGE).
+# waves: saw | pulse | square | triangle | sine, one per oscillator; tune: semitones from the note (fractions = cents);
+# filter: ladder (transistor ladder, 24 dB) | ssm (OTA cascade with a tanh per stage, 24 dB) | cem (ladder with tanh on
+# every stage, 24 dB) | ir3109 (Roland OTA four-pole, 24 dB) | svf12 (state variable, 12 dB) | korg35 (Sallen-Key HP + LP,
+# 12 dB each) | cs80 (12 dB high-pass then 12 dB low-pass) | diode (diode ladder).
+# glide: portamento time, s (0 = off: a panel knob); glide_shape: rc (one pole, constant time: 95 % of any interval in
+# glide s) | ota (slew-limited, constant rate 1 / glide oct/s, exponential end); glide_down: falling / rising time.
+schema = "soundgen.preset/1"
+family = "vintage_synth"
+
+[minimoog]
+waves = ["saw", "saw", "saw"]
+tune = [0.0, 0.07, -12.0]
+levels = [1.0, 0.8, 0.6]
+filter = "ladder"
+cutoff = 700.0
+res = 0.35
+env = 2500.0
+decay = 0.35
+fsus = 0.3
+drive = 1.6
+glide_down = 1.6
+
+[moog_modular]
+waves = ["saw", "pulse", "saw"]
+tune = [0.0, -0.05, -12.0]
+levels = [1.0, 0.7, 0.8]
+filter = "ladder"
+cutoff = 180.0
+res = 0.55
+env = 1600.0
+decay = 0.22
+fsus = 0.1
+sustain = 0.6
+release = 0.1
+drive = 2.0
+
+[prophet5]
+waves = ["saw", "pulse"]
+tune = [0.0, 0.08]
+filter = "ssm"
+polymod = 0.12
+cutoff = 900.0
+res = 0.3
+env = 2200.0
+decay = 0.5
+fsus = 0.4
+attack = 0.02
+release = 0.3
+glide_shape = "ota"
+
+[prophet5_rev3]
+waves = ["saw", "pulse"]
+tune = [0.0, 0.08]
+filter = "cem"
+polymod = 0.12
+cutoff = 900.0
+res = 0.3
+env = 2200.0
+decay = 0.5
+fsus = 0.4
+attack = 0.02
+release = 0.3
+glide_shape = "ota"
+
+[juno60]
+waves = ["saw", "pulse"]
+tune = [0.0, 0.0]
+levels = [1.0, 0.7]
+pwm = 0.35
+pwm_rate = 0.8
+sub = 0.5
+filter = "ir3109"
+cutoff = 1200.0
+res = 0.25
+env = 1500.0
+decay = 0.4
+chorus = "I"
+release = 0.3
+
+[juno106]
+waves = ["saw", "pulse"]
+tune = [0.0, 0.0]
+levels = [1.0, 0.6]
+pwm = 0.25
+pwm_rate = 1.1
+sub = 0.3
+hp = 120.0
+filter = "ir3109"
+cutoff = 1400.0
+res = 0.2
+env = 1300.0
+decay = 0.35
+chorus = "II"
+release = 0.3
+
+[jupiter8]
+waves = ["saw", "saw"]
+tune = [0.0, 0.1]
+filter = "ir3109"
+cutoff = 1500.0
+res = 0.2
+env = 1800.0
+decay = 0.6
+fsus = 0.5
+attack = 0.03
+release = 0.5
+drift = 2.0
+
+[cs80]
+waves = ["saw", "pulse"]
+tune = [0.0, 0.0]
+layers = 2
+layer_detune = 7.0
+filter = "cs80"
+hp = 80.0
+cutoff = 1400.0
+res = 0.3
+env = 800.0
+decay = 0.8
+fsus = 0.5
+attack = 0.12
+release = 0.8
+swell = 0.8
+swell_time = 0.6
+
+[obxa]
+waves = ["saw", "saw"]
+tune = [0.0, 0.12]
+filter = "svf12"
+cutoff = 1600.0
+res = 0.25
+env = 2000.0
+decay = 0.45
+fsus = 0.4
+attack = 0.01
+release = 0.3
+drift = 3.0
+
+[arp2600]
+waves = ["saw", "square", "saw"]
+tune = [0.0, 12.0, -0.1]
+levels = [1.0, 0.5, 0.7]
+filter = "ladder"
+cutoff = 900.0
+res = 0.45
+env = 2000.0
+decay = 0.3
+ring = 0.15
+
+[ms20]
+waves = ["saw", "pulse"]
+tune = [0.0, 0.05]
+filter = "korg35"
+hp = 150.0
+cutoff = 1100.0
+res = 0.8
+env = 2200.0
+decay = 0.3
+drive = 2.0
+
+[vcs3]
+waves = ["saw", "triangle"]
+tune = [0.0, 12.02]
+filter = "diode"
+cutoff = 1000.0
+res = 0.6
+env = 1500.0
+decay = 0.5
+ring = 0.35
+noise = 0.08
+drift = 5.0
+
+# slide only: one saw into the diode ladder, the rest the schema defaults; the slide is a fixed RC (time constant 22 ms)
+[tb303]
+waves = ["saw"]
+filter = "diode"
+glide = 0.066
+glide_shape = "rc"

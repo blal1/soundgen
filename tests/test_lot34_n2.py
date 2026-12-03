@@ -1,8 +1,8 @@
 """Lot 34 N2: the open points of lot N, each measured on a rendered signal or on its closed form."""
 import numpy as np
 
-from soundsynth import arms, aero, contact, fx, foley, matter, ordnance, plates, rail
-from soundsynth.physical import voice
+from soundgen import arms, aero, contact, fx, foley, matter, ordnance, plates, rail
+from soundgen.physical import voice
 
 SR = 48000
 

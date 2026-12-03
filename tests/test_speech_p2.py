@@ -2,11 +2,11 @@
 import numpy as np
 import pytest
 
-from soundsynth import speech as S
-from soundsynth.speech_ar import number_words_ar
-from soundsynth.speech_ja import number_words_ja
-from soundsynth.speech_ru import number_words_ru
-from soundsynth.speech_zh import contour_pitch, number_words_zh
+from soundgen import speech as S
+from soundgen.speech_ar import number_words_ar
+from soundgen.speech_ja import number_words_ja
+from soundgen.speech_ru import number_words_ru
+from soundgen.speech_zh import contour_pitch, number_words_zh
 
 
 def ph(text, lang):

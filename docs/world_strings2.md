@@ -1,4 +1,4 @@
-# Hammered, bowed, Asian, baroque, folk strings, harps, early keyboards (`soundsynth/world_strings2.py`)
+# Hammered, bowed, Asian, baroque, folk strings, harps, early keyboards (`soundgen/world_strings2.py`)
 
 (docs/world_strings2.md)
 

@@ -1,6 +1,6 @@
 import numpy as np
 
-from soundsynth import creatures as C
+from soundgen import creatures as C
 
 
 def test_clap_exp_rise_peltola_eq5():

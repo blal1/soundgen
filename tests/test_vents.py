@@ -6,13 +6,13 @@ import math
 
 import numpy as np
 
-from soundsynth import acoustic as A
-from soundsynth import filters as F
-from soundsynth import instruments as I
-from soundsynth import tubes as T
-from soundsynth.analysis import detect_clicks
-from soundsynth.physical import impedance as Z
-from soundsynth.physical import waveguides as wg
+from soundgen import acoustic as A
+from soundgen import filters as F
+from soundgen import instruments as I
+from soundgen import tubes as T
+from soundgen.analysis import detect_clicks
+from soundgen.physical import impedance as Z
+from soundgen.physical import waveguides as wg
 
 SR = 44100
 

@@ -1,8 +1,8 @@
 """Air-coupled flexural tone of floating ice (Romeyn et al. 2021, The Cryosphere 15:2939)."""
 import numpy as np
 
-from soundsynth import matter as M
-from soundsynth.physical.core import SR
+from soundgen import matter as M
+from soundgen.physical.core import SR
 
 
 def test_acfw_matches_skating_recording():

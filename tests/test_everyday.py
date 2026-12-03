@@ -1,4 +1,4 @@
-"""soundsynth.everyday: model predictions (pitch, band, event rates, formant spacing, vibration frequency) and a render-all smoke test.
+"""soundgen.everyday: model predictions (pitch, band, event rates, formant spacing, vibration frequency) and a render-all smoke test.
 
 Run:  uv run --with pytest pytest tests/test_everyday.py -q
 """
@@ -6,11 +6,11 @@ import numpy as np
 import pytest
 from scipy import signal
 
-import soundsynth.everyday as E
-from soundsynth import sfx as X
+import soundgen.everyday as E
+from soundgen import sfx as X
 
 SR = 48000
-NAMES = [k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundsynth.everyday"]
+NAMES = [k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundgen.everyday"]
 
 
 def R(name, sr=SR, **kw):

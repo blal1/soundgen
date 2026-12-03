@@ -2,10 +2,10 @@
 import numpy as np
 import pytest
 
-from soundsynth import designed as D
-from soundsynth.analysis import detect_clicks
-from soundsynth.matter import ice_crack
-from soundsynth.sfx import REGISTRY
+from soundgen import designed as D
+from soundgen.analysis import detect_clicks
+from soundgen.matter import ice_crack
+from soundgen.sfx import REGISTRY
 
 SR = 22050
 HI = 48000

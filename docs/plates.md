@@ -1,4 +1,4 @@
-# Plates and membranes (`soundsynth/plates.py`)
+# Plates and membranes (`soundgen/plates.py`)
 
 2D finite-difference models from Bilbao, *Numerical Sound Synthesis* (2009), ch. 10-13: a grid of points
 is stepped sample by sample, so strike position, edge conditions, mallet hardness and (for the nonlinear
@@ -199,7 +199,7 @@ doubling the thickness doubles every frequency and doubling the size quarters th
 | `bright` | 0.5 | | | output lowpass 1.5 .. 12 kHz |
 | `quality` | 1 | | | |
 
-Materials: steel and glass from `soundsynth.physics.MATERIALS`. `wood_panel` is orthotropic, stiff along the
+Materials: steel and glass from `soundgen.physics.MATERIALS`. `wood_panel` is orthotropic, stiff along the
 grain: the wooden plate of the book's Table 12.2 (lowest mode 56.5 Hz at `size` 1), scaled by
 `thickness / size^2`. The explicit scheme mistunes high modes downward (a semitone by the 6th mode), so
 treat these as unpitched objects.

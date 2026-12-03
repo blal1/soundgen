@@ -1,4 +1,4 @@
-"""soundsynth.wild_misc: model predictions (whistler dispersion t = D / sqrt(f), chorus band, solar-wind -5/3 slope, boomerang
+"""soundgen.wild_misc: model predictions (whistler dispersion t = D / sqrt(f), chorus band, solar-wind -5/3 slope, boomerang
 Doppler symmetry and blade rate, nunchaku turn rate, bolas wrap law, broadside shot count and spacing, blowgun tube modes,
 tokay syllables and call period, lizard footfall rate, alligator F0 and water dance, meteor boom period, crater scaling,
 harpoon line) and a render-all smoke test.
@@ -9,12 +9,12 @@ import numpy as np
 import pytest
 from scipy import signal
 
-import soundsynth.wild_misc as W
-from soundsynth import sfx as X
-from soundsynth.foley import C_AIR, P
+import soundgen.wild_misc as W
+from soundgen import sfx as X
+from soundgen.foley import C_AIR, P
 
 SR = 48000
-NAMES = sorted(k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundsynth.wild_misc")
+NAMES = sorted(k for k, v in X.REGISTRY.items() if v["fn"].__module__ == "soundgen.wild_misc")
 
 
 def R(name, sr=SR, **kw):

@@ -3,8 +3,8 @@ import math
 
 import numpy as np
 
-from soundsynth import instruments as I
-from soundsynth import world_t as W
+from soundgen import instruments as I
+from soundgen import world_t as W
 
 SR = 44100
 
@@ -62,7 +62,7 @@ def test_guzheng_glissando_monotone():
 
 def test_decay_and_pluck_transient():
     y = W.guzheng(220.0, 0.5, SR, vel=1.0)
-    from soundsynth import filters as F
+    from soundgen import filters as F
     lo = np.abs(F.bandpass(y, 220.0, SR, 15.0))
     hi = np.abs(F.bandpass(y, 1760.0, SR, 15.0))
     a, b = int(0.2 * SR), int(1.2 * SR)

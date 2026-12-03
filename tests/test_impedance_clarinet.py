@@ -1,4 +1,4 @@
-"""Guillemain digital-impedance clarinet (soundsynth.physical.impedance; `clarinet` with model=impedance).
+"""Guillemain digital-impedance clarinet (soundgen.physical.impedance; `clarinet` with model=impedance).
 
 Run:  uv run --with pytest pytest tests/test_impedance_clarinet.py -q
 """
@@ -6,7 +6,7 @@ import math
 
 import numpy as np
 
-from soundsynth.physical import impedance as I
+from soundgen.physical import impedance as I
 
 SR = 48000.0
 

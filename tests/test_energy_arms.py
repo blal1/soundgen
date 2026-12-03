@@ -9,12 +9,12 @@ import pytest
 
 from scipy.signal import butter, sosfiltfilt
 
-from soundsynth import energy_arms as E
-from soundsynth.analysis import detect_clicks
-from soundsynth.arms import n_wave_pa, shock_arrival
-from soundsynth.foley import C_AIR
-from soundsynth.physics import blast_wave
-from soundsynth.sfx import REGISTRY
+from soundgen import energy_arms as E
+from soundgen.analysis import detect_clicks
+from soundgen.arms import n_wave_pa, shock_arrival
+from soundgen.foley import C_AIR
+from soundgen.physics import blast_wave
+from soundgen.sfx import REGISTRY
 
 SR = 48000
 LEAD = E.LEAD
@@ -394,7 +394,7 @@ def test_laser_impact_scales_with_energy():
 
 
 def test_photon_torpedo_recipe():
-    from soundsynth import energy_arms as EA
+    from soundgen import energy_arms as EA
     e = EA.torpedo_env(np.array([0.0, 0.045, 0.09, 0.121, 0.151, 0.251, 0.351, 1.0]))
     assert np.allclose(e, [1.0, 0.5, 0.0, 0.445, 0.89, 0.445, 0.0, 0.0])
     assert EA.TORPEDO_F0 * EA.TORPEDO_SPAN ** 1.0 == 18900.0                  # 2700 x 7 at the top of the ping

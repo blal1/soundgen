@@ -3,8 +3,8 @@ import math
 
 import numpy as np
 
-from soundsynth import fx as FX
-from soundsynth import fdstring as FS
+from soundgen import fx as FX
+from soundgen import fdstring as FS
 
 SR = 44100
 
@@ -92,8 +92,8 @@ def test_spring_fd_model_rings_with_echoes():
 
 
 # ------------------------------------------------------------------ reverbs and space
-from soundsynth import reverbs as R
-from soundsynth.physical import space as S
+from soundgen import reverbs as R
+from soundgen.physical import space as S
 
 SR2 = 22050
 
@@ -291,7 +291,7 @@ def test_space_formulas():
 
 
 def test_directivity_omni_below_winds_limit():
-    from soundsynth.physical.winds import OMNI_BELOW
+    from soundgen.physical.winds import OMNI_BELOW
     x = np.random.default_rng(5).standard_normal(SR2)
     y = R.directivity(x, SR2, instrument="trumpet", angle=180.0)
     nf = 1 << int(np.ceil(np.log2(x.shape[0] + int(0.02 * SR2))))

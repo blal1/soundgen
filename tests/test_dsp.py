@@ -1,4 +1,4 @@
-"""soundsynth.dsp: measurable predictions of the classical DSP toolbox.
+"""soundgen.dsp: measurable predictions of the classical DSP toolbox.
 
 Run:  uv run --with pytest pytest tests/test_dsp.py -q      (or: uv run python tests/test_dsp.py)
 """
@@ -8,10 +8,10 @@ import tempfile
 import numpy as np
 from scipy import signal as sg
 
-from soundsynth import dsp as D
-from soundsynth import fx as FX
-from soundsynth import sfx as SFX
-from soundsynth.core import write_wav
+from soundgen import dsp as D
+from soundgen import fx as FX
+from soundgen import sfx as SFX
+from soundgen.core import write_wav
 
 SR = 44100
 MEASURED = {}

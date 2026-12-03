@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import sfx as S
-from soundsynth.physical import modal
+from soundgen import sfx as S
+from soundgen.physical import modal
 
 
 def _chord_used(monkeypatch, **kw):

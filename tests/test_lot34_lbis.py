@@ -3,11 +3,11 @@ import math
 
 import numpy as np
 
-from soundsynth.acoustic import harpsichord
-from soundsynth.graphsolver import PlectrumJunction
-from soundsynth.percussion import triad
-from soundsynth.physical.impedance import TONEHOLE_FC, clarinet
-from soundsynth.physical.winds import lattice_cutoff
+from soundgen.acoustic import harpsichord
+from soundgen.graphsolver import PlectrumJunction
+from soundgen.percussion import triad
+from soundgen.physical.impedance import TONEHOLE_FC, clarinet
+from soundgen.physical.winds import lattice_cutoff
 
 
 SR = 44100
@@ -65,7 +65,7 @@ def test_harpsichord_plectrum_option_keeps_pitch_and_default():
 
 
 def test_vinyl_wow_warps_time_once_per_turn():
-    from soundsynth.sfx import vinyl as v
+    from soundgen.sfx import vinyl as v
     f = getattr(v, "fn", v)
     flat = f(SR, 4.0, 14.0, 0.3, 0, 0.0, 0.0)
     wow = f(SR, 4.0, 14.0, 0.3, 0, 0.0, 0.005)
@@ -77,8 +77,8 @@ def test_vinyl_wow_warps_time_once_per_turn():
 
 
 def test_ptr_engine_layout_uses_firing_angles():
-    from soundsynth.engines import firing_offsets
-    from soundsynth.vehicle import car_engine
+    from soundgen.engines import firing_offsets
+    from soundgen.vehicle import car_engine
     f = getattr(car_engine, "fn", car_engine)
     base = f(SR, 1500, 8, 0.5, 0.25, 0.004, 1.0, 0.0, 7, 1.0, "ptr")
     cross = f(SR, 1500, 8, 0.5, 0.25, 0.004, 1.0, 0.0, 7, 1.0, "ptr", "auto", 0.0, 0.0, "filter", "v6_90")
@@ -96,7 +96,7 @@ def test_tonehole_cutoff_at_2khz_does_not_squeak():
 
 
 def test_fdn_mode_density_and_prime_powers():
-    from soundsynth.reverbs import fdn_lengths, prime_power_lengths
+    from soundgen.reverbs import fdn_lengths, prime_power_lengths
     M = fdn_lengths(48000, 6.0, 8, t60=2.0)
     assert M.sum() >= 0.15 * 2.0 * 48000 - 8                                  # t60 = 2 s at 48 kHz needs about 14400 samples of line
     P = prime_power_lengths(fdn_lengths(48000, 6.0, 8))
@@ -104,7 +104,7 @@ def test_fdn_mode_density_and_prime_powers():
 
 
 def test_longitudinal_coupling_is_tan_of_the_bridge_angle():
-    from soundsynth.physical.bank_piano import long_coupling
+    from soundgen.physical.bank_piano import long_coupling
     assert abs(long_coupling(2.0) - math.tan(math.radians(2.0))) < 1e-12 and long_coupling(None) == 1.0
 
 

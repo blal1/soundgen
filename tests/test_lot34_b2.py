@@ -2,8 +2,8 @@ import math
 
 import numpy as np
 
-from soundsynth import acoustic, contact, graphsolver, physics, sfx
-from soundsynth.physical import modal
+from soundgen import acoustic, contact, graphsolver, physics, sfx
+from soundgen.physical import modal
 
 SR = 44100
 TON = 907.18

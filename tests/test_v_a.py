@@ -1,8 +1,8 @@
 import numpy as np
 
 
-from soundsynth import chiptune_q as Q
-from soundsynth import chiptune_r as R
+from soundgen import chiptune_q as Q
+from soundgen import chiptune_r as R
 
 SR = 44100
 
@@ -83,7 +83,7 @@ def test_saa1099_noise_is_a_deterministic_18_bit_register():
 
 
 def test_wonderswan_noise_sequence_lengths():
-    from soundsynth import instruments
+    from soundgen import instruments
     for taps, length in ((7, 28), (5, 63), (4, 73)):
         y = instruments.REGISTRY["wonderswan"]["fn"](1000.0, 0.5, 32000, channel="noise", taps=taps, mode="hardware_accurate")
         y = y[2000:8000] - np.mean(y[2000:8000])

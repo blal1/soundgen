@@ -4,10 +4,10 @@ import math
 import numpy as np
 import pytest
 
-from soundsynth import foley as FO
-from soundsynth import machines as M
-from soundsynth.analysis import detect_clicks
-from soundsynth.sfx import REGISTRY
+from soundgen import foley as FO
+from soundgen import machines as M
+from soundgen.analysis import detect_clicks
+from soundgen.sfx import REGISTRY
 
 SR = 22050
 HI = 48000

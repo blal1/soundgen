@@ -1,4 +1,4 @@
-# Early, folk and electric-key instruments (`soundsynth/early_folk.py`)
+# Early, folk and electric-key instruments (`soundgen/early_folk.py`)
 
 ### early_folk: early and folk instruments, extended basses, bows, jaw harps, electric keys
 

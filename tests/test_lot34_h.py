@@ -1,7 +1,7 @@
 import numpy as np
 
-from soundsynth import compose, dsp
-from soundsynth.fx import REGISTRY as FX
+from soundgen import compose, dsp
+from soundgen.fx import REGISTRY as FX
 
 
 def _voiced(sr=8000, f0=140.0, n=8000):

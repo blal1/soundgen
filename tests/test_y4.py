@@ -10,18 +10,18 @@ from pathlib import Path
 
 import numpy as np
 
-os.environ["SOUNDSYNTH_PRESETS_USER"] = ""
-os.environ.pop("SOUNDSYNTH_PRESETS", None)
+os.environ["SOUNDGEN_PRESETS_USER"] = ""
+os.environ.pop("SOUNDGEN_PRESETS", None)
 
-import soundsynth  # noqa: E402
-from soundsynth import cyber, drums, dsp, family_v, fdstring, fx, instruments, presets, scenes, sfx  # noqa: E402
-from soundsynth.presets import F, PresetError  # noqa: E402
+import soundgen  # noqa: E402
+from soundgen import cyber, drums, dsp, family_v, fdstring, fx, instruments, presets, scenes, sfx  # noqa: E402
+from soundgen.presets import F, PresetError  # noqa: E402
 
 TOML = Path(presets.__file__).with_name("presets")
 COUNTS = {"scene": 62, "lofi": 8, "spring": 5, "compressor": 3, "free_reed": 5, "bearing": 3, "patch": 0}
 SR = 22050
 
-BUS_TRAM = """schema = "soundsynth.preset/1"
+BUS_TRAM = """schema = "soundgen.preset/1"
 family = "patch"
 
 [bus_articule]
@@ -61,7 +61,7 @@ class User:
 
 
 def head(family):
-    return f'schema = "soundsynth.preset/1"\nfamily = "{family}"\n'
+    return f'schema = "soundgen.preset/1"\nfamily = "{family}"\n'
 
 
 def eq(a, b):
@@ -179,9 +179,9 @@ def test_patch_bus_tram_instrument_drum():
             assert "does not accept" in str(ex)
         else:
             raise AssertionError
-        cat = sys.modules["soundsynth.cli"]._catalog() if "soundsynth.cli" in sys.modules else None
+        cat = sys.modules["soundgen.cli"]._catalog() if "soundgen.cli" in sys.modules else None
         if cat is None:
-            from soundsynth import cli
+            from soundgen import cli
             cat = cli._catalog()
         assert cat["sfx"]["bus_articule"]["origin"] == "patch" and "origin" not in cat["sfx"]["bus"]
         assert cat["instruments"]["guitare_pic"]["origin"] == "patch" and cat["drums"]["kick_grave"]["origin"] == "patch"
@@ -224,15 +224,15 @@ def test_patch_extends_and_override():
 
 def run_cli(args, env_extra=None, cwd=None):
     env = dict(os.environ)
-    env["SOUNDSYNTH_PRESETS_USER"] = ""
+    env["SOUNDGEN_PRESETS_USER"] = ""
     env.update(env_extra or {})
-    return subprocess.run([sys.executable, "-m", "soundsynth.cli", *args], capture_output=True, text=True, env=env, cwd=cwd, timeout=600)
+    return subprocess.run([sys.executable, "-m", "soundgen.cli", *args], capture_output=True, text=True, env=env, cwd=cwd, timeout=600)
 
 
 def test_cli_sfx_render_list_presets():
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "patches.toml").write_text(BUS_TRAM, encoding="utf-8")
-        env = {"SOUNDSYNTH_PRESETS": d}
+        env = {"SOUNDGEN_PRESETS": d}
         out = Path(d) / "bus.wav"
         r = run_cli(["sfx", "bus_articule", "-o", str(out)], env)
         assert r.returncode == 0 and out.is_file(), r.stderr
@@ -258,10 +258,10 @@ def test_cli_sfx_render_list_presets():
 def test_broken_user_patch_does_not_break_import():
     with tempfile.TemporaryDirectory() as d:
         (Path(d) / "bad.toml").write_text(head("patch") + '[bus]\nsfx = "air_leak"\n', encoding="utf-8")
-        r = run_cli(["sfx", "beep", "-o", str(Path(d) / "b.wav")], {"SOUNDSYNTH_PRESETS": d})
+        r = run_cli(["sfx", "beep", "-o", str(Path(d) / "b.wav")], {"SOUNDGEN_PRESETS": d})
         assert r.returncode == 0 and (Path(d) / "b.wav").is_file(), r.stderr
         assert "patch ignoré" in r.stderr, r.stderr
-        r = run_cli(["presets", "check"], {"SOUNDSYNTH_PRESETS": d})
+        r = run_cli(["presets", "check"], {"SOUNDGEN_PRESETS": d})
         assert r.returncode == 1 and "FAIL" in r.stdout and "bad.toml" in r.stdout, (r.stdout, r.stderr)
 
 
