@@ -66,6 +66,8 @@ frequencies, decay times, tuning, event rates); `uv run python -m soundgen.klang
 entry and flags level, DC and clicks. Nothing was validated by listening tests: audition
 `sounds/instrument_tunes/`, `sounds/style_pieces/` and `sounds/choir_audition/` and tune to taste.
 
+Credits: written by blal1 with Claude (Anthropic).
+
 Licensing: parts of `soundgen/physical/`, `soundgen/klang.py` and a few functions elsewhere are adapted from the
 Klang procedural library, Copyright (c) 2025 Chris Nash, Klang Open License 1.0 (Apache 2.0 plus an
 attribution requirement for interactive products). See `THIRD_PARTY_NOTICES.md` before shipping a game.

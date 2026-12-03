@@ -3,7 +3,7 @@ name = "soundgen"
 version = "1.7.0"
 description = "Procedural and physically informed sound synthesis: DSP, modal bodies, waveguides, particles, fluids, voices, environments and acoustics."
 readme = "README.md"
-authors = [{ name = "blal1" }]
+authors = [{ name = "blal1" }, { name = "Claude (Anthropic)" }]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",

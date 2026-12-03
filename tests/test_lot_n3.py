@@ -69,8 +69,10 @@ def test_cossack_choir_is_looser_than_classical():
     assert np.all(np.isfinite(y)) and np.max(np.abs(y)) > 0
 
 
-def test_roughness_numpy_model_peaks_at_70_hz_and_grows_with_depth():
+def test_roughness_numpy_model_peaks_at_70_hz_and_grows_with_depth(monkeypatch):
+    import sys
     from soundgen import calibrate
+    monkeypatch.setitem(sys.modules, "mosqito.sq_metrics", None)   # force the numpy model even when soundgen[eval] is installed
     t = np.arange(SR) / SR
     am = lambda fm, d=1.0: np.sin(2 * np.pi * 1000 * t) * (1 + d * np.sin(2 * np.pi * fm * t))      # noqa: E731
     r = {fm: calibrate.roughness(am(fm), SR) for fm in (4, 30, 70, 150, 400)}
