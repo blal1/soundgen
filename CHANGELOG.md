@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.7.1 (2026-12-03)
+
+- License: Apache-2.0 (`LICENSE`); the Klang-derived parts stay under the Klang Open License 1.0.
+- Credits: blal1 with Claude (Anthropic).
+- The numpy-model roughness test passes with `soundgen[eval]` installed.
+
 ## 1.7.0 (2026-12-03)
 
 - Renamed to `soundgen` everywhere: package (`pip install soundgen`), import name (`import soundgen`), command

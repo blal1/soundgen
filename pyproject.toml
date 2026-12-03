@@ -1,9 +1,11 @@
 [project]
 name = "soundgen"
-version = "1.7.0"
+version = "1.7.1"
 description = "Procedural and physically informed sound synthesis: DSP, modal bodies, waveguides, particles, fluids, voices, environments and acoustics."
 readme = "README.md"
 authors = [{ name = "blal1" }, { name = "Claude (Anthropic)" }]
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_*"]
 requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.26",
@@ -33,5 +35,5 @@ build-backend = "hatchling.build"
 packages = ["soundgen"]
 
 [tool.hatch.build.targets.sdist]
-include = ["soundgen", "tests", "examples", "docs", "skill", "README.md", "CHANGELOG.md", "AGENTS.md", "THIRD_PARTY_*", "install.py", "uv.lock"]
+include = ["soundgen", "tests", "examples", "docs", "skill", "README.md", "LICENSE", "CHANGELOG.md", "AGENTS.md", "THIRD_PARTY_*", "install.py", "uv.lock"]
 exclude = ["soundgen/out", "**/__pycache__", "*.pyc", "*.wav", "*.nbi", "*.nbc", "*.pdf"]
